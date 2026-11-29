@@ -11,10 +11,67 @@
 | 0.3.0 | [Application shell](#application-shell-scoringversion-030) | Adds the developer stub's self-report score; no skill measures yet |
 | 1.0.0-draft | [Self-report](#self-report-scoringversion-100-draft) | Self-reports of the five skills (S6). Draft: items not yet reviewed, no pilot data |
 | 1.1.0-draft | [Critical thinking tasks](#critical-thinking-tasks-scoringversion-110-draft) | Adds the four critical thinking tasks (S7). Self-report scoring unchanged. Draft: items not yet reviewed, no pilot data |
-| 1.3.0-draft | [Communication tasks](#communication-tasks-scoringversion-130-draft) | Adds the three communication tasks (S9): two selection tasks scored by proportion of points per facet; the rewrite stored with no automated score and a coach-scorable flag. Earlier scoring unchanged. Draft: items not yet reviewed, no pilot data |
 | 1.2.0-draft | [Creativity tasks](#creativity-tasks-scoringversion-120-draft) | Adds the two creativity tasks (S8). Self-report and critical thinking scoring unchanged. Draft: items and frequency tables not yet reviewed, frequency bands author-estimated, no pilot data |
+| 1.3.0-draft | [Communication tasks](#communication-tasks-scoringversion-130-draft) | Adds the three communication tasks (S9): two selection tasks scored by proportion of points per facet; the rewrite stored with no automated score and a coach-scorable flag. Earlier scoring unchanged. Draft: items not yet reviewed, no pilot data |
+| 1.4.0-draft | [Curiosity tasks](#curiosity-tasks-scoringversion-140-draft) | Adds the two curiosity tasks (S10a): information seeking scored against the student's own ratings, and question generation classified by a rule set. Earlier scoring unchanged. Draft: items not yet reviewed, thresholds provisional, no pilot data |
 
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
+
+---
+
+## Curiosity tasks, scoringVersion 1.4.0-draft
+
+Introduced in Session 10a for CU-T1 "Finding out" (information seeking with a cost, facet CU1) and CU-T2 "Asking questions" (question generation, facet CU2) (`docs/CONSTRUCTS.md` section 2). Everything in 1.3.0-draft is unchanged: self-reports and the critical thinking, creativity and communication tasks score exactly as before. Code: `src/skills/curiosity/` (`seek.js` and `seek-score.js` for CU-T1; `questions.js` and `questions-score.js` for CU-T2). Items: `content/curiosity/cu-t1.js`, `cu-t2.js`, listed in `docs/ITEM-BANK.md`.
+
+This replaces the legacy Information Gap score (scoringVersion 0.1.0, below). **None of its formulas is used or ported**: no breadth of clicking, no author "novel" labels, no domain-diversity bonus (audit A-2, B-3; `tests/curiosity.test.mjs` checks the curiosity code for those terms). CU3 (openness to the unfamiliar) has no task; it is measured by the self-report only, as decided in `docs/CONSTRUCTS.md`.
+
+### CU-T1 Finding out (information seeking, facet CU1)
+
+- **Task.** 16 questions per form (6 in practice), across business, psychology, economics, politics, science, history, language and health. Part 1: the student rates every question, before any answer is seen, on two five-point scales, every point labelled: prior knowledge ("Nothing" 1 to "I know the answer" 5) and curiosity ("Not at all curious" 1 to "Extremely curious" 5). Questions are shown four to a screen (three in practice) in an order shuffled per sitting (`ctx.rngFor('order')`), with Back and Next; both ratings are needed for every question before Next. Part 2: the same questions are listed again with **6 tokens** (2 in practice). One token unlocks one answer; an unlocked answer can be read again for free; tokens need not all be used (finishing with tokens left asks for confirmation). Ratings cannot be changed in part 2. Untimed, except that reading is timed.
+- **Responses**, one per event, in order: `{ kind: "rating", knowledge, curiosity }` at every change of either rating (a value not yet given is null); `{ kind: "unlock" }` when a token is spent; `{ kind: "read", readMs }` when an open answer is closed, where `readMs` is the time the answer was open and the page visible (time with the page hidden is subtracted). An answer open at the moment of a reload loses that one reading.
+- **Reading the responses.** The rating of a question is its latest value of each scale **recorded before the first unlock**: any rating recorded after unlocking has begun is ignored, so a gap can never be redefined after the choice. Unlocks count in order, once per question, only for questions on the form, and at most up to the budget (6 on a form, 2 on the practice pool, recognised by its `-P` item IDs).
+- **Knowledge gap** (PROVISIONAL, D-32): a question rated knowledge 1, 2 or 3 (low or moderate) **and** curiosity 4 or 5 (high). Both ratings must be integers from 1 to 5.
+- **Scores** (`score`, nothing weighted or combined):
+
+| Field | Definition |
+|---|---|
+| `gapTargeting` | gap unlocks / unlocks; null if nothing was unlocked |
+| `gapBaseRate` | gap questions / questions on the form: the value `gapTargeting` takes on average if unlocks are chosen at random |
+| `gapAdvantage` | `gapTargeting` minus `gapBaseRate`. Zero on average for random unlocking, and for any fixed choice of questions; null when `gapTargeting` is null or when no question or every question is a gap, because no choice can then show targeting |
+| `meanCuriosity`, `meanKnowledge` | means of the complete ratings; null if none |
+| `rated`, `gaps`, `unlocks`, `gapUnlocks`, `tokensUnused` | counts |
+
+`rawScore` is `gapUnlocks`. The proportion of unlocks spent on gaps is the measure the build plan asks for; read alone it rises with the number of questions a student rates as gaps (a student who rates every question as a gap scores 1 whatever they unlock), so `gapBaseRate` and `gapAdvantage` are stored beside it. Which of the two is the headline CU1 score is open (D-31); the score object has no `CU1` field until it is decided.
+
+- **Reading time** is recorded with every `read` response and **not scored** until the pilot. `readingTimes(attempt, form)` sums it per unlocked answer for later analysis; nothing in `score` uses it.
+- **Chance.** Random unlocking, always unlocking the same six questions, and always unlocking the first six listed all give a mean `gapAdvantage` of 0 (checked by simulation over 20,000 random rating patterns per form in `tests/curiosity.test.mjs`).
+- **Practice** ends with a summary of the student's own choices (the questions unlocked, with their two ratings) and a short explanation that finding out has a cost here. It does not state the scoring rule (D-33). No feedback in assessment mode.
+- **Answers.** Every answer carries its sources in item metadata and shows them under the answer. Contested questions say so in the answer, cite at least two sources, and show a "Researchers disagree" tag (audit A-3).
+
+### CU-T2 Asking questions (question generation, facet CU2)
+
+- **Task.** One short invented situation per form (a picture described in words is also possible; one practice item is). 3 minutes (times the accommodation multiplier) to write as many questions about it as possible, one per line, in the shared timed list (`src/skills/common/timed-list.js`): pause, "Add 1 minute" in the last 30 seconds, live count, drafts autosaved and resumed, exactly as the creativity idea lists.
+- **Response**: `{ lines, final, elapsedMs }`; the latest response counts. At most 100 lines of 200 characters are scored.
+- **Rule set.** Every line is normalised as in the creativity tasks (`tokenise` in `src/skills/creativity/text.js`: lower case, accents and apostrophes removed, so "what's" becomes "whats", which is read as "what"). The words of the situation count as English words. Then the first rule that applies decides:
+
+| Order | Status | Rule |
+|---|---|---|
+| 1 | `non-words` | the line has no letters, or fewer than half of its content words (words that are not function, filler, question words or question verbs) are English words |
+| 2 | `repetitive` | one word three or more times in a row ("why why why", "why? why? why?"), or at least four words of which no more than 40% are different |
+| 3 | `not-question` | no question word (why, how, what, who, whom, whose, when, where, which) among the first four words, no question verb (is, are, do, does, did, can, could, will, would, should, has, have and their negative forms) as the first word after an opener such as "and", "but" or "so", and no question mark at the end |
+| 4 | `too-short` | no content word left once the rules' own marker words (the causal and conditional words, cause verbs and quantity words below, and "happen") are removed: "Why?", "Why is it?", "Why reason cause effect?" |
+| 5 | `duplicate` | the same set of content-word stems as an earlier scorable question, or an overlap (Jaccard index) of 0.8 or more |
+| 6 | `scorable` | classified as below |
+
+A scorable question is **explanatory** (asks for a cause, reason, mechanism, consequence or alternative) if, checking in this order, it: is led by "why" (rule `why`); is led by "how" not followed by a quantity word (many, much, long, often, old, far, big, large, small, tall, high, low, soon, fast, early, late, frequently) (`how`); is led by "what if" (`what-if`); is led by "what" followed by a cause verb (makes, made, make, causes, caused, cause, leads, led, drives, drove, explains, explained) (`what-cause`); has "would", "will", "could" or "might" followed within three words by "happen" (`what-would-happen`); or contains anywhere a causal or conditional word (because, why, reason, reasons, cause, causes, caused, causing, explain, explains, explained, explanation, effect, effects, affect, affects, affected, influence, influences, influenced, consequence, consequences, if, unless) or phrase (due to, lead to, leads to, led to, result in, results in, resulted in) (`causal-word`). A question led by "how" and a quantity word is explanatory only through a causal word; otherwise it is factual (`how-quantity`). Every other scorable question is **factual**: led by who, whom, whose, when, where, which or what (rule named after the word), or a yes-or-no question with no causal or conditional word (`yes-no`). The "lead" is the first question word among the first four words ("I wonder why..." is led by "why"), or else a question verb as the first word after openers.
+
+- **Scores** (`score`): `questions` (scorable questions), `explanatory`, `factual`, `explanatoryProportion` = explanatory / questions, null below **3** questions (PROVISIONAL), `entered` (lines written), and the count of each unscorable status (`nonWords`, `repetitive`, `notQuestion`, `tooShort`, `duplicates`). `rawScore` is `questions`. Count and proportion are reported separately and never combined.
+- **What the rules cannot do.** They read words, not meaning: "How do I get to the cafe?" is counted as explanatory, and a causal question without any marker word ("Do prices matter to students?") as factual. `docs/CONSTRUCTS.md` planned the rule set "plus manual review"; no review step exists yet (D-34). Every rule is applied in the same way to every student, and every line's status and rule are recomputable from the stored text.
+- **Practice** lists every line with its kind ("Asks why, how or what if" or "Asks for a fact") or the reason it was not counted, and explains the two kinds with examples. No feedback in assessment mode.
+
+### Records from earlier versions
+
+No earlier record contains a curiosity task. Records scored under 1.0.0-draft to 1.3.0-draft are unchanged by this version. The legacy Information Gap score (0.1.0) is not comparable with any of these scores. Moving the timed list from `src/skills/creativity/ideas.js` to `src/skills/common/timed-list.js` changed no creativity screen, response or score.
 
 ---
 
@@ -413,6 +470,8 @@ self = 0.40 * selfLikert + 0.60 * selfFC
 **Faking item** (`saNext`, `:801-807`). A response of 4 or 5 increments `state.fakingFlags`. Going back and forward again on a flagged page increments it again (audit K-3). The flag changes the composite weights (below). The response itself is not scored.
 
 ### Curiosity: Information Gap (`scoreIG`, `:918-929`)
+
+Documented here only as a record of the legacy prototype. None of these formulas is used by the rebuilt tool (scoringVersion 1.4.0-draft, Curiosity tasks).
 
 15 topic cards (`igTopics`, `:613`), each with a `domain` (15 distinct domains) and an author-set `novel` flag (8 of 15 are `true`). Topic order is shuffled with `sort(() => Math.random() - 0.5)` (`:889`).
 

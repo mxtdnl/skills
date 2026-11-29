@@ -115,6 +115,32 @@ async function onboard(page, { evaluation = false } = {}) {
   await page.locator('.skill-grid').waitFor();
 }
 
+/**
+ * CU-T1 (S10a): rate every question on every screen (knowledge and curiosity at the given scale
+ * points, 0-based), then unlock `unlocks` answers from the top of the list, reading each, and
+ * finish (confirming if tokens are left).
+ */
+async function doSeek(page, { knowledge = 2, curiosity = 2, unlocks = 2 } = {}) {
+  for (let guard = 0; guard < 10 && await page.locator('.seek-rate').count(); guard++) {
+    const before = await page.locator('.progress-count').textContent();
+    for (const q of await page.locator('.seek-question').all()) {
+      await q.locator('[data-scale="knowledge"] .likert-option').nth(knowledge).click();
+      await q.locator('[data-scale="curiosity"] .likert-option').nth(curiosity).click();
+    }
+    await page.locator('.seek-rate button[type="submit"]').click();
+    await page.waitForFunction((b) => document.querySelector('.seek-list') || document.querySelector('.progress-count')?.textContent !== b, before);
+  }
+  await page.locator('.seek-list').waitFor();
+  for (let i = 0; i < unlocks; i++) {
+    await page.locator('.seek-item button', { hasText: 'Unlock the answer' }).first().click();
+    await page.locator('.seek-answer').waitFor();
+    await page.getByRole('button', { name: 'Back to the questions' }).click();
+    await page.locator('.seek-list').waitFor();
+  }
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  if (await page.getByRole('button', { name: 'Finish now' }).count()) await page.getByRole('button', { name: 'Finish now' }).click();
+}
+
 test('keyboard only: first run, an assessment with reloads mid-step, resumes exactly and records the form', async (t) => {
   const page = await openApp(t);
   await page.locator('h1', { hasText: 'Explore your five core skills' }).waitFor();
@@ -334,6 +360,12 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
       await page.locator('.task').first().waitFor();
       continue;
     }
+    // Curiosity information seeking (S10a): rate everything, unlock two answers, finish.
+    if (await page.locator('.task-seek').count()) {
+      await doSeek(page, { unlocks: 2 });
+      await page.locator('.step-complete').waitFor();
+      continue;
+    }
     // Creativity (S8): start the timer, write a few ideas, finish early and confirm.
     if (await page.locator('.task-ideas').count()) {
       await page.getByRole('button', { name: 'Start the timer' }).click();
@@ -395,6 +427,17 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
     assert.match(a.itemResponses.at(-1).itemId, /^CR-T\d-[AB]01$/);
     assert.equal(a.timing.limitMs, 180_000);
   }
+  const cu = r.taskAttempt.filter((a) => a.skillId === 'curiosity');
+  assert.deepEqual(cu.map((a) => a.taskId).sort(), ['cu-t1', 'cu-t2']);
+  for (const a of cu) {
+    assert.equal(a.status, 'complete', a.taskId);
+    assert.ok(a.itemResponses.every((x) => /^CU-T\d-[AB]\d\d$/.test(x.itemId)), `${a.taskId}: assessment items only`);
+  }
+  const seekAttempt = cu.find((a) => a.taskId === 'cu-t1');
+  assert.equal(seekAttempt.score.rated, 16);
+  assert.equal(seekAttempt.score.unlocks, 2);
+  assert.equal(seekAttempt.score.tokensUnused, 4);
+  assert.equal(cu.find((a) => a.taskId === 'cu-t2').timing.limitMs, 180_000);
   const cm = r.taskAttempt.filter((a) => a.skillId === 'communication');
   assert.deepEqual(cm.map((a) => a.taskId).sort(), ['cm-t1', 'cm-t2', 'cm-t3']);
   for (const a of cm) {
@@ -843,4 +886,116 @@ test('communication: practice explains each key; the passage is unmarked; the re
   assert.equal(last.response.final, true);
   assert.deepEqual(Object.values(last.response.selfCheck), ['yes', 'yes', 'yes', 'yes', 'yes']);
   assert.equal(sitting.scoringVersion, SCORING_VERSION);
+});
+
+test('curiosity: ratings come first and resume after a reload; tokens limit what can be unlocked; reading is timed; questions are classified in practice', async (t) => {
+  const page = await openApp(t);
+  await onboard(page);
+  await page.locator('a.skill-tile[data-skill-id="curiosity"]').click();
+  await page.getByRole('button', { name: 'Start practice' }).click();
+
+  // Part 1: three questions per practice screen, two labelled scales each, no answers shown
+  await page.locator('.progress-count', { hasText: 'Part 1 of 2' }).waitFor();
+  assert.equal(await page.locator('.seek-question').count(), 3);
+  assert.deepEqual(await page.locator('.seek-question').first().locator('[data-scale="knowledge"] .likert-label').allTextContents(),
+    ['Nothing', 'A little', 'Some', 'Quite a lot', 'I know the answer']);
+  assert.equal(await page.locator('.seek-answer-text').count(), 0);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.locator('.field-error', { hasText: 'not finished yet' }).waitFor();
+
+  // Half a rating survives a reload
+  const first = page.locator('.seek-question').first();
+  await first.locator('[data-scale="knowledge"] .likert-option').nth(1).click();
+  await page.reload();
+  await page.locator('.progress-count', { hasText: 'Part 1 of 2' }).waitFor();
+  assert.equal(await page.locator('.seek-question').first().locator('[data-scale="knowledge"] input[value="2"]').isChecked(), true);
+
+  // Part 1 rated as gaps (know a little, extremely curious); part 2 as known and not interesting
+  for (const q of await page.locator('.seek-question').all()) {
+    await q.locator('[data-scale="knowledge"] .likert-option').nth(1).click();
+    await q.locator('[data-scale="curiosity"] .likert-option').nth(4).click();
+  }
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.locator('.progress-count', { hasText: 'Part 2 of 2' }).waitFor();
+  for (const q of await page.locator('.seek-question').all()) {
+    await q.locator('[data-scale="knowledge"] .likert-option').nth(4).click();
+    await q.locator('[data-scale="curiosity"] .likert-option').nth(0).click();
+  }
+  await page.getByRole('button', { name: 'Next: choose answers' }).click();
+
+  // Part 2: the list, two tokens; ratings can no longer be changed
+  await page.locator('.seek-list').waitFor();
+  assert.equal(await page.locator('.seek-item').count(), 6);
+  assert.equal(await page.locator('.task-seek input[type="radio"]').count(), 0);
+  await page.locator('.seek-tokens-text', { hasText: 'Tokens left: 2 of 2' }).waitFor();
+  await page.locator('.seek-item button', { hasText: 'Unlock the answer' }).first().click();
+  await page.locator('.seek-answer').waitFor();
+  assert.ok((await page.locator('.seek-answer-text').textContent()).length > 100);
+  assert.ok(await page.locator('.seek-sources li').count() >= 1, 'the answer shows its sources');
+  await page.locator('.seek-tokens-text', { hasText: 'Tokens left: 1 of 2' }).waitFor();
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: 'Back to the questions' }).click();
+  await page.locator('.seek-list').waitFor();
+  assert.equal(await page.locator('.seek-item.unlocked').count(), 1);
+
+  // Reload in part 2: the unlocked answer and the spent token are kept
+  await page.reload();
+  await page.locator('.seek-list').waitFor();
+  assert.equal(await page.locator('.seek-item.unlocked').count(), 1);
+  await page.locator('.seek-tokens-text', { hasText: 'Tokens left: 1 of 2' }).waitFor();
+  await page.locator('.seek-item:not(.unlocked) button', { hasText: 'Unlock the answer' }).first().click();
+  await page.getByRole('button', { name: 'Back to the questions' }).click();
+  await page.locator('.seek-list').waitFor();
+  assert.equal(await page.locator('.seek-item button:disabled', { hasText: 'No tokens left' }).count(), 4);
+  // Reading an unlocked answer again costs nothing
+  await page.locator('.seek-item button', { hasText: 'Read again' }).first().click();
+  await page.getByRole('button', { name: 'Back to the questions' }).click();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+
+  // Practice summary of the student's own choices, without any score
+  const fb = page.locator('.seek-feedback');
+  await fb.waitFor();
+  assert.equal(await fb.locator('.task-reasons li').count(), 2);
+  let r = await records(page);
+  const seekA = r.taskAttempt.find((a) => a.taskId === 'cu-t1');
+  const reads = seekA.itemResponses.filter((x) => x.response.kind === 'read');
+  assert.equal(seekA.itemResponses.filter((x) => x.response.kind === 'unlock').length, 2);
+  assert.equal(reads.length, 3);
+  assert.ok(reads[0].response.readMs >= 300, `reading time recorded: ${reads[0].response.readMs}`);
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.locator('.step-complete').waitFor();
+  r = await records(page);
+  const done = r.taskAttempt.find((a) => a.taskId === 'cu-t1');
+  assert.equal(done.status, 'complete');
+  assert.equal(done.score.gapTargeting, 1);
+  assert.equal(done.score.gapBaseRate, 0.5);
+  assert.equal(done.score.gapAdvantage, 0.5);
+
+  // CU-T2 practice: the situation, the timer, one question per line, feedback on each line
+  await page.locator('.step-complete a.btn').first().click();
+  await page.locator('.task-questions .task-ideas-material').waitFor();
+  await page.getByRole('button', { name: 'Start the timer' }).click();
+  const area = page.locator('.task-questions textarea');
+  await area.click();
+  for (const l of ['Why do most staff still come in on Fridays?', 'When did the company make the change?', 'why why why', 'How many staff work there?']) {
+    await page.keyboard.type(l);
+    await page.keyboard.press('Enter');
+  }
+  await page.locator('.task-ideas-count', { hasText: 'Questions so far: 4' }).waitFor();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.getByRole('button', { name: 'Finish now' }).click();
+  const qfb = page.locator('.task-ideas-feedback');
+  await qfb.waitFor();
+  assert.equal(await qfb.locator('.idea-line').count(), 4);
+  await qfb.locator('.idea-reason', { hasText: 'the same word is repeated' }).waitFor();
+  assert.equal(await qfb.locator('.tag', { hasText: 'Asks why, how or what if' }).count(), 1);
+  assert.equal(await qfb.locator('.tag', { hasText: 'Asks for a fact' }).count(), 2);
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.locator('.step-complete').waitFor();
+  r = await records(page);
+  const q = r.taskAttempt.find((a) => a.taskId === 'cu-t2');
+  assert.equal(q.score.questions, 3);
+  assert.equal(q.score.explanatory, 1);
+  assert.equal(q.score.repetitive, 1);
+  assert.equal(q.score.explanatoryProportion, 1 / 3);
 });

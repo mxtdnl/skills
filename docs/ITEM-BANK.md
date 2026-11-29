@@ -2,7 +2,7 @@
 
 **Purpose.** Records every item used by the tool: what it measures, which pool and form it belongs to, where it came from, and whether it has been reviewed. It is the provenance record required by audit finding M-1 and the global rule that item content is draft until reviewed by Hult staff.
 
-Session 6 added the self-report items for all five skills (all draft). Session 7 added the items of the four critical thinking tasks (all draft). Session 8 added the creativity task items, their category lists and their provisional frequency tables (all draft). Session 9 added the communication task items, the rewrite checklist and its example rewrites (all draft). The legacy prototype's items are not part of this bank and must not be ported without review (see `audit/AUDIT-REPORT.md` sections A and B).
+Session 6 added the self-report items for all five skills (all draft). Session 7 added the items of the four critical thinking tasks (all draft). Session 8 added the creativity task items, their category lists and their provisional frequency tables (all draft). Session 9 added the communication task items, the rewrite checklist and its example rewrites (all draft). Session 10a added the curiosity task items: information-seeking questions with sourced answers, and question-generation situations (all draft). The legacy prototype's items are not part of this bank and must not be ported without review (see `audit/AUDIT-REPORT.md` sections A and B).
 
 ## Conventions
 
@@ -102,11 +102,28 @@ The checklist itself (`RUBRIC`: `mainPoint`, `words`, `reasons`, `references`, `
 
 Writing rules applied (checked where possible in `tests/communication.test.mjs`): plain UK English for readers of English as a second language; straight quotes; each CM-T1 pair differs on one dimension only, so the other three reasons are false of it; CM-T2 passages are unmarked and have exactly one problem sentence; forms A and B parallel in dimension or problem, facet and genre, in the same order; business and academic passages in equal numbers on each form of CM-T1 and CM-T2 (one CM-T3 passage per form cannot cover both; D-27); keys spread across positions. Names in the passages are chosen from several languages and are fictional.
 
+## Curiosity task item fields
+
+Defined in S10a (`content/curiosity/cu-t1.js`, `cu-t2.js`; scoring in `docs/SCORING.md`, Curiosity tasks).
+
+| Task | Field | Meaning |
+|---|---|---|
+| CU-T1 | `domain` | `business`, `psychology`, `economics`, `politics`, `science`, `history`, `language` or `health`; shown above the question (labels in `DOMAINS`) |
+| CU-T1 | `question` | The question the student rates and may unlock; it must not reveal the answer |
+| CU-T1 | `answer` | Plain text, at most 110 words, shown only when unlocked |
+| CU-T1 | `contested` | `true` if researchers disagree. The answer then says so ("contested", "disputed", "debated" or "disagree") and cites sources on more than one side |
+| CU-T1 | `sources` | `[{ ref, url }]`: the reference, and a page that gives or describes it (`url` null for a book or an article whose page was not confirmed). At least one source per item has a link |
+| CU-T1 | `checked` | Date the answer was checked against the sources |
+| CU-T2 | `kind` | `scenario`, or `picture` (a picture described in words; no image is shown) |
+| CU-T2 | `title`, `stimulus` | A short name (eyebrow) and the situation, at most 80 words, invented for the task |
+
+Writing rules applied (checked where possible in `tests/curiosity.test.mjs`): plain UK English for readers of English as a second language; straight quotes; forms A and B parallel in domain (3 business, 3 psychology, 3 economics, 3 politics, 1 each of science, history, language, health) and in contested questions (5 per form, in the same domains); political questions factual and non-partisan, none depending on one country's institutions; no legacy Information Gap topic (octopus arms, Cantor, the Library of Alexandria, the planning fallacy, time dilation, tree networks, the Piraha language, the winner's curse, sleep and memory, the Ship of Theseus, the Tacoma Narrows bridge, cooking, Ioannidis, anaesthesia, cave paintings) is reused. CU-T2 situations contain no claim about the world that needs a source, and invite both factual and explanatory questions without hinting at either.
+
 ## Item status and review
 
 Every item is `status: "draft"` until a Hult subject expert reviews it; only a reviewer changes it to `"reviewed"`. A materially changed item gets a new ID. Review should check, for each item: that it matches its facet definition in `docs/CONSTRUCTS.md` and nothing outside it; that its keying is right; that it reads clearly for a student writing in a second language; and that it fits the cultural-neutrality checks in `docs/REVIEW-CHECKLIST.md`. Self-report items are also candidates for cognitive interviews in the pilot (`docs/VALIDATION-PLAN.md`).
 
-For task items, review should also check that the key is the single defensible answer and that the rationale or explanation shown in practice is correct and clear. For CT-T3, the reviewer opens every source URL and confirms the fact (`docs/OPEN-DECISIONS.md` R-8).
+For task items, review should also check that the key is the single defensible answer and that the rationale or explanation shown in practice is correct and clear. For CT-T3, the reviewer opens every source URL and confirms the fact (`docs/OPEN-DECISIONS.md` R-8). For CU-T1, the reviewer does the same for every answer, and checks that contested questions are framed as contested and that the sources on each side are fairly described (R-14).
 
 ## Sources and licences
 
@@ -116,6 +133,7 @@ For task items, review should also check that the key is the single defensible a
 - **CT-T3 facts.** Every answer and every piece of evidence was checked on 27 November 2026 against the pages listed in the item's `source.urls`. The check was made through web searches whose results quoted those pages; the pages could not be opened directly from the build environment (its network policy refused them). A person must open each source and confirm it before the items are used (`docs/OPEN-DECISIONS.md` R-8). Items whose facts could not be confirmed were not written (for example, a comparison of Antarctica with Europe, because no source for Europe's area was found). Every item is decided by a margin larger than the differences between sources. CT-T3-B05 (Nigeria and Brazil, by population) depends on current estimates and must be rechecked before each use.
 - **Creativity task items (S8)** were written for this tool. The alternate uses paradigm (Guilford, 1967) and problem-finding prompts are standard and not proprietary; no item, category list or norm table was copied from a published test or scoring guide (for example, the Torrance Tests). The objects of the legacy prototype (brick, paperclip, shoe, newspaper, plastic bottle, rubber band, wooden spoon) are not reused. The frequency bands are the author's estimates, not data.
 - **Communication task items (S9)** were written for this tool. No item is copied or adapted from a published test, style guide or the legacy prototype's Message Editing passages, which are not reused. The clarity dimensions follow the facet definitions in `docs/CONSTRUCTS.md`. The example rewrites are the author's; the reason in CM-T3-P02's example is invented for the example and says so on screen.
+- **Curiosity task items (S10a)** were written for this tool. The information-seeking paradigm (rating prior knowledge and curiosity, then choosing what to learn at a cost) follows Kang and others (2009) and the information-gap account (Loewenstein, 1994); no item is taken from their trivia sets or from any published test. No topic or text of the legacy Information Gap task is reused (audit A-3). **CU-T1 facts**: every answer was checked on 29 November 2026 against the sources in its `sources`, through web searches whose results quoted or summarised those sources; the sources themselves were not opened from the build environment. A person must open each source and confirm each answer before use (`docs/OPEN-DECISIONS.md` R-14). Figures the searches did not confirm were left out of the answers (for example, the exact percentages in the spotlight-effect and conformity studies). Several links are secondary pages (Wikipedia, university news, magazines) chosen because they can be opened freely; a reviewer may prefer the primary article. Bibliographic details marked in R-14 were not confirmed. CU-T2 situations are invented and contain no factual claims.
 - **Word list.** `content/creativity/wordlist.js` is generated (`tests/write-wordlist.mjs`) from SCOWL (Spell Checker Oriented Word Lists) by Kevin Atkinson, as packaged in the npm package `wordlist-english` 1.2.1 (MIT): sizes 10, 20 and 35 of the English, British and American lists, lower case a to z only. SCOWL permits use, copying, modification, distribution and sale provided its copyright and permission notice appear in all copies and in supporting documentation; the notice is in the file header and in full in `content/creativity/SCOWL-COPYRIGHT.txt` (R-11).
 - **Why few IPIP items.** IPIP scales measure broad traits (openness, intellect, VIA character strengths). Most of the facets here are specific behaviours (for example, CO2 coordination, CM3 explicit reasoning, CT4 base-rate reasoning) with no close IPIP match. IPIP items were used only where an item matches a facet definition directly; three did. Candidates considered and not used, because they match a facet only loosely, include VIA Originality/Creativity V5 ("Am able to come up with new and different ideas.") and V71 ("Like to think of new ways to do things."), and NEO O4 H2021 ("Am interested in many things.").
 
@@ -411,3 +429,59 @@ All `status: "draft"`, written for this tool.
 | CM-T3-B01 | Form B | business | The head of sales. They are not a technical specialist, and they must decide by Friday. | Ask the head of sales to approve a delay to the app update, so that they can decide by Friday. |
 | CM-T3-P01 | Practice | academic | A lecturer you have not met. They teach your Monday marketing class. | Ask the lecturer whether your essay can be longer than the word limit. |
 | CM-T3-P02 | Practice | business | Customers of an online shop, reading a notice on the shop's website. | Tell customers whether their order may be late, and why. |
+
+### Curiosity task items (S10a)
+
+All `status: "draft"`, written for this tool. CU-T1 answers checked on 2026-11-29 through web search results that quoted or summarised the listed sources; the sources were not opened directly (R-14).
+
+#### CU-T1 Finding out
+
+| ID | Pool | Domain | Question | Contested | Sources | Status |
+|---|---|---|---|---|---|---|
+| CU-T1-A01 | Form A | business | Why do so many prices end in .99? | No | <https://ideas.repec.org/a/oup/jconrs/v32y2005i1p54-64.html> | draft |
+| CU-T1-A02 | Form A | business | Do companies that are first into a new market usually win? | Yes | <https://www.jstor.org/stable/3172825> <https://tuck.dartmouth.edu/news/articles/data-speaks-volumes-if-you-know-how-to-listen> | draft |
+| CU-T1-A03 | Form A | business | Why do people value furniture they have built themselves? | No | <https://papers.ssrn.com/abstract=1777100> | draft |
+| CU-T1-A04 | Form A | psychology | Do we remember unfinished tasks better than finished ones? | Yes | <https://doi.org/10.1057/s41599-025-05000-w> <https://en.wikipedia.org/wiki/Zeigarnik_effect> | draft |
+| CU-T1-A05 | Form A | psychology | Is reading your notes again the best way to revise? | No | <https://pubmed.ncbi.nlm.nih.gov/16507066/> | draft |
+| CU-T1-A06 | Form A | psychology | Do other people notice our mistakes and appearance as much as we think? | No | <https://www.kellogg.northwestern.edu/academics-research/research/detail/2000/the-spotlight-effect-in-social-judgment-an-egocentric-bias/> | draft |
+| CU-T1-A07 | Form A | economics | Why do central banks raise interest rates when prices are rising quickly? | No | <https://www.bankofengland.co.uk/explainers/how-do-higher-interest-rates-help-to-lower-inflation> | draft |
+| CU-T1-A08 | Form A | economics | Are shared resources, such as fishing grounds, always overused? | No | Hardin, G (no link) Ostrom, E (no link) <https://www.nobelprize.org/prizes/economic-sciences/2009/summary/> <https://www.econlib.org/library/Enc/bios/Ostrom.html> | draft |
+| CU-T1-A09 | Form A | economics | Does raising the minimum wage reduce the number of jobs? | Yes | <https://www.nber.org/papers/w4509> <https://www.nber.org/papers/w5224> <https://www.nber.org/papers/w25434> | draft |
+| CU-T1-A10 | Form A | politics | Why do parties in two-party elections often move towards the centre? | No | Black, D (no link) Downs, A (no link) <https://en.wikipedia.org/wiki/Median_voter_theorem> | draft |
+| CU-T1-A11 | Form A | politics | Why do some countries have two main political parties while others have many? | No | <https://www.cambridge.org/core/journals/american-political-science-review/article/twoparty-system-and-duvergers-law-an-essay-on-the-history-of-political-science/3CA289C649AFCB8D4CC8F430FC292CC3> <https://en.wikipedia.org/wiki/Duverger%27s_law> | draft |
+| CU-T1-A12 | Form A | politics | Why have established democracies rarely fought wars against each other? | Yes | Doyle, M (no link) <https://www.belfercenter.org/publication/flawed-logic-democratic-peace-theory> <https://www.cambridge.org/core/journals/american-political-science-review/article/abs/three-pillars-of-the-liberal-peace/B704A7319ADFE0208E0B3D0FFB30A860> | draft |
+| CU-T1-A13 | Form A | science | Why is the sky blue? | No | <https://spaceplace.nasa.gov/blue-sky/en/> <https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue> | draft |
+| CU-T1-A14 | Form A | history | Why are the letters on a keyboard in the order QWERTY? | Yes | David, P (no link) <https://personal.utdallas.edu/~liebowit/keys1.html> | draft |
+| CU-T1-A15 | Form A | language | Why do so many languages have a word like "mama" for mother? | No | <https://hraf.yale.edu/documents/745> Jakobson, R (no link) <https://researchers.westernsydney.edu.au/en/publications/mama-and-papa-in-indigenous-australia/> | draft |
+| CU-T1-A16 | Form A | health | Why does the body raise its temperature when we are ill? | No | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4786079> | draft |
+| CU-T1-B01 | Form B | business | Why might a shop offer a product that almost nobody buys? | No | <https://econpapers.repec.org/RePEc:oup:jconrs:v:9:y:1982:i:1:p:90-98> | draft |
+| CU-T1-B02 | Form B | business | Do companies with more diverse leaders make more profit? | Yes | <https://econjwatch.org/articles/mckinsey-s-diversity-matters-delivers-wins-results-revisited> McKinsey & Company (2020) (no link) | draft |
+| CU-T1-B03 | Form B | business | Why do brainstorming groups often produce fewer ideas than the same number of people working alone? | No | <https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarthemenfelderdersozialpsychologie/08_diehl_stoebe_productivityloss-brainstorming_jpsp1987.pdf> | draft |
+| CU-T1-B04 | Form B | psychology | Can standing in a confident pose change your hormones? | Yes | <https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf> <https://faculty.haas.berkeley.edu/dana_carney/pdf_my%20position%20on%20power%20poses.pdf> <https://en.wikipedia.org/wiki/Power_posing> | draft |
+| CU-T1-B05 | Form B | psychology | Can people do two tasks at once as well as one? | No | <https://pubmed.ncbi.nlm.nih.gov/12639695/> | draft |
+| CU-T1-B06 | Form B | psychology | How much do other people's answers change what we say we see? | No | Asch, S (no link) <https://www.bps.org.uk/psychologist/line-between-conformity-and-resistance> | draft |
+| CU-T1-B07 | Form B | economics | Why do people often want more to sell something than they would pay to buy it? | No | <https://ideas.repec.org/a/ucp/jpolec/v98y1990i6p1325-48.html> | draft |
+| CU-T1-B08 | Form B | economics | Why can trade help a country that is better at producing everything? | No | Ricardo, D (no link) <https://en.wikipedia.org/wiki/Comparative_advantage> | draft |
+| CU-T1-B09 | Form B | economics | Does more money make people happier? | Yes | Kahneman, D (no link) Killingsworth, M (no link) <https://doi.org/10.1073/pnas.2208661120> | draft |
+| CU-T1-B10 | Form B | politics | Why do people vote when one vote almost never decides the result? | No | Downs, A (no link) <https://www.cambridge.org/core/journals/american-political-science-review/article/abs/theory-of-the-calculus-of-voting/F32A6F556750C8207E920CE9D0850A2E> | draft |
+| CU-T1-B11 | Form B | politics | Why do organisations that start out democratic often end up run by a small group? | No | <https://www.britannica.com/topic/Political-Parties-A-Sociological-Study-of-the-Oligarchical-Tendencies-of-Modern-Democracy> <https://en.wikipedia.org/wiki/Iron_law_of_oligarchy> | draft |
+| CU-T1-B12 | Form B | politics | Do economic sanctions make governments change their policies? | Yes | <https://muse.jhu.edu/article/446841/summary> Hufbauer, G (no link) <https://www.belfercenter.org/publication/why-economic-sanctions-still-do-not-work> | draft |
+| CU-T1-B13 | Form B | science | Why does ice float on water? | No | <https://www.usgs.gov/special-topics/water-science-school/science/water-density> <https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.02%3A_Structure_of_Ice> | draft |
+| CU-T1-B14 | Form B | history | Did the people of Easter Island (Rapa Nui) destroy their own society by cutting down the forests? | Yes | <https://www.binghamton.edu/news/story/3155/resilience-not-collapse-what-the-easter-island-myth-gets-wrong> <https://news.climate.columbia.edu/2024/06/21/study-challenges-popular-idea-that-easter-islanders-committed-ecocide> <https://www.scientificamerican.com/article/rethinking-easter-islands-historic-collapse/> Diamond, J (no link) | draft |
+| CU-T1-B15 | Form B | language | Why can we sometimes nearly, but not quite, remember a word? | No | <https://bibbase.org/network/publication/brown-mcneill-thetipofthetonguephenomenon-1966> | draft |
+| CU-T1-B16 | Form B | health | Why do onions make us cry? | No | <https://pubmed.ncbi.nlm.nih.gov/12384686/> | draft |
+| CU-T1-P01 | Practice | science | Why do we have leap years? | No | <https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds> <https://www.scientificamerican.com/article/why-do-we-have-a-leap-year-anyway/> | draft |
+| CU-T1-P02 | Practice | psychology | Are people less likely to help in an emergency when others are present? | No | <https://www.britannica.com/topic/bystander-effect> <https://eprints.lancs.ac.uk/id/eprint/3591/> | draft |
+| CU-T1-P03 | Practice | science | How do honeybees tell each other where to find food? | No | <https://www.nobelprize.org/prizes/medicine/1973/press-release/> <https://www.nobelprize.org/uploads/2018/06/frisch-lecture.pdf> | draft |
+| CU-T1-P04 | Practice | psychology | Can a random number change our estimates? | No | Tversky, A (no link) <https://en.wikipedia.org/wiki/Anchoring_effect> | draft |
+| CU-T1-P05 | Practice | science | Why do we always see the same side of the Moon? | No | <https://science.nasa.gov/moon/tidal-locking/> <https://www.astronomy.com/science/why-does-the-same-side-of-the-moon-always-face-earth/> | draft |
+| CU-T1-P06 | Practice | business | Why do phone networks and social media become more valuable as more people join? | No | <https://consortiuminfo.org/metalibrary/network-externalities-competition-and-compatibility/> | draft |
+
+#### CU-T2 Asking questions
+
+| ID | Pool | Kind | Title | Words | Status |
+|---|---|---|---|---|---|
+| CU-T2-A01 | Form A | scenario | Two cafes | 62 | draft |
+| CU-T2-B01 | Form B | scenario | The late library | 61 | draft |
+| CU-T2-P01 | Practice | picture | A market at sunrise | 56 | draft |
+| CU-T2-P02 | Practice | scenario | Fridays at the office | 45 | draft |

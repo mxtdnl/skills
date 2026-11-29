@@ -54,6 +54,14 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | Communication CM-T1 and CM-T2 scoring | two independent all-or-nothing parts per item, facet score = proportion of points (D-26) | `src/skills/communication/score.js` |
 | Communication form matching (difficulty) | author's judgement: same dimension, facet and genre in the same position | `content/communication/cm-t1.js`, `cm-t2.js` |
 | Communication rewrite draft save | 1.5 s after the last change | `DRAFT_DELAY_MS`, `src/skills/communication/rewrite.js` |
+| Curiosity task time estimates | CU-T1 8 minutes (untimed), CU-T2 4 minutes (PROVISIONAL) | `src/skills/curiosity/index.js` |
+| CU-T1 knowledge gap | knowledge 1 to 3 and curiosity 4 or 5 (PROVISIONAL, D-32) | `GAP_MAX_KNOWLEDGE`, `GAP_MIN_CURIOSITY`, `src/skills/curiosity/seek-score.js` |
+| CU-T1 budget and length | 6 tokens for 16 questions; 2 for 6 in practice; four questions per rating screen (three in practice) | `BUDGET`, same file; `PER_SCREEN`, `src/skills/curiosity/seek.js` |
+| CU-T1 headline score | not set: `gapTargeting` and `gapAdvantage` both stored (D-31) | `src/skills/curiosity/seek-score.js` |
+| CU-T1 reading time | recorded (visible time only), not scored | `src/skills/curiosity/seek.js` |
+| CU-T2 time limit | 3 minutes x the accommodation multiplier; "Add 1 minute" in the last 30 s (D-21) | `LIMIT_MS`, `src/skills/common/timed-list.js` |
+| CU-T2 rule set | explanatory proportion null below 3 questions; duplicate overlap 0.8; non-words if under half the content words are known; repetitive if a word appears three times in a row or at most 40% of at least four words are different; a question word among the first four words (PROVISIONAL; D-34) | `src/skills/curiosity/questions-score.js` |
+| Curiosity form matching | author's judgement: same domains and contested questions in CU-T1; similar situations in CU-T2 (R-13) | `content/curiosity/cu-t1.js`, `cu-t2.js` |
 
 The response-quality flags are for the coach view only. Before any flag is used to exclude data from a cohort analysis, the pilot should check how flagged response patterns affect the scale's reliability estimates.
 

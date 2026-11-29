@@ -450,6 +450,28 @@ stir paint</textarea>
         <fieldset class="likert likert-compact"><legend class="likert-prompt">The main point comes first.</legend><div class="likert-scale"><label class="likert-option"><input type="radio" name="sg-check" value="yes" checked><span class="likert-label">Yes</span></label><label class="likert-option"><input type="radio" name="sg-check" value="partly"><span class="likert-label">Partly</span></label><label class="likert-option"><input type="radio" name="sg-check" value="no"><span class="likert-label">Not yet</span></label></div></fieldset>
       </form>
     </div>
+    <p class="sg-note">Curiosity tasks (S10a): a question card with its two labelled rating scales; the token row (pips in the skill accent, spent tokens empty, the count always printed); the question list with unlock buttons, an unlocked question and a disabled button once tokens run out; and the answer card with a "Researchers disagree" tag and its sources. CU-T2 uses the idea list above, with the situation under the prompt.</p>
+    <div class="task task-seek" data-skill="curiosity">
+      <div class="card card-rail seek-question">
+        <p class="eyebrow">Economics</p>
+        <h3 class="seek-question-text">Why can trade help a country that is better at producing everything?</h3>
+        <fieldset class="likert seek-scale"><legend class="likert-prompt">How much do you already know about the answer?</legend><div class="likert-scale"><label class="likert-option"><input type="radio" name="sg-know" value="1"><span class="likert-label">Nothing</span></label><label class="likert-option"><input type="radio" name="sg-know" value="2" checked><span class="likert-label">A little</span></label><label class="likert-option"><input type="radio" name="sg-know" value="3"><span class="likert-label">Some</span></label><label class="likert-option"><input type="radio" name="sg-know" value="4"><span class="likert-label">Quite a lot</span></label><label class="likert-option"><input type="radio" name="sg-know" value="5"><span class="likert-label">I know the answer</span></label></div></fieldset>
+      </div>
+      <div class="seek-tokens"><span class="seek-pips" aria-hidden="true"><span class="seek-pip active"></span><span class="seek-pip active"></span><span class="seek-pip"></span></span><span class="seek-tokens-text">Tokens left: 2 of 3</span></div>
+      <ul class="seek-list">
+        <li class="card seek-item unlocked"><p class="eyebrow">Science</p><p class="seek-item-question">Why does ice float on water?</p><button type="button" class="btn btn-ghost btn-small">Read again</button><span class="tag accent">Unlocked</span></li>
+        <li class="card seek-item"><p class="eyebrow">Politics</p><p class="seek-item-question">Do economic sanctions make governments change their policies?</p><button type="button" class="btn btn-small">Unlock the answer</button></li>
+        <li class="card seek-item"><p class="eyebrow">Health</p><p class="seek-item-question">Why do onions make us cry?</p><button type="button" class="btn btn-small" disabled>No tokens left</button></li>
+      </ul>
+      <article class="card card-rail seek-answer">
+        <p class="eyebrow">Politics</p>
+        <h3 class="seek-question-text">Do economic sanctions make governments change their policies?</h3>
+        <p class="tag-row"><span class="tag ambiguous">Researchers disagree</span></p>
+        <p class="seek-answer-text">The evidence is contested. A large study by Hufbauer, Schott and Elliott (1990) counted 40 successes in 115 cases, about a third. Robert Pape (1997) re-examined the 40 successes and argued that only 5 stood up.</p>
+        <h4 class="task-ideas-subhead">Sources</h4>
+        <ul class="seek-sources small"><li>Pape, R. A. (1997). Why economic sanctions do not work. International Security, 22(2), 90-136.<span class="seek-url quiet">https://muse.jhu.edu/article/446841/summary</span></li></ul>
+      </article>
+    </div>
   </div>
 </section>
 
