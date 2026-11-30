@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 4, `appVersion` 0.11.0, `scoringVersion` 1.6.0-draft.
+Current values: `schemaVersion` 4, `appVersion` 0.12.0, `scoringVersion` 1.6.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -275,7 +275,7 @@ The complete participant record: the participant (consent, language background i
 {
   "format": "skills5c-export",
   "schemaVersion": 4,
-  "appVersion": "0.11.0",
+  "appVersion": "0.12.0",
   "scoringVersion": "1.6.0-draft",
   "exportedAt": "2027-06-08T10:00:00.000Z",
   "participantId": "P-0000-00000",
@@ -367,3 +367,7 @@ Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `descr
 **Report.** `mergeImport()` returns `{ participantId, added, updated, unchanged, skipped, rejected, migrations, rescored, rescoreFailed }`, where `added` and `updated` count records by type. Settings shows it in plain words (`describeImport()`), for example "Imported: 5 sittings, 5 questionnaires, 11 tasks." or "Nothing new was imported: everything in this file is already in this browser."
 
 **Round trip.** Exporting, then importing the file into a browser with no records, gives exactly the same records, and exporting again gives the same file apart from `exportedAt`. Importing a file twice adds nothing (`tests/export.test.mjs`).
+
+## Cohort files (S13)
+
+The coach and programme view (`cohort.html`) reads many students' JSON export files at once, with the checks, migration and rescoring of [Import](#import), and keeps them in memory only. It writes two cohort files, `skills5c-cohort-<YYYY-MM-DD>-responses.csv` and `skills5c-cohort-<YYYY-MM-DD>-scores.csv`: the rows of each consenting student's responses.csv and scores.csv concatenated, with exactly the columns above. Only students whose latest file has `evaluationConsent: true` are included. Rules for deduplication, consent and every analysis: `docs/COHORT.md`.
