@@ -1359,6 +1359,57 @@ fieldset.consent-choices {
 .task-rewrite-feedback .notice { margin-top: var(--space-4); }
 .task-rewrite-feedback + .btn { margin-top: var(--space-4); }
 
+/* Curiosity tasks (S10a). CU-T1: question cards with two rating scales, the token row (pips in
+   the skill accent, spent tokens as empty squares), the list of questions with unlock buttons and
+   the answer card with its sources. CU-T2 uses the idea-list styles above, with the situation
+   under the prompt. */
+.seek-question { margin: 0 0 var(--space-5); }
+.seek-question .eyebrow,
+.seek-answer .eyebrow,
+.seek-item .eyebrow { margin: 0 0 var(--space-2); }
+.seek-question-text { margin: 0 0 var(--space-4); font-size: 1.2rem; line-height: 1.4; }
+.seek-question .likert { margin: 0; padding: var(--space-4) 0 0; border: 0; border-top: var(--rule) solid var(--border); background: transparent; }
+.seek-question .likert + .likert { margin-top: var(--space-4); }
+.seek-question .likert-prompt { font-size: 1rem; }
+.seek-choose-head { margin: 0 0 var(--space-5); }
+.seek-choose-head p { margin: 0 0 var(--space-2); max-width: var(--measure); }
+.seek-tokens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; }
+.seek-pips { display: inline-flex; gap: var(--space-1); }
+.seek-pip { width: 1rem; height: 1rem; border: var(--rule) solid var(--accent-ink); background: transparent; }
+.seek-pip.active { background: var(--accent); }
+.seek-tokens-text {
+  font-size: 0.8rem;
+  font-weight: var(--weight-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.seek-list { display: grid; gap: var(--space-3); margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+.seek-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4);
+}
+.seek-item .eyebrow { grid-column: 1 / -1; margin: 0; }
+.seek-item-question { margin: 0; font-weight: var(--weight-label); line-height: 1.4; }
+.seek-item .tag { grid-column: 1; justify-self: start; }
+.seek-item.unlocked { border-left: var(--rail) solid var(--accent); }
+@media (max-width: 600px) {
+  .seek-item { grid-template-columns: 1fr; }
+  .seek-item .btn { justify-self: start; }
+}
+.seek-confirm .btn-row { margin-top: var(--space-2); }
+.seek-answer { margin: 0 0 var(--space-4); }
+.seek-answer .tag-row { margin: 0 0 var(--space-3); }
+.seek-answer-text { margin: 0; max-width: var(--measure); line-height: 1.6; }
+.seek-sources { margin: 0; padding-left: 1.25rem; }
+.seek-sources li { margin-bottom: var(--space-2); }
+.seek-url { display: block; overflow-wrap: anywhere; }
+.seek-feedback + .btn { margin-top: var(--space-4); }
+.task-ideas-material { margin: var(--space-3) 0 0; max-width: var(--measure); line-height: 1.6; }
+
 /* ---------------------------------------------------------------- dialog */
 
 .dialog {

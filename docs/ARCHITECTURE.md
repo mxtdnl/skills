@@ -26,11 +26,12 @@ src/skills/
   registry.js    the list of skill modules; manifest and content validation
   runner.js      runs one task in a sitting and stores the attempt
   _example/      developer stub skill proving the contract
-  common/        shared by the five skills (S6): self-report component, its scoring, manifest builder; ui.js task DOM helpers (S9, from critical/)
+  common/        shared by the five skills (S6): self-report component, its scoring, manifest builder; ui.js task DOM helpers (S9, from critical/); timed-list.js timed list task (S10a, from creativity/ideas.js)
   <skill>/       one directory per skill, from S6 (index.js: the manifest)
   critical/      S7: selection.js (CT-T1), choice.js (CT-T2, CT-T4), calibration.js (CT-T3)
   communication/ S9: two-part.js, clearer.js (CM-T1), spot.js (CM-T2), rewrite.js (CM-T3), score.js, llm-scorer.js (disabled)
-  creativity/    S8: ideas.js (idea-list task UI), ideas-score.js, text.js, summary.js, llm-scorer.js (disabled)
+  creativity/    S8: ideas.js (idea-list words and feedback on the shared timed list), ideas-score.js, text.js, summary.js, llm-scorer.js (disabled)
+  curiosity/     S10a: seek.js and seek-score.js (CU-T1 information seeking), questions.js and questions-score.js (CU-T2 question generation)
 src/app/
   main.js        application shell entry (loaded by index.html): store, registry, router, render
   progress.js    pure rules: step and sitting state, windows, forms, programme batteries
