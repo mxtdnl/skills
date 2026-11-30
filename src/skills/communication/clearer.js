@@ -8,7 +8,7 @@
 // rationale.
 
 import { twoPartTask, contextCard } from './two-part.js';
-import { scoreClearer } from './score.js';
+import { scoreClearer, clearerCorrect } from './score.js';
 import { REASONS, QUESTION_VERSION, QUESTION_REASON } from '../../../content/communication/cm-t1.js';
 import { KEYS } from '../common/ui.js';
 
@@ -57,3 +57,4 @@ export const mount = twoPartTask({
 });
 
 export const score = scoreClearer;
+export const itemCorrect = clearerCorrect;

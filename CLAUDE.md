@@ -8,7 +8,7 @@ A browser-based tool for Hult's five core skills: Collaboration, Curiosity, Crit
 
 Programme evaluation sets the validity bar for every measure (see `audit/AUDIT-REPORT.md` section 0.2). The tool is static and client-side: no build step, no server, no network calls. It is served over HTTP (GitHub Pages, or a local server for previews).
 
-**Status.** The only version with skill measures is the legacy prototype in `legacy/`. An audit (`audit/AUDIT-REPORT.md`) found it unfit for programme evaluation. The rebuild follows `audit/BUILD-PLAN.md`, session by session (S0 to S15). Since S5, `index.html` is the rebuilt application shell (first run, consent, hub, modes, programme sittings, settings). Since S6 the five skills are registered with their self-reports (draft items); since S7 Critical thinking has its four tasks (draft items); since S8 Creativity has its two timed idea-list tasks (draft items, provisional author-estimated frequency tables); since S9 Communication has its three tasks (draft items; the rewrite is stored with a coach-scorable flag and no automated score; schemaVersion 4); since S10a Curiosity has its two tasks (draft items; information-seeking answers cite sources still to be confirmed by a person; scoringVersion 1.4.0-draft); since S10b Collaboration has its two tasks (draft items; the situational judgement test is not scored until expert keys replace its placeholders; the hidden-profile task uses disclosed scripted teammates; scoringVersion 1.5.0-draft). Since S11 the results views exist: per-skill results, profile, progress (side by side, no change claims; RCI behind a flag that is off) and a printed A4 report; results content (measure notes, development suggestions) is draft. `index.html?example` adds the developer stub skill. The S2 gate was passed by the owner's sign-off on 2026-11-27. The legacy prototype is kept unchanged for reference and characterisation tests; it is not edited unless a session prompt says so.
+**Status.** The only version with skill measures is the legacy prototype in `legacy/`. An audit (`audit/AUDIT-REPORT.md`) found it unfit for programme evaluation. The rebuild follows `audit/BUILD-PLAN.md`, session by session (S0 to S15). Since S5, `index.html` is the rebuilt application shell (first run, consent, hub, modes, programme sittings, settings). Since S6 the five skills are registered with their self-reports (draft items); since S7 Critical thinking has its four tasks (draft items); since S8 Creativity has its two timed idea-list tasks (draft items, provisional author-estimated frequency tables); since S9 Communication has its three tasks (draft items; the rewrite is stored with a coach-scorable flag and no automated score; schemaVersion 4); since S10a Curiosity has its two tasks (draft items; information-seeking answers cite sources still to be confirmed by a person; scoringVersion 1.4.0-draft); since S10b Collaboration has its two tasks (draft items; the situational judgement test is not scored until expert keys replace its placeholders; the hidden-profile task uses disclosed scripted teammates; scoringVersion 1.5.0-draft). Since S11 the results views exist: per-skill results, profile, progress (side by side, no change claims; RCI behind a flag that is off) and a printed A4 report; results content (measure notes, development suggestions) is draft. Since S12 Settings exports the JSON file (validated against `docs/data-schema.json`), `responses.csv` and `scores.csv`, and imports a JSON file (migrated, rescored, merged by sitting ID); scoringVersion 1.6.0-draft adds item-level correctness for the export and changes no stored score. `index.html?example` adds the developer stub skill. The S2 gate was passed by the owner's sign-off on 2026-11-27. The legacy prototype is kept unchanged for reference and characterisation tests; it is not edited unless a session prompt says so.
 
 Read this file first in every session. Then read the session prompt in `audit/BUILD-PLAN.md`, and the documents it names. Construct definitions are in `docs/CONSTRUCTS.md`. Open decisions and outstanding human review work are listed in `docs/OPEN-DECISIONS.md`.
 
@@ -51,12 +51,12 @@ src/
   core/                     Platform modules: version, rng, ids, schema, migrate, store, timing, router
   skills/                   Skill registry, step runner, common/ (shared self-report), one directory per skill (_example is a developer stub)
   app/                      Application shell: main, progress rules, consent wording, DOM helpers, views
-  report/                   Results (S11): model, formatting, RCI, SVG charts, renderers, printed report
+  report/                   Results (S11): model, formatting, RCI, SVG charts, renderers, printed report; export, CSV, import and rescoring (S12)
 content/                    Item banks, content/<skill>/<task>.js exporting {formA, formB, practice} (self-reports also export retrospective)
 tests/                      Node test and lint scripts, and Playwright end-to-end tests in tests/e2e/ (see Testing)
 ```
 
-Planned by later sessions (not yet present): export and rescoring in `src/report/` (S12), `cohort.html` (S13), `analysis/` (S15). The target layout is in `audit/AUDIT-REPORT.md` section 4.
+Planned by later sessions (not yet present): `cohort.html` (S13), `analysis/` (S15). The target layout is in `audit/AUDIT-REPORT.md` section 4.
 
 ## Files
 
@@ -64,7 +64,7 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `.gitignore` — Ignores `tests/e2e/screenshots/` (S11)
 - `README.md` — What the tool is, its status, how to run it locally and how to run the tests
 - `LICENSE` — `PLACEHOLDER: licence to be chosen by the owner`
-- `package.json` — `"type": "module"`; version 0.10.0 (= `APP_VERSION`); scripts `test`, `lint`, `schema` and `e2e`; no dependencies
+- `package.json` — `"type": "module"`; version 0.11.0 (= `APP_VERSION`); scripts `test`, `lint`, `schema` and `e2e`; no dependencies
 - `index.html` — The application shell page: header lockup and navigation (Your skills, Profile, Progress when available, Settings), storage notice area, `main#app`, footer with version and a link to the legacy prototype, live region. Loads `src/app/main.js`
 - `legacy/skills-assessment-hult.html` — The original single-file prototype (scoringVersion 0.1.0), moved here unchanged from the repository root in S0. Line references in the audit and in `docs/SCORING.md` refer to this file. Exempt from lint through the allowlist in `tests/lint.mjs`
 - `audit/AUDIT-REPORT.md` — Audit of the prototype against the brief: parameters, findings with severity and line references, premise challenges, target architecture, recommended measures, validation roadmap
@@ -77,12 +77,12 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `audit/evidence/results.txt` — Recorded output of the three scripts above
 - `docs/CONSTRUCTS.md` — Operational definitions, facets, planned measures, coverage tables and open questions for each skill; sign-off table in the header (S2 gate, signed off by the owner 2026-11-27)
 - `docs/REVIEW-CHECKLIST.md` — Checklist Hult reviewers use to approve each skill in `docs/CONSTRUCTS.md`
-- `docs/SCORING.md` — Scoring specification: legacy formulas (scoringVersion 0.1.0), the platform skeleton (0.2.0), the shell (0.3.0), the self-report (1.0.0-draft), the critical thinking tasks (1.1.0-draft), the creativity tasks (1.2.0-draft), the communication tasks (1.3.0-draft), the curiosity tasks (1.4.0-draft) and the collaboration tasks (1.5.0-draft); new measures add sections as they are built
+- `docs/SCORING.md` — Scoring specification: legacy formulas (scoringVersion 0.1.0), the platform skeleton (0.2.0), the shell (0.3.0), the self-report (1.0.0-draft), the critical thinking tasks (1.1.0-draft), the creativity tasks (1.2.0-draft), the communication tasks (1.3.0-draft), the curiosity tasks (1.4.0-draft) and the collaboration tasks (1.5.0-draft) and item-level correctness and rescoring (1.6.0-draft, S12); new measures add sections as they are built
 - `docs/ITEM-BANK.md` — Item bank conventions, pools, self-report and critical thinking task item fields, review, sources and licences, and the item table with sources (self-report items from S6, critical thinking task items from S7, creativity task items and frequency tables from S8, communication task items from S9, curiosity task items from S10a, collaboration task items from S10b)
 - `docs/ARCHITECTURE.md` — Module layout, routes, skill module contract, content convention, how a step runs (autosave and resume), application shell
-- `docs/DATA-SCHEMA.md` — Data model, identifiers, keeping the code, windows and programme sittings, form assignment, autosave, storage, migrations and export bundle; student-facing export and import added in S12
+- `docs/DATA-SCHEMA.md` — Data model, identifiers, keeping the code, windows and programme sittings, form assignment, autosave, storage, migrations; export formats (JSON file, responses.csv, scores.csv) and import rules (S12)
 - `docs/CONSENT.md` — Every version of the consent wording, word for word, and the commitments it makes
-- `docs/data-schema.json` — The data model as JSON Schema, generated from `src/core/schema.js` by `npm run schema`; never edited by hand
+- `docs/data-schema.json` — The data model as JSON Schema, with the export file as `#/$defs/exportBundle` (S12), generated from `src/core/schema.js` by `npm run schema`; never edited by hand
 - `docs/VALIDATION-PLAN.md` — Pilot protocol, analyses and change thresholds (written in S15); provisional rules to be set from pilot data (S6)
 - `docs/DESIGN.md` — Pointer to the Visual style section of this file
 - `docs/CHANGELOG.md` — Changes by session, including every `scoringVersion` bump
@@ -94,15 +94,16 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `styleguide.html` — Living specimen page of every token and component in every state, for visual review; hover and focus specimens are derived from the real rules at load time
 - `assets/hult-logo.png` — Hult logo, one copy extracted unchanged from the prototype's base64 PNG (640x737, transparent padding cropped in CSS). Replace with an official SVG when supplied
 - `assets/favicon.svg`, `assets/favicon.png` — Favicon (geometric, palette colours), SVG with a 32px PNG fallback
-- `src/core/version.js` — `SCHEMA_VERSION` (4), `APP_VERSION` (0.10.0), `SCORING_VERSION` (1.5.0-draft)
+- `src/core/version.js` — `SCHEMA_VERSION` (4), `APP_VERSION` (0.11.0), `SCORING_VERSION` (1.6.0-draft)
 - `src/core/rng.js` — Seeded generator (mulberry32), `seedFromString`, `randomSeed`, unbiased `int(n)` and Fisher-Yates `shuffle`
 - `src/core/ids.js` — Pseudonymous participant codes (`P-XXXX-XXXXC`, Crockford base 32 with a check character) and record IDs (`S-`, `A-`, `R-`)
-- `src/core/schema.js` — Data model as JSDoc types and field definitions; `validate()`, `assertValid()`, `toJsonSchema()`
+- `src/core/schema.js` — Data model as JSDoc types and field definitions; `validate()`, `assertValid()`, `toJsonSchema()` (records and the export file); `EXPORT_FORMAT`
+- `src/core/json-schema.js` — Validator for the JSON Schema subset used by `docs/data-schema.json` (S12); fails on unsupported keywords
 - `src/core/migrate.js` — Migration chain (1 to 2, S5; 2 to 3, S6; 3 to 4, S9) and `migrate(bundle)`
 - `src/core/store.js` — Storage adapter interface (including `clear()`); `LocalStorageAdapter` (prefix `skills5c:v4:`, try/catch, memory fallback with notice), `MemoryAdapter`, `migrateStoredNamespaces`, `mountStorageNotice`
 - `src/core/timing.js` — End-timestamp timers with pause, extend, accommodation multiplier, untimed mode, snapshot and restore; `startTicker`, `formatMs`
 - `src/core/router.js` — Hash routes `#/hub`, `#/skill/<id>`, `#/task/<skill>/<task>` (redirected), `#/results/<skill>`, `#/profile`, `#/progress`, `#/start[/<step>]`, `#/run/<sittingId>/<stepId>`, `#/settings`
-- `src/skills/registry.js` — `SKILL_MODULES` (the five skills, S6), `EXAMPLE_MODULES`, `SKILL_CATALOGUE` (the five skills, accents and facets), `SELF_REPORT_STEP`, `validateManifest` (including a task's `report`, S11), `validateContent`, `validateResultsContent` (S11), `INDICATOR_KINDS`, `createRegistry`, `loadSkills`, `stepsFor`
+- `src/skills/registry.js` — `SKILL_MODULES` (the five skills, S6), `EXAMPLE_MODULES`, `SKILL_CATALOGUE` (the five skills, accents and facets), `SELF_REPORT_STEP`, `validateManifest` (including a task's `report`, S11, and optional `itemCorrect`, S12), `validateContent`, `validateResultsContent` (S11), `INDICATOR_KINDS`, `createRegistry`, `loadSkills`, `stepsFor`
 - `src/skills/runner.js` — `runStep` (loads content, mounts, autosaves every response, resumes, scores, saves), `runTask`, `itemsFor`, `firstForm`, `otherForm`, `assignForm`, `isProgrammeEnd`
 - `src/skills/common/self-report.js` — Self-report component (S6): one facet per screen, labelled Likert radio groups, Back and Next, autosave and resume, retrospective screen at the end of the programme
 - `src/skills/common/self-report-score.js` — Self-report scoring (scoringVersion 1.0.0-draft): agreement scale, reverse keying, facet and skill means, retrospective means, response-quality indicators
@@ -113,6 +114,10 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `src/report/rci.js` — Reliable Change Index (Jacobson & Truax, 1991) behind `RCI_CONFIG` (`enabled: false`, `thresholdsRecorded: false`, PLACEHOLDER reliability and SD), `reliableChangeIndex`, `changeFor`, `changeShown`, `measureId`
 - `src/report/charts.js` — `barChart`: accessible SVG bar (`role="img"`, `<title>`), optional comparison marker, signed scales
 - `src/report/render.js` — DOM builders: indicator rows, task and self-report cards, measure notes, provisional flag, side-by-side panel, sitting details, marker legend
+- `src/report/export.js` — Export (S12): `buildExport` (the participant's complete record), `validateExport` (JSON Schema, `validate()`, file rules), `exportFilename`, `responseRows`/`responsesCsv`, `scoreRows`/`scoresCsv`, column lists
+- `src/report/csv.js` — RFC 4180 CSV: `csvCell`, `toCsv` (UTF-8 BOM, CRLF), `parseCsv`, `parseCsvObjects`
+- `src/report/merge.js` — Import (S12): `readExportFile` (parse, format and schema version checks, migration), `mergeImport` (rescore, merge by sitting ID without duplicates, report), `describeImport`, `ImportRefused`, `MESSAGES`
+- `src/report/rescore.js` — Rescore utility (S12): `rescoreRecord`, `rescoreRecords`, `stepDef`, `itemsOfRecord`; recomputes scores from raw responses under the current scoringVersion
 - `src/report/print.js` — `buildPrintReport` (cover, one page per skill, limitations) and `printReport` (`window.print()`)
 - `src/skills/common/manifest.js` — `skillManifest()`: builds a skill manifest from its `SKILL_CATALOGUE` entry, attaching each task's `report` and the skill's `loadResults` (S11)
 - `src/skills/collaboration/index.js` — Collaboration manifest: self-report and two tasks, CO-T1 Team situations and CO-T2 Team decision (S10b); `resultsNote` (peer evaluation of real group work) and the SJT's `unscoredNote`
@@ -132,12 +137,12 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `src/skills/communication/clearer.js` — CM-T1: two versions (fixed order) and four shuffled reasons
 - `src/skills/communication/spot.js` — CM-T2: unmarked passage, five numbered sentences and five shuffled kinds of problem
 - `src/skills/communication/rewrite.js` — CM-T3: text box with "Copy the original into the box", five-point self-check, drafts autosaved, practice example rewrite and notes
-- `src/skills/communication/score.js` — Communication scoring (scoringVersion 1.3.0-draft): `scoreClearer`, `scoreSpot` (two all-or-nothing parts per item, facet proportions), `scoreRewrite` (null score, `coachScorable`), `latestRewrite`
+- `src/skills/communication/score.js` — Communication scoring (scoringVersion 1.3.0-draft): `scoreClearer`, `scoreSpot` (two all-or-nothing parts per item, facet proportions), `clearerCorrect` and `spotCorrect` (item-level, S12), `scoreRewrite` (null score, `coachScorable`), `latestRewrite`
 - `src/skills/communication/llm-scorer.js` — Optional language-model rubric scorer interface for CM-T3, disabled; no network call (D-8)
 - `src/skills/critical/index.js` — Critical thinking manifest: self-report and four tasks (S7)
-- `src/skills/critical/selection.js` — CT-T1 conditional reasoning: `mount` (multi-select cards, card-by-card explanation in practice), `deriveKey`, `cardReason`, `score` (all-or-nothing; abstract and deontic sub-scores)
-- `src/skills/critical/choice.js` — `choiceTask({ facet })`: scenario and four options, select then Next, rationale in practice; used by CT-T2 and CT-T4
-- `src/skills/critical/calibration.js` — CT-T3 calibration and revision: `mount` (answer and confidence, evidence and revision, practice summary), `score` (accuracy, overconfidence, Brier score, revision indices)
+- `src/skills/critical/selection.js` — CT-T1 conditional reasoning: `mount` (multi-select cards, card-by-card explanation in practice), `deriveKey`, `cardReason`, `itemCorrect` (S12), `score` (all-or-nothing; abstract and deontic sub-scores)
+- `src/skills/critical/choice.js` — `choiceTask({ facet })`: scenario and four options, select then Next, rationale in practice, `itemCorrect` (S12); used by CT-T2 and CT-T4
+- `src/skills/critical/calibration.js` — CT-T3 calibration and revision: `mount` (answer and confidence, evidence and revision, practice summary), `itemCorrect` (S12), `score` (accuracy, overconfidence, Brier score, revision indices)
 - `src/skills/creativity/index.js` — Creativity manifest: self-report and two tasks, CR-T1 Alternate uses and CR-T2 Problem finding (S8); loads the word list with the task content
 - `src/skills/creativity/ideas.js` — Idea-list task (CR-T1, CR-T2): the creativity words and practice feedback (kinds used and not tried) on the shared timed list (`common/timed-list.js`)
 - `src/skills/creativity/ideas-score.js` — Creativity scoring (scoringVersion 1.2.0-draft): `analyse` (non-words, too short, duplicate, table match, category, points), `indicators`, `score`
@@ -145,7 +150,7 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `src/skills/creativity/summary.js` — `creativitySummary`: per-facet indicators, never combining originality with fluency
 - `src/skills/creativity/llm-scorer.js` — Optional language-model scorer interface, disabled; no network call (D-8)
 - `src/skills/_example/index.js` — Developer stub skill manifest (accent `--accent-5`, not a skill hue)
-- `src/skills/_example/pick.js` — The stub's one task: `mount` (resumable; practice feedback) and `score`
+- `src/skills/_example/pick.js` — The stub's one task: `mount` (resumable; practice feedback), `itemCorrect` (S12) and `score`
 - `src/skills/_example/rate.js` — The stub's self-report: `mount` and `score` (mean rating)
 - `content/_example/pick.js` — Example items for the stub task (draft; not part of the item bank)
 - `content/_example/self-report.js` — Example statements for the stub self-report (draft; not part of the item bank)
@@ -167,7 +172,7 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `src/app/consent.js` — Consent wording, `CONSENT_VERSION`, language question
 - `src/app/dom.js` — `h()` element builder, accent attributes, decorative shapes, dates, status tags, `confirmDialog`, `announce`
 - `src/app/practice.js` — `startPractice` (open one practice task directly, from a suggestion) and `practiceOpen` (S11)
-- `src/app/transfer.js` — Export and import stubs, replaced in S12
+- `src/app/transfer.js` — Export downloads (JSON, responses CSV, scores CSV; validated first) and import, for Settings (S12)
 - `src/app/views/start.js` — First run: welcome, returning code, consent, language, your code
 - `src/app/views/hub.js` — Skill hub, programme sitting entry, full battery
 - `src/app/views/skill.js` — Skill page: Practice and Assessment modes with their steps (Practice shown as in preparation for a skill with no tasks)
@@ -175,7 +180,7 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `src/app/views/results.js` — Per-skill results (S11): tasks, self-report, side-by-side panel, measure notes, development suggestions, print; a skill's `resultsNote` and a task's `unscoredNote`
 - `src/app/views/profile.js` — Profile (S11): one row per skill, tasks and own view in separate columns, limitations, print the full report
 - `src/app/views/progress.js` — Progress (S11): sittings side by side with the form, `CHANGE_BANNER`, RCI column only when enabled
-- `src/app/views/settings.js` — Settings: code, extended time, reduced motion, consent (b), export and import, reset
+- `src/app/views/settings.js` — Settings: code, extended time, reduced motion, consent (b), export (JSON and two CSV files) and import, reset
 - `tests/fixtures.mjs` — Valid example records shared by the tests
 - `tests/rng.test.mjs`, `tests/ids.test.mjs`, `tests/schema.test.mjs`, `tests/store.test.mjs`, `tests/migrate.test.mjs`, `tests/timing.test.mjs`, `tests/router.test.mjs`, `tests/registry.test.mjs` — Unit tests for the platform core, registry, runner and stub skill
 - `tests/progress.test.mjs` — Unit tests for the shell rules in `src/app/progress.js`
@@ -186,8 +191,10 @@ Planned by later sessions (not yet present): export and rescoring in `src/report
 - `tests/collaboration.test.mjs` — Collaboration tasks (S10b): content rules, placeholder keys, parallel forms, SJT scoring disabled and the formula on test-only keys, straight-lining and random rating, hidden-profile validation, teammates reveal facts only when asked, acceptance and tie rules, sharing without asking below sharing plus asking, random proposals and random actions, runner record, disclosure and results note, no Public Goods Game terms
 - `tests/curiosity.test.mjs` — Curiosity tasks (S10a): content rules, sources on every answer, contested framing, no legacy topics, gap scoring, random and fixed unlocking at chance, the CU-T2 rule set, "why why why" and other unscorable lines, runner record, no legacy scoring terms
 - `tests/report.test.mjs` — Results (S11): manifests and report definitions, every indicator key returned by the task's `score()`, results content rules, no ranking language, the model (no composite, every facet provisional, unscored and missing tasks, null never a default), formatting, progress availability, the RCI formula, flag and placeholders, the flag tied to `docs/VALIDATION-PLAN.md`, no change wording or arrows
+- `tests/export.test.mjs` — Export, import and rescore (S12): export valid against `docs/data-schema.json` on disk, round trip to identical state, merge without duplicates, clashes, refusals (unknown and newer schema versions, version 0, other code, not an export), migration from a version 1 file, RFC 4180 quoting of rewrite text, CSV columns, `correct` agreeing with `rawScore`, evaluationConsent, rescore stability and idempotence
+- `tests/export-fixture.mjs` — A participant's records made by the real runner and scorers for every skill (two programme batteries, practice, stub, one step in progress), for the S12 tests (not a test file)
 - `tests/results-fixture.mjs` — Records of two programme sittings of all five skills with invented scores, for the results tests (not a test file)
-- `tests/e2e/results.e2e.mjs` — Playwright tests of the results views (S11): every skill's results, a suggestion opening practice, profile, progress, the printed A4 report (PDF page count and size), keyboard-only navigation; screenshots at 1280px and 390px in `tests/e2e/screenshots/` (git-ignored)
+- `tests/e2e/results.e2e.mjs` — Playwright tests of the results views (S11): every skill's results, a suggestion opening practice, profile, progress, the printed A4 report (PDF page count and size), keyboard-only navigation; screenshots at 1280px and 390px in `tests/e2e/screenshots/` (git-ignored); since S12 also the Settings downloads (JSON and both CSV files) and an import into a second browser
 - `tests/critical.test.mjs` — Critical thinking tasks (S7): content rules, keys recomputed from item data, scoring, adversarial patterns (select-all, select-none, fixed card choices, always-first, always-100% confidence)
 - `tests/e2e/hub.e2e.mjs` — Playwright end-to-end tests of the shell (`npm run e2e`), including a keyboard-only run with reloads mid-step, a full programme battery, a real skill's self-report, the critical thinking tasks, the creativity tasks (with a fake clock for expiry and extension), the communication tasks, the curiosity tasks and the collaboration tasks
 - `tests/write-data-schema.mjs` — Writes `docs/data-schema.json` (`npm run schema`)

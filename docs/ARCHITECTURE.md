@@ -17,7 +17,8 @@ src/core/
   version.js     SCHEMA_VERSION, APP_VERSION, SCORING_VERSION
   rng.js         seeded generator (mulberry32), unbiased integers, Fisher-Yates shuffle
   ids.js         pseudonymous participant codes and record IDs
-  schema.js      data model (JSDoc types and field definitions), validate(), JSON Schema export
+  schema.js      data model (JSDoc types and field definitions), validate(), JSON Schema export (records and, S12, the export file)
+  json-schema.js S12: validator for the JSON Schema subset docs/data-schema.json uses
   migrate.js     versioned migrations between schema versions
   store.js       storage adapter interface; LocalStorageAdapter, MemoryAdapter
   timing.js      end-timestamp timers: pause, extend, accommodation multiplier, untimed
@@ -38,6 +39,10 @@ src/report/      S11: results
   model.js       pure results model: per task, per facet, self-report; confidence flag; progress availability
   collect.js     latest complete sitting of each skill, with its results content
   rci.js         Reliable Change Index behind a configuration flag (off; placeholder parameters)
+  export.js      S12: the JSON export (built and validated before download), responses.csv and scores.csv rows
+  csv.js         S12: RFC 4180 writing (UTF-8 with BOM) and parsing
+  merge.js       S12: import: read and migrate a file, rescore, merge by sitting ID, plain report
+  rescore.js     S12: recompute stored scores from raw responses under the current scoringVersion
   charts.js      accessible SVG bars
   render.js      DOM builders shared by the results page, the profile and the printed report
   print.js       the A4 personal report (window.print(); styles/print.css)
@@ -46,7 +51,7 @@ src/app/
   progress.js    pure rules: step and sitting state, windows, forms, programme batteries
   consent.js     consent wording and its version
   dom.js         createElement helpers, confirmation dialog, live announcements
-  transfer.js    export and import stubs, replaced in S12
+  transfer.js    S12: export downloads (JSON, two CSV files) and import, for Settings
   practice.js    open one practice task directly (S11, from a development suggestion)
   views/         start (first run), hub, skill, run, results, profile, progress, settings
 content/
@@ -55,7 +60,7 @@ content/
   common/        results.js (S11, draft): shared self-report measure note, reflection prompts, limitations
 ```
 
-Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. Planned: export and rescoring in `src/report/` (S12), `cohort.html` (S13).
+Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. Planned: `cohort.html` (S13).
 
 ## Routes
 
@@ -107,6 +112,7 @@ export default {
       loadContent: () => import('../../../content/critical/ct-t1.js'),
       mount(el, ctx) { /* render; call ctx.record() and ctx.complete() */ return () => { /* cleanup */ }; },
       score(attempt, form) { return { rawScore, score }; },
+      itemCorrect(item, response) { return true; }, // optional (S12): true, false or null per response
     },
   ],
 };
@@ -119,6 +125,8 @@ S5 adds `selfReport.mount` (required) and `selfReport.label` (optional), and res
 S6 allows `tasks: []` for a skill that has a self-report, so the five skills can be registered with their self-reports before their tasks are built (S7 to S10). A skill must still have at least one step. A self-report's `score()` may also return `quality` and `retrospective`; the runner stores them on the record (see `docs/SCORING.md`, Self-report). The five manifests are built by `skillManifest()` in `src/skills/common/manifest.js` from their `SKILL_CATALOGUE` entries, so labels, accents and facets are defined once.
 
 `validateManifest()` checks every rule above that can be checked without running a task. `createRegistry()` also refuses two skills with the same `id` or the same `accentToken`.
+
+S12 adds an optional task field, `itemCorrect(item, response)`, returning `true`, `false` or `null` for one recorded response: the per-item rule the task's `score()` applies, written to the `correct` column of responses.csv (`docs/SCORING.md`, Item-level correctness). `validateManifest()` checks that it is a function when present. Export and rescoring (`src/report/export.js`, `rescore.js`) read only the manifest: `loadContent`, `score`, `itemCorrect` and `report`.
 
 **Steps.** `stepsFor(skill, mode)` gives a skill's ordered steps: the self-report first, then the tasks in manifest order. Practice has no self-report (a self-report has no practice pool), so a practice sitting is the tasks only.
 
@@ -199,7 +207,7 @@ The runner calls `validateContent()` before every task and refuses to run on inv
 - **Profile** (`#/profile`, S11): one row per skill in the canonical order, with the task summary indicators (`summary: true`) and the self-report facet means in separate columns. No composite, no radar chart, no ranking. The limitations, and the button that prints the full personal report.
 - **Progress** (`#/progress`, S11): shown in the navigation only when a skill has two finished assessment sittings. Every value of every sitting side by side, with window, form and date; the banner "Change cannot yet be interpreted for individuals"; no arrows or differences. A Reliable Change Index column appears only when `RCI_CONFIG.enabled` and `thresholdsRecorded` are both true (`src/report/rci.js`).
 - **Printed report** (S11): `src/report/print.js` puts `#print-report` in the page and calls `window.print()`; `styles/print.css` (A4) hides everything else. Cover (logo, participant code, date, each skill's sitting mode and form), one section per skill starting on a new page, and a limitations page.
-- **Settings** (`#/settings`): code, extended time, reduced motion, programme-evaluation consent, export and import (stubs until S12), reset all data (type `DELETE`).
+- **Settings** (`#/settings`): code, extended time, reduced motion, programme-evaluation consent, export (JSON, responses CSV, scores CSV) and import of a JSON file (S12; `docs/DATA-SCHEMA.md`, Export formats and Import), reset all data (type `DELETE`).
 - Rules for windows, forms and programme sittings: `docs/DATA-SCHEMA.md`, Sitting.
 
 **Example skill.** Open `index.html?example` to add the developer stub skill to the hub (and to programme batteries). Without `?example`, the hub lists only production skills, of which there are none before S6. The end-to-end tests use it.

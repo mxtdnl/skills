@@ -95,6 +95,11 @@ export function mount(el, ctx) {
   return () => root.remove();
 }
 
+/** Whether one recorded response is correct (responses export, S12). */
+export function itemCorrect(item, response) {
+  return Boolean(response && response.choice === item.key);
+}
+
 /**
  * Number correct, and the proportion correct as the score for facet EX1.
  * Pure: depends only on the attempt's raw responses and the form's items.

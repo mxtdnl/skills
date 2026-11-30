@@ -9,7 +9,7 @@
 // score.js scoreSpot, all-or-nothing per part. Practice shows the key and the item's rationale.
 
 import { twoPartTask, contextCard } from './two-part.js';
-import { scoreSpot } from './score.js';
+import { scoreSpot, spotCorrect } from './score.js';
 import { PROBLEMS, PROBLEM_CODES, QUESTION_SENTENCE, QUESTION_PROBLEM, INSTRUCTION } from '../../../content/communication/cm-t2.js';
 import { KEYS } from '../common/ui.js';
 
@@ -60,3 +60,4 @@ export const mount = twoPartTask({
 });
 
 export const score = scoreSpot;
+export const itemCorrect = spotCorrect;

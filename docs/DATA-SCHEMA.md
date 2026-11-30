@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 4, `appVersion` 0.7.0, `scoringVersion` 1.3.0-draft.
+Current values: `schemaVersion` 4, `appVersion` 0.11.0, `scoringVersion` 1.6.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -230,8 +230,8 @@ These rules are enforced by `validate()` but cannot be expressed in `docs/data-s
 | `list(type)` | records, sorted by key | |
 | `remove(type, id)` | boolean | |
 | `clear()` | number of records removed | Removes every record in the current namespace (Settings, reset all data). Keys outside it are untouched |
-| `exportAll()` | export bundle | See [Export formats](#export-formats) |
-| `importAll(bundle, { mode })` | `{ imported, rejected, migrations }` | Migrates, validates every record, then writes the valid ones. `mode` is `merge` (default) or `replace` |
+| `exportAll()` | storage bundle | Every record in the namespace, as `{ format, schemaVersion, appVersion, exportedAt, records }`. A storage-level dump used by tests and migrations; the student's file is built by `buildExport()` (see [Export formats](#export-formats)) |
+| `importAll(bundle, { mode })` | `{ imported, rejected, migrations }` | Migrates, validates every record, then writes the valid ones, overwriting records with the same ID. `mode` is `merge` (default) or `replace`. Storage-level; the student-facing import is `mergeImport()` (see [Import](#import)) |
 
 Properties: `persistent` (false when data is held only in memory) and `notice` (the text to show when it is false). `onStatusChange(callback)` reports a switch to memory.
 
@@ -259,16 +259,29 @@ To add a version, follow the steps at the top of `src/core/migrate.js`.
 
 ## Export formats
 
-The JSON export bundle, as produced by `exportAll()`:
+Session 12. Code: `src/report/export.js` (building, validating and the CSV files), `src/report/csv.js` (RFC 4180), `src/app/transfer.js` (downloads), Settings, Export and import. Every file is made in the browser and saved through a download link; nothing is sent anywhere. Three files can be saved, each named after the participant's code and the local date of the export:
+
+| File | Name | Contents |
+|---|---|---|
+| JSON | `skills5c-<participantId>-<YYYY-MM-DD>.json` | The complete participant record. The only file that can be imported |
+| Responses | `skills5c-<participantId>-<YYYY-MM-DD>-responses.csv` | One row per recorded item response |
+| Scores | `skills5c-<participantId>-<YYYY-MM-DD>-scores.csv` | One row per stored score value |
+
+### JSON export
+
+The complete participant record: the participant (consent, language background if consented, settings), and every sitting, task attempt (item-level responses with `rtMs` and `shownAt`, timing log, scores) and self-report (responses, scores, retrospective means, response-quality indicators) that belongs to that participant, in progress or complete, with every version field each record carries. Records are listed in the order they were started.
 
 ```json
 {
   "format": "skills5c-export",
-  "schemaVersion": 3,
-  "appVersion": "0.4.0",
-  "exportedAt": "2026-11-26T09:00:00.000Z",
+  "schemaVersion": 4,
+  "appVersion": "0.11.0",
+  "scoringVersion": "1.6.0-draft",
+  "exportedAt": "2027-06-08T10:00:00.000Z",
+  "participantId": "P-0000-00000",
+  "evaluationConsent": true,
   "records": {
-    "participant": [],
+    "participant": [{ "...": "exactly one" }],
     "sitting": [],
     "taskAttempt": [],
     "selfReport": []
@@ -276,8 +289,81 @@ The JSON export bundle, as produced by `exportAll()`:
 }
 ```
 
-The student-facing export (download button, CSV for the cohort view) is written in Session 12. The Settings page already has Export and Import buttons, wired to the stubs in `src/app/transfer.js`, which S12 replaces.
+| Field | Notes |
+|---|---|
+| `format` | Always `skills5c-export` |
+| `schemaVersion` | The schema version of every record in the file |
+| `appVersion`, `scoringVersion` | The build that wrote the file. Each record keeps its own `scoringVersion` (and each sitting its `appVersion`) |
+| `exportedAt` | date-time |
+| `participantId` | The code of the one participant in the file |
+| `evaluationConsent` | Consent (b), `consent.programmeEvaluation`, as it stands when the file is exported (`docs/CONSENT.md`, commitment 4). A later change in Settings applies to files exported from then on. The coach view (S13) uses only files where it is true |
+
+**Validation before download.** `exportData()` refuses to offer a file that fails any of these, and says why:
+
+1. The JSON Schema definition `#/$defs/exportBundle` in `docs/data-schema.json`, checked with the validator in `src/core/json-schema.js` against the document `toJsonSchema()` generates (`tests/schema.test.mjs` keeps the file on disk identical to it; `tests/export.test.mjs` also validates against the file on disk). The definition refers to the four record definitions, so every record is checked field by field.
+2. `validate()` on every record, which adds the [cross-field rules](#cross-field-rules).
+3. File-level rules: exactly one participant; `participantId` and `evaluationConsent` match it; every sitting belongs to it; every task attempt and self-report belongs to a sitting in the file; no record appears twice.
+
+### CSV export
+
+Long format, two files. Both are UTF-8 with a byte order mark (so that Excel reads them as UTF-8), have a header row, end every row with CRLF, and follow RFC 4180: a field containing a comma, a double quote, a carriage return or a line feed is enclosed in double quotes, with every double quote inside it doubled. An empty cell means no value (null); it never means zero. Numbers are written in full, never rounded. Booleans are `true` or `false`.
+
+Only **complete** task attempts and self-reports are written to the CSV files. In-progress records are in the JSON file only. Practice sittings are included; the `mode` column tells them apart, and practice is never evidence.
+
+Both files end with an `evaluationConsent` column (`true` or `false`, the same value on every row: the file-level value above), so that a single file carries its own consent marker.
+
+**responses.csv**: one row per recorded item response, in the order recorded. An item answered more than once (a changed answer, a draft of a timed list or a rewrite, the two phases of CT-T3) has one row per recording; the scoring rules say which one counts.
+
+| Column | Notes |
+|---|---|
+| `participantId`, `sittingId` | |
+| `mode`, `formId`, `seed` | From the sitting |
+| `skillId`, `taskId` | `taskId` is `self-report` for self-report items |
+| `itemId` | |
+| `itemStatus` | `draft` or `reviewed`, from the item bank in this build (`content/<skill>/`); `unknown` if the item is not in this build's content |
+| `response` | The raw response as JSON text (for example `{"choice":2,"position":0,"order":[3,0,2,1]}`, or `4` for a self-report item). Text the student typed, such as a rewrite, keeps its commas, quotes and line breaks inside the JSON; parse the cell as JSON to read it |
+| `correct` | `true` or `false` where the item has a key, by the rule in `docs/SCORING.md`, Item-level correctness; empty where it has none (self-reports, idea and question lists, CU-T1, CO-T1 while its keys are placeholders, CO-T2, CM-T3) |
+| `rtMs`, `shownAt` | As stored |
+| `scoringVersion` | Of the task attempt or self-report |
+| `appVersion` | Of the sitting |
+| `evaluationConsent` | See above |
+
+**scores.csv**: one row per stored score value.
+
+| Column | Notes |
+|---|---|
+| `participantId`, `sittingId`, `mode`, `formId`, `skillId` | |
+| `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), and `<taskId>.coachScorable` where set. For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only) and `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) |
+| `facet` | The facet code when the field is a facet score, or the facet the task's results definition (`src/skills/<skill>/report.js`) gives the field; otherwise empty |
+| `value` | The stored value; empty when null (not computed, not enough answers, or scoring disabled) |
+| `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; empty where the results definition does not describe the field |
+| `scoringVersion` | Of the record |
+| `evaluationConsent` | See above |
 
 ## Import
 
-`importAll()` accepts only `format: "skills5c-export"`, migrates, validates every record and writes only valid ones, returning the rejected records with their errors. The student-facing import flow is written in Session 12.
+Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `describeImport`), Settings, "Import a file". Only the JSON export can be imported.
+
+**Refused as a whole**, with a plain message and nothing written, when the file:
+
+- is not JSON, or not `format: "skills5c-export"`;
+- has a `schemaVersion` this build does not know: not an integer from 1 to the current version ("This file uses data format version N, which this tool does not recognise. Nothing was imported."), or newer than this build ("... which is newer than this version of the tool (4). Use the latest version of the tool to import it."). There has never been a schema version 0; the legacy prototype's text export (audit L-1) is refused as not JSON;
+- has a record list that is not a list of objects, or a record type this build does not know;
+- holds no participant, or more than one code;
+- belongs to another code than the one set up in this browser. A browser holds one participant; files of many participants are read by the coach view (S13).
+
+**Then**, in this order:
+
+1. **Migrate** the file to the current schema version (see [Migrations](#migrations)). Each step applied is reported.
+2. **Validate** every record. An invalid record is left out and reported; the rest is imported.
+3. **Rescore** every complete record whose `scoringVersion` is not the current one, from its raw responses (`src/report/rescore.js`; `docs/SCORING.md`, Rescoring). A record that cannot be rescored (its skill or step is not in this build) is kept as it is and reported.
+4. **Merge by sitting ID, without duplicates:**
+   - The participant: if this browser has none, the file's is added. If it has one (same code), its own record is kept: consent and settings stay as set in this browser.
+   - A sitting not stored here is added with its records, unless this browser already has a different assessment sitting of the same skill in the same window (at most one per skill per window, see [Windows](#windows-and-programme-sittings)); then the file's sitting and its records are skipped and reported.
+   - A sitting stored here: each of the file's records with an ID already stored is kept as stored, except that a stored in-progress copy is replaced by the file's complete copy. A record with a new ID is added, unless the sitting is an assessment sitting that already has a record of the same step (then it is skipped and reported). Practice sittings may hold several attempts at a task.
+   - A stored sitting that the merge completes (every step now has a complete record) gets `completedAt`, the latest completion time of its records.
+5. **Write**: participant, sittings, then their records. Every write is validated again by the store.
+
+**Report.** `mergeImport()` returns `{ participantId, added, updated, unchanged, skipped, rejected, migrations, rescored, rescoreFailed }`, where `added` and `updated` count records by type. Settings shows it in plain words (`describeImport()`), for example "Imported: 5 sittings, 5 questionnaires, 11 tasks." or "Nothing new was imported: everything in this file is already in this browser."
+
+**Round trip.** Exporting, then importing the file into a browser with no records, gives exactly the same records, and exporting again gives the same file apart from `exportedAt`. Importing a file twice adds nothing (`tests/export.test.mjs`).

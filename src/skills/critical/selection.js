@@ -39,6 +39,18 @@ export function cardReason(item, index) {
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 
 /**
+ * Whether one recorded response is correct, by the rule score() applies to an item: the cards
+ * chosen are exactly the key. A malformed response is incorrect, as in score(). Used for the
+ * `correct` column of the responses export (S12, docs/SCORING.md, Item-level correctness).
+ * @returns {boolean}
+ */
+export function itemCorrect(item, response) {
+  const selected = response && Array.isArray(response.selected) ? response.selected : null;
+  const valid = selected && new Set(selected).size === selected.length && selected.every((i) => Number.isInteger(i) && i >= 0 && i < item.cards.length);
+  return Boolean(valid && sameSet(selected, item.key));
+}
+
+/**
  * @param {HTMLElement} el
  * @param {object} ctx  step context from src/skills/runner.js
  * @returns {() => void} cleanup

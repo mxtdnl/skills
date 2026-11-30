@@ -1,9 +1,9 @@
 // Settings (#/settings): your code, extended time, reduced motion, programme
-// evaluation consent, export and import (stubs until S12), and reset all data.
+// evaluation consent, export and import (S12), and reset all data.
 
 import { h, announce } from '../dom.js';
 import { CONSENT_VERSION, EVALUATION_LABEL } from '../consent.js';
-import { exportData, importData, TRANSFER_AVAILABLE, TRANSFER_NOTICE } from '../transfer.js';
+import { exportData, importData } from '../transfer.js';
 
 const RESET_WORD = 'DELETE';
 
@@ -53,21 +53,28 @@ export async function settingsView(app) {
     update({ consent }, evaluation.checked ? 'Saved: you agree to programme evaluation.' : 'Saved: you do not agree to programme evaluation.');
   });
 
-  // Export and import (S12)
+  // Export and import (S12): src/app/transfer.js; formats in docs/DATA-SCHEMA.md.
   const transferStatus = h('p', { class: 'small', attrs: { role: 'status' } });
-  const fileInput = h('input', { type: 'file', id: 'import-file', accept: '.json,application/json', class: 'visually-hidden', disabled: !TRANSFER_AVAILABLE });
+  const say = (message) => { transferStatus.textContent = message; announce(message); };
+  const fileInput = h('input', { type: 'file', id: 'import-file', accept: '.json,application/json', class: 'visually-hidden', attrs: { tabindex: '-1', 'aria-hidden': 'true' } });
   fileInput.addEventListener('change', async () => {
     if (!fileInput.files.length) return;
-    const r = await importData(app.store, fileInput.files[0]);
-    transferStatus.textContent = r.message;
+    const r = await importData(app, fileInput.files[0]);
+    fileInput.value = '';
+    say(r.message);
   });
-  const transfer = h('div', { class: 'btn-row' },
-    h('button', { type: 'button', class: 'btn btn-ghost', text: 'Export my data', onClick: async () => { transferStatus.textContent = (await exportData(app.store)).message; } }),
-    h('button', { type: 'button', class: 'btn btn-ghost', text: 'Import a file', onClick: async () => {
-      if (TRANSFER_AVAILABLE) fileInput.click();
-      else transferStatus.textContent = (await importData(app.store, null)).message;
-    } }),
-    fileInput,
+  const exportButton = (kind, text) => h('button', { type: 'button', class: 'btn btn-ghost', text, dataset: { export: kind }, onClick: async () => say((await exportData(app, kind)).message) });
+  const transfer = h('div', { class: 'stack' },
+    h('div', { class: 'btn-row' },
+      exportButton('json', 'Export my data'),
+      h('button', { type: 'button', class: 'btn btn-ghost', text: 'Import a file', dataset: { import: 'json' }, onClick: () => fileInput.click() }),
+      fileInput,
+    ),
+    h('p', { class: 'small quiet', text: 'For your coach or a spreadsheet, you can also save your answers and your results as two tables (CSV files, which open in Excel).' }),
+    h('div', { class: 'btn-row' },
+      exportButton('responses', 'Export answers (CSV)'),
+      exportButton('scores', 'Export results (CSV)'),
+    ),
   );
 
   // Reset all data
@@ -110,8 +117,8 @@ export async function settingsView(app) {
         h('p', { class: 'small quiet', text: 'A change applies to files you export from now on. To withdraw a file you have already shared, ask your coach to delete it.' }),
       ),
       section(8, 'set-transfer', 'Export and import',
-        h('p', { text: 'Export saves your answers and results to a file that you can keep or share with your coach. Import loads a file you exported before.' }),
-        TRANSFER_AVAILABLE ? null : h('p', { class: 'small quiet', text: TRANSFER_NOTICE }),
+        h('p', { text: 'Export saves your answers and results to a file that you can keep or share with your coach. Import loads a file you exported before, for example on a new device: anything already in this browser is kept, and nothing is added twice.' }),
+        h('p', { class: 'small quiet', text: 'The file is saved on this device only; nothing is sent anywhere. It contains your code but not your name, and it records your choice about programme evaluation at the time you export it.' }),
         transfer,
         transferStatus,
       ),
