@@ -54,13 +54,24 @@ src/app/
   transfer.js    S12: export downloads (JSON, two CSV files) and import, for Settings
   practice.js    open one practice task directly (S11, from a development suggestion)
   views/         start (first run), hub, skill, run, results, profile, progress, settings
+src/stats/       S13: statistics for the cohort view, pure functions with hand-computed tests
+  descriptive.js mean, SD, quantiles, Pearson correlation, histogram counts
+  distributions.js log gamma, incomplete beta, Student's t CDF and quantile
+  reliability.js item difficulty, item-rest correlation, Cronbach's alpha, seeded bootstrap interval
+  paired.js      mean paired change with a t interval
+  dif.js         item difficulty by language group (exploratory screen)
+src/cohort/      S13: coach and programme view (loaded by cohort.html)
+  main.js        page: import, sections, drill-down, downloads; nothing stored
+  load.js        read many export files, deduplicate, merge, consent, rescore
+  analysis.js    completion, distributions, item analysis, start and end, quality, DIF, cohort CSV files
+  histogram.js   accessible SVG histogram
 content/
   _example/      example content for the stub
   <skill>/       item banks, from S6 (self-report.js; one file per task from S7, for example critical/ct-t1.js); results.js (S11, draft): what each measure captures and misses, development suggestions
   common/        results.js (S11, draft): shared self-report measure note, reflection prompts, limitations
 ```
 
-Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. Planned: `cohort.html` (S13).
+Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. `cohort.html` (S13) is the coach and programme view: a separate page that loads `src/cohort/main.js`, reads students' export files into memory and shows cohort-level analyses; see `docs/COHORT.md`.
 
 ## Routes
 

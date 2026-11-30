@@ -68,6 +68,11 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | Results: facet confidence flag | every facet "Provisional" until reliability estimates exist | `CONFIDENCE_FLAG`, `src/report/model.js` |
 | Results: profile summary indicators | chosen by the author per task (D-41) | `summary`, `src/skills/<skill>/report.js` |
 | Curiosity form matching | author's judgement: same domains and contested questions in CU-T1; similar situations in CU-T2 (R-13) | `content/curiosity/cu-t1.js`, `cu-t2.js` |
+| Cohort view: minimum n for item statistics | not set: every item analysis is marked "Descriptive, requires n >= PLACEHOLDER" (D-51) | `ANALYSIS_CONFIG.itemAnalysisMinN`, `src/cohort/analysis.js` |
+| Cohort view: language-background screen | at least 10 students in each group (PROVISIONAL, D-52); unmatched difficulty differences | `ANALYSIS_CONFIG.difMinGroupN`, same file |
+| Cohort view: analysis rules | one row per student per form, listwise deletion, CT-T3 initial answers, window 1 against window 2, 95% t interval, percentile bootstrap of 1,000 resamples with seed 1 (D-55) | `src/cohort/analysis.js`; `docs/COHORT.md` |
+
+Since S13 the coach and programme view (`cohort.html`, `docs/COHORT.md`) computes cohort-level item statistics, Cronbach's alpha with a bootstrap interval, start-to-end paired change by form order, response-quality counts and an exploratory language-background screen. These are the tools for the analyses below; none of their output is a validation result until the pilot sample and analysis plan are fixed here.
 
 The response-quality flags are for the coach view only. Before any flag is used to exclude data from a cohort analysis, the pilot should check how flagged response patterns affect the scale's reliability estimates.
 

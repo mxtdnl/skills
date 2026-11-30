@@ -1650,3 +1650,65 @@ fieldset.consent-choices {
   .progress-skill .table-wrap { overflow-x: auto; }
   .progress-table td { white-space: normal; }
 }
+
+/* ================================================================ coach and programme view (S13) */
+
+/* cohort.html (src/cohort/main.js). Each analysis is a section with an accent rail; tables scroll
+   inside their own region on narrow screens, never the page. */
+.cohort > h1 { margin-bottom: var(--space-3); }
+.cohort-section { position: relative; padding: var(--space-5) 0 var(--space-5) var(--space-5); border-left: var(--rail) solid var(--accent); }
+.cohort-section > * + * { margin-top: var(--space-4); }
+.cohort-section > h2 { margin-top: var(--space-1); }
+.cohort-section > p:not(.eyebrow) { max-width: var(--measure); }
+.cohort-contents ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.cohort-contents a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--weight-label); }
+.cohort-picker { max-width: 24rem; }
+.cohort-picker select { width: 100%; }
+.cohort-note { margin: 0; }
+
+/* File drop zone: accepts dropped files; its "Choose files" button opens the hidden file input. */
+.drop-zone {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  border: var(--rule-thick) dashed var(--accent);
+  background: var(--bg-card);
+  transition: background-color var(--dur-colour) ease, border-color var(--dur-colour) ease;
+}
+.drop-zone.active { background: var(--accent-tint); border-style: solid; }
+.drop-zone .btn-row { margin-top: var(--space-2); }
+.drop-zone-title { font-weight: var(--weight-heading); font-size: 1.2rem; }
+.drop-zone-text { color: var(--text-muted); }
+.import-list { margin: 0; padding-left: var(--space-5); }
+.import-list li + li { margin-top: var(--space-1); }
+.import-refused strong { color: var(--incorrect-ink); }
+
+/* Data tables. */
+.table-scroll { width: 100%; overflow-x: auto; background: var(--bg-card); border: var(--rule) solid var(--border); }
+.table-scroll:focus-visible { outline: var(--rule-thick) solid var(--focus); outline-offset: 2px; }
+.data-table th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: var(--weight-label); border-bottom: var(--rule) solid var(--border); text-align: left; }
+.data-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.change-table td:nth-child(2) { white-space: normal; }
+
+/* Summary statistics beside a chart or a scale. */
+.stat-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; }
+.stat-list dt { font-size: 0.72rem; font-weight: var(--weight-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.stat-list dd { margin: 0; font-weight: var(--weight-label); font-variant-numeric: tabular-nums; }
+.dist-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.dist-card > * + *, .scale-card > * + * { margin-top: var(--space-3); }
+
+/* SVG histogram (src/cohort/histogram.js): bars take the accent, outlined in --text-muted so their
+   edges do not depend on the accent's contrast; counts are in the title. */
+.histogram { display: block; width: 100%; height: auto; max-height: 12rem; }
+.hist-bar { fill: var(--accent); stroke: var(--text-muted); stroke-width: 1px; }
+.hist-axis { fill: var(--text-muted); }
+.hist-text { fill: var(--text); font-size: 11px; font-family: inherit; }
+
+.sitting-detail { border: var(--rule) solid var(--border); border-left: var(--rail) solid var(--accent); background: var(--bg-card); padding: var(--space-3) var(--space-4); }
+.sitting-detail > summary { cursor: pointer; font-weight: var(--weight-label); min-height: 44px; display: flex; align-items: center; }
+.sitting-detail[open] > summary { margin-bottom: var(--space-3); }
+
+@media (max-width: 600px) {
+  .cohort-section { padding-left: var(--space-3); }
+  .drop-zone { padding: var(--space-5) var(--space-4); }
+}
