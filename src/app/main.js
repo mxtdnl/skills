@@ -9,15 +9,18 @@ import { createRouter, parseHash, toHash } from '../core/router.js';
 import { loadSkills, SKILL_MODULES, EXAMPLE_MODULES, SKILL_CATALOGUE } from '../skills/registry.js';
 import { APP_VERSION } from '../core/version.js';
 import { loadData } from './progress.js';
+import { progressSkills } from '../report/model.js';
 import { h, confirmDialog } from './dom.js';
 import { startView } from './views/start.js';
 import { hubView } from './views/hub.js';
 import { skillView } from './views/skill.js';
 import { runView } from './views/run.js';
 import { resultsView } from './views/results.js';
+import { profileView } from './views/profile.js';
+import { progressView } from './views/progress.js';
 import { settingsView } from './views/settings.js';
 
-const VIEWS = { start: startView, hub: hubView, skill: skillView, run: runView, results: resultsView, settings: settingsView, profile: settingsView };
+const VIEWS = { start: startView, hub: hubView, skill: skillView, run: runView, results: resultsView, settings: settingsView, profile: profileView, progress: progressView };
 
 const store = new LocalStorageAdapter();
 // The example (developer stub) skill appears only when the page is opened with ?example. It
@@ -79,8 +82,13 @@ async function render(route) {
   if (route.name === 'task') return app.redirect('skill', { skillId: route.params.skillId });
 
   nav.hidden = !hasParticipant || route.name === 'start';
+  // The progress link appears only when a skill has two finished assessment sittings (S11).
+  const progressLink = nav.querySelector('a[data-route="progress"]');
+  if (progressLink) progressLink.hidden = !hasParticipant || progressSkills(app.data, app.available()).length === 0;
+  // A printed report left from an earlier page is removed; each print builds its own.
+  document.getElementById('print-report')?.remove();
   for (const a of nav.querySelectorAll('a')) {
-    const current = a.dataset.route === route.name || (a.dataset.route === 'hub' && ['skill', 'run', 'results'].includes(route.name)) || (a.dataset.route === 'settings' && route.name === 'profile');
+    const current = a.dataset.route === route.name || (a.dataset.route === 'hub' && ['skill', 'run', 'results'].includes(route.name));
     if (current) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }

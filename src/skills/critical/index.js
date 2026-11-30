@@ -3,6 +3,7 @@
 // 2026-11-26; audit/BUILD-PLAN.md decisions log). Scoring: docs/SCORING.md, Critical thinking.
 
 import { skillManifest } from '../common/manifest.js';
+import { report } from './report.js';
 import * as selection from './selection.js';
 import * as calibration from './calibration.js';
 import { choiceTask } from './choice.js';
@@ -12,6 +13,8 @@ const statistical = choiceTask({ facet: 'CT4' });
 
 export default skillManifest('critical', {
   loadSelfReport: () => import('../../../content/critical/self-report.js'),
+  loadResults: () => import('../../../content/critical/results.js'),
+  report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
   // No task is timed (docs/SCORING.md, Critical thinking).
   tasks: [

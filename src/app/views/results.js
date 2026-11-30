@@ -1,50 +1,113 @@
-// Results (#/results/<skillId>): shown only once an assessment sitting of the skill is complete
-// (no feedback until the skill is complete). The full results views, with facet scores,
-// uncertainty and explanations, are built in S11. Until then this page lists what was recorded.
-// It makes no claim about change between sittings (global rule; audit D-3).
-//
-// A skill may carry a resultsNote ({ title, text }; Collaboration, S10b), shown above the
-// sittings, and a task may carry an unscoredNote, shown under that task when its attempt has no
-// score (the collaboration SJT, which is not scored until expert keys exist).
+// Results (#/results/<skillId>), S11. Shown once an assessment sitting of the skill is complete
+// (no feedback until the skill is complete). For the latest complete sitting:
+//   - what the student did in each task, in plain language, with accessible bars;
+//   - the self-report facet means;
+//   - the side-by-side panel (own view and tasks, per facet), worded as a prompt for reflection;
+//   - what each measure does and does not capture;
+//   - two or three draft development suggestions per facet, linked to practice tasks.
+// No composite, no ranking, no change claim (audit B-6, D-3; global rule). docs/ARCHITECTURE.md,
+// Results.
 
-import { h, accentOf, formatDate } from '../dom.js';
+import { h, accentOf, geo } from '../dom.js';
+import { toHash } from '../../core/router.js';
 import { stepsFor } from '../../skills/registry.js';
-import { sittingsOf, sittingState, recordFor } from '../progress.js';
+import { skillResults, completedAssessments } from '../../report/model.js';
+import { loadResultsContent } from '../../report/collect.js';
+import { taskCard, selfReportCard, sideBySide, sittingMeta } from '../../report/render.js';
+import { buildPrintReport, printReport } from '../../report/print.js';
+import { REFLECTION_PROMPTS, LIMITATIONS } from '../../../content/common/results.js';
+import { startPractice, practiceOpen } from '../practice.js';
 
 export async function resultsView(app, { skillId }) {
   const skill = app.getSkill(skillId);
   const back = h('p', {}, h('a', { href: skill ? `#/skill/${skill.id}` : '#/hub', text: skill ? `Back to ${skill.label}` : 'Back to your skills' }));
   if (!skill) return { title: 'Results', nodes: [h('section', { class: 'page wrap' }, h('h1', { text: 'Results' }), h('p', { text: 'This skill is not available.' }), back)] };
-  const steps = stepsFor(skill, 'assessment');
-  const done = sittingsOf(app.data, skill.id, 'assessment').filter((s) => sittingState(app.data, s, steps) === 'complete');
-  const body = done.length
-    ? done.map((s) => h('section', { class: 'card card-rail results-sitting', dataset: accentOf(skill) },
-        h('h2', { class: 'card-title', text: s.programme ? `Programme sitting ${s.programme.code}` : 'Your assessment sitting' }),
-        h('p', { class: 'small quiet', text: `Finished on ${formatDate(s.completedAt)}` }),
-        h('ul', { class: 'plain-list' }, ...steps.map((step) => {
-          const r = recordFor(app.data, s, step);
-          const raw = r && typeof r.rawScore === 'number' ? ` Raw score: ${r.rawScore}.` : '';
-          const note = r && r.rawScore === null && step.def.unscoredNote;
-          return note
-            ? h('li', {}, h('span', { text: `${step.label}: recorded.` }), h('span', { class: 'results-unscored small quiet', text: ` ${note}` }))
-            : h('li', { text: `${step.label}: recorded.${raw}` });
-        })),
-      ))
-    : [h('div', { class: 'notice' }, h('p', { text: 'Results appear here once you have finished an assessment sitting of this skill.' }))];
+
+  const done = completedAssessments(app.data, skill);
+  const head = h('div', { class: 'banner skill-banner results-banner', dataset: accentOf(skill) },
+    ...geo([{ shape: 'square', cls: 'geo-strong', style: { '--geo-size': '9rem', right: '-2rem', top: '-3rem', transform: 'rotate(18deg)' } }]),
+    h('p', { class: 'banner-eyebrow', text: 'Results' }),
+    h('h1', { class: 'banner-title', text: skill.label }),
+  );
+  if (!done.length) {
+    return {
+      title: `${skill.label} results`,
+      nodes: [h('section', { class: 'page wrap results-page', dataset: accentOf(skill) }, head,
+        h('div', { class: 'notice' }, h('p', { text: 'Results appear here once you have finished an assessment sitting of this skill.' })),
+        back,
+      )],
+    };
+  }
+
+  const sitting = done.at(-1);
+  const content = await loadResultsContent(skill);
+  const model = skillResults(skill, app.data, sitting, content);
+  const labels = Object.fromEntries(skill.facets.map((f) => [f.code, f.label]));
+  const practiceSteps = new Set(stepsFor(skill, 'practice').map((s) => s.id));
+  const canPractise = practiceOpen(app);
+
+  const suggestions = h('section', { class: 'development', attrs: { 'aria-labelledby': 'development-title' } },
+    h('h2', { id: 'development-title', text: 'Ideas to work on' }),
+    h('p', { class: 'small quiet', text: 'These suggestions are drafts, still to be reviewed by Hult staff. Practice uses its own questions, never the assessment ones, and is not recorded as evidence.' }),
+    canPractise ? null : h('div', { class: 'notice' }, h('p', { text: 'Practice opens again once your programme sitting is finished.' })),
+    h('div', { class: 'development-grid' }, ...model.facets.map((f) => h('article', { class: 'card card-top development-facet', dataset: { facet: f.code } },
+      h('h3', { class: 'card-title', text: f.label }),
+      h('ul', { class: 'suggestion-list' }, ...f.suggestions.map((s) => {
+        const task = s.practice && practiceSteps.has(s.practice) ? skill.tasks.find((t) => t.id === s.practice) : null;
+        return h('li', { class: 'suggestion', dataset: { id: s.id } },
+          h('span', { class: 'pip', attrs: { 'aria-hidden': 'true' } }),
+          h('div', {},
+            h('p', { text: s.text }),
+            task && canPractise
+              ? h('button', { type: 'button', class: 'btn btn-small btn-ghost', text: `Practise: ${task.label}`, onClick: () => startPractice(app, skill, task.id) })
+              : null,
+          ),
+        );
+      })),
+    ))),
+  );
+
+  const others = done.length > 1
+    ? h('div', { class: 'notice' },
+        h('p', { text: `You have ${done.length} finished assessment sittings of this skill. This page shows the latest.` }),
+        h('p', {}, h('a', { href: toHash('progress'), text: 'See your sittings side by side' })),
+      )
+    : null;
+
+  const print = () => printReport(buildPrintReport({
+    participantId: app.data.participant.id,
+    printedAt: new Date().toISOString(),
+    entries: [{ skill, model }],
+    prompts: REFLECTION_PROMPTS,
+    limitations: LIMITATIONS,
+  }));
+
   return {
     title: `${skill.label} results`,
     nodes: [h('section', { class: 'page wrap results-page', dataset: accentOf(skill) },
-      h('p', { class: 'eyebrow', text: 'Results' }),
-      h('h1', { text: skill.label }),
+      h('nav', { class: 'breadcrumb', attrs: { 'aria-label': 'Breadcrumb' } }, h('a', { href: '#/hub', text: 'Your skills' }), h('span', { attrs: { 'aria-hidden': 'true' }, text: ' / ' }), h('a', { href: `#/skill/${skill.id}`, text: skill.label }), h('span', { attrs: { 'aria-hidden': 'true' }, text: ' / ' }), h('span', { text: 'Results' })),
+      head,
+      h('div', { class: 'results-sitting' }, sittingMeta(model)),
       h('div', { class: 'notice notice-warning' },
-        h('p', { class: 'notice-title', text: 'Early version' }),
-        h('p', { text: 'Detailed results, with what each score means and ideas for what to work on, will be added in a later release. Results do not yet show whether you have improved: that needs evidence from a pilot study first.' }),
+        h('p', { class: 'notice-title', text: 'Provisional results' }),
+        h('p', { text: 'Every result here comes from few questions, and the questions are drafts. No reliability figures or norms exist yet, so results are for reflection and discussion with your coach. They do not show change between sittings, and they do not compare you with anyone.' }),
       ),
-      ...(skill.resultsNote ? [h('div', { class: 'notice results-note' },
-        h('p', { class: 'notice-title', text: skill.resultsNote.title }),
-        h('p', { text: skill.resultsNote.text }),
-      )] : []),
-      ...body,
+      model.resultsNote ? h('div', { class: 'notice results-note' }, h('p', { class: 'notice-title', text: model.resultsNote.title }), h('p', { text: model.resultsNote.text })) : null,
+      others,
+      h('section', { class: 'results-section', attrs: { 'aria-labelledby': 'tasks-title' } },
+        h('h2', { id: 'tasks-title', text: 'What you did in the tasks' }),
+        h('div', { class: 'result-tasks' }, ...model.tasks.map((t) => taskCard(t, model.measures[t.id], labels))),
+      ),
+      model.selfReport ? h('section', { class: 'results-section', attrs: { 'aria-labelledby': 'self-title' } },
+        h('h2', { id: 'self-title', text: 'How you see yourself' }),
+        selfReportCard(model.selfReport, model.measures['self-report']),
+      ) : null,
+      sideBySide(model.facets, REFLECTION_PROMPTS),
+      suggestions,
+      h('div', { class: 'btn-row results-actions' },
+        h('button', { type: 'button', class: 'btn', text: 'Print or save as PDF', onClick: print }),
+        h('a', { class: 'btn btn-ghost', href: toHash('profile'), text: 'Your profile' }),
+      ),
       back,
     )],
   };

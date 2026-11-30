@@ -5,7 +5,8 @@
 //   #/skill/<skillId>           one skill's overview
 //   #/task/<skillId>/<taskId>   run a task
 //   #/results/<skillId>         one skill's results
-//   #/profile                   participant code, data export and import
+//   #/profile                   one row per skill: tasks and own view side by side (S11)
+//   #/progress                  assessment sittings of a skill side by side (S11)
 //   #/start                     first-run flow (also #/start/<step>)
 //   #/run/<sittingId>/<stepId>  run one step (self-report or task) of a sitting; resumable
 //   #/settings                  extended time, reduced motion, data reset, export and import
@@ -19,6 +20,7 @@ const ROUTES = [
   { name: 'task', pattern: new RegExp(`^/task/(${SEG})/(${SEG})$`), keys: ['skillId', 'taskId'] },
   { name: 'results', pattern: new RegExp(`^/results/(${SEG})$`), keys: ['skillId'] },
   { name: 'profile', pattern: new RegExp('^/profile$'), keys: [] },
+  { name: 'progress', pattern: new RegExp('^/progress$'), keys: [] },
   { name: 'start', pattern: new RegExp(`^/start(?:/(${SEG}))?$`), keys: ['step'] },
   { name: 'run', pattern: new RegExp(`^/run/(${SITTING})/(${SEG})$`), keys: ['sittingId', 'stepId'] },
   { name: 'settings', pattern: new RegExp('^/settings$'), keys: [] },
@@ -64,6 +66,7 @@ export function toHash(name, params = {}) {
     case 'task': return `#/task/${need('skillId')}/${need('taskId')}`;
     case 'results': return `#/results/${need('skillId')}`;
     case 'profile': return '#/profile';
+    case 'progress': return '#/progress';
     case 'start': return params.step === undefined ? '#/start' : `#/start/${need('step')}`;
     case 'run': return `#/run/${need('sittingId', SITTING)}/${need('stepId')}`;
     case 'settings': return '#/settings';

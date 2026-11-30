@@ -4,6 +4,7 @@
 
 import { mount, score } from './pick.js';
 import * as rate from './rate.js';
+import { report } from './report.js';
 
 export default {
   id: '_example',
@@ -18,6 +19,7 @@ export default {
     mount: rate.mount,
     score: rate.score,
   },
+  loadResults: () => import('../../../content/_example/results.js'),
   tasks: [
     {
       id: 'pick',
@@ -28,6 +30,7 @@ export default {
       loadContent: () => import('../../../content/_example/pick.js'),
       mount,
       score,
+      report: report.pick,
     },
   ],
 };

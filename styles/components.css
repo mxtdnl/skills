@@ -1006,6 +1006,7 @@ a.skill-tile:hover {
 }
 .site-nav a:hover { color: var(--text); border-bottom-color: var(--accent-2); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--accent-1); }
+.site-nav a[hidden] { display: none; }
 .notices:empty { display: none; }
 .notices > .notice { margin-top: var(--space-4); }
 .breadcrumb { margin: 0 0 var(--space-4); font-size: 0.9rem; }
@@ -1522,4 +1523,130 @@ fieldset.consent-choices {
   .team-line { max-width: 100%; }
   .team-fact { grid-template-columns: 1fr; }
   .team-fact .btn { justify-self: start; }
+}
+
+/* ================================================================ results views (S11) */
+
+/* SVG bar (src/report/charts.js). The fill takes the context accent; the track outline, zero line
+   and comparison marker use --text, so they never depend on the accent's contrast. The value is
+   always printed as text beside the bar. */
+.bar-chart { display: block; width: 100%; height: 1.5rem; overflow: visible; }
+.bar-track { fill: var(--bg-deep); }
+.bar-fill { fill: var(--accent); transform-box: fill-box; transform-origin: left center; animation: bar-grow var(--dur-bar) ease both; }
+.bar-outline { fill: none; stroke: var(--text-muted); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.bar-marker { fill: var(--text); }
+.bar-zero { fill: var(--text-muted); }
+
+.indicator-list { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.indicator { display: grid; gap: var(--space-2); }
+.indicator-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.indicator-head .indicator-label { min-width: 0; }
+.indicator-label {
+  font-size: 0.8rem;
+  font-weight: var(--weight-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.indicator-label::before { content: ''; width: 0.65rem; height: 0.65rem; background: var(--accent); flex: none; }
+.indicator-value { font-size: 1.1rem; font-weight: var(--weight-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.indicator.no-data .indicator-value { font-size: 0.85rem; font-weight: var(--weight-label); color: var(--text-muted); }
+.indicator-text { margin: 0; max-width: var(--measure); }
+.indicator-chance { margin: 0; display: flex; align-items: center; gap: var(--space-2); }
+.indicator.compact { gap: var(--space-1); }
+.indicator.compact .indicator-label { font-size: 0.72rem; text-transform: none; letter-spacing: 0; font-weight: var(--weight-label); }
+.indicator.compact .indicator-value { font-size: 0.95rem; }
+.indicator.compact .bar-chart { height: 1rem; }
+
+.results-banner, .profile-banner, .progress-banner { margin-bottom: var(--space-5); }
+.results-sitting { margin-bottom: var(--space-4); }
+.sitting-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; }
+.sitting-meta div { display: flex; flex-direction: column; }
+.sitting-meta dt { font-size: 0.72rem; font-weight: var(--weight-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.sitting-meta dd { margin: 0; font-weight: var(--weight-label); }
+.results-section { margin: var(--space-6) 0; }
+.result-tasks { display: grid; gap: var(--space-5); }
+.result-facets { margin-top: calc(-1 * var(--space-2)); }
+.result-unscored { margin-bottom: var(--space-4); }
+.result-unscored p { margin: 0; }
+.measure-note {
+  display: grid;
+  grid-template-columns: minmax(9rem, max-content) 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--rule) solid var(--border);
+  font-size: 0.92rem;
+}
+.measure-note dt { font-size: 0.72rem; font-weight: var(--weight-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); padding-top: 0.15rem; }
+.measure-note dd { margin: 0; }
+.tag-flag { border-color: var(--ambiguous); background: var(--ambiguous-tint); color: var(--ambiguous-ink); }
+
+/* Side-by-side panel: own view and tasks, per facet. */
+.calibration { margin: var(--space-6) 0; }
+.calibration-grid { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.calibration-facet { border-top: var(--rail) solid var(--accent); }
+.calibration-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+.calibration-head .card-title { margin: 0; }
+.calibration-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); }
+.calibration-task { display: grid; gap: var(--space-2); }
+.marker-legend { display: flex; align-items: center; gap: var(--space-2); }
+.calibration-col { display: grid; gap: var(--space-3); align-content: start; }
+.calibration-col .eyebrow { margin: 0; }
+.reflection { background: var(--accent-tint); }
+
+/* Development suggestions. */
+.development { margin: var(--space-6) 0; }
+.development-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.suggestion-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.suggestion { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+.suggestion .pip { margin-top: 0.45rem; }
+.suggestion p { margin: 0 0 var(--space-2); }
+.results-actions { margin: var(--space-6) 0 var(--space-4); }
+
+/* Profile: one row per skill; the two evidence columns are separate. */
+.banner-code { margin: 0; font-weight: var(--weight-label); }
+.banner-code .code-display { margin-left: var(--space-2); }
+.table-wrap { width: 100%; }
+.profile-table { margin: var(--space-5) 0; background: var(--bg-card); border: var(--rule) solid var(--border); }
+.profile-table thead th { background: var(--bg-card); }
+.profile-row > th { border-left: var(--rail) solid var(--accent); width: 13rem; vertical-align: top; text-transform: none; letter-spacing: 0; font-size: 1rem; border-bottom: var(--rule) solid var(--border); }
+.profile-skill { display: block; font-weight: var(--weight-heading); font-size: 1.05rem; }
+.profile-sitting { display: block; font-weight: var(--weight-body); margin-top: var(--space-1); }
+.profile-row td { padding: var(--space-4) var(--space-3); min-width: 12rem; }
+.profile-row td > * + * { margin-top: var(--space-3); }
+.profile-task-name { margin: 0 0 var(--space-1); font-weight: var(--weight-label); font-size: 0.9rem; }
+.profile-row.not-taken > th { border-left-style: dashed; }
+.limitations { margin: var(--space-6) 0; }
+.limitations li + li { margin-top: var(--space-2); }
+
+/* Progress: values side by side, no arrows and no differences. */
+.progress-banner-title { font-size: clamp(1.4rem, 3vw, 2rem); }
+.progress-banner-text { margin: 0; max-width: var(--measure); font-weight: var(--weight-label); }
+.progress-skill { margin: var(--space-5) 0; }
+.progress-table th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: var(--weight-label); border-bottom: var(--rule) solid var(--border); }
+.progress-table td { font-variant-numeric: tabular-nums; font-weight: var(--weight-label); white-space: nowrap; }
+.progress-col-title { display: block; }
+.progress-col-meta { display: block; text-transform: none; letter-spacing: 0; font-weight: var(--weight-body); color: var(--text-muted); }
+
+/* The printed report exists only for printing (styles/print.css). */
+.print-report { display: none; }
+
+@media (max-width: 600px) {
+  .calibration-cols { grid-template-columns: 1fr; }
+  .measure-note { grid-template-columns: 1fr; gap: var(--space-1); }
+  .measure-note dd + dt { margin-top: var(--space-2); }
+  /* Tables become stacked cards; each cell names its column. */
+  .profile-table, .profile-table tbody, .profile-table tr, .profile-table th, .profile-table td { display: block; width: auto; }
+  .profile-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .profile-table { border: 0; background: transparent; }
+  .profile-row { background: var(--bg-card); border: var(--rule) solid var(--border); border-left: var(--rail) solid var(--accent); margin-bottom: var(--space-4); }
+  .profile-row > th { border-left: 0; width: auto; }
+  .profile-row td { min-width: 0; border-bottom: 0; padding-top: var(--space-2); }
+  .profile-row td::before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: var(--weight-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: var(--space-2); }
+  .progress-table, .progress-table tbody, .progress-table tr, .progress-table td, .progress-table th[scope="row"] { font-size: 0.85rem; }
+  .progress-skill .table-wrap { overflow-x: auto; }
+  .progress-table td { white-space: normal; }
 }

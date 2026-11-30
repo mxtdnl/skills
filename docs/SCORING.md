@@ -20,6 +20,22 @@ The rebuilt measures add their own sections from Session 6 onwards, newest first
 
 ---
 
+## Results display (S11; no scoringVersion change)
+
+Session 11 adds the results views. **They compute no stored score**: every value shown is the `score` (or, for counts, a field of it) stored on the record, under the scoringVersion the record carries. No formula above changes, so scoringVersion stays 1.5.0-draft (D-42). The rules below govern how scores are presented. Code: `src/report/`, `src/skills/<skill>/report.js`; views in `src/app/views/results.js`, `profile.js`, `progress.js`.
+
+- **Nothing is combined** (audit B-6). Each task shows its own indicators; the self-report facet means are shown beside the tasks, never blended with them. There is no composite, no overall level, no "strong / developing / emerging" band, no radar chart, and no ranking or "highest / lowest" wording across skills or facets (`tests/report.test.mjs`, `tests/e2e/results.e2e.mjs`). Skills always appear in the canonical order.
+- **Indicators.** Each task's `report.indicators` names the score fields it shows. Kinds and display: `proportion` (0 to 1, shown as a whole percentage, bar 0 to 100%); `count` (a number, no bar); `ratio` (value "of" another field, for example flexibility of `categoriesAvailable`); `mean` (one decimal place on a stated range, for example originality 0 to 2, CU-T1 ratings 1 to 5); `signed` (a difference of proportions, shown in percentage points with a sign, bar centred on zero); `binary` (Yes or No). Values are rounded only for display.
+- **Comparison marker.** Where `docs/SCORING.md` states a chance level, the bar carries a marker and the text says "Guessing would give about ..." (CT-T2 and CT-T4 25%, CT-T3 accuracy 50%, CM-T1 version 50% and reason 25%, CM-T2 20% for both parts). For CU-T1 the marker is the student's own `gapBaseRate`. Nothing else is compared with anything.
+- **Headlines not chosen.** Where a headline is open (D-12, D-31, D-36), all indices are shown side by side. Which indicators summarise a task on the profile is D-41.
+- **Missing and unscored.** A null value is shown as "Not shown" with a reason, never as a default (audit B-5). A task with no automated score (CO-T1 while keys are placeholders, CM-T3 always) shows its `unscoredNote` instead of values. A step with no complete record in the sitting is reported as missing.
+- **Self-report** facet means are shown on the 1 to 5 agreement scale with every statement turned so that 5 means more of the facet. The response-quality indicators and retrospective means are not shown to the student.
+- **Side by side.** Per facet, the student's own view (self-report facet mean) and the task indicators of that facet are shown in two columns, with reflection questions. They are never subtracted or compared numerically: the scales and the kinds of evidence differ.
+- **Confidence flag.** Every facet carries `CONFIDENCE_FLAG` ("Provisional": few items, no reliability figures), as decided in `docs/CONSTRUCTS.md` (Decisions across all skills). After the pilot the flag is to be set from the reliability estimates in `docs/VALIDATION-PLAN.md`.
+- **Change.** The progress view (shown only when a skill has two finished assessment sittings) puts every value of every sitting side by side with its window and form, under the banner "Change cannot yet be interpreted for individuals", with no arrows, differences or change wording. The Reliable Change Index (Jacobson & Truax, 1991) is implemented in `src/report/rci.js`: `S_E = SD * sqrt(1 - reliability)`, `S_diff = sqrt(2) * S_E`, `RCI = (x2 - x1) / S_diff`, reliable when `|RCI| > 1.96`. It is shown only when `RCI_CONFIG.enabled` and `thresholdsRecorded` are both true and the measure's reliability and SD are numbers; all are off or `PLACEHOLDER:` now (D-44, R-19).
+
+---
+
 ## Collaboration tasks, scoringVersion 1.5.0-draft
 
 Introduced in Session 10b for CO-T1 "Team situations" (situational judgement test, facets CO1 to CO3) and CO-T2 "Team decision" (hidden-profile task with disclosed scripted teammates, facet CO1) (`docs/CONSTRUCTS.md` section 1). Everything in 1.4.0-draft is unchanged. Code: `src/skills/collaboration/` (`sjt.js` and `sjt-score.js` for CO-T1; `team.js` and `team-model.js` for CO-T2). Items: `content/collaboration/co-t1.js`, `co-t2.js`, listed in `docs/ITEM-BANK.md`.

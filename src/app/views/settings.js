@@ -1,4 +1,4 @@
-// Settings (#/settings, also #/profile): your code, extended time, reduced motion, programme
+// Settings (#/settings): your code, extended time, reduced motion, programme
 // evaluation consent, export and import (stubs until S12), and reset all data.
 
 import { h, announce } from '../dom.js';

@@ -95,6 +95,7 @@
         <li><a href="#notices">Notices</a></li>
         <li><a href="#tiles">Skill tiles</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#results-views">Results views</a></li>
         <li><a href="#banners">Banners</a></li>
         <li><a href="#geometry">Geometry</a></li>
         <li><a href="#shell">Shell</a></li>
@@ -557,6 +558,27 @@ stir paint</textarea>
         <li><span class="legend-swatch marker" aria-hidden="true"></span>Best estimate</li>
         <li><span class="legend-swatch band" aria-hidden="true"></span>Likely range</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS VIEWS (S11) -->
+<section class="sg-section" id="results-views">
+  <div class="wrap">
+    <span class="colour-bar" data-accent="6" aria-hidden="true"></span>
+    <p class="eyebrow">13b · Results views (S11)</p>
+    <h2>SVG bars, indicator rows and the provisional flag</h2>
+    <div class="notice notice-warning"><strong class="notice-title">Specimen values</strong><p>Invented numbers to show the components. The results pages build these with src/report/charts.js and src/report/render.js.</p></div>
+    <div class="card card-rail" data-skill="critical">
+      <div class="indicator-list">
+        <div class="indicator"><div class="indicator-head"><span class="indicator-label">Proportion with a chance marker</span><span class="indicator-value">60%</span></div>
+          <div class="indicator-chart"><svg class="bar-chart" viewBox="0 0 240 24" role="img" aria-labelledby="sg-bar-1" preserveAspectRatio="none"><title id="sg-bar-1">Specimen: 60%. Marker: guessing would give about 25%.</title><rect class="bar-track" x="0" y="5" width="240" height="14"></rect><rect class="bar-fill" x="0" y="5" width="144" height="14"></rect><rect class="bar-outline" x="1" y="6" width="238" height="12"></rect><rect class="bar-marker" x="58.5" y="0" width="3" height="24"></rect></svg></div>
+          <p class="indicator-text">A plain sentence that states the value in words.</p></div>
+        <div class="indicator"><div class="indicator-head"><span class="indicator-label">Signed difference</span><span class="indicator-value">+18 points</span></div>
+          <div class="indicator-chart"><svg class="bar-chart" viewBox="0 0 240 24" role="img" aria-labelledby="sg-bar-2" preserveAspectRatio="none"><title id="sg-bar-2">Specimen: +18 points.</title><rect class="bar-track" x="0" y="5" width="240" height="14"></rect><rect class="bar-fill" x="120" y="5" width="43" height="14"></rect><rect class="bar-zero" x="119" y="5" width="2" height="14"></rect><rect class="bar-outline" x="1" y="6" width="238" height="12"></rect></svg></div></div>
+        <div class="indicator no-data"><div class="indicator-head"><span class="indicator-label">No value</span><span class="indicator-value">Not shown</span></div><p class="indicator-text">Not enough answers to show this.</p></div>
+      </div>
+      <p><span class="tag tag-flag" data-flag="provisional">Provisional</span></p>
     </div>
   </div>
 </section>

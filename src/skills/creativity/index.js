@@ -5,6 +5,7 @@
 // task content, so the hub does not load it.
 
 import { skillManifest } from '../common/manifest.js';
+import { report } from './report.js';
 import * as ideas from './ideas.js';
 import { score } from './ideas-score.js';
 import { loadDictionary } from './text.js';
@@ -16,6 +17,8 @@ const withDictionary = (load) => async () => {
 
 export default skillManifest('creativity', {
   loadSelfReport: () => import('../../../content/creativity/self-report.js'),
+  loadResults: () => import('../../../content/creativity/results.js'),
+  report,
   // PROVISIONAL: estimated minutes (3 minutes of writing plus instructions), to be replaced by
   // pilot timings (docs/VALIDATION-PLAN.md).
   tasks: [
