@@ -65,6 +65,8 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | CO-T1 scoring | four-point scale; agreement 1 minus mean absolute distance over 3; a form scored only when every key is a number (D-38); keys not supplied (D-4) | `src/skills/collaboration/sjt-score.js` |
 | CO-T2 rules | equal fact weights; the team accepts only the single best option on the facts discussed (D-39); finishing without a decision allowed (D-40); headline score not set (D-36) | `src/skills/collaboration/team-model.js`, `team.js` |
 | Collaboration form matching | author's judgement: CO-T1 situations paired by facet, setting and kind; CO-T2 cases of identical structure (R-15, R-17) | `content/collaboration/co-t1.js`, `co-t2.js` |
+| Results: facet confidence flag | every facet "Provisional" until reliability estimates exist | `CONFIDENCE_FLAG`, `src/report/model.js` |
+| Results: profile summary indicators | chosen by the author per task (D-41) | `summary`, `src/skills/<skill>/report.js` |
 | Curiosity form matching | author's judgement: same domains and contested questions in CU-T1; similar situations in CU-T2 (R-13) | `content/curiosity/cu-t1.js`, `cu-t2.js` |
 
 The response-quality flags are for the coach view only. Before any flag is used to exclude data from a cohort analysis, the pilot should check how flagged response patterns affect the scale's reliability estimates.
@@ -72,6 +74,8 @@ The response-quality flags are for the coach view only. Before any flag is used 
 ## Change thresholds
 
 None set. To be derived from pilot data.
+
+The Reliable Change Index is implemented behind a flag (`RCI_CONFIG` in `src/report/rci.js`): `enabled: false`, `thresholdsRecorded: false`, and every reliability and reference SD is a `PLACEHOLDER:` value (D-44, R-19). When thresholds are recorded here, set the per-measure parameters, then the two flags. `tests/report.test.mjs` fails if either flag is on while this section still says "None set".
 
 ## Programme evaluation design
 

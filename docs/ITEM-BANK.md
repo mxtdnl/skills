@@ -137,6 +137,20 @@ Defined in S10b (`content/collaboration/co-t1.js`, `co-t2.js`; scoring in `docs/
 
 Writing rules applied (checked where possible in `tests/collaboration.test.mjs`): plain UK English for readers of English as a second language; straight quotes; CO-T1 people described by role, never by name, so that no name signals a culture; forms A and B parallel item by item in facet and setting, with situations of the same kind; responses range from constructive to unhelpful without one being obviously silly. CO-T2 cases are hidden profiles (`validateCase`), forms A and B have the same structure (9 common facts, 3 unshared per member, the same totals), the best option sits in a different position in each case, teammates' opening lines repeat no unshared fact, and facts are written to be of similar importance, because they are counted with equal weights (D-39, R-17). Teammate names are fictional and drawn from several languages; the task says they are scripted.
 
+## Results content (S11)
+
+Not test items, but draft content shown with results, reviewed the same way (R-18). `content/<skill>/results.js` exports `measures` (for the self-report and each task: `captures`, `misses`, `status`) and `suggestions` (`id`, `facet`, `text`, `practice`: a task ID or null, `status`). `content/common/results.js` holds the shared self-report note, the reflection prompts and the limitations. `validateResultsContent` (`src/skills/registry.js`) checks that every step has a measure note and every facet two or three suggestions. All entries are `status: "draft"`.
+
+| Skill | Suggestions | Facets without a practice link |
+|---|---|---|
+| Collaboration | `CO-DEV-01` to `-07` | none |
+| Curiosity | `CU-DEV-01` to `-08` | CU3 (no task) |
+| Critical thinking | `CT-DEV-01` to `-12` | none |
+| Creativity | `CR-DEV-01` to `-09` | none |
+| Communication | `CM-DEV-01` to `-07` | none |
+
+Practice links open the practice pool only; a suggestion never shows or links to an assessment item.
+
 ## Item status and review
 
 Every item is `status: "draft"` until a Hult subject expert reviews it; only a reviewer changes it to `"reviewed"`. A materially changed item gets a new ID. Review should check, for each item: that it matches its facet definition in `docs/CONSTRUCTS.md` and nothing outside it; that its keying is right; that it reads clearly for a student writing in a second language; and that it fits the cultural-neutrality checks in `docs/REVIEW-CHECKLIST.md`. Self-report items are also candidates for cognitive interviews in the pilot (`docs/VALIDATION-PLAN.md`).

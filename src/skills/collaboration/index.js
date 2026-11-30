@@ -11,6 +11,7 @@
 // Scoring: docs/SCORING.md, Collaboration tasks.
 
 import { skillManifest } from '../common/manifest.js';
+import { report } from './report.js';
 import * as sjt from './sjt.js';
 import { score as sjtScore, DISABLED_MESSAGE } from './sjt-score.js';
 import * as team from './team.js';
@@ -18,6 +19,8 @@ import { score as teamScore } from './team-model.js';
 
 const manifest = skillManifest('collaboration', {
   loadSelfReport: () => import('../../../content/collaboration/self-report.js'),
+  loadResults: () => import('../../../content/collaboration/results.js'),
+  report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
   // Neither task is timed.
   tasks: [

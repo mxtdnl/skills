@@ -1,0 +1,58 @@
+/*
+ * Print stylesheet (S11): the A4 personal report. Linked with media="print" after the other
+ * stylesheets. window.print() is called with #print-report in the page (src/report/print.js);
+ * everything else is hidden, and each skill starts on a new page. No PDF library: the browser's
+ * own "Save as PDF" makes the file.
+ */
+
+@page { size: A4 portrait; margin: 16mm 15mm 18mm; }
+
+html, body { background: #FFFFFF !important; }
+body { font-size: 10pt; }
+
+/* Only the report is printed when it is present. */
+body:has(#print-report) > :not(#print-report) { display: none !important; }
+.print-report { display: block !important; }
+
+.print-page { break-after: page; page-break-after: always; }
+.print-page:last-child { break-after: auto; page-break-after: auto; }
+
+.print-brand { display: flex; align-items: center; gap: 6mm; margin-bottom: 6mm; }
+.print-logo { width: 26mm; height: auto; }
+.print-brand-name { margin: 0; font-weight: 800; font-size: 14pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.print-rail { margin: 0 0 10mm; }
+.print-title { font-size: 26pt; margin: 0 0 8mm; }
+.print-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2mm 8mm; margin: 0 0 10mm; }
+.print-facts div { display: contents; }
+.print-facts dt { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 8.5pt; color: var(--text-muted); }
+.print-facts dd { margin: 0; font-weight: 700; }
+.print-table { margin: 0 0 8mm; }
+.print-table caption { text-align: left; font-weight: 800; font-size: 12pt; margin-bottom: 3mm; }
+.print-table tr[data-skill] th { border-left: 4px solid var(--accent); text-transform: none; letter-spacing: 0; font-size: 10pt; }
+
+.print-banner { padding: 5mm 6mm; margin-bottom: 5mm; }
+.print-banner .banner-eyebrow { font-size: 9pt; }
+.print-banner .banner-title { font-size: 20pt; margin: 0; }
+.print-section { margin: 6mm 0 3mm; font-size: 12pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.print-report .card { padding: 4mm 5mm; margin-bottom: 4mm; }
+.print-report .indicator-list { gap: 3mm; }
+.print-report .indicator-text { font-size: 9pt; }
+.print-report .measure-note { font-size: 8.5pt; }
+.print-report .bar-chart { height: 4mm; }
+.print-report .bar-fill { animation: none; }
+.print-report .calibration { margin: 6mm 0 0; }
+.print-report .calibration > h3 { font-size: 12pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.print-report .calibration .lede { font-size: 9pt; }
+.print-report .calibration-grid { gap: 3mm; }
+.print-report .calibration-facet { break-inside: avoid; }
+.print-suggestions { margin: 0 0 3mm; padding-left: 5mm; font-size: 9pt; }
+.print-suggestions li + li { margin-top: 1.5mm; }
+.print-limits h2 { font-size: 16pt; }
+.print-limits li { margin-bottom: 3mm; }
+
+/* Long cards may split across pages; small units stay together. Without this, every card
+   avoids a break and leaves large gaps. */
+.print-report .card, .print-report .notice { break-inside: auto; }
+.print-report .indicator, .print-report .calibration-facet, .print-report .reflection, .print-report .measure-note { break-inside: avoid; }
+.print-report .indicator-list { margin-bottom: 2mm; }
+.print-report .calibration .lede { margin-bottom: 3mm; }

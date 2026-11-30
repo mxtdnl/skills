@@ -133,7 +133,70 @@ export function validateManifest(m) {
       if (typeof t.loadContent !== 'function') at(p, 'loadContent() is required');
       if (!Array.isArray(t.facets) || t.facets.length === 0) at(p, 'facets must list the facet codes the task measures');
       else t.facets.forEach((c) => { if (!facetCodes.has(c)) at(p, `facet ${c} is not declared by the skill`); });
+      if (t.report !== undefined) validateReport(t, p, at);
     });
+  }
+  if (m.loadResults !== undefined && typeof m.loadResults !== 'function') at(id, 'loadResults must be a function');
+  return errs;
+}
+
+/** Indicator kinds a task's results may use (src/report/format.js). */
+export const INDICATOR_KINDS = Object.freeze(['proportion', 'count', 'ratio', 'mean', 'signed', 'binary']);
+
+/** A task's `report` (S11): which stored score fields its results show, and how. */
+function validateReport(t, p, at) {
+  const r = t.report;
+  if (!r || !Array.isArray(r.indicators)) return at(`${p}.report`, 'indicators must be an array');
+  if (r.notes !== undefined && typeof r.notes !== 'function') at(`${p}.report`, 'notes must be a function');
+  const keys = new Set();
+  r.indicators.forEach((ind, i) => {
+    const q = `${p}.report.indicators[${i}]`;
+    if (!ind || typeof ind.key !== 'string' || !ind.key) return at(q, 'key is required');
+    if (keys.has(ind.key)) at(q, `duplicate key ${ind.key}`);
+    keys.add(ind.key);
+    if (typeof ind.label !== 'string' || !ind.label.trim()) at(q, 'label is required');
+    if (!INDICATOR_KINDS.includes(ind.kind)) at(q, `kind must be one of ${INDICATOR_KINDS.join(', ')}`);
+    if (typeof ind.describe !== 'function') at(q, 'describe(value, score) is required');
+    if (ind.facet !== undefined && ind.facet !== null && !(Array.isArray(t.facets) && t.facets.includes(ind.facet))) at(q, `facet ${ind.facet} is not one of the task's facets`);
+    if (ind.kind === 'ratio' && typeof ind.of !== 'string') at(q, 'a ratio needs `of`, the score field it is out of');
+    if (ind.kind === 'mean' && !(typeof ind.min === 'number' && typeof ind.max === 'number' && ind.max > ind.min)) at(q, 'a mean needs numeric min and max');
+  });
+}
+
+/**
+ * Check a skill's results content (content/<skill>/results.js, S11) against its manifest:
+ * `measures` describes the self-report (if any) and every task, each with `captures`, `misses`
+ * and a status; `suggestions` gives two or three per facet, each with a unique id, a status and a
+ * `practice` that is null or one of the skill's tasks.
+ * @returns {string[]}
+ */
+export function validateResultsContent(content, m) {
+  const errs = [];
+  if (!content || typeof content !== 'object') return ['results content: must be an object'];
+  const measures = content.measures || {};
+  const steps = [...(m.selfReport ? [SELF_REPORT_STEP] : []), ...m.tasks.map((t) => t.id)];
+  for (const id of steps) {
+    const x = measures[id];
+    if (!x) { errs.push(`measures.${id}: missing`); continue; }
+    for (const k of ['captures', 'misses']) if (typeof x[k] !== 'string' || !x[k].trim()) errs.push(`measures.${id}.${k}: required`);
+    if (x.status !== 'draft' && x.status !== 'reviewed') errs.push(`measures.${id}: status must be "draft" or "reviewed"`);
+  }
+  for (const id of Object.keys(measures)) if (!steps.includes(id)) errs.push(`measures.${id}: not a step of ${m.id}`);
+  const list = Array.isArray(content.suggestions) ? content.suggestions : (errs.push('suggestions: must be an array'), []);
+  const ids = new Set();
+  const taskIds = new Set(m.tasks.map((t) => t.id));
+  for (const s of list) {
+    if (!s || typeof s.id !== 'string') { errs.push('suggestions: every suggestion needs an id'); continue; }
+    if (ids.has(s.id)) errs.push(`${s.id}: duplicate id`);
+    ids.add(s.id);
+    if (s.status !== 'draft' && s.status !== 'reviewed') errs.push(`${s.id}: status must be "draft" or "reviewed"`);
+    if (typeof s.text !== 'string' || !s.text.trim()) errs.push(`${s.id}: text is required`);
+    if (!m.facets.some((f) => f.code === s.facet)) errs.push(`${s.id}: facet ${s.facet} is not declared by ${m.id}`);
+    if (s.practice !== null && !taskIds.has(s.practice)) errs.push(`${s.id}: practice must be null or a task of ${m.id}`);
+  }
+  for (const f of m.facets) {
+    const n = list.filter((s) => s && s.facet === f.code).length;
+    if (n < 2 || n > 3) errs.push(`${f.code}: needs two or three suggestions, has ${n}`);
   }
   return errs;
 }

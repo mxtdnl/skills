@@ -32,19 +32,30 @@ src/skills/
   communication/ S9: two-part.js, clearer.js (CM-T1), spot.js (CM-T2), rewrite.js (CM-T3), score.js, llm-scorer.js (disabled)
   creativity/    S8: ideas.js (idea-list words and feedback on the shared timed list), ideas-score.js, text.js, summary.js, llm-scorer.js (disabled)
   curiosity/     S10a: seek.js and seek-score.js (CU-T1 information seeking), questions.js and questions-score.js (CU-T2 question generation)
+  <skill>/report.js  S11: what each task's results show (indicator definitions), attached to the manifest's tasks as `report`
+src/report/      S11: results
+  format.js      number formatting, bar scales
+  model.js       pure results model: per task, per facet, self-report; confidence flag; progress availability
+  collect.js     latest complete sitting of each skill, with its results content
+  rci.js         Reliable Change Index behind a configuration flag (off; placeholder parameters)
+  charts.js      accessible SVG bars
+  render.js      DOM builders shared by the results page, the profile and the printed report
+  print.js       the A4 personal report (window.print(); styles/print.css)
 src/app/
   main.js        application shell entry (loaded by index.html): store, registry, router, render
   progress.js    pure rules: step and sitting state, windows, forms, programme batteries
   consent.js     consent wording and its version
   dom.js         createElement helpers, confirmation dialog, live announcements
   transfer.js    export and import stubs, replaced in S12
-  views/         start (first run), hub, skill, run, results, settings
+  practice.js    open one practice task directly (S11, from a development suggestion)
+  views/         start (first run), hub, skill, run, results, profile, progress, settings
 content/
   _example/      example content for the stub
-  <skill>/       item banks, from S6 (self-report.js; one file per task from S7, for example critical/ct-t1.js)
+  <skill>/       item banks, from S6 (self-report.js; one file per task from S7, for example critical/ct-t1.js); results.js (S11, draft): what each measure captures and misses, development suggestions
+  common/        results.js (S11, draft): shared self-report measure note, reflection prompts, limitations
 ```
 
-Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. Planned: `src/report/` (S11, S12), `cohort.html` (S13).
+Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. Planned: export and rescoring in `src/report/` (S12), `cohort.html` (S13).
 
 ## Routes
 
@@ -56,7 +67,8 @@ Design system (S4): `styles/` (tokens, base, components), `assets/` and `stylegu
 | `#/skill/<skillId>` | `skill` | `skillId` |
 | `#/task/<skillId>/<taskId>` | `task` | `skillId`, `taskId` |
 | `#/results/<skillId>` | `results` | `skillId` |
-| `#/profile` | `profile` | (shows Settings) |
+| `#/profile` | `profile` | |
+| `#/progress` | `progress` | |
 | `#/start`, `#/start/<step>` | `start` | `step`: `consent`, `language`, `code` or `returning` (first run) |
 | `#/run/<sittingId>/<stepId>` | `run` | `sittingId` (`S-` record ID), `stepId` (`self-report` or a task ID) |
 | `#/settings` | `settings` | |
@@ -64,6 +76,9 @@ Design system (S4): `styles/` (tokens, base, components), `assets/` and `stylegu
 IDs are slugs (`[a-z0-9_][a-z0-9_-]*`), except `sittingId`, which is a sitting record ID; anything else is `notFound`. `toHash(name, params)` builds a hash and refuses invalid IDs. The shell redirects the S3 route `#/task/<skillId>/<taskId>` to the skill page: steps run under `#/run/...`, which names the sitting, so a reload resumes the right one.
 
 ## Skill module contract
+
+Since S11 a manifest may also carry `loadResults()` (its results content, checked by `validateResultsContent`), and each task a `report` (`{ indicators, notes? }`): each indicator names a field of the task's score object (`key`), a `label`, a `kind` (`proportion`, `count`, `ratio` with `of`, `mean` with `min` and `max`, `signed`, `binary`), an optional `facet`, `chance` or `chanceKey` (the comparison marker), `summary` (shown on the profile), `missing` (text when the value is null) and `describe(value, score)` (the plain sentence). `validateManifest` checks it; `tests/report.test.mjs` checks every key against the task's own `score()`.
+
 
 Each skill is one directory under `src/skills/`, whose `index.js` default-exports a manifest. The registry (`src/skills/registry.js`) is the only list of skill modules; the hub, results and export code read manifests from it, and nothing else names the skills.
 
@@ -180,7 +195,10 @@ The runner calls `validateContent()` before every task and refuses to run on inv
 - **Hub** (`#/hub`): one tile per skill in `SKILL_CATALOGUE`, with facets, estimated minutes (from the manifest's steps) and a status per mode; last activity; the programme sitting entry. While a programme battery is in progress, the hub shows only the battery.
 - **Skill page** (`#/skill/<id>`): Practice (unlimited, feedback, never counted) and Assessment sitting (one per skill in the "self" window; no feedback until finished), each with its ordered steps. Assessment steps are taken in order; practice steps in any order.
 - **Runner** (`#/run/<sittingId>/<stepId>`): runs one step, resuming at the next unanswered item. "Save and exit" and in-page links ask for confirmation while a step runs; the browser's Back button leaves without asking, which loses nothing because every response is already saved.
-- **Results** (`#/results/<id>`): available once an assessment sitting is complete; lists what was recorded. Full results views come in S11. No claim of change between sittings is made (audit D-3).
+- **Results** (`#/results/<id>`, S11): available once an assessment sitting of the skill is complete; shows the latest complete sitting (mode, window, form, date): each task's indicators in plain language with SVG bars and the value in text, each task's and the self-report's "what this shows / does not show", the self-report facet means, the side-by-side panel (own view and tasks per facet, every facet flagged provisional, with reflection questions), and two or three draft development suggestions per facet whose buttons open the practice task directly (`src/app/practice.js`; closed during a programme battery). A task with no score shows its `unscoredNote`. A "Print or save as PDF" button prints that skill's report.
+- **Profile** (`#/profile`, S11): one row per skill in the canonical order, with the task summary indicators (`summary: true`) and the self-report facet means in separate columns. No composite, no radar chart, no ranking. The limitations, and the button that prints the full personal report.
+- **Progress** (`#/progress`, S11): shown in the navigation only when a skill has two finished assessment sittings. Every value of every sitting side by side, with window, form and date; the banner "Change cannot yet be interpreted for individuals"; no arrows or differences. A Reliable Change Index column appears only when `RCI_CONFIG.enabled` and `thresholdsRecorded` are both true (`src/report/rci.js`).
+- **Printed report** (S11): `src/report/print.js` puts `#print-report` in the page and calls `window.print()`; `styles/print.css` (A4) hides everything else. Cover (logo, participant code, date, each skill's sitting mode and form), one section per skill starting on a new page, and a limitations page.
 - **Settings** (`#/settings`): code, extended time, reduced motion, programme-evaluation consent, export and import (stubs until S12), reset all data (type `DELETE`).
 - Rules for windows, forms and programme sittings: `docs/DATA-SCHEMA.md`, Sitting.
 

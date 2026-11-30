@@ -8,6 +8,7 @@
 // Scoring: docs/SCORING.md, Curiosity tasks. The legacy Information Gap score is not used.
 
 import { skillManifest } from '../common/manifest.js';
+import { report } from './report.js';
 import { loadDictionary } from '../creativity/text.js';
 import * as seek from './seek.js';
 import { score as seekScore } from './seek-score.js';
@@ -21,6 +22,8 @@ const withDictionary = (load) => async () => {
 
 export default skillManifest('curiosity', {
   loadSelfReport: () => import('../../../content/curiosity/self-report.js'),
+  loadResults: () => import('../../../content/curiosity/results.js'),
+  report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
   // CU-T1 is untimed; CU-T2 has 3 minutes of writing plus instructions.
   tasks: [

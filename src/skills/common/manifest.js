@@ -1,5 +1,8 @@
 // Builds a skill manifest from its SKILL_CATALOGUE entry, so the facets and accent are defined in
-// one place (src/skills/registry.js). Tasks are added by S7 to S10.
+// one place (src/skills/registry.js). Tasks are added by S7 to S10. Since S11 a skill may also
+// give `report` (what its results show for each task, keyed by task id; src/skills/<skill>/report.js)
+// and `loadResults` (its draft results content: what each measure captures, development
+// suggestions; content/<skill>/results.js).
 
 import { SKILL_CATALOGUE } from '../registry.js';
 import { mount } from './self-report.js';
@@ -7,9 +10,9 @@ import { selfReportScorer } from './self-report-score.js';
 
 /**
  * @param {string} id  skill id in SKILL_CATALOGUE
- * @param {{ loadSelfReport: () => Promise<object>, tasks?: object[] }} parts
+ * @param {{ loadSelfReport: () => Promise<object>, tasks?: object[], report?: object, loadResults?: () => Promise<object> }} parts
  */
-export function skillManifest(id, { loadSelfReport, tasks = [] }) {
+export function skillManifest(id, { loadSelfReport, tasks = [], report = {}, loadResults }) {
   const entry = SKILL_CATALOGUE.find((s) => s.id === id);
   if (!entry) throw new RangeError(`skillManifest: unknown skill "${id}"`);
   const facets = entry.facets.map((f) => ({ ...f }));
@@ -26,6 +29,7 @@ export function skillManifest(id, { loadSelfReport, tasks = [] }) {
       mount,
       score: selfReportScorer(facets.map((f) => f.code)),
     },
-    tasks,
+    tasks: tasks.map((t) => (report[t.id] ? { ...t, report: report[t.id] } : t)),
+    ...(loadResults ? { loadResults } : {}),
   };
 }
