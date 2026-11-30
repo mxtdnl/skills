@@ -2,7 +2,7 @@
 // to end: manifest, content loading, mounting, response recording, scoring and storage. It
 // measures nothing, is listed only in EXAMPLE_MODULES, and is never shown to students.
 
-import { mount, score } from './pick.js';
+import { mount, score, itemCorrect } from './pick.js';
 import * as rate from './rate.js';
 import { report } from './report.js';
 
@@ -30,6 +30,7 @@ export default {
       loadContent: () => import('../../../content/_example/pick.js'),
       mount,
       score,
+      itemCorrect,
       report: report.pick,
     },
   ],

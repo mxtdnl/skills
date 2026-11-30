@@ -13,7 +13,7 @@ import { maker, firstOpen, choiceCard, setPressed, lockAll, mark, feedbackBox, n
 /**
  * Build a task module scoring one facet as the proportion correct.
  * @param {{ facet: string }} options
- * @returns {{ mount: Function, score: Function }}
+ * @returns {{ mount: Function, score: Function, itemCorrect: Function }}
  */
 export function choiceTask({ facet }) {
   /**
@@ -124,5 +124,13 @@ export function choiceTask({ facet }) {
     return { rawScore: correct, score: { [facet]: form.length ? correct / form.length : null } };
   }
 
-  return { mount, score };
+  /**
+   * Whether one recorded response is correct (the rule score() applies). Responses export, S12.
+   * @returns {boolean}
+   */
+  function itemCorrect(item, r) {
+    return Boolean(r && Number.isInteger(r.choice) && r.choice === item.key);
+  }
+
+  return { mount, score, itemCorrect };
 }

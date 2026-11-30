@@ -473,6 +473,39 @@ function fieldToJson(field) {
   return out;
 }
 
+/** The `format` value of every export file (store.js exportAll, src/report/export.js). */
+export const EXPORT_FORMAT = 'skills5c-export';
+
+/**
+ * The export file (S12, docs/DATA-SCHEMA.md, Export formats): one participant's complete record.
+ * Written as JSON Schema directly, because its record lists refer to the record definitions.
+ * `evaluationConsent` is the participant's consent (b) at the time of export.
+ */
+function exportBundleSchema() {
+  const list = (type) => ({ type: 'array', items: { $ref: `#/$defs/${type}` } });
+  return {
+    description: 'A JSON export file: one participant\'s complete record, written by src/report/export.js. Validated against this definition before download.',
+    type: 'object',
+    properties: {
+      format: { type: 'string', const: EXPORT_FORMAT },
+      schemaVersion: { type: 'integer', const: SCHEMA_VERSION },
+      appVersion: VERSION,
+      scoringVersion: VERSION,
+      exportedAt: ISO,
+      participantId: PARTICIPANT_ID,
+      evaluationConsent: { type: 'boolean', description: 'Consent (b), programme evaluation, as it stood when the file was exported. The cohort view (S13) uses only files where it is true.' },
+      records: {
+        type: 'object',
+        properties: Object.fromEntries(Object.keys(RECORDS).map((t) => [t, list(t)])),
+        required: Object.keys(RECORDS),
+        additionalProperties: false,
+      },
+    },
+    required: ['format', 'schemaVersion', 'appVersion', 'scoringVersion', 'exportedAt', 'participantId', 'evaluationConsent', 'records'],
+    additionalProperties: false,
+  };
+}
+
 /** The data model as a JSON Schema document. Written to docs/data-schema.json. */
 export function toJsonSchema() {
   const defs = Object.fromEntries(
@@ -486,7 +519,7 @@ export function toJsonSchema() {
     $id: `skills5c-data-schema-v${SCHEMA_VERSION}`,
     title: '5C Skills Assessment data model',
     description: `Records stored under skills5c:v${SCHEMA_VERSION}:* and in JSON exports. Generated from src/core/schema.js; do not edit by hand. Cross-field rules are listed in docs/DATA-SCHEMA.md.`,
-    $defs: defs,
+    $defs: { ...defs, exportBundle: exportBundleSchema() },
     oneOf: Object.keys(defs).map((k) => ({ $ref: `#/$defs/${k}` })),
   };
 }

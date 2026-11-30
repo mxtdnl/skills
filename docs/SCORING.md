@@ -15,14 +15,43 @@
 | 1.3.0-draft | [Communication tasks](#communication-tasks-scoringversion-130-draft) | Adds the three communication tasks (S9): two selection tasks scored by proportion of points per facet; the rewrite stored with no automated score and a coach-scorable flag. Earlier scoring unchanged. Draft: items not yet reviewed, no pilot data |
 | 1.4.0-draft | [Curiosity tasks](#curiosity-tasks-scoringversion-140-draft) | Adds the two curiosity tasks (S10a): information seeking scored against the student's own ratings, and question generation classified by a rule set. Earlier scoring unchanged. Draft: items not yet reviewed, thresholds provisional, no pilot data |
 | 1.5.0-draft | [Collaboration tasks](#collaboration-tasks-scoringversion-150-draft) | Adds the two collaboration tasks (S10b): the situational judgement test, whose scoring is disabled until expert keys exist, and the hidden-profile team task with disclosed scripted teammates. Earlier scoring unchanged. Draft: items not yet reviewed, SJT keys not supplied, no pilot data |
+| 1.6.0-draft | [Item-level correctness and rescoring](#item-level-correctness-and-rescoring-scoringversion-160-draft) | Adds the item-level `correct` rule used in the responses export (S12) and the rescore utility. No stored score changes: every score computed under 1.5.0-draft is reproduced exactly. Draft, as before |
 
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
 
 ---
 
+## Item-level correctness and rescoring, scoringVersion 1.6.0-draft
+
+Introduced in Session 12 with the data export. **No formula above changes and no stored score changes**: rescoring a 1.5.0-draft record under 1.6.0-draft gives the same `rawScore`, `score`, `retrospective`, `quality` and `coachScorable` (`tests/export.test.mjs`, rescore stability). The version is bumped because a new item-level scoring rule is written into exports (D-46).
+
+### Item-level correctness (`correct` in responses.csv)
+
+A task may give `itemCorrect(item, response)`, returning `true`, `false` or `null`, applied to each recorded response separately. It is the per-item rule the task's `score()` already applies, so the latest response's `correct` values add up to `rawScore` for the single-answer tasks:
+
+| Task | `correct` is true when | Otherwise |
+|---|---|---|
+| CT-T1 | The cards selected are exactly the key | false (a malformed selection is incorrect, as in scoring) |
+| CT-T2, CT-T4, developer stub | `choice` is the key | false |
+| CT-T3 | `choice` is the key, for an initial or a revised answer | false; null for a response that is not a valid answer |
+| CM-T1 | Both parts are right: `version` is the key and `reason` is `reasonKey` | false. The parts are in the `response` cell |
+| CM-T2 | Both parts are right: `sentence` is the key and `problem` is the item's problem | false. The parts are in the `response` cell |
+
+Every other task, and every self-report, has no `itemCorrect`, and the column is empty: the creativity and question lists (scored per line), CU-T1 (no right answer), CO-T1 (keys are placeholders, D-4), CO-T2 (scored over the whole log) and CM-T3 (not scored).
+
+### Rescoring (`src/report/rescore.js`)
+
+`rescoreRecord()` and `rescoreRecords()` recompute a complete record's scores from its raw responses under the current scoringVersion, exactly as the runner does on completion: they load the step's content, take the items of the sitting's mode and form (with the retrospective items for an end-of-programme self-report) and call the step's own `score(record, items)`. They set `rawScore`, `score`, `retrospective`, `quality`, `coachScorable` and `scoringVersion`, removing any of the optional fields the scorer no longer returns, and change nothing else: raw responses, timings and timestamps are never touched. In-progress records are skipped. A record whose skill or step is not in the build is kept unchanged and reported.
+
+Import rescores every complete record whose `scoringVersion` is not the current one (`docs/DATA-SCHEMA.md`, Import), so records stored together are on the same rules. The scores the record held before are replaced; they can be recomputed from the same raw responses with the build of their version (D-48). The coach view (S13) is to use the same utility.
+
+Rescoring uses the items in the current build's content. A materially changed item gets a new ID (`docs/ITEM-BANK.md`, Stability), so a stored response is always rescored against the item it answered; a response to an item no longer in the build counts as it does in the task's own scoring (usually as unanswered).
+
+---
+
 ## Results display (S11; no scoringVersion change)
 
-Session 11 adds the results views. **They compute no stored score**: every value shown is the `score` (or, for counts, a field of it) stored on the record, under the scoringVersion the record carries. No formula above changes, so scoringVersion stays 1.5.0-draft (D-42). The rules below govern how scores are presented. Code: `src/report/`, `src/skills/<skill>/report.js`; views in `src/app/views/results.js`, `profile.js`, `progress.js`.
+Session 11 adds the results views. **They compute no stored score**: every value shown is the `score` (or, for counts, a field of it) stored on the record, under the scoringVersion the record carries. No formula above changes, so S11 kept scoringVersion 1.5.0-draft (D-42). The rules below govern how scores are presented. Code: `src/report/`, `src/skills/<skill>/report.js`; views in `src/app/views/results.js`, `profile.js`, `progress.js`.
 
 - **Nothing is combined** (audit B-6). Each task shows its own indicators; the self-report facet means are shown beside the tasks, never blended with them. There is no composite, no overall level, no "strong / developing / emerging" band, no radar chart, and no ranking or "highest / lowest" wording across skills or facets (`tests/report.test.mjs`, `tests/e2e/results.e2e.mjs`). Skills always appear in the canonical order.
 - **Indicators.** Each task's `report.indicators` names the score fields it shows. Kinds and display: `proportion` (0 to 1, shown as a whole percentage, bar 0 to 100%); `count` (a number, no bar); `ratio` (value "of" another field, for example flexibility of `categoriesAvailable`); `mean` (one decimal place on a stated range, for example originality 0 to 2, CU-T1 ratings 1 to 5); `signed` (a difference of proportions, shown in percentage points with a sign, bar centred on zero); `binary` (Yes or No). Values are rounded only for display.

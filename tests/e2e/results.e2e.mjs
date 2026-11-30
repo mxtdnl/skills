@@ -18,6 +18,7 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { resultsStorage, ORDER, PID } from '../results-fixture.mjs';
 import { CHANGE_BANNER } from '../../src/app/views/progress.js';
+import { validateExport, RESPONSE_COLUMNS, SCORE_COLUMNS } from '../../src/report/export.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SHOTS = process.env.E2E_SCREENSHOTS || join(ROOT, 'tests', 'e2e', 'screenshots');
@@ -309,4 +310,43 @@ test('keyboard only: profile, a skill\'s results, a practice suggestion, printin
   await tabTo(page, 'button', { name: 'Practise: Asking questions' });
   await page.keyboard.press('Enter');
   await page.waitForURL(/#\/run\/S-[0-9A-Z]{16}\/cu-t2$/);
+});
+
+test('export and import (S12): JSON and both CSV files download from Settings, and the JSON file imports into another browser', async (t) => {
+  const page = await openSeeded(t, { hash: '#/settings' });
+  await page.locator('h1', { hasText: 'Settings' }).waitFor();
+  const save = async (name) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name }).click()]);
+    const path = join(SHOTS, d.suggestedFilename());
+    await d.saveAs(path);
+    return { name: d.suggestedFilename(), path, text: await readFile(path, 'utf8') };
+  };
+  const json = await save('Export my data');
+  assert.match(json.name, new RegExp(`^skills5c-${PID}-\\d{4}-\\d{2}-\\d{2}\\.json$`));
+  await page.locator('[role="status"]', { hasText: `Saved ${json.name}` }).first().waitFor();
+  const bundle = JSON.parse(json.text);
+  assert.deepEqual(validateExport(bundle), []);
+  assert.equal(bundle.participantId, PID);
+  assert.equal(bundle.records.sitting.length, ORDER.length * 2);
+  const responses = await save('Export answers (CSV)');
+  assert.match(responses.name, /-responses\.csv$/);
+  assert.ok(responses.text.startsWith(`\uFEFF${RESPONSE_COLUMNS.join(',')}\r\n`));
+  const scores = await save('Export results (CSV)');
+  assert.match(scores.name, /-scores\.csv$/);
+  assert.ok(scores.text.startsWith(`\uFEFF${SCORE_COLUMNS.join(',')}\r\n`));
+  assert.ok(scores.text.split('\r\n').length > ORDER.length * 2);
+
+  // Another browser with the same code and nothing else: import the file there.
+  const other = await openSeeded(t, { hash: '#/settings', windows: [] });
+  await other.locator('h1', { hasText: 'Settings' }).waitFor();
+  const count = (p) => p.evaluate(() => Object.keys(localStorage).filter((k) => /^skills5c:v\d+:(sitting|taskAttempt|selfReport):/.test(k)).length);
+  assert.equal(await count(other), 0);
+  await other.locator('#import-file').setInputFiles(json.path);
+  await other.locator('[role="status"]', { hasText: `Imported: ${ORDER.length * 2} sittings` }).first().waitFor();
+  assert.equal(await count(other), bundle.records.sitting.length + bundle.records.taskAttempt.length + bundle.records.selfReport.length);
+  // Importing it again adds nothing.
+  await other.locator('#import-file').setInputFiles(json.path);
+  await other.locator('[role="status"]', { hasText: 'Nothing new was imported' }).first().waitFor();
+  await other.goto(`${base}index.html#/profile`);
+  await other.locator('.profile-table').waitFor();
 });

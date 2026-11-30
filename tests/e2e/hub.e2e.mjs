@@ -509,8 +509,9 @@ test('settings: extended time and reduced motion are saved; reset needs the type
   assert.equal(await page.evaluate(() => document.documentElement.dataset.motion), 'reduce', 'restored on reload');
   assert.equal(await page.locator('#time-2').isChecked(), true);
 
-  await page.getByRole('button', { name: 'Export my data' }).click();
-  await page.locator('[role="status"]', { hasText: 'later release' }).first().waitFor();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export my data' }).click()]);
+  assert.match(download.suggestedFilename(), /^skills5c-P-[0-9A-Z]{4}-[0-9A-Z]{5}-\d{4}-\d{2}-\d{2}\.json$/);
+  await page.locator('[role="status"]', { hasText: 'agreed for programme evaluation' }).first().waitFor();
 
   const reset = page.getByRole('button', { name: 'Delete all data' });
   assert.equal(await reset.isDisabled(), true);

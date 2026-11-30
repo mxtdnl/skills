@@ -21,22 +21,22 @@ export default skillManifest('critical', {
     {
       id: 'ct-t1', label: 'Conditional reasoning', type: 'selection', estMinutes: 5, facets: ['CT1'],
       loadContent: () => import('../../../content/critical/ct-t1.js'),
-      mount: selection.mount, score: selection.score,
+      mount: selection.mount, score: selection.score, itemCorrect: selection.itemCorrect,
     },
     {
       id: 'ct-t2', label: 'Arguments and evidence', type: 'choice', estMinutes: 7, facets: ['CT2'],
       loadContent: () => import('../../../content/critical/ct-t2.js'),
-      mount: argument.mount, score: argument.score,
+      mount: argument.mount, score: argument.score, itemCorrect: argument.itemCorrect,
     },
     {
       id: 'ct-t3', label: 'How sure are you?', type: 'calibration', estMinutes: 5, facets: ['CT3'],
       loadContent: () => import('../../../content/critical/ct-t3.js'),
-      mount: calibration.mount, score: calibration.score,
+      mount: calibration.mount, score: calibration.score, itemCorrect: calibration.itemCorrect,
     },
     {
       id: 'ct-t4', label: 'Numbers and chance', type: 'choice', estMinutes: 5, facets: ['CT4'],
       loadContent: () => import('../../../content/critical/ct-t4.js'),
-      mount: statistical.mount, score: statistical.score,
+      mount: statistical.mount, score: statistical.score, itemCorrect: statistical.itemCorrect,
     },
   ],
 });

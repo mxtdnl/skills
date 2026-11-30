@@ -84,6 +84,21 @@ export function scoreSpot(attempt, form) {
 }
 
 /**
+ * Whether one recorded CM-T1 or CM-T2 response is correct: every part right (the version and the
+ * reason, or the sentence and the kind of problem). The parts themselves are in the response.
+ * Responses export, S12 (docs/SCORING.md, Item-level correctness).
+ * @returns {boolean}
+ */
+export function clearerCorrect(item, r) {
+  return Boolean(r && typeof r === 'object' && Number.isInteger(r.version) && r.version === item.key && Number.isInteger(r.reason) && r.reason === item.reasonKey);
+}
+
+/** @returns {boolean} */
+export function spotCorrect(item, r) {
+  return Boolean(r && typeof r === 'object' && Number.isInteger(r.sentence) && r.sentence === item.key && typeof r.problem === 'string' && r.problem === item.problem);
+}
+
+/**
  * The rewrite of an attempt: the latest response to one of the form's items.
  * @returns {{ itemId: string | null, text: string, final: boolean, selfCheck: Object<string, string> | null }}
  */

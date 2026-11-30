@@ -628,6 +628,87 @@
         "completedAt"
       ],
       "additionalProperties": false
+    },
+    "exportBundle": {
+      "description": "A JSON export file: one participant's complete record, written by src/report/export.js. Validated against this definition before download.",
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "skills5c-export"
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "const": 4
+        },
+        "appVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+        },
+        "scoringVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+        },
+        "exportedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "participantId": {
+          "type": "string",
+          "pattern": "^P-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{5}$"
+        },
+        "evaluationConsent": {
+          "type": "boolean",
+          "description": "Consent (b), programme evaluation, as it stood when the file was exported. The cohort view (S13) uses only files where it is true."
+        },
+        "records": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/participant"
+              }
+            },
+            "sitting": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sitting"
+              }
+            },
+            "taskAttempt": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/taskAttempt"
+              }
+            },
+            "selfReport": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/selfReport"
+              }
+            }
+          },
+          "required": [
+            "participant",
+            "sitting",
+            "taskAttempt",
+            "selfReport"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "format",
+        "schemaVersion",
+        "appVersion",
+        "scoringVersion",
+        "exportedAt",
+        "participantId",
+        "evaluationConsent",
+        "records"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [

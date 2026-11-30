@@ -196,6 +196,16 @@ export function mount(el, ctx) {
 }
 
 /**
+ * Whether one recorded answer is correct: the choice matches the key, in either phase (initial
+ * or revised). Null for a response that is not a valid answer (score() ignores those).
+ * Responses export, S12 (docs/SCORING.md, Item-level correctness).
+ * @returns {boolean | null}
+ */
+export function itemCorrect(item, response) {
+  return validResponse(response) && (response.phase === 'initial' || response.phase === 'revised') ? response.choice === item.key : null;
+}
+
+/**
  * Calibration indices. Pure: depends only on the raw responses and the form's items.
  * Uses the latest valid response of each phase per item. Indices from the initial answers are
  * null when fewer than half of the form's items have a valid initial answer.

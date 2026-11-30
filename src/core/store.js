@@ -21,13 +21,13 @@
 // switches to memory, keeps working and sets `notice`. MemoryAdapter is for tests.
 
 import { SCHEMA_VERSION, APP_VERSION } from './version.js';
-import { RECORD_TYPES, validate, assertValid } from './schema.js';
+import { RECORD_TYPES, validate, assertValid, EXPORT_FORMAT } from './schema.js';
 import { migrate, MIGRATIONS } from './migrate.js';
 
 export const KEY_ROOT = 'skills5c';
 export const keyPrefix = (version = SCHEMA_VERSION) => `${KEY_ROOT}:v${version}:`;
 export const NOT_SAVED_NOTICE = 'Your browser is not letting this tool save data, so your progress will not be saved. If you close or reload this page, your answers will be lost.';
-export const EXPORT_FORMAT = 'skills5c-export';
+export { EXPORT_FORMAT };
 
 /**
  * @typedef {object} ExportBundle

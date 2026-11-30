@@ -133,6 +133,7 @@ export function validateManifest(m) {
       if (typeof t.loadContent !== 'function') at(p, 'loadContent() is required');
       if (!Array.isArray(t.facets) || t.facets.length === 0) at(p, 'facets must list the facet codes the task measures');
       else t.facets.forEach((c) => { if (!facetCodes.has(c)) at(p, `facet ${c} is not declared by the skill`); });
+      if (t.itemCorrect !== undefined && typeof t.itemCorrect !== 'function') at(p, 'itemCorrect must be a function (item, response) => true, false or null');
       if (t.report !== undefined) validateReport(t, p, at);
     });
   }
