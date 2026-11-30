@@ -14,8 +14,57 @@
 | 1.2.0-draft | [Creativity tasks](#creativity-tasks-scoringversion-120-draft) | Adds the two creativity tasks (S8). Self-report and critical thinking scoring unchanged. Draft: items and frequency tables not yet reviewed, frequency bands author-estimated, no pilot data |
 | 1.3.0-draft | [Communication tasks](#communication-tasks-scoringversion-130-draft) | Adds the three communication tasks (S9): two selection tasks scored by proportion of points per facet; the rewrite stored with no automated score and a coach-scorable flag. Earlier scoring unchanged. Draft: items not yet reviewed, no pilot data |
 | 1.4.0-draft | [Curiosity tasks](#curiosity-tasks-scoringversion-140-draft) | Adds the two curiosity tasks (S10a): information seeking scored against the student's own ratings, and question generation classified by a rule set. Earlier scoring unchanged. Draft: items not yet reviewed, thresholds provisional, no pilot data |
+| 1.5.0-draft | [Collaboration tasks](#collaboration-tasks-scoringversion-150-draft) | Adds the two collaboration tasks (S10b): the situational judgement test, whose scoring is disabled until expert keys exist, and the hidden-profile team task with disclosed scripted teammates. Earlier scoring unchanged. Draft: items not yet reviewed, SJT keys not supplied, no pilot data |
 
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
+
+---
+
+## Collaboration tasks, scoringVersion 1.5.0-draft
+
+Introduced in Session 10b for CO-T1 "Team situations" (situational judgement test, facets CO1 to CO3) and CO-T2 "Team decision" (hidden-profile task with disclosed scripted teammates, facet CO1) (`docs/CONSTRUCTS.md` section 1). Everything in 1.4.0-draft is unchanged. Code: `src/skills/collaboration/` (`sjt.js` and `sjt-score.js` for CO-T1; `team.js` and `team-model.js` for CO-T2). Items: `content/collaboration/co-t1.js`, `co-t2.js`, listed in `docs/ITEM-BANK.md`.
+
+This replaces the legacy Public Goods Game (scoringVersion 0.1.0, below). **Nothing of it is used or ported**: no tokens, no contributions, no pool return, no fictitious players (audit A-5, F-1; `tests/collaboration.test.mjs` checks the collaboration code and content for those terms). Neither task shows how a student works in a real group; real collaborative skill is best evidenced by peer evaluation of real group work (CO-T3), planned for the Hult-systems integration (audit section 3, point 3). The results page says so.
+
+### CO-T1 Team situations (situational judgement test, facets CO1 to CO3)
+
+- **Task.** 10 situations per form (3 CO1, 4 CO2, 3 CO3; 3 in practice, one per facet), each with four responses shown in an order shuffled per item and sitting (`ctx.rngFor(itemId)`). The student rates every response on a four-point scale, every point labelled: Not effective (1), Slightly effective (2), Fairly effective (3), Very effective (4). All four ratings are needed before Next; Back keeps ratings. Untimed.
+- **Response**, recorded at every change; the latest counts: `{ ratings: [r0, r1, r2, r3], order }`, ratings by option index in content order (each 1 to 4 or null), `order` the screen order.
+- **Keys.** Each response's key is an expert panel's effectiveness rating on the same 1 to 4 scale. Who the panel is, how many rate, how the key is set (for example, the panel mean) and when an item is dropped are for Hult to decide (D-4). **Until then every key is the string `PLACEHOLDER: expert key`.**
+- **Agreement** (when keyed): for one situation, `1 - (mean over the four responses of |rating - key|) / 3`; 1 is exact agreement, 0 the largest possible distance. `agreement` is the mean over fully rated situations; `CO1`, `CO2`, `CO3` the means over that facet's situations. `rawScore` is the sum of situation agreements.
+- **Disabled while keys are placeholders.** A form is scored only if every key of every situation is a number from 1 to 4; a partly keyed form is not scored, so that forms stay comparable. Otherwise `rawScore` is null and `agreement`, `CO1`, `CO2`, `CO3` are null. The results page shows: "Not scored yet. This task is scored by comparing your ratings with the ratings of experienced staff, and those ratings have not been set yet. Your answers are saved, so they can be scored later." The raw ratings are stored, so every attempt can be scored once keys exist (a re-scoring is a new scoring version).
+- **Counts**, always filled in: `answered` (fully rated situations), `flatItems` (situations where all four responses got the same rating), `keysReady` (1 if the form is keyed, else 0).
+- **Response style.** Distance scoring of rating-format SJTs is affected by how high and how spread out a student's ratings are, not only by their order. Rating every response the same scores well below ratings that match the key, and random rating has an expected agreement of `1 - 1.25/3` for keys spread over 1 to 4 (checked in `tests/collaboration.test.mjs`), but neither is near zero. Whether to standardise each student's ratings before comparison is open (D-38).
+- **Practice** shows the item's "points to consider" after each situation and says that the staff ratings have not been set; it never shows a key or marks a response. No feedback in assessment mode.
+
+### CO-T2 Team decision (hidden profile, facet CO1)
+
+- **Task.** One case per form (one in practice). The student and three scripted teammates (two in practice) must choose one of three options. The task first says plainly that the teammates are not real people and follow fixed rules; a "Scripted, not real people" tag stays beside them. Each member holds the common facts and three facts of their own (two in practice). The student sees their own facts, in an order shuffled per sitting, without being told which ones the teammates also hold. Untimed.
+- **Actions** (responses, one per action, in order): `{ kind: "share", fact }`, `{ kind: "ask", teammate, option }`, `{ kind: "propose", option }`, `{ kind: "finish" }` (end without a team decision, after confirmation). The screen and the scores are computed by replaying the actions (`replay` in `team-model.js`), so a reload resumes exactly.
+- **Scripted teammates.** Each opens with one line about the common facts and a view in favour of the option the common facts favour. Asked about an option, a teammate tells the next fact only they hold about it (in content order), or says they know nothing more about it. They never volunteer such a fact. When the student proposes an option, the team accepts it only if it is the single best option on the facts discussed so far (the common facts, the facts the student has shared and the facts the teammates have told); otherwise a teammate (in turn) names the option that looks stronger on those facts, or says that two or three look equally strong. These replies reveal nothing unshared. Actions after a decision are ignored.
+- **Best option.** Each fact counts +1 (an advantage) or -1 (a disadvantage), with equal weights (D-39); the best option is the one with the highest total over all the facts. Every case is checked by `validateCase` to be a hidden profile: a single best option on all the facts; on the common facts, and on any one member's facts, another option scores strictly higher; the common facts plus the student's own facts point to a single wrong option; every member holds the same number of facts; at least 60% of the decision-critical facts (advantages of the best option, disadvantages of the others) are unshared.
+- **Scores** (`score`, nothing combined):
+
+| Field | Definition |
+|---|---|
+| `sharedOwnProportion` | the student's own unshared facts they shared / their unshared facts |
+| `commonShares` | common facts the student repeated (everyone already knew them) |
+| `questions` | questions asked |
+| `targetedQuestions` | different questions: distinct (teammate, option) pairs asked. Every question names one teammate and one option, so "targeted" means a question to a particular person about a particular option; asking the same pair again does not add to it |
+| `elicitedProportion` | teammates' unshared facts brought out by questions / all of them |
+| `pooling` | unshared facts discussed (shared by the student or brought out) / all unshared facts |
+| `proposals` | decisions proposed |
+| `decided` | 1 if the team reached a decision, else 0 |
+| `decisionCorrect` | 1 if the team's decision is the best option on all the facts, else 0 (0 when the student finished without a decision) |
+
+`rawScore` is `decisionCorrect`. Which field, or which combination, is the headline CO1 score is open (D-36); the score object has no `CO1` field until it is decided.
+
+- **Adversarial checks** (`tests/collaboration.test.mjs`). Sharing every fact at once and then proposing, without asking, always ends in the wrong decision (the common facts plus the student's own favour a wrong option), with no targeted questions and a lower `pooling` than sharing and asking every teammate about every option, which always ends in the right decision. Proposing at random without other actions is only ever accepted for a wrong option (0 correct in 2,000 simulated attempts per case). Choosing every action at random (share, ask or propose equally often) gives fewer correct decisions than picking one of the three options at random (below 1/3 per case). Random behaviour with few proposals and many questions does reach the best option more often, because random questions still bring facts out; it shows in `questions` being much larger than `targetedQuestions`.
+- **Practice** ends with the best option on all the facts, the student's own unshared facts marked "You shared this" or "Not shared", the teammates' unshared facts marked "You asked, and this came out" or "Never came out", and a short explanation of hidden profiles, including that the teammates told what only they knew when asked (D-37). No feedback in assessment mode.
+
+### Records from earlier versions
+
+No earlier record contains a collaboration task. Records scored under 1.0.0-draft to 1.4.0-draft are unchanged by this version. The legacy Public Goods Game score (0.1.0) is not comparable with any of these scores.
 
 ---
 
@@ -567,6 +616,8 @@ cognitive = min(mean(passage over the 5 passages), 1)
 Defects: audit A-7, B-1, E-1.
 
 ### Collaboration: Public Goods Game (`pgConfirm`, `:1168-1184`)
+
+Record only. Removed and not ported; replaced by the collaboration tasks in 1.5.0-draft (above).
 
 6 rounds; each round the participant chooses a contribution `c` from 0 to 20 tokens. No other players exist (audit A-5, F-1). The "Est. pool return" display (`:1165`) assumes the others contribute 9 tokens each; it does not enter the score.
 

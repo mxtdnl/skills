@@ -360,6 +360,19 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
       await page.locator('.task').first().waitFor();
       continue;
     }
+    // Collaboration team decision (S10b): start, propose options in order until the team agrees.
+    if (await page.locator('.task-team').count()) {
+      const startBtn = page.getByRole('button', { name: 'Start the discussion' });
+      if (await startBtn.count()) await startBtn.click();
+      for (let k = 0; k < 3 && !(await page.locator('.team-outcome').count()); k++) {
+        await page.locator('#team-propose').selectOption({ index: k });
+        await page.getByRole('button', { name: 'Propose', exact: true }).click();
+      }
+      await page.locator('.team-outcome').waitFor();
+      await page.getByRole('button', { name: 'Finish', exact: true }).click();
+      await page.locator('.step-complete').waitFor();
+      continue;
+    }
     // Curiosity information seeking (S10a): rate everything, unlock two answers, finish.
     if (await page.locator('.task-seek').count()) {
       await doSeek(page, { unlocks: 2 });
@@ -387,7 +400,7 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
     // A screen is identified by its progress text and whether it shows new evidence (CT-T3).
     const screen = () => page.evaluate(() => `${document.querySelector('.progress-count')?.textContent}|${Boolean(document.querySelector('.task-evidence'))}`);
     const before = await screen();
-    if (await page.locator('.task-self-report, .task-rate').count()) {
+    if (await page.locator('.task-self-report, .task-rate, .task-sjt').count()) {
       for (const fs of await page.locator('.likert').all()) await fs.locator('.likert-option').nth(3).click();
       await page.locator('.task button[type="submit"]').click();
     } else if (await page.locator('.task-part').count()) {
@@ -438,6 +451,19 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   assert.equal(seekAttempt.score.unlocks, 2);
   assert.equal(seekAttempt.score.tokensUnused, 4);
   assert.equal(cu.find((a) => a.taskId === 'cu-t2').timing.limitMs, 180_000);
+  const co = r.taskAttempt.filter((a) => a.skillId === 'collaboration');
+  assert.deepEqual(co.map((a) => a.taskId).sort(), ['co-t1', 'co-t2']);
+  for (const a of co) {
+    assert.equal(a.status, 'complete', a.taskId);
+    assert.ok(a.itemResponses.every((x) => /^CO-T\d-[AB]\d\d$/.test(x.itemId)), `${a.taskId}: assessment items only`);
+  }
+  const sjtAttempt = co.find((a) => a.taskId === 'co-t1');
+  assert.equal(sjtAttempt.rawScore, null, 'the SJT is not scored while keys are placeholders');
+  assert.equal(sjtAttempt.score.agreement, null);
+  assert.equal(sjtAttempt.score.answered, 10);
+  const teamAttempt = co.find((a) => a.taskId === 'co-t2');
+  assert.equal(teamAttempt.score.decided, 1);
+  assert.equal(teamAttempt.score.decisionCorrect, 0, 'proposing without pooling facts ends in the wrong decision');
   const cm = r.taskAttempt.filter((a) => a.skillId === 'communication');
   assert.deepEqual(cm.map((a) => a.taskId).sort(), ['cm-t1', 'cm-t2', 'cm-t3']);
   for (const a of cm) {
@@ -452,6 +478,13 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   await page.getByRole('link', { name: 'Back to your skills' }).click();
   await page.locator('.skill-grid').waitFor();
   await page.locator('.programme-entry', { hasText: 'Completed: SEP26-2' }).waitFor();
+
+  // Collaboration results: the limits of the tasks, and why the SJT has no score yet
+  await page.goto(`${base}index.html?example#/results/collaboration`);
+  await page.locator('.results-note', { hasText: 'peer evaluation of real group work' }).waitFor();
+  await page.locator('.results-unscored', { hasText: 'Not scored yet' }).waitFor();
+  await page.goto(`${base}index.html?example#/hub`);
+  await page.locator('.skill-grid').waitFor();
   r = await records(page);
   assert.ok(r.sitting.every((x) => x.completedAt));
 });
@@ -998,4 +1031,104 @@ test('curiosity: ratings come first and resume after a reload; tokens limit what
   assert.equal(q.score.explanatory, 1);
   assert.equal(q.score.repetitive, 1);
   assert.equal(q.score.explanatoryProportion, 1 / 3);
+});
+
+test('collaboration: the SJT rates every response on a labelled scale and resumes; the team task discloses scripted teammates, reveals facts only when asked, and resumes after a reload', async (t) => {
+  const page = await openApp(t);
+  await onboard(page);
+  await page.locator('a.skill-tile[data-skill-id="collaboration"]').click();
+  await page.getByRole('button', { name: 'Start practice' }).click();
+
+  // CO-T1 practice: four responses, each on a four-point scale with every point labelled
+  await page.locator('.progress-count', { hasText: 'Situation 1 of 3' }).waitFor();
+  assert.equal(await page.locator('.sjt-option').count(), 4);
+  assert.deepEqual(await page.locator('.sjt-option').first().locator('.likert-label').allTextContents(),
+    ['Not effective', 'Slightly effective', 'Fairly effective', 'Very effective']);
+  await page.locator('.sjt-option').first().locator('.likert-option').nth(3).click();
+  await page.getByRole('button', { name: 'Check' }).click();
+  await page.locator('.field-error', { hasText: 'not rated yet' }).waitFor();
+  for (const fs of await page.locator('.sjt-option').all()) await fs.locator('.likert-option').nth(2).click();
+  await page.getByRole('button', { name: 'Check' }).click();
+  const notes = page.locator('.sjt-considerations');
+  await notes.waitFor();
+  assert.match(await notes.textContent(), /have not been set yet/);
+  assert.equal(await page.locator('.task-sjt .correct, .task-sjt .incorrect').count(), 0, 'no response is marked');
+  await page.getByRole('button', { name: 'Next situation' }).click();
+
+  // A half-rated situation survives a reload, in the same order
+  await page.locator('.progress-count', { hasText: 'Situation 2 of 3' }).waitFor();
+  const order = await page.locator('.sjt-option .likert-prompt').allTextContents();
+  await page.locator('.sjt-option').nth(1).locator('.likert-option').nth(0).click();
+  await page.reload();
+  await page.locator('.progress-count', { hasText: 'Situation 2 of 3' }).waitFor();
+  assert.deepEqual(await page.locator('.sjt-option .likert-prompt').allTextContents(), order);
+  assert.equal(await page.locator('.sjt-option').nth(1).locator('input[value="1"]').isChecked(), true);
+  for (let n = 2; n <= 3; n++) {
+    await page.locator('.progress-count', { hasText: `Situation ${n} of 3` }).waitFor();
+    for (const fs of await page.locator('.sjt-option').all()) await fs.locator('.likert-option').nth(1).click();
+    await page.getByRole('button', { name: 'Check' }).click();
+    await page.getByRole('button', { name: n === 3 ? 'Finish' : 'Next situation' }).click();
+  }
+  await page.locator('.step-complete').waitFor();
+  let r = await records(page);
+  const sjtA = r.taskAttempt.find((a) => a.taskId === 'co-t1');
+  assert.equal(sjtA.status, 'complete');
+  assert.equal(sjtA.rawScore, null);
+  assert.equal(sjtA.score.answered, 3);
+
+  // CO-T2 practice: the disclosure comes first
+  await page.locator('.step-complete a.btn').first().click();
+  await page.locator('.team-disclosure', { hasText: 'not real people' }).waitFor();
+  await page.locator('.team-members .tag', { hasText: 'Scripted' }).waitFor();
+  await page.getByRole('button', { name: 'Start the discussion' }).click();
+  const lines = page.locator('.team-log .team-line');
+  assert.equal(await lines.count(), 2, 'each teammate opens');
+
+  // Proposing the best option too early is not accepted; nothing hidden is revealed
+  await page.locator('#team-propose').selectOption('wed');
+  await page.getByRole('button', { name: 'Propose', exact: true }).click();
+  await page.locator('.team-line[data-kind="prefer"]', { hasText: 'looks stronger' }).waitFor();
+
+  // Share both facts only you hold, by their text
+  for (const text of ['Everyone\'s last class on Wednesday', 'Library rooms must be booked']) {
+    await page.locator('.team-fact', { hasText: text }).getByRole('button', { name: 'Share' }).click();
+    await page.locator('.team-fact', { hasText: text }).getByRole('button', { name: 'Shared' }).waitFor();
+  }
+  // Ask Lena about Wednesday: she tells one fact; asked again, she has nothing more
+  await page.locator('#team-ask-who').selectOption('lena');
+  await page.locator('#team-ask-about').selectOption('wed');
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.locator('.team-line[data-kind="tell"]', { hasText: 'Nobody in the team has a class' }).waitFor();
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.locator('.team-line[data-kind="nothing"]').waitFor();
+  const count = await lines.count();
+
+  // Reload: the discussion is replayed exactly
+  await page.reload();
+  await page.locator('.team-log').waitFor();
+  assert.equal(await lines.count(), count);
+  await page.locator('.team-fact', { hasText: 'Library rooms must be booked' }).getByRole('button', { name: 'Shared' }).waitFor();
+
+  // Ask Tomas about Wednesday, then propose it: now the team agrees
+  await page.locator('#team-ask-who').selectOption('tomas');
+  await page.locator('#team-ask-about').selectOption('wed');
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.locator('#team-propose').selectOption('wed');
+  await page.getByRole('button', { name: 'Propose', exact: true }).click();
+  await page.locator('.team-outcome', { hasText: 'The team chose' }).waitFor();
+  const fb = page.locator('.team-feedback');
+  await fb.waitFor();
+  assert.equal(await fb.locator('.tag', { hasText: 'You shared this' }).count(), 2);
+  assert.equal(await fb.locator('.tag', { hasText: 'You asked, and this came out' }).count(), 2);
+  assert.equal(await fb.locator('.tag', { hasText: 'Never came out' }).count(), 2);
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.locator('.step-complete').waitFor();
+  r = await records(page);
+  const teamA = r.taskAttempt.find((a) => a.taskId === 'co-t2');
+  assert.equal(teamA.status, 'complete');
+  assert.equal(teamA.score.decisionCorrect, 1);
+  assert.equal(teamA.score.sharedOwnProportion, 1);
+  assert.equal(teamA.score.targetedQuestions, 2);
+  assert.equal(teamA.score.questions, 3);
+  assert.equal(teamA.score.proposals, 2);
 });
