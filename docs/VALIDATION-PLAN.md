@@ -61,6 +61,10 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | CU-T1 reading time | recorded (visible time only), not scored | `src/skills/curiosity/seek.js` |
 | CU-T2 time limit | 3 minutes x the accommodation multiplier; "Add 1 minute" in the last 30 s (D-21) | `LIMIT_MS`, `src/skills/common/timed-list.js` |
 | CU-T2 rule set | explanatory proportion null below 3 questions; duplicate overlap 0.8; non-words if under half the content words are known; repetitive if a word appears three times in a row or at most 40% of at least four words are different; a question word among the first four words (PROVISIONAL; D-34) | `src/skills/curiosity/questions-score.js` |
+| Collaboration task time estimates | CO-T1 10 minutes, CO-T2 8 minutes, both untimed (PROVISIONAL) | `src/skills/collaboration/index.js` |
+| CO-T1 scoring | four-point scale; agreement 1 minus mean absolute distance over 3; a form scored only when every key is a number (D-38); keys not supplied (D-4) | `src/skills/collaboration/sjt-score.js` |
+| CO-T2 rules | equal fact weights; the team accepts only the single best option on the facts discussed (D-39); finishing without a decision allowed (D-40); headline score not set (D-36) | `src/skills/collaboration/team-model.js`, `team.js` |
+| Collaboration form matching | author's judgement: CO-T1 situations paired by facet, setting and kind; CO-T2 cases of identical structure (R-15, R-17) | `content/collaboration/co-t1.js`, `co-t2.js` |
 | Curiosity form matching | author's judgement: same domains and contested questions in CU-T1; similar situations in CU-T2 (R-13) | `content/curiosity/cu-t1.js`, `cu-t2.js` |
 
 The response-quality flags are for the coach view only. Before any flag is used to exclude data from a cohort analysis, the pilot should check how flagged response patterns affect the scale's reliability estimates.

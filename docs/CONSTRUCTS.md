@@ -98,6 +98,12 @@ A solo online task can measure collaboration-relevant *judgement* and behaviour 
 
 **Gap.** Until peer evaluation exists, CO2 and CO3 rest on self-report and judgement only; neither observes behaviour.
 
+### What the built tasks can and cannot show (S10b)
+
+CO-T1 (team situations) and CO-T2 (team decision with scripted teammates) were built in Session 10b (`docs/SCORING.md`, Collaboration tasks). CO-T1 measures judgement about what would work in a team situation; it is not scored until the expert panel's keys exist (open question 1 below). CO-T2 observes information sharing and asking with simulated partners who are disclosed as scripted (audit F-1); it shows what a student does in a controlled exercise, not how they behave with real people whose reactions matter to them.
+
+**Real collaborative skill is best evidenced through peer evaluation of real group work** (CO-T3, for example a structured instrument of the kind described by Ohland et al., 2012). This is planned for a later integration with Hult systems (audit section 3, point 3) and is not built. Until it exists, no collaboration result in this tool may be presented as evidence of how a student collaborates in practice. The collaboration results page says this to the student.
+
 ### Decisions and open questions
 
 **Decided by the owner (26 November 2026):**
@@ -113,7 +119,7 @@ A solo online task can measure collaboration-relevant *judgement* and behaviour 
    - *how the key is set*: for example, the mean of the panel's effectiveness ratings for each option;
    - *when an item is dropped*: for example, when panel members disagree strongly about which option is most effective.
 
-   No numbers are proposed here: the panel size and the agreement rule should be fixed by Hult and recorded in `docs/SCORING.md` before the SJT is scored (S10).
+   No numbers are proposed here: the panel size and the agreement rule should be fixed by Hult and recorded in `docs/SCORING.md` before the SJT is scored (S10). Since S10b every key is `PLACEHOLDER: expert key` and SJT scoring is disabled (`docs/OPEN-DECISIONS.md` D-4, R-16).
 
 ---
 

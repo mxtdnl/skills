@@ -2,6 +2,10 @@
 // (no feedback until the skill is complete). The full results views, with facet scores,
 // uncertainty and explanations, are built in S11. Until then this page lists what was recorded.
 // It makes no claim about change between sittings (global rule; audit D-3).
+//
+// A skill may carry a resultsNote ({ title, text }; Collaboration, S10b), shown above the
+// sittings, and a task may carry an unscoredNote, shown under that task when its attempt has no
+// score (the collaboration SJT, which is not scored until expert keys exist).
 
 import { h, accentOf, formatDate } from '../dom.js';
 import { stepsFor } from '../../skills/registry.js';
@@ -20,7 +24,10 @@ export async function resultsView(app, { skillId }) {
         h('ul', { class: 'plain-list' }, ...steps.map((step) => {
           const r = recordFor(app.data, s, step);
           const raw = r && typeof r.rawScore === 'number' ? ` Raw score: ${r.rawScore}.` : '';
-          return h('li', { text: `${step.label}: recorded.${raw}` });
+          const note = r && r.rawScore === null && step.def.unscoredNote;
+          return note
+            ? h('li', {}, h('span', { text: `${step.label}: recorded.` }), h('span', { class: 'results-unscored small quiet', text: ` ${note}` }))
+            : h('li', { text: `${step.label}: recorded.${raw}` });
         })),
       ))
     : [h('div', { class: 'notice' }, h('p', { text: 'Results appear here once you have finished an assessment sitting of this skill.' }))];
@@ -33,6 +40,10 @@ export async function resultsView(app, { skillId }) {
         h('p', { class: 'notice-title', text: 'Early version' }),
         h('p', { text: 'Detailed results, with what each score means and ideas for what to work on, will be added in a later release. Results do not yet show whether you have improved: that needs evidence from a pilot study first.' }),
       ),
+      ...(skill.resultsNote ? [h('div', { class: 'notice results-note' },
+        h('p', { class: 'notice-title', text: skill.resultsNote.title }),
+        h('p', { text: skill.resultsNote.text }),
+      )] : []),
       ...body,
       back,
     )],

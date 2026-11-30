@@ -1433,3 +1433,93 @@ fieldset.consent-choices {
    dimmed as a whole like the generic .locked state; the dashed status tag marks it instead. */
 .hub-skills .skill-tile.locked { opacity: 1; cursor: default; }
 .hub-skills .skill-tile.locked .geo { opacity: 0.06; }
+
+/* Collaboration tasks (S10b). CO-T1: the situation card and four responses, each rated on a
+   four-point scale. CO-T2: the situation with its options, the scripted teammates (tagged as
+   scripted), the discussion log (a scrollable, focusable region), the student's facts with Share
+   buttons, the ask and propose rows, and the practice review. */
+.sjt-question { margin: 0 0 var(--space-4); font-size: 1.15rem; }
+.sjt-option { --likert-points: 4; }
+.sjt-option .likert-prompt { font-size: 1rem; }
+.sjt-number {
+  display: block;
+  margin: 0 0 var(--space-1);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+.sjt-considerations p:last-child { margin-bottom: 0; }
+.sjt-considerations + .btn { margin-top: var(--space-4); }
+.team-disclosure,
+.team-situation,
+.team-members,
+.team-log-card,
+.task-team > .card-top,
+.team-outcome,
+.team-feedback { margin: 0 0 var(--space-5); }
+.team-situation .task-ideas-subhead,
+.team-members .task-ideas-subhead,
+.team-log-card .task-ideas-subhead,
+.team-action .task-ideas-subhead { margin-top: 0; }
+.team-situation .task-ideas-subhead { margin-top: var(--space-4); }
+.team-options,
+.team-member-list,
+.team-review { margin: 0; padding-left: 1.25rem; }
+.team-options li,
+.team-member-list li,
+.team-review li { margin-bottom: var(--space-2); }
+.team-review .tag { margin-left: var(--space-1); }
+.team-members-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.team-members-head .task-ideas-subhead { margin: 0; }
+.team-log {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 26rem;
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg-deep);
+}
+.team-line {
+  max-width: 85%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-card);
+  border-left: var(--rail) solid var(--border);
+}
+.team-line.mine { justify-self: end; border-left-color: var(--accent); }
+.team-speaker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: var(--weight-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.team-line.mine .team-speaker { color: var(--accent-ink); }
+.team-said { display: block; line-height: 1.5; }
+.team-actions { display: grid; gap: var(--space-4); margin: 0 0 var(--space-5); }
+.team-action { margin: 0; }
+.team-facts { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.team-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: var(--rule) solid var(--border);
+}
+.team-fact-text { line-height: 1.45; }
+.team-action-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+.team-action-row .field { flex: 1 1 12rem; margin: 0; }
+.team-select { max-width: none; }
+.team-stop .notice { margin-top: var(--space-3); }
+.team-confirm .btn-row { margin-top: var(--space-2); }
+.team-feedback + .btn,
+.team-outcome + .btn { margin-top: 0; }
+@media (max-width: 600px) {
+  .team-line { max-width: 100%; }
+  .team-fact { grid-template-columns: 1fr; }
+  .team-fact .btn { justify-self: start; }
+}

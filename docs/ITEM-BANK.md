@@ -119,11 +119,29 @@ Defined in S10a (`content/curiosity/cu-t1.js`, `cu-t2.js`; scoring in `docs/SCOR
 
 Writing rules applied (checked where possible in `tests/curiosity.test.mjs`): plain UK English for readers of English as a second language; straight quotes; forms A and B parallel in domain (3 business, 3 psychology, 3 economics, 3 politics, 1 each of science, history, language, health) and in contested questions (5 per form, in the same domains); political questions factual and non-partisan, none depending on one country's institutions; no legacy Information Gap topic (octopus arms, Cantor, the Library of Alexandria, the planning fallacy, time dilation, tree networks, the Piraha language, the winner's curse, sleep and memory, the Ship of Theseus, the Tacoma Narrows bridge, cooking, Ioannidis, anaesthesia, cave paintings) is reused. CU-T2 situations contain no claim about the world that needs a source, and invite both factual and explanatory questions without hinting at either.
 
+## Collaboration task item fields
+
+Defined in S10b (`content/collaboration/co-t1.js`, `co-t2.js`; scoring in `docs/SCORING.md`, Collaboration tasks).
+
+| Task | Field | Meaning |
+|---|---|---|
+| CO-T1 | `facet` | `CO1`, `CO2` or `CO3` |
+| CO-T1 | `setting` | `hult` (Hult-style group work: multicultural teams, online work across time zones) or `generic` |
+| CO-T1 | `scenario` | The situation, at most 70 words |
+| CO-T1 | `options` | Four `{ text, key }` in content order (shown shuffled). `key` is the expert panel's effectiveness rating, 1 to 4; until supplied it is `"PLACEHOLDER: expert key"` (D-4, R-16) |
+| CO-T1 | `considerations` | Practice only: points to think about, shown after the ratings. Never states a rating or a best response |
+| CO-T2 | `title`, `situation`, `goal` | The case, invented for the task and labelled "An invented situation" |
+| CO-T2 | `options` | Three `{ id, label }` |
+| CO-T2 | `teammates` | `{ id, name, role, opening }`: `role` says what the teammate looked into (a hint for whom to ask); `opening` is their first line, about common facts only |
+| CO-T2 | `facts` | `{ id, option, valence, heldBy, text }`: `valence` +1 or -1 (never shown); `heldBy` is `all` (common) or one member, `you` or a teammate ID |
+
+Writing rules applied (checked where possible in `tests/collaboration.test.mjs`): plain UK English for readers of English as a second language; straight quotes; CO-T1 people described by role, never by name, so that no name signals a culture; forms A and B parallel item by item in facet and setting, with situations of the same kind; responses range from constructive to unhelpful without one being obviously silly. CO-T2 cases are hidden profiles (`validateCase`), forms A and B have the same structure (9 common facts, 3 unshared per member, the same totals), the best option sits in a different position in each case, teammates' opening lines repeat no unshared fact, and facts are written to be of similar importance, because they are counted with equal weights (D-39, R-17). Teammate names are fictional and drawn from several languages; the task says they are scripted.
+
 ## Item status and review
 
 Every item is `status: "draft"` until a Hult subject expert reviews it; only a reviewer changes it to `"reviewed"`. A materially changed item gets a new ID. Review should check, for each item: that it matches its facet definition in `docs/CONSTRUCTS.md` and nothing outside it; that its keying is right; that it reads clearly for a student writing in a second language; and that it fits the cultural-neutrality checks in `docs/REVIEW-CHECKLIST.md`. Self-report items are also candidates for cognitive interviews in the pilot (`docs/VALIDATION-PLAN.md`).
 
-For task items, review should also check that the key is the single defensible answer and that the rationale or explanation shown in practice is correct and clear. For CT-T3, the reviewer opens every source URL and confirms the fact (`docs/OPEN-DECISIONS.md` R-8). For CU-T1, the reviewer does the same for every answer, and checks that contested questions are framed as contested and that the sources on each side are fairly described (R-14).
+For task items, review should also check that the key is the single defensible answer and that the rationale or explanation shown in practice is correct and clear. For CT-T3, the reviewer opens every source URL and confirms the fact (`docs/OPEN-DECISIONS.md` R-8). For CU-T1, the reviewer does the same for every answer, and checks that contested questions are framed as contested and that the sources on each side are fairly described (R-14). For CO-T1, review does not set keys: keys come from the expert panel (D-4, R-16). For CO-T2, the reviewer checks that every fact is plausible, of similar importance to the others and correctly marked as an advantage or a disadvantage (R-17).
 
 ## Sources and licences
 
@@ -134,6 +152,7 @@ For task items, review should also check that the key is the single defensible a
 - **Creativity task items (S8)** were written for this tool. The alternate uses paradigm (Guilford, 1967) and problem-finding prompts are standard and not proprietary; no item, category list or norm table was copied from a published test or scoring guide (for example, the Torrance Tests). The objects of the legacy prototype (brick, paperclip, shoe, newspaper, plastic bottle, rubber band, wooden spoon) are not reused. The frequency bands are the author's estimates, not data.
 - **Communication task items (S9)** were written for this tool. No item is copied or adapted from a published test, style guide or the legacy prototype's Message Editing passages, which are not reused. The clarity dimensions follow the facet definitions in `docs/CONSTRUCTS.md`. The example rewrites are the author's; the reason in CM-T3-P02's example is invented for the example and says so on screen.
 - **Curiosity task items (S10a)** were written for this tool. The information-seeking paradigm (rating prior knowledge and curiosity, then choosing what to learn at a cost) follows Kang and others (2009) and the information-gap account (Loewenstein, 1994); no item is taken from their trivia sets or from any published test. No topic or text of the legacy Information Gap task is reused (audit A-3). **CU-T1 facts**: every answer was checked on 29 November 2026 against the sources in its `sources`, through web searches whose results quoted or summarised those sources; the sources themselves were not opened from the build environment. A person must open each source and confirm each answer before use (`docs/OPEN-DECISIONS.md` R-14). Figures the searches did not confirm were left out of the answers (for example, the exact percentages in the spotlight-effect and conformity studies). Several links are secondary pages (Wikipedia, university news, magazines) chosen because they can be opened freely; a reviewer may prefer the primary article. Bibliographic details marked in R-14 were not confirmed. CU-T2 situations are invented and contain no factual claims.
+- **Collaboration task items (S10b)** were written for this tool. No item is copied or adapted from a published or proprietary situational judgement test. The hidden-profile paradigm is from Stasser and Titus (1985); the case structure and construction checks were adapted from the owner's `hidden-profile-paradigm` repository, whose reference case (a sales hire) is not reused. Nothing of the legacy Public Goods Game is reused (audit A-5). All situations and facts are invented.
 - **Word list.** `content/creativity/wordlist.js` is generated (`tests/write-wordlist.mjs`) from SCOWL (Spell Checker Oriented Word Lists) by Kevin Atkinson, as packaged in the npm package `wordlist-english` 1.2.1 (MIT): sizes 10, 20 and 35 of the English, British and American lists, lower case a to z only. SCOWL permits use, copying, modification, distribution and sale provided its copyright and permission notice appear in all copies and in supporting documentation; the notice is in the file header and in full in `content/creativity/SCOWL-COPYRIGHT.txt` (R-11).
 - **Why few IPIP items.** IPIP scales measure broad traits (openness, intellect, VIA character strengths). Most of the facets here are specific behaviours (for example, CO2 coordination, CM3 explicit reasoning, CT4 base-rate reasoning) with no close IPIP match. IPIP items were used only where an item matches a facet definition directly; three did. Candidates considered and not used, because they match a facet only loosely, include VIA Originality/Creativity V5 ("Am able to come up with new and different ideas.") and V71 ("Like to think of new ways to do things."), and NEO O4 H2021 ("Am interested in many things.").
 
@@ -485,3 +504,43 @@ All `status: "draft"`, written for this tool. CU-T1 answers checked on 2026-11-2
 | CU-T2-B01 | Form B | scenario | The late library | 61 | draft |
 | CU-T2-P01 | Practice | picture | A market at sunrise | 56 | draft |
 | CU-T2-P02 | Practice | scenario | Fridays at the office | 45 | draft |
+
+### Collaboration task items (S10b)
+
+All `status: "draft"`, written for this tool. CO-T1 keys are all `PLACEHOLDER: expert key` until the expert panel supplies them (D-4, R-16).
+
+#### CO-T1 Team situations
+
+| ID | Pool | Facet | Setting | Situation (first sentence) | Key | Status |
+|---|---|---|---|---|---|---|
+| CO-T1-A01 | Form A | CO1 | hult | Your project team has five members from four countries. | PLACEHOLDER: expert key | draft |
+| CO-T1-A02 | Form A | CO1 | generic | Your team is planning a survey for a group assignment. | PLACEHOLDER: expert key | draft |
+| CO-T1-A03 | Form A | CO1 | hult | Your team is choosing between two companies to study for a case project. | PLACEHOLDER: expert key | draft |
+| CO-T1-A04 | Form A | CO2 | generic | At the first meeting for a six-week group project, everyone agrees that the topic is interesting. | PLACEHOLDER: expert key | draft |
+| CO-T1-A05 | Form A | CO2 | hult | Your team works online because its members live in three time zones. | PLACEHOLDER: expert key | draft |
+| CO-T1-A06 | Form A | CO2 | generic | You agreed to finish your part of the group report by Friday. | PLACEHOLDER: expert key | draft |
+| CO-T1-A07 | Form A | CO2 | hult | Your team divided the work for a presentation. | PLACEHOLDER: expert key | draft |
+| CO-T1-A08 | Form A | CO3 | generic | In a team meeting, the group is about to agree on a plan for its project. | PLACEHOLDER: expert key | draft |
+| CO-T1-A09 | Form A | CO3 | hult | In meetings, a teammate often makes jokes about the accents of other team members. | PLACEHOLDER: expert key | draft |
+| CO-T1-A10 | Form A | CO3 | generic | After a long discussion, the team agreed to use a design that you did not prefer. | PLACEHOLDER: expert key | draft |
+| CO-T1-B01 | Form B | CO1 | hult | In your multicultural project team, decisions are usually made quickly by the members who speak first. | PLACEHOLDER: expert key | draft |
+| CO-T1-B02 | Form B | CO1 | generic | Your team is writing a report that uses figures from a government website. | PLACEHOLDER: expert key | draft |
+| CO-T1-B03 | Form B | CO1 | hult | Your team is planning a marketing campaign for students in another country. | PLACEHOLDER: expert key | draft |
+| CO-T1-B04 | Form B | CO2 | generic | Your team has a group presentation in three weeks. | PLACEHOLDER: expert key | draft |
+| CO-T1-B05 | Form B | CO2 | hult | In your team, two members have part-time jobs and one lives an hour from the campus. | PLACEHOLDER: expert key | draft |
+| CO-T1-B06 | Form B | CO2 | generic | You promised to collect the data for your team's project by Monday. | PLACEHOLDER: expert key | draft |
+| CO-T1-B07 | Form B | CO2 | hult | Your team divided the sections of a group essay. | PLACEHOLDER: expert key | draft |
+| CO-T1-B08 | Form B | CO3 | generic | Your team is choosing a research question. | PLACEHOLDER: expert key | draft |
+| CO-T1-B09 | Form B | CO3 | hult | In meetings, one member often interrupts others, especially members who speak English as a second language, and finishes their sentences for them. | PLACEHOLDER: expert key | draft |
+| CO-T1-B10 | Form B | CO3 | generic | Two days after the team chose a structure for its report that you did not prefer, a teammate who also disagreed suggests that the two of you write your sections in your preferred structure anyway. | PLACEHOLDER: expert key | draft |
+| CO-T1-P01 | Practice | CO1 | generic | You were the only member of your team at a lecture where the lecturer changed the length allowed for the group report. | PLACEHOLDER: expert key | draft |
+| CO-T1-P02 | Practice | CO2 | hult | A teammate has not answered the team's messages for a week. | PLACEHOLDER: expert key | draft |
+| CO-T1-P03 | Practice | CO3 | generic | A teammate shares a draft of their section. | PLACEHOLDER: expert key | draft |
+
+#### CO-T2 Team decision
+
+| ID | Pool | Title | Teammates | Common facts | Unshared facts | Best option (all facts, equal weights) | Status |
+|---|---|---|---|---|---|---|---|
+| CO-T2-A01 | Form A | Choosing a client | 3 | 9 | 12 | The food bank | draft |
+| CO-T2-B01 | Form B | Choosing a venue | 3 | 9 | 12 | The community centre | draft |
+| CO-T2-P01 | Practice | Choosing a meeting time | 2 | 7 | 6 | Wednesday, 4 p.m., in the student cafe | draft |
