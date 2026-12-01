@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { cohortFiles } from './cohort-fixture.mjs';
 import { emptyCohort, addFiles, removeParticipant, evaluationSet, allParticipants, bundleOf } from '../src/cohort/load.js';
 import * as A from '../src/cohort/analysis.js';
-import { scoreRows, responseRows, RESPONSE_COLUMNS, SCORE_COLUMNS } from '../src/report/export.js';
+import { scoreRows, responseRows, RESPONSE_COLUMNS, SCORE_COLUMNS, SITTING_COLUMNS } from '../src/report/export.js';
 import { parseCsvObjects } from '../src/report/csv.js';
 import { cronbachAlpha } from '../src/stats/reliability.js';
 import { SCORING_VERSION } from '../src/core/version.js';
@@ -262,6 +262,24 @@ test('cohort CSV files: the participants\' rows, consenting participants only, t
   assert.equal(responses.length, n);
   assert.deepEqual(Object.keys(responses[0]), [...RESPONSE_COLUMNS]);
   assert.equal(A.cohortFilename(new Date(2027, 5, 8), 'scores'), 'skills5c-cohort-2027-06-08-scores.csv');
+});
+
+test('cohort sittings.csv (S15): one row per sitting with window, form and language background', () => {
+  const ps = evaluationSet(cohort);
+  const rows = parseCsvObjects(A.cohortSittingsCsv(ps));
+  assert.deepEqual(Object.keys(rows[0]), [...SITTING_COLUMNS]);
+  assert.equal(rows.length, ps.reduce((n, p) => n + p.records.sitting.length, 0));
+  assert.deepEqual([...new Set(rows.map((r) => r.participantId))].sort(), consented());
+  assert.deepEqual([...new Set(rows.map((r) => r.window))].sort(), ['1', '2']);
+  for (const f of fx.files.filter((x) => x.consent)) {
+    const mine = rows.filter((r) => r.participantId === f.bundle.participantId);
+    assert.ok(mine.every((r) => r.englishFirstLanguage === (f.language || '')), 'language only when answered');
+    for (const r of mine) {
+      const s = f.bundle.records.sitting.find((x) => x.id === r.sittingId);
+      assert.equal(r.formId, s.formId);
+      assert.equal(r.programmeCode, s.programme.code);
+    }
+  }
 });
 
 test('labels and groups', () => {

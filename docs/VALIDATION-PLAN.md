@@ -1,36 +1,157 @@
 # Validation plan
 
-**Purpose.** Sets out how the reliability and validity of the rebuilt measures will be established before any score is used for programme evaluation or any individual change claim is shown. Code alone cannot establish these (audit section 3, point 1, and section 6).
+**Purpose.** Sets out how the reliability and validity of the rebuilt measures will be established before any score is used for programme evaluation or any individual change claim is shown. Code alone cannot establish these (audit section 3, point 1, and section 6). Written in Session 15.
+
+**Status.** DRAFT protocol for Hult and the owner. Every sample size, cut-off, interval and process step that Hult must set is marked `PLACEHOLDER:`; none has been chosen by the author. The only numbers stated as fixed come from the audit or the build plan: 5 to 10 cognitive interviews, a retest interval of 2 to 4 weeks, and the RCI criterion of 1.96 already in `src/report/rci.js`. Nothing in this document is a result. The scripts that run the analyses are in `analysis/` (see `analysis/README.md`); they have been tested only on synthetic data.
 
 Until this document records pilot-based thresholds, the tool must not tell any student that they have improved or declined (global rule in `CLAUDE.md`).
 
-Nothing below has been specified yet. Session 15 writes it. The roadmap it will follow is in `audit/AUDIT-REPORT.md` section 6.
+Open questions raised here are in `docs/OPEN-DECISIONS.md`: D-9 (sample sizes), D-51 (minimum n), D-62 (rule cut-offs), D-63 (allocation and windows), D-64 (sittings.csv), D-66 (Node or R), D-67 (methods), D-68 (programme evaluation design), D-6 (data protection and ethics), D-7 and D-52 (language groups), D-44 (RCI parameters).
 
 ## Pilot aims
 
-To be written in Session 15.
+The pilot is a study of the measures, not of the students. Its aims, in the order the later ones depend on the earlier:
+
+1. **Interpretation.** Students, including students with English as a second language, read every instruction and item as intended (cognitive interviews, before the pilot proper).
+2. **Item functioning.** Every item's difficulty, discrimination and answer distribution is known, and items that work badly are revised or dropped by the rules below.
+3. **Internal consistency.** Alpha and omega per self-report facet, per self-report and per keyed task, per form.
+4. **Fairness by language background.** Items that function differently for students whose first language is not English, at the same total score, are identified for review (audit E-1).
+5. **Form equivalence.** The difference between forms A and B on every measure is estimated, so that a start-to-end change is not a form difference (audit D-2), and equating constants are available.
+6. **Stability.** Test-retest reliability over 2 to 4 weeks, with no intervention between the sittings.
+7. **Measurement error and change thresholds.** The standard error of measurement and the Reliable Change Index parameters per measure, so that the owner can decide whether any change message may be shown (audit D-3; `src/report/rci.js`).
+8. **Practicalities.** Real durations per step (`activeMs`) to replace the modelled `estMinutes` (D-58), completion and drop-out per step, and response-quality flag rates (D-10).
+9. **Task-specific questions** already raised: creativity norms to replace the provisional frequency bands (R-10); the CU-T2 rule set against human coding of the questions (D-34); whether CU-T1 gap targeting is reliable at all with 16 questions and 6 tokens; whether CO-T2 scores vary enough from one case per form (D-36); the SJT's reliability and form equivalence once keyed (D-4, D-38, R-16). See R-6.
+
+The pilot does not test whether the programme develops the skills. That is the programme evaluation, below, and it needs measures that have passed the pilot.
 
 ## Sample and recruitment
 
-To be written in Session 15.
+| Group | Purpose | Size |
+|---|---|---|
+| Cognitive interviews | Aim 1 | 5 to 10 students (audit section 6), of whom `PLACEHOLDER: number` write in English as a second language. Not in the pilot sample afterwards: they have seen the assessment items |
+| Pilot sample, first sitting | Aims 2 to 4, 8 | `PLACEHOLDER: N, to be set by Hult`. The audit notes that several hundred students is a common rule of thumb for factor-analytic work; that is a heuristic, not a requirement derived for this tool |
+| Equating group (first and second sitting) | Aim 5 | `PLACEHOLDER: n per form order` |
+| Retest subsample (first sitting and retest) | Aims 6, 7 | `PLACEHOLDER: n of pairs` |
+| Language groups | Aim 4 | `PLACEHOLDER: minimum per group` (`minN.dif`; D-52) |
+
+**Population.** Undergraduate students of the programmes the tool will serve, `PLACEHOLDER: programmes, campuses and years, to be set by Hult`. The pilot sample should include students whose first language is not English in at least the proportion of the target population, so that aim 4 is possible.
+
+**Recruitment.** `PLACEHOLDER: Hult's process` (who invites, through which channel, with what incentive, if any). Participation is voluntary and has no bearing on any grade or programme decision. Students who decline or withdraw lose nothing. The invitation states the duration from the pilot's own estimate (D-58: the modelled `estMinutes` until pilot data exist; `docs/TIMING.md`).
+
+**Exclusions.** Students who took part in the cognitive interviews; `PLACEHOLDER: any other exclusion Hult sets`. Students with an extended-time arrangement take part with the setting in Settings; the setting is recorded (`timing.multiplier`) and reported, never used to exclude.
 
 ## Cognitive interviews
 
-To be written in Session 15.
+Before the pilot sample is invited, and before items are frozen for it.
+
+**Participants.** 5 to 10 students, including second-language writers of English (above), recruited as for the pilot. `PLACEHOLDER: interviewer(s), trained in cognitive interviewing, named by Hult`.
+
+**Material.** Every assessment and practice item of all five skills, the instructions, the consent screens and the results pages. As not every student can see every item in one session, items are split into blocks across interviewees so that each item is seen by `PLACEHOLDER: number` students, at least one of them a second-language writer. The fairness review's flagged sentences (`docs/FAIRNESS-REVIEW.md`, R-21) and the plain-English check of the interface (R-22) supply targeted probes.
+
+**Procedure** (Willis, 2005; the four stages of answering a question, Tourangeau, Rips & Rasinski, 2000):
+
+1. The student works through a block in the tool, in Practice mode where the step has one and otherwise in an assessment sitting with a code reserved for interviews (`PLACEHOLDER: code`), so that interview data never enter the pilot data.
+2. Concurrent think-aloud on a first item to show the method, then retrospective verbal probing after each item or screen:
+   - comprehension ("What is this question asking? What does *[term]* mean here?");
+   - retrieval ("What were you thinking of when you answered?");
+   - judgement ("How did you decide between these two?"; "How sure are you?");
+   - response ("Was there an answer that fitted what you wanted to say?").
+3. Fixed probes for every item: any word not understood; whether a scenario assumes an experience the student does not have; for self-reports, whether "agree" and "disagree" were the right words for their answer; for timed tasks, whether the time felt sufficient; for the scripted teammates of CO-T2, whether the disclosure was understood (D-37).
+4. Notes only, unless Hult's ethics process allows recording (`PLACEHOLDER`).
+
+**Coding.** For each item and each interviewee, one of: no problem; comprehension problem; retrieval problem; judgement problem; response-option problem; cultural or experiential assumption; language load (would have answered differently in their first language). Two people code independently where possible, and disagreements are discussed.
+
+**Output.** A log per item (`PLACEHOLDER: location under Hult's data process`), summarised in `docs/ITEM-BANK.md` beside the item's review status. Items with problems are revised under rule IR-8 below and, if the change is substantial, interviewed again in a second round before the pilot.
 
 ## Design
 
-To be written in Session 15.
+**Sittings.** The pilot uses programme sitting codes, so that the tool's existing rules assign the forms. A code is a stem, a hyphen and a window digit (`docs/DATA-SCHEMA.md`, Windows); the pilot uses one stem, `PLACEHOLDER: pilot code stem`, with three windows:
+
+| Code | Window | Form (`assignForm`, `src/skills/runner.js`) | Who | When |
+|---|---|---|---|---|
+| `<stem>-1` | 1 | the student's first form: A or B by the parity of a hash of their code | everyone | first sitting |
+| `<stem>-2` | 2 | the other form | equating group | `PLACEHOLDER: days` after the first sitting, as short an interval as the timetable allows |
+| `<stem>-3` | 3 | the first form again (odd window) | retest subsample | 14 to 28 days after the first sitting (2 to 4 weeks, audit section 6) |
+
+**Counterbalanced A/B.** Because the first form follows the code, about half the students take A first and half B first, independently of anything else about them. The split is not exactly half and half; the analysis reports it. The equating group's two orders (A then B, B then A) let the form difference be separated from the order (practice) effect, and the combined estimate assumes the order effect is the same for both forms; the analysis estimates the differential order effect to check this (`analysis/lib/equating.js`; Kolen & Brennan, 2014).
+
+**Retest subsample.** Retakes the same form in window 3, without a window 2 sitting in between, so that the retest is not affected by practice on the other form. Pairs outside 14 to 28 days are left out of the retest analysis and counted. A same-form retest after 2 to 4 weeks can be raised by memory of the items (CT-T1 cards, the creativity object); this is a limitation to report.
+
+**Allocation.** Which students form the equating group and which the retest subsample: `PLACEHOLDER: method, to be set by Hult` (random allocation is preferable to self-selection). Alternatively everyone sits all three windows; this is simpler for students but puts the other form between the test and the retest (D-63).
+
+**Known issue.** Window 2 is an even window, so the tool treats it as the end of a programme and asks the retrospective self-report items ("Looking back, at the start of the programme ..."), which do not make sense in a pilot. They are scored separately and never enter a skill score or any pilot analysis, but they lengthen the sitting and may confuse students; D-63 records the options.
+
+**One build.** The pilot runs on one version of the tool. Item content and scoring must not change during the pilot; `appVersion` and `scoringVersion` are recorded on every sitting and record, and the analysis is run with the same build (it reads item keying from the build's content files).
+
+**Data flow.** Each student exports the JSON file from Settings and gives it to the pilot team (`PLACEHOLDER: channel, to be set under Hult's data process`). The pilot team opens `cohort.html`, imports every file, and downloads the three cohort files: `responses.csv`, `scores.csv` and `sittings.csv` (D-64). Only students who agreed to programme evaluation (consent b) are in them. The scripts in `analysis/` run on those three files.
 
 ## Analyses
 
-To be written in Session 15.
+Run with:
+
+```sh
+node analysis/run.js --responses <responses.csv> --scores <scores.csv> --sittings <sittings.csv> --out <folder> [--config <settings.json>]
+```
+
+The settings file holds the confirmed cut-offs and minimum n values (same shape as `PILOT_CONFIG` in `analysis/config.js`); without it every rule is reported as not applied. Output: `report.md` (summary), `scales.csv`, `items.csv`, `measures.csv`, `durations.csv` and `rci-candidates.json`. Details: `analysis/README.md`. The scripts are in Node and reuse `src/stats/` and the tool's own CSV parser and RCI formula, so that the pilot computes what the tool would show; the owner may prefer R (D-66).
+
+**Data rules** (as in the coach view, D-55, unless stated). Rows with `evaluationConsent` true; assessment sittings in a programme window of the pilot code; practice and self-directed sittings never. Item statistics: one row per student per form, their earliest sitting on that form in window 1 or 2 (the retest is not counted twice); listwise deletion; self-report items reversed for negative keying; CT-T3 initial answers only. Scores: the values in `scores.csv`, booleans as 0 and 1, excluding response-quality indicators, flags, active time and retrospective means.
+
+| # | Analysis | Method | Code | Informs |
+|---|---|---|---|---|
+| 1 | Sample, completion and duration | Counts per window, form order and language group; sittings left out and why; median, quartiles and 90th percentile of `activeMs` per step at the first sitting against `estMinutes` | `analysis/lib/analyse.js` | Aim 8; D-58, D-59 |
+| 2 | Item analysis | Difficulty (proportion correct; for rating items the mean as a proportion of the range), item-rest correlation, alpha if item deleted, share of answers in the most used category (rating items), loading on the one-factor model | `src/stats/reliability.js`, `analysis/lib/analyse.js` | Rules IR-1 to IR-5 |
+| 3 | Internal consistency | Cronbach's alpha with a percentile bootstrap interval (seeded); McDonald's omega total from a one-factor model fitted by iterated principal-axis factoring (McDonald, 1999); alpha again without self-reports carrying a response-quality flag | `src/stats/reliability.js`, `analysis/lib/omega.js` | Aim 3; D-10 |
+| 4 | DIF by language background | Mantel-Haenszel common odds ratio, delta and chi-square for items scored 0 or 1, and the standardised mean difference for rating items, both matched on the scale total including the studied item (Mantel & Haenszel, 1959; Holland & Thayer, 1988; Dorans & Kulick, 1986; Zwick, Donoghue & Grima, 1993). Focal group: English not the first language | `analysis/lib/dif.js` | Rules IR-6, IR-7; D-7, D-52 |
+| 5 | Form equating | Counterbalanced single-group design: form means and SDs per order, combined with equal weight; form difference (B minus A) with a bootstrap interval; mean and linear equating of B to the scale of A; order effect per form and the differential order effect (Kolen & Brennan, 2014) | `analysis/lib/equating.js` | Aim 5; D-1, D-44 |
+| 6 | Test-retest | Pearson r with a Fisher z interval; ICC(A,1) absolute agreement and ICC(C,1) consistency for two occasions (McGraw & Wong, 1996; Shrout & Fleiss, 1979); mean change with a t interval | `analysis/lib/retest.js` | Aim 6 |
+| 7 | Standard error of measurement | SEM = SD x sqrt(1 - reliability), with the first-sitting SD and either the retest r or the mean alpha of the two forms; both are reported | `analysis/lib/sem.js` | Aim 7; D-44 |
+| 8 | RCI parameters | The score change needed for \|RCI\| > 1.96 (1.96 x sqrt 2 x SEM), and how many retest pairs exceed it, as a check (with no intervention, few should); candidate parameters in the shape of `RCI_CONFIG.parameters`, marked as not applied | `analysis/lib/sem.js`, `src/report/rci.js` | Aim 7; Change thresholds; R-19 |
+
+**Limits of the scripts.** The omega is an approximation for screening: principal-axis loadings are not maximum-likelihood loadings, and no model fit is tested. Any omega that is reported, and the factor structure of each self-report (one factor per facet or one per skill), should be checked with a confirmatory factor analysis in dedicated software (for example R with lavaan) (D-67). Equipercentile equating, item response theory models, the creativity norms (R-10), human coding of CU-T2 questions (D-34), rater agreement for any coach scoring (D-30) and the SJT keying (D-4) are not scripted here. The scripts have been checked only against hand-worked examples and synthetic data (`tests/analysis.test.mjs`); before real results are reported, R-20 asks for an independent check in R or SPSS.
+
+**Synthetic data.** `analysis/fixtures/synthetic/` holds invented data made by `tests/write-synthetic-pilot.mjs`, labelled SYNTHETIC in every file name, in every sitting code (`SYNTH-<window>`) and in a banner the scripts print. They exist to test the scripts and are never evidence.
 
 ## Item decision rules
 
-To be written in Session 15.
+Rules to be applied to every assessment item after the pilot. A rule that fires marks the item for review; it never drops or changes an item by itself. The cut-offs are `PLACEHOLDER:` values for Hult to confirm (D-62), recorded here and in a settings file passed to `analysis/run.js`; the keys are those of `PILOT_CONFIG.rules` in `analysis/config.js`. No statistical rule is applied to a scale with fewer respondents than `minN.itemAnalysis` (`PLACEHOLDER`, D-51) or, for DIF, fewer than `minN.dif` per group (`PLACEHOLDER`, D-52); equating and retest results are not used for decisions below `minN.equating` and `minN.retest` (`PLACEHOLDER`).
 
-## Provisional rules to be set from pilot data
+| Rule | Applies to | Fires when | Cut-off key | Cut-off |
+|---|---|---|---|---|
+| IR-1 Too hard | items scored 0 or 1 | proportion correct below the cut-off | `difficultyMin` | `PLACEHOLDER` |
+| IR-2 Too easy | items scored 0 or 1 | proportion correct above the cut-off | `difficultyMax` | `PLACEHOLDER` |
+| IR-3 Weak discrimination | all items | item-rest correlation below the cut-off (a negative value can mean a keying error: check the key first) | `itemRestMin` | `PLACEHOLDER` |
+| IR-4 Scale better without it | all items | alpha if the item is deleted exceeds the scale's alpha by more than the cut-off | `alphaGainMax` | `PLACEHOLDER` |
+| IR-5 Answers bunched | rating items | share of answers in the most used category above the cut-off | `modalShareMax` | `PLACEHOLDER` |
+| IR-6 DIF, Mantel-Haenszel | items scored 0 or 1 | \|MH delta\| at least the cut-off and the MH chi-square p below the significance level | `mhDeltaMax`, `mhPMax` | `PLACEHOLDER` (Hult may adopt the ETS A/B/C categories instead; their values must then be recorded here with their source) |
+| IR-7 DIF, standardised mean difference | rating items | \|SMD\| at least the cut-off, in item SDs | `smdSdMax` | `PLACEHOLDER` |
+| IR-8 Misread | all items | in the cognitive interviews, `PLACEHOLDER: number` or more students, or any second-language writer, read the item in a way that would change the answer | (human) | `PLACEHOLDER` |
+| IR-9 Expert review | all items | the Hult subject-expert review (R-2 to R-17) finds the content, key or reading level wrong | (human) | none |
+| IR-10 Form imbalance | tasks | the form difference of a task (analysis 5) has an interval that excludes zero and its size exceeds `PLACEHOLDER: largest acceptable form difference` | (human, from `measures.csv`) | `PLACEHOLDER` |
+
+**Procedure.**
+
+1. Run the analyses with the confirmed settings. `items.csv` gives every item's statistics and the status of each rule: `review`, `pass` or `not applied` (with the reason).
+2. A Hult reviewer looks at every item marked `review`, with its cognitive-interview log and its content. For each: keep (with the reason), revise, or drop.
+3. Keep forms A and B parallel: a dropped or revised item on one form is matched on the other (same facet, kind and position), or the form difference is re-estimated. A dropped item lowers the number of items on its facet; a facet left with fewer than `PLACEHOLDER: minimum items per facet` is flagged to the owner.
+4. Record each decision in `docs/ITEM-BANK.md` (item status, reason, date, reviewer). An item that is changed is a new item and gets a new ID; the old one keeps its ID and is retired.
+5. Any change to the items of a form or to a key is a scoring change: bump `scoringVersion`, update `docs/SCORING.md`, and add a `docs/CHANGELOG.md` entry. Revised items are piloted again before they count as evidence.
+
+## What the tool displays
+
+| Element | Before the pilot (now) | After the pilot, once recorded here |
+|---|---|---|
+| Per-skill results | Task and self-report scores per facet, every facet marked "Provisional" (`CONFIDENCE_FLAG`, `src/report/model.js`); measure notes say what each step misses | The flag is removed only for facets whose reliability is recorded here as adequate by a threshold Hult sets (`PLACEHOLDER`); others stay provisional |
+| Uncertainty | No error band from data | An SEM band per measure, from analysis 7, if the owner decides to show one |
+| Progress | Sittings side by side with the form used, and the banner that no change is claimed (`CHANGE_BANNER`); no RCI column | The RCI column only for measures whose parameters are recorded under Change thresholds, with `RCI_CONFIG.enabled` and `thresholdsRecorded` set, and only for sittings on equated forms or the same form (D-44) |
+| Change wording | None: no "improved" or "declined" anywhere (tested by `tests/report.test.mjs`) | Only "a change larger than measurement error alone would usually produce" for \|RCI\| > 1.96, never a ranking or a judgement |
+| Creativity originality | From provisional, author-estimated frequency bands | From pilot norms (R-10) |
+| Collaboration SJT | Not scored (keys are placeholders) | Scored only once expert keys are supplied (D-4, R-16) and the pilot shows adequate reliability |
+| Durations ("about N min") | Modelled `estMinutes` (`docs/TIMING.md`, D-58) | Median active time per step from analysis 1 |
+| Coach view | Every item statistic marked "Descriptive, requires n >= PLACEHOLDER" | The marker shows the minimum n confirmed under D-51 |
+| Never, before or after | A composite score across skills or facets, a rank, a percentile against other students, a radar chart (D-45), or any individual change claim without the conditions above | |
+
+## ## Provisional rules to be set from pilot data
 
 Rules fixed before any data exists. Each must be reviewed against the pilot and recorded here with its evidence.
 
@@ -71,6 +192,8 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | Curiosity form matching | author's judgement: same domains and contested questions in CU-T1; similar situations in CU-T2 (R-13) | `content/curiosity/cu-t1.js`, `cu-t2.js` |
 | Cohort view: minimum n for item statistics | not set: every item analysis is marked "Descriptive, requires n >= PLACEHOLDER" (D-51) | `ANALYSIS_CONFIG.itemAnalysisMinN`, `src/cohort/analysis.js` |
 | Cohort view: language-background screen | at least 10 students in each group (PROVISIONAL, D-52); unmatched difficulty differences | `ANALYSIS_CONFIG.difMinGroupN`, same file |
+| Pilot analysis: settings (S15) | every minimum n and every rule cut-off `PLACEHOLDER` (D-51, D-62); windows 1, 2, 3; retest 14 to 28 days; 95% intervals; bootstrap 1,000 resamples, seed 1; RCI criterion 1.96 | `PILOT_CONFIG`, `analysis/config.js` |
+| Pilot analysis: methods (S15) | omega from a one-factor principal-axis model; DIF matched on the scale total including the studied item; equal weight to the two form orders; SEM from the first-sitting SD (D-67, D-44) | `analysis/lib/` |
 | Cohort view: analysis rules | one row per student per form, listwise deletion, CT-T3 initial answers, window 1 against window 2, 95% t interval, percentile bootstrap of 1,000 resamples with seed 1 (D-55) | `src/cohort/analysis.js`; `docs/COHORT.md` |
 
 Since S13 the coach and programme view (`cohort.html`, `docs/COHORT.md`) computes cohort-level item statistics, Cronbach's alpha with a bootstrap interval, start-to-end paired change by form order, response-quality counts and an exploratory language-background screen. These are the tools for the analyses below; none of their output is a validation result until the pilot sample and analysis plan are fixed here.
@@ -81,12 +204,58 @@ The response-quality flags are for the coach view only. Before any flag is used 
 
 None set. To be derived from pilot data.
 
+When they are set, record one row per measure here: the measure ID (`<skillId>.<stepId>.<scoreKey>`), the reliability and its source (retest r, ICC or alpha, with n), the reference SD and its sample, the SEM, the score change at the criterion, the forms the threshold applies to, the date and who approved it. Only then copy the values into `RCI_CONFIG.parameters` and set the two flags. The pilot scripts write candidate values to `rci-candidates.json` (analysis 8); a candidate is not a recorded threshold.
+
 The Reliable Change Index is implemented behind a flag (`RCI_CONFIG` in `src/report/rci.js`): `enabled: false`, `thresholdsRecorded: false`, and every reliability and reference SD is a `PLACEHOLDER:` value (D-44, R-19). When thresholds are recorded here, set the per-measure parameters, then the two flags. `tests/report.test.mjs` fails if either flag is on while this section still says "None set".
 
 ## Programme evaluation design
 
-To be written in Session 15.
+The programme evaluation asks whether students' skills change over the programme, and whether the programme contributes to the change. It needs measures that have passed the pilot, frozen at `scoringVersion` 1.0.0 before the first start-of-programme sitting (release checklist in `docs/CHANGELOG.md`; D-65 on the version number). The coach view and the analysis scripts give cohort-level descriptions only. No design below supports a claim about an individual student.
+
+**What a start-to-end comparison alone can show.** A cohort's mean change between window 1 and window 2, with its interval, by form order, with the form difference removed (`docs/COHORT.md`, Start and end). It cannot show that the programme caused the change: maturation, practice with the tasks, the season, who took part both times (attrition), and for self-reports a change in how students judge themselves (response shift; Howard, 1980) all produce change without the programme (audit D-4).
+
+**Comparison options**, for the owner and Hult to choose (D-68):
+
+| Option | Design | What it adds | Main weaknesses |
+|---|---|---|---|
+| 1. Single group, start and end | The programme cohort at window 1 and window 2, forms counterbalanced | Describes change; the counterbalancing separates form from time at cohort level | No counterfactual: change cannot be attributed to the programme |
+| 2. Comparison group | Students not taking the programme (`PLACEHOLDER: which group, if any is available`) sit the same two windows over the same period | Change in the comparison group estimates change without the programme; the difference between the groups' changes is the estimate of interest | Groups differ in who chose the programme; needs baseline comparison and, ideally, adjustment for baseline differences; recruiting a group with no stake in the tool |
+| 3. Cross-sectional comparison | At one time point, students at the start and students at the end of the programme (different cohorts) | Quick; no attrition between sittings | Cohort differences are confounded with the programme; selection by who stays to the end |
+| 4. Staggered start | Where the programme starts at different times for different groups, compare groups that have and have not yet started at the same date | Controls for season and maturation over the same period | Only possible if the timetable allows; groups may differ |
+| 5. Retrospective self-report (supplement) | The retrospective items at window 2 ("Looking back ...") beside the window 1 self-report | Shows response shift in self-reports | Recall bias; self-report only; never a substitute for 2 to 4 |
+
+Whatever the option, the analysis plan is written and dated before the end-of-programme data are seen (`PLACEHOLDER: where it is registered`); it names the primary measures (no more than `PLACEHOLDER: number`, to limit multiple comparisons), the minimum sample, how attrition is described (students with a start but no end sitting, compared on their start scores), and how the form difference and the equating constants from the pilot are applied. Effects are reported with intervals, per measure, with no composite across skills.
 
 ## Data protection and ethics
 
-To be written in Session 15.
+The tool collects no names or email addresses; students are identified by a random pseudonymous code (`docs/DATA-SCHEMA.md`, Identifiers). The code is pseudonymous, not anonymous: whoever receives a student's export file directly (for example by email) can link the code to the student. Consent (b) for programme evaluation and the optional language question are asked in the tool (`docs/CONSENT.md`).
+
+Steps before any pilot data are collected, in the order Hult's process requires (`PLACEHOLDER: Hult process`, D-6):
+
+1. `PLACEHOLDER: Hult process` Data protection assessment of the pilot and of programme-evaluation use (what is collected, the lawful basis, who receives the files, where they are stored, for how long, who can see them, how they are deleted).
+2. `PLACEHOLDER: Hult process` Ethics review of the pilot protocol (this document), the cognitive interviews and the participant information.
+3. Participant information sheet and invitation for the pilot and for the cognitive interviews (`PLACEHOLDER: to be written under Hult's process`), consistent with the consent wording in `docs/CONSENT.md`. A change to the wording in the tool is a new consent version (`CONSENT_VERSION`).
+4. Collection channel for export files, storage location, access list and retention period (`PLACEHOLDER` each).
+5. Withdrawal: a student withdraws consent (b) in Settings and exports again, or asks the pilot team; the team removes the student's records in the coach view ("Remove this student's records") and deletes their files (`docs/CONSENT.md`, commitments 3 and 4). Data already analysed in aggregate: `PLACEHOLDER: Hult's rule`.
+6. Reporting: only cohort-level results, with a minimum cell size for any table (`PLACEHOLDER`), never a result that could identify a student, and never the language group of an individual.
+7. Synthetic data only in the repository: no real student file, CSV or analysis output is committed (`analysis/output/` is git-ignored).
+
+The outcome of each step is recorded here and in `docs/CONSENT.md`, with the date and who approved it.
+
+## References
+
+- Dorans, N. J., & Kulick, E. (1986). Demonstrating the utility of the standardization approach to assessing unexpected differential item performance on the Scholastic Aptitude Test. *Journal of Educational Measurement, 23*(4), 355–368.
+- Holland, P. W., & Thayer, D. T. (1988). Differential item performance and the Mantel-Haenszel procedure. In H. Wainer & H. I. Braun (Eds.), *Test validity* (pp. 129–145). Erlbaum.
+- Howard, G. S. (1980). Response-shift bias: A problem in evaluating interventions with pre/post self-reports. *Evaluation Review, 4*(1), 93–106.
+- Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change. *Journal of Consulting and Clinical Psychology, 59*(1), 12–19.
+- Kolen, M. J., & Brennan, R. L. (2014). *Test equating, scaling, and linking* (3rd ed.). Springer.
+- Mantel, N., & Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. *Journal of the National Cancer Institute, 22*, 719–748.
+- McDonald, R. P. (1999). *Test theory: A unified treatment*. Erlbaum.
+- McGraw, K. O., & Wong, S. P. (1996). Forming inferences about some intraclass correlation coefficients. *Psychological Methods, 1*(1), 30–46.
+- Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007). *Numerical Recipes* (3rd ed.). Cambridge University Press.
+- Shrout, P. E., & Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. *Psychological Bulletin, 86*(2), 420–428.
+- Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The psychology of survey response*. Cambridge University Press.
+- Willis, G. B. (2005). *Cognitive interviewing: A tool for improving questionnaire design*. Sage.
+- Zwick, R., Donoghue, J. R., & Grima, A. (1993). Assessment of differential item functioning for performance tasks. *Journal of Educational Measurement, 30*(3), 233–251.
+
+Bibliographic details were written from memory and are to be checked with the others under R-4.

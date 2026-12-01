@@ -6,5 +6,5 @@
 // SCORING_VERSION bumped on every change to any scoring function; documented in docs/SCORING.md.
 
 export const SCHEMA_VERSION = 5;
-export const APP_VERSION = '0.13.0';
+export const APP_VERSION = '0.14.0';
 export const SCORING_VERSION = '1.6.0-draft';

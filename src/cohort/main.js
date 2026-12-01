@@ -319,16 +319,18 @@ function person(p) {
 
 function exportSection() {
   const go = async (kind) => {
-    const text = kind === 'responses' ? await A.cohortResponsesCsv(results.ps, registry) : A.cohortScoresCsv(results.ps, registry);
+    const text = kind === 'responses' ? await A.cohortResponsesCsv(results.ps, registry)
+      : kind === 'scores' ? A.cohortScoresCsv(results.ps, registry) : A.cohortSittingsCsv(results.ps);
     const name = A.cohortFilename(new Date(), kind);
     download(document, name, text, 'text/csv;charset=utf-8');
     announce(`Saved ${name}.`);
   };
   return section('export', 'For R, SPSS or Excel', 'Export the cohort', 6,
-    h('p', { text: `Two long-format CSV files with the same columns as a student's export (docs/DATA-SCHEMA.md, CSV export), for the ${plural(results.ps.length, 'student')} in the programme analyses only, after rescoring with scoring rules ${SCORING_VERSION}. UTF-8 with a byte order mark; an empty cell means no value.` }),
+    h('p', { text: `Three CSV files for the ${plural(results.ps.length, 'student')} in the programme analyses only, after rescoring with scoring rules ${SCORING_VERSION}: responses.csv and scores.csv, with the same columns as a student's export (docs/DATA-SCHEMA.md, CSV export), and sittings.csv, with the programme window, form and language background of every sitting, which the pilot analysis scripts (analysis/) need. UTF-8 with a byte order mark; an empty cell means no value.` }),
     h('div', { class: 'btn-row' },
       h('button', { type: 'button', class: 'btn', text: 'Download responses.csv', disabled: !results.ps.length, onClick: () => go('responses') }),
-      h('button', { type: 'button', class: 'btn', text: 'Download scores.csv', disabled: !results.ps.length, onClick: () => go('scores') })));
+      h('button', { type: 'button', class: 'btn', text: 'Download scores.csv', disabled: !results.ps.length, onClick: () => go('scores') }),
+      h('button', { type: 'button', class: 'btn', text: 'Download sittings.csv', disabled: !results.ps.length, onClick: () => go('sittings') })));
 }
 
 // ---------------------------------------------------------------- rendering

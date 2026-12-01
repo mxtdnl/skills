@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 5, `appVersion` 0.13.0, `scoringVersion` 1.6.0-draft.
+Current values: `schemaVersion` 5, `appVersion` 0.14.0, `scoringVersion` 1.6.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -320,7 +320,7 @@ The complete participant record: the participant (consent, language background i
 
 ### CSV export
 
-Long format, two files. Both are UTF-8 with a byte order mark (so that Excel reads them as UTF-8), have a header row, end every row with CRLF, and follow RFC 4180: a field containing a comma, a double quote, a carriage return or a line feed is enclosed in double quotes, with every double quote inside it doubled. An empty cell means no value (null); it never means zero. Numbers are written in full, never rounded. Booleans are `true` or `false`.
+Long format, two files (the coach view adds a third, [sittings.csv](#sittingscsv-s15)). All are UTF-8 with a byte order mark (so that Excel reads them as UTF-8), have a header row, end every row with CRLF, and follow RFC 4180: a field containing a comma, a double quote, a carriage return or a line feed is enclosed in double quotes, with every double quote inside it doubled. An empty cell means no value (null); it never means zero. Numbers are written in full, never rounded. Booleans are `true` or `false`.
 
 Only **complete** task attempts and self-reports are written to the CSV files. In-progress records are in the JSON file only. Practice sittings are included; the `mode` column tells them apart, and practice is never evidence.
 
@@ -354,6 +354,21 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | `scoringVersion` | Of the record |
 | `evaluationConsent` | See above |
 
+### sittings.csv (S15)
+
+Written by the coach view only (`cohort.html`, Export the cohort; D-64), for the pilot analysis (`analysis/`), because the two files above carry neither the programme window nor the language background. One row per sitting of each consenting student, complete or not, in the order started (`sittingRows`, `src/report/export.js`). Join to the other two files by `sittingId`. Same encoding rules as above.
+
+| Column | Notes |
+|---|---|
+| `participantId`, `sittingId`, `skillId`, `mode` | |
+| `windowId` | `self`, `programme:<code>`, or empty for practice |
+| `programmeCode`, `window` | From `programme`; empty outside a programme sitting |
+| `formId`, `seed` | |
+| `startedAt`, `completedAt` | `completedAt` empty while the sitting is not complete |
+| `appVersion`, `scoringVersion` | Of the sitting |
+| `englishFirstLanguage` | `yes`, `no` or `prefer-not-to-say`, only when the participant agreed to the language question (`consent.languageBackground`); otherwise empty. The same value on every row of a participant |
+| `evaluationConsent` | As in the other files |
+
 ## Import
 
 Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `describeImport`), Settings, "Import a file". Only the JSON export can be imported.
@@ -384,4 +399,4 @@ Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `descr
 
 ## Cohort files (S13)
 
-The coach and programme view (`cohort.html`) reads many students' JSON export files at once, with the checks, migration and rescoring of [Import](#import), and keeps them in memory only. It writes two cohort files, `skills5c-cohort-<YYYY-MM-DD>-responses.csv` and `skills5c-cohort-<YYYY-MM-DD>-scores.csv`: the rows of each consenting student's responses.csv and scores.csv concatenated, with exactly the columns above. Only students whose latest file has `evaluationConsent: true` are included. Rules for deduplication, consent and every analysis: `docs/COHORT.md`.
+The coach and programme view (`cohort.html`) reads many students' JSON export files at once, with the checks, migration and rescoring of [Import](#import), and keeps them in memory only. It writes three cohort files, `skills5c-cohort-<YYYY-MM-DD>-responses.csv`, `-scores.csv` and (since S15) `-sittings.csv`: the rows of each consenting student's responses.csv, scores.csv and sittings.csv concatenated, with exactly the columns above. Only students whose latest file has `evaluationConsent: true` are included. Rules for deduplication, consent and every analysis: `docs/COHORT.md`.

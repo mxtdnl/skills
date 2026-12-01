@@ -17,7 +17,7 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { cohortFiles } from '../cohort-fixture.mjs';
 import { parseCsvObjects } from '../../src/report/csv.js';
-import { SCORE_COLUMNS, RESPONSE_COLUMNS } from '../../src/report/export.js';
+import { SCORE_COLUMNS, RESPONSE_COLUMNS, SITTING_COLUMNS } from '../../src/report/export.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SHOTS = process.env.E2E_SCREENSHOTS || join(ROOT, 'tests', 'e2e', 'screenshots');
@@ -155,9 +155,9 @@ test('cohort CSV files download with the export columns and only consenting part
   const page = await open(t);
   await importAll(page);
   const want = fx.files.filter((f) => f.consent).map((f) => f.bundle.participantId).sort();
-  for (const [name, columns] of [['Download scores.csv', SCORE_COLUMNS], ['Download responses.csv', RESPONSE_COLUMNS]]) {
+  for (const [name, columns] of [['Download scores.csv', SCORE_COLUMNS], ['Download responses.csv', RESPONSE_COLUMNS], ['Download sittings.csv', SITTING_COLUMNS]]) {
     const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name }).click()]);
-    assert.match(d.suggestedFilename(), /^skills5c-cohort-\d{4}-\d{2}-\d{2}-(scores|responses)\.csv$/);
+    assert.match(d.suggestedFilename(), /^skills5c-cohort-\d{4}-\d{2}-\d{2}-(scores|responses|sittings)\.csv$/);
     const rows = parseCsvObjects(await readFile(await d.path(), 'utf8'));
     assert.deepEqual(Object.keys(rows[0]), [...columns]);
     assert.deepEqual([...new Set(rows.map((r) => r.participantId))].sort(), want);
