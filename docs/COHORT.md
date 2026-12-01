@@ -44,7 +44,7 @@ Per skill, mode and group: distinct students with a sitting, sittings, sittings 
 
 ### Distributions
 
-Per skill and group, one histogram per stored score measure (`<step>.<field>`, as in `scores.csv`), from `scoreTable()`, which reuses the export's `scoreRows()`. Response-quality indicators and flags are excluded here (see Response quality). Booleans count as 0 and 1. For each measure: n (non-empty values), empty values, mean, SD (n - 1), median (type 7 quantile), minimum and maximum.
+Per skill and group, one histogram per stored score measure (`<step>.<field>`, as in `scores.csv`), from `scoreTable()`, which reuses the export's `scoreRows()`. Response-quality indicators, flags and active time (`<step>.activeMs`, scale `ms`, S14) are excluded here (see Response quality); active time is a pilot measure of duration, not a skill measure, and appears in the drill-down and the cohort CSV files. Booleans count as 0 and 1. For each measure: n (non-empty values), empty values, mean, SD (n - 1), median (type 7 quantile), minimum and maximum.
 
 Bins (`binsFor()`), from the measure's scale in `scores.csv`:
 
@@ -85,7 +85,7 @@ Every scale carries the marker **"Descriptive, requires n >= PLACEHOLDER: minimu
 
 `startEnd()` and `pairedChange()` (`src/stats/paired.js`).
 
-- **Pairs.** A student's value at a programme sitting in window 1 (start) and in window 2 (end), per skill and measure. Where a student has more than one sitting in a window, the earliest counts. Pairs with an empty value on either side are left out. Response-quality indicators and flags are not compared; measures recorded only at the end (retrospective means) have no pairs.
+- **Pairs.** A student's value at a programme sitting in window 1 (start) and in window 2 (end), per skill and measure. Where a student has more than one sitting in a window, the earliest counts. Pairs with an empty value on either side are left out. Response-quality indicators, flags and active time are not compared; measures recorded only at the end (retrospective means) have no pairs.
 - **Mean change** = mean of (end - start), with a t interval: mean ± t(0.975, n - 1) x SD / sqrt(n). The t quantile is computed from the regularised incomplete beta function (`src/stats/distributions.js`). No interval below two pairs.
 - **Form order.** Shown for both orders together and separately for students who took form A first ("A then B") and form B first ("B then A"). In a counterbalanced cohort, change(A then B) = growth + (B - A) and change(B then A) = growth - (B - A), so the page shows the **form difference** estimate (change(A then B) - change(B then A)) / 2. A form difference far from zero means the forms are not equally hard and the change in either order alone is misleading (audit D-2). Self-report forms have different statements (D-1).
 - **Attribution.** The section opens with the statement that a group-level change does not show that the programme caused it (audit D-4). No individual change is reported anywhere.

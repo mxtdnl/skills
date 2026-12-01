@@ -201,10 +201,10 @@ The runner calls `validateContent()` before every task and refuses to run on inv
 2. Chooses the items: the practice pool in practice mode, form A or B in assessment mode (`itemsFor`). For a self-report in an end-of-programme sitting, appends the content's `retrospective` items (S6).
 3. Derives the step's seed from the sitting seed, skill ID and step ID.
 4. Saves a new record with `status: "in-progress"`, or takes `existing` (an in-progress record of the same step) to resume.
-5. Mounts the step with its context. Every `record()` appends the response and saves the record; saves run one after another, in order. A timed step's timer state is saved with each response and each `checkpoint()`. A timer saved while running resumes paused, at the remaining time it had when last saved, so time away from the page is not counted (S8).
-6. When the step calls `complete()`, unmounts it, stops its timer, calls `score(record, items)` (for a self-report, also storing `quality` and `retrospective` when returned), and saves the record with `status: "complete"` through the store (which validates it).
+5. Mounts the step with its context. Every `record()` appends the response and saves the record; saves run one after another, in order. A timed step's timer state is saved with each response and each `checkpoint()`. A timer saved while running resumes paused, at the remaining time it had when last saved, so time away from the page is not counted (S8). From the moment the step is mounted, the runner also keeps the step's active time (`activeMs`, S14): it counts while the page is visible, stops while it is hidden, and is saved with every autosave (`docs/DATA-SCHEMA.md`, Active time).
+6. When the step calls `complete()`, unmounts it, stops its timer and its active-time clock, calls `score(record, items)` (for a self-report, also storing `quality` and `retrospective` when returned), and saves the record with `status: "complete"` through the store (which validates it).
 
-`cancel()` unmounts without completing: it pauses the timer, saves, and leaves the in-progress record for a later resume. `flush()` waits for pending saves.
+`cancel()` unmounts without completing: it pauses the timer, stops the active-time clock, saves, and leaves the in-progress record for a later resume. `flush()` waits for pending saves.
 
 ## Application shell
 

@@ -9,6 +9,13 @@
 // after every response, and once more, scored, on completion (status "complete"). Passing the
 // in-progress record back as `existing` resumes the step at the next unanswered item: the
 // step reads ctx.resume (the responses already recorded) and carries on from there.
+//
+// Active time (S14, schema 5). `activeMs` on the record is the time the step was on screen:
+// mounted, with the page visible, summed over every visit (a resumed step adds to it). Time
+// with the page hidden, closed or on another view is not counted; time with the page visible
+// but the student away from the device is. It is recorded for the pilot (estimated durations,
+// docs/DATA-SCHEMA.md) and never scored. An in-progress record saved before schema 5 has no
+// `activeMs`; resuming it does not start one, so no record carries a partial total.
 
 import { createRng, seedFromString } from '../core/rng.js';
 import { createTimer } from '../core/timing.js';
@@ -128,7 +135,18 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
         completedAt: null,
       };
 
+  // Active time on the step (see the header). doc is null outside a browser (unit tests).
+  const doc = el && el.ownerDocument ? el.ownerDocument : null;
+  const tracking = !existing || typeof existing.activeMs === 'number';
+  if (tracking && typeof record.activeMs !== 'number') record.activeMs = 0;
+  let committedMs = tracking ? record.activeMs : 0;
+  let since = null;
+  const startClock = () => { if (tracking && since === null && !(doc && doc.visibilityState === 'hidden')) since = now(); };
+  const stopClock = () => { if (since !== null) { committedMs += Math.max(0, now() - since); since = null; } };
+  const activeNow = () => Math.round(committedMs + (since === null ? 0 : Math.max(0, now() - since)));
+
   let cleanup = null;
+  let mounted = false;
   let cancelled = false;
   let timer = null;
   let finish = () => {};
@@ -142,6 +160,7 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
   };
   const touch = () => {
     record.updatedAt = iso();
+    if (tracking) record.activeMs = activeNow();
     if (timer && record.status === 'in-progress') record.timerSnapshot = timer.snapshot();
   };
 
@@ -156,6 +175,12 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
     const rng = createRng(taskSeed);
     if (cancelled) return null; // cancelled while content was loading: nothing to save
     if (!existing) save();
+    mounted = true;
+    startClock();
+    const onVisibility = () => {
+      if (doc.visibilityState === 'hidden') { stopClock(); touch(); save(); } else startClock();
+    };
+    if (doc && tracking) doc.addEventListener('visibilitychange', onVisibility);
 
     const finished = new Promise((resolve) => {
       finish = resolve;
@@ -217,8 +242,11 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
     });
 
     await finished;
+    if (doc && tracking) doc.removeEventListener('visibilitychange', onVisibility);
     if (cleanup) cleanup();
     if (cancelled) { await queue; return null; }
+    stopClock();
+    if (tracking) record.activeMs = activeNow();
 
     if (timer) record.timing = timer.stop();
     delete record.timerSnapshot;
@@ -247,7 +275,7 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
       if (cancelled) return;
       cancelled = true;
       if (timer && timer.state === 'running') timer.pause();
-      if (timer) { touch(); save(); }
+      if (mounted) { stopClock(); touch(); save(); }
       finish();
       await queue;
     },

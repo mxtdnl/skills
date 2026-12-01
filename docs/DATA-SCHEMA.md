@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 4, `appVersion` 0.12.0, `scoringVersion` 1.6.0-draft.
+Current values: `schemaVersion` 5, `appVersion` 0.13.0, `scoringVersion` 1.6.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -140,6 +140,7 @@ One attempt at one task within a sitting.
 | `timerSnapshot` | object | no | The timer state (`snapshot()` in `src/core/timing.js`) while a timed task is in progress, so it resumes with the same time left. A snapshot saved while running is resumed paused at `updatedAt`, so time away is counted as paused (S8). Removed on completion |
 | `timing` | timing log | no | Present for completed timed tasks |
 | `coachScorable` | boolean | no | Set on completion of a task with no automated score (CM-T3 Rewrite): true when the attempt holds a finished, non-empty response for a coach to score. Never set while in progress. Added in schema version 4 |
+| `activeMs` | number, at least 0 | no | Active time on the step in milliseconds: see [Active time](#active-time-activems). Added in schema version 5 |
 
 Item response:
 
@@ -177,6 +178,7 @@ One skill's self-report questionnaire within a sitting.
 | `quality` | object | no | Response-quality indicators, for the coach view only; never shown to the student and never used in a score. See below. Added in schema version 3 |
 | `scoringVersion` | semver | yes | Added: a self-report score is a scoring rule too (D-6) |
 | `status`, `startedAt`, `updatedAt`, `completedAt` | | yes | As for TaskAttempt. Added in schema version 2 |
+| `activeMs` | number, at least 0 | no | As for TaskAttempt. Added in schema version 5 |
 
 `quality` (schema version 3; set on completion by the self-report scoring):
 
@@ -192,6 +194,17 @@ One skill's self-report questionnaire within a sitting.
 | `longRun` | boolean | `longestRun` at or above the provisional threshold (6) |
 
 A self-report may hold more than one response per item: every change of answer is recorded, in order, and the last one counts.
+
+### Active time (`activeMs`)
+
+Added in schema version 5 (S14), so that the pilot has real per-step durations (`estMinutes` is currently modelled, `docs/TIMING.md`). The runner (`runStep`, `src/skills/runner.js`) keeps a clock for each step:
+
+- it runs while the step is mounted and the page is visible (`document.visibilityState`), from the moment the step's content has loaded;
+- it stops when the page is hidden (another tab, the window minimised, the screen locked), when the student leaves the step (Save and exit, a link, another route) and on completion, and starts again when the page is visible or the step is resumed;
+- the total is summed over every visit to the step and saved with every autosave, so a reload loses at most the time since the last save (the page saves when it is hidden, which a reload or a closed tab normally triggers first);
+- time with the page visible but the student away from the device **is** counted. The pilot analysis should treat long gaps between responses (`rtMs`, `shownAt`) as idle time, not as work (D-59).
+
+`activeMs` is 0 when a step starts and is a whole number of milliseconds. It is never scored and never shown to the student. A record saved before schema 5 has no `activeMs`, and resuming such an in-progress record does not start one, so that no record carries a partial total; unknown is not zero. In scores.csv it is written as the measure `<step>.activeMs` with scale `ms`; the coach view lists it in the drill-down and the CSV files but gives it no distribution or change table (`docs/COHORT.md`).
 
 ### Autosave
 
@@ -235,7 +248,7 @@ These rules are enforced by `validate()` but cannot be expressed in `docs/data-s
 
 Properties: `persistent` (false when data is held only in memory) and `notice` (the text to show when it is false). `onStatusChange(callback)` reports a switch to memory.
 
-**LocalStorageAdapter.** Keys are `skills5c:v<schemaVersion>:<type>:<id>`, for example `skills5c:v3:sitting:S-0123456789ABCDEF`. Values are the record as JSON. Every access is wrapped in `try/catch`. If storage is unavailable at start-up (blocked, private mode, disabled), or a write fails later (quota), the adapter copies what it can read into memory, switches to memory, keeps working, and sets the notice: "Your browser is not letting this tool save data, so your progress will not be saved. If you close or reload this page, your answers will be lost." `mountStorageNotice(adapter, element)` shows it in a `role="status"` element. A corrupt entry is read as missing. Keys outside the `skills5c:` namespace are never touched.
+**LocalStorageAdapter.** Keys are `skills5c:v<schemaVersion>:<type>:<id>`, for example `skills5c:v5:sitting:S-0123456789ABCDEF`. Values are the record as JSON. Every access is wrapped in `try/catch`. If storage is unavailable at start-up (blocked, private mode, disabled), or a write fails later (quota), the adapter copies what it can read into memory, switches to memory, keeps working, and sets the notice: "Your browser is not letting this tool save data, so your progress will not be saved. If you close or reload this page, your answers will be lost." `mountStorageNotice(adapter, element)` shows it in a `role="status"` element. A corrupt entry is read as missing. Keys outside the `skills5c:` namespace are never touched.
 
 **MemoryAdapter.** For tests. Same interface, nothing persists, no notice.
 
@@ -256,6 +269,7 @@ To add a version, follow the steps at the top of `src/core/migrate.js`.
 | 1 | 2 | Adds `consent.toolUse`, `participant.settings` (optional), `sitting.skillId`, `windowId` and `programme`, and `status`, `startedAt`, `updatedAt`, `completedAt` and `timerSnapshot` (optional) on task attempts and self-reports. Defaults: `toolUse` true; `skillId` from the sitting's records, else `"_unknown"`; `windowId` `"self"` for assessment, null for practice; `programme` null; attempts `"complete"`, with all three times set to the first response's `shownAt` (else the sitting's `startedAt`, else the Unix epoch). Version 1 data could be made only by the S3 developer harness | S5 |
 | 2 | 3 | Adds `retrospective` and `quality` (both optional, set only on completion) to self-reports. No existing record changes; version 2 self-reports keep their stub scores (scoringVersion 0.3.0) and can be re-scored from their raw responses | S6 |
 | 3 | 4 | Adds `coachScorable` (optional, set only on completion) to task attempts. No existing record changes: no version 3 record holds a communication task | S9 |
+| 4 | 5 | Adds `activeMs` (optional) to task attempts and self-reports. No existing record changes: version 4 records are not given an `activeMs`, because their active time is unknown | S14 |
 
 ## Export formats
 
@@ -333,10 +347,10 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | Column | Notes |
 |---|---|
 | `participantId`, `sittingId`, `mode`, `formId`, `skillId` | |
-| `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), and `<taskId>.coachScorable` where set. For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only) and `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) |
+| `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), `<taskId>.coachScorable` where set, and `<taskId>.activeMs` where recorded (S14). For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only), `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) and `self-report.activeMs` where recorded |
 | `facet` | The facet code when the field is a facet score, or the facet the task's results definition (`src/skills/<skill>/report.js`) gives the field; otherwise empty |
 | `value` | The stored value; empty when null (not computed, not enough answers, or scoring disabled) |
-| `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; empty where the results definition does not describe the field |
+| `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; `ms` for `activeMs` (milliseconds of active time, not a score); empty where the results definition does not describe the field |
 | `scoringVersion` | Of the record |
 | `evaluationConsent` | See above |
 

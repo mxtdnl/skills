@@ -34,7 +34,7 @@ export async function hubView(app) {
     title: programme ? 'Programme sitting' : 'Your skills',
     nodes: [h('section', { class: 'page wrap geo-field hub' },
       ...geo([
-        { shape: 'square', accent: 2, style: { '--geo-size': '24rem', top: '-8rem', right: '-9rem', '--geo-rotate': '22deg' } },
+        { shape: 'square', accent: 2, cls: 'hub-lead-shape', style: { '--geo-size': '24rem', top: '-8rem', right: '-9rem', '--geo-rotate': '22deg' } },
         { shape: 'circle', accent: 4, cls: 'geo-strong', style: { '--geo-size': '16rem', bottom: '-6rem', left: '-6rem' } },
         { shape: 'tri', accent: 6, cls: 'geo-faint', style: { '--geo-size': '12rem', top: '40%', left: '45%' } },
       ]),

@@ -32,7 +32,7 @@ const manifest = skillManifest('collaboration', {
       unscoredNote: DISABLED_MESSAGE,
     },
     {
-      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 8, facets: ['CO1'],
+      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 7, facets: ['CO1'],
       loadContent: () => import('../../../content/collaboration/co-t2.js'),
       mount: team.mount, score: teamScore,
     },

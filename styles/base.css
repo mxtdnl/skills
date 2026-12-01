@@ -102,6 +102,7 @@ td { border-bottom: var(--rule) solid var(--border); padding: var(--space-2) var
 /* Reduced motion: every duration becomes 0.001ms. The same rules apply when the student
    turns on "Reduce motion" in Settings (html[data-motion="reduce"], set by src/app/main.js). */
 :root[data-motion="reduce"] {
+  --lift: none; /* the hover lift is motion too (S14) */
   --dur-hover: 0.001ms;
   --dur-colour: 0.001ms;
   --dur-reveal: 0.001ms;
@@ -122,6 +123,7 @@ td { border-bottom: var(--rule) solid var(--border); padding: var(--space-2) var
 :root[data-motion="reduce"] .card-link:hover { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --lift: none; /* the hover lift is motion too; before S14 only the Settings switch removed it */
     --dur-hover: 0.001ms;
     --dur-colour: 0.001ms;
     --dur-reveal: 0.001ms;

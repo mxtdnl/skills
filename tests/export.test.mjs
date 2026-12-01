@@ -368,6 +368,12 @@ test('scores.csv: one row per stored score value, null left empty, with facet an
   const row = rows.find((r) => r.sittingId === stored.sittingId && r.measure === 'ct-t3.brier');
   assert.equal(Number(row.value), stored.score.brier);
   assert.equal(scoreRows(b, reg).length, rows.length);
+  // Active time (S14, schema 5): one row per complete record that has it, scale "ms", no facet.
+  const timed = [...b.records.taskAttempt, ...b.records.selfReport].filter((r) => r.status === 'complete' && typeof r.activeMs === 'number');
+  assert.ok(timed.length > 0, 'the fixture records active time');
+  const active = rows.filter((r) => r.measure.endsWith('.activeMs'));
+  assert.equal(active.length, timed.length);
+  assert.ok(active.every((r) => r.scale === 'ms' && r.facet === '' && Number(r.value) >= 0));
 });
 
 test('evaluationConsent follows consent (b) at the time of export', async () => {

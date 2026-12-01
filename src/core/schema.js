@@ -107,6 +107,7 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {TimingLog} [timing]              set on completion of a timed task
  * @property {object} [timerSnapshot]          timing.js snapshot while in progress, for resuming
  * @property {boolean} [coachScorable]        set on completion of a task with no automated score (CM-T3): true when the attempt holds work for a coach to score (schema 4)
+ * @property {number} [activeMs]               active time on the task, page visible, summed over visits (schema 5)
  */
 
 /**
@@ -120,6 +121,7 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {number | Object<string, number | null> | null} score
  * @property {Object<string, number | null>} [retrospective]  end-of-programme "then" ratings per facet (schema 3)
  * @property {SelfReportQuality} [quality]     response-quality indicators, coach view only (schema 3)
+ * @property {number} [activeMs]               active time on the questionnaire, page visible, summed over visits (schema 5)
  * @property {string} scoringVersion
  * @property {'in-progress' | 'complete'} status
  * @property {string} startedAt
@@ -166,6 +168,12 @@ const PROGRESS = {
   completedAt: ISO_OR_NULL,
 };
 const MS_OR_NULL = { type: ['number', 'null'] };
+const ACTIVE_MS = {
+  type: 'number',
+  minimum: 0,
+  optional: true,
+  description: 'Active time on the step in milliseconds: mounted with the page visible, summed over every visit (src/skills/runner.js). Recorded for the pilot; never scored. Added in schema version 5.',
+};
 const TIMER_SNAPSHOT = {
   type: 'object',
   optional: true,
@@ -269,6 +277,7 @@ export const RECORDS = {
       scoringVersion: VERSION,
       ...PROGRESS,
       timerSnapshot: TIMER_SNAPSHOT,
+      activeMs: ACTIVE_MS,
       coachScorable: {
         type: 'boolean',
         optional: true,
@@ -318,6 +327,7 @@ export const RECORDS = {
           longRun: { type: 'boolean' },
         },
       },
+      activeMs: ACTIVE_MS,
       scoringVersion: VERSION,
       ...PROGRESS,
     },

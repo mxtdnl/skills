@@ -8,7 +8,7 @@ A browser-based tool for Hult's five core skills: Collaboration, Curiosity, Crit
 
 Programme evaluation sets the validity bar for every measure (see `audit/AUDIT-REPORT.md` section 0.2). The tool is static and client-side: no build step, no server, no network calls. It is served over HTTP (GitHub Pages, or a local server for previews).
 
-**Status.** The only version with skill measures is the legacy prototype in `legacy/`. An audit (`audit/AUDIT-REPORT.md`) found it unfit for programme evaluation. The rebuild follows `audit/BUILD-PLAN.md`, session by session (S0 to S15). Since S5, `index.html` is the rebuilt application shell (first run, consent, hub, modes, programme sittings, settings). Since S6 the five skills are registered with their self-reports (draft items); since S7 Critical thinking has its four tasks (draft items); since S8 Creativity has its two timed idea-list tasks (draft items, provisional author-estimated frequency tables); since S9 Communication has its three tasks (draft items; the rewrite is stored with a coach-scorable flag and no automated score; schemaVersion 4); since S10a Curiosity has its two tasks (draft items; information-seeking answers cite sources still to be confirmed by a person; scoringVersion 1.4.0-draft); since S10b Collaboration has its two tasks (draft items; the situational judgement test is not scored until expert keys replace its placeholders; the hidden-profile task uses disclosed scripted teammates; scoringVersion 1.5.0-draft). Since S11 the results views exist: per-skill results, profile, progress (side by side, no change claims; RCI behind a flag that is off) and a printed A4 report; results content (measure notes, development suggestions) is draft. Since S12 Settings exports the JSON file (validated against `docs/data-schema.json`), `responses.csv` and `scores.csv`, and imports a JSON file (migrated, rescored, merged by sitting ID); scoringVersion 1.6.0-draft adds item-level correctness for the export and changes no stored score. Since S13 `cohort.html` is the coach and programme view: it reads many students' export files into memory (nothing stored or sent), deduplicates and rescores them, and shows descriptive cohort analyses (completion, distributions, item analysis with alpha and a bootstrap interval, start-to-end change by form order, response quality, an exploratory language-background screen) for students with evaluationConsent true, drill-down for every imported file, and cohort CSV downloads; statistics in `src/stats/`; appVersion 0.12.0, scoringVersion unchanged. `index.html?example` adds the developer stub skill. The S2 gate was passed by the owner's sign-off on 2026-11-27. The legacy prototype is kept unchanged for reference and characterisation tests; it is not edited unless a session prompt says so.
+**Status.** The only version with skill measures is the legacy prototype in `legacy/`. An audit (`audit/AUDIT-REPORT.md`) found it unfit for programme evaluation. The rebuild follows `audit/BUILD-PLAN.md`, session by session (S0 to S15). Since S5, `index.html` is the rebuilt application shell (first run, consent, hub, modes, programme sittings, settings). Since S6 the five skills are registered with their self-reports (draft items); since S7 Critical thinking has its four tasks (draft items); since S8 Creativity has its two timed idea-list tasks (draft items, provisional author-estimated frequency tables); since S9 Communication has its three tasks (draft items; the rewrite is stored with a coach-scorable flag and no automated score; schemaVersion 4); since S10a Curiosity has its two tasks (draft items; information-seeking answers cite sources still to be confirmed by a person; scoringVersion 1.4.0-draft); since S10b Collaboration has its two tasks (draft items; the situational judgement test is not scored until expert keys replace its placeholders; the hidden-profile task uses disclosed scripted teammates; scoringVersion 1.5.0-draft). Since S11 the results views exist: per-skill results, profile, progress (side by side, no change claims; RCI behind a flag that is off) and a printed A4 report; results content (measure notes, development suggestions) is draft. Since S12 Settings exports the JSON file (validated against `docs/data-schema.json`), `responses.csv` and `scores.csv`, and imports a JSON file (migrated, rescored, merged by sitting ID); scoringVersion 1.6.0-draft adds item-level correctness for the export and changes no stored score. Since S13 `cohort.html` is the coach and programme view: it reads many students' export files into memory (nothing stored or sent), deduplicates and rescores them, and shows descriptive cohort analyses (completion, distributions, item analysis with alpha and a bootstrap interval, start-to-end change by form order, response quality, an exploratory language-background screen) for students with evaluationConsent true, drill-down for every imported file, and cohort CSV downloads; statistics in `src/stats/`; appVersion 0.12.0, scoringVersion unchanged. Since S14 the quality pass is in place: keyboard-only, reload-and-resume, 390px and 320px, extended-time and reduced-motion end-to-end tests with axe-core on every screen (`tests/e2e/quality.e2e.mjs`), the WCAG 2.2 AA checklist (`docs/ACCESSIBILITY.md`), a fairness review of the content with suggested rewrites, none applied (`docs/FAIRNESS-REVIEW.md`), modelled step durations behind `estMinutes` (`docs/TIMING.md`), active time on every step recorded for the pilot (`activeMs`, schemaVersion 5), and the legacy prototype unlinked and archived; appVersion 0.13.0, scoringVersion unchanged. `index.html?example` adds the developer stub skill. The S2 gate was passed by the owner's sign-off on 2026-11-27. The legacy prototype is kept unchanged for reference and characterisation tests; it is not edited unless a session prompt says so.
 
 Read this file first in every session. Then read the session prompt in `audit/BUILD-PLAN.md`, and the documents it names. Construct definitions are in `docs/CONSTRUCTS.md`. Open decisions and outstanding human review work are listed in `docs/OPEN-DECISIONS.md`.
 
@@ -38,7 +38,8 @@ README.md                   What the tool is, status, how to run and test it
 LICENSE                     PLACEHOLDER: licence to be chosen by the owner
 package.json                npm scripts (test, lint, schema); no runtime dependencies
 legacy/
-  skills-assessment-hult.html   The original prototype, unchanged
+  skills-assessment-hult.html   The original prototype, unchanged (archived; not linked since S14)
+  README.md                     Why it is kept and how it is used
 audit/
   AUDIT-REPORT.md           Audit findings (IDs such as K-1, B-2 are cited throughout)
   BUILD-PLAN.md             Sessions S0 to S15 with prompts, gates and acceptance criteria
@@ -56,7 +57,8 @@ src/
   stats/                    Statistics for the cohort view (S13): descriptive, t distribution, reliability, paired change, DIF screen
   cohort/                   Coach and programme view (S13): page, import of many files, analyses, histogram
 content/                    Item banks, content/<skill>/<task>.js exporting {formA, formB, practice} (self-reports also export retrospective)
-tests/                      Node test and lint scripts, and Playwright end-to-end tests in tests/e2e/ (see Testing)
+tests/                      Node test and lint scripts, the fairness scan, and Playwright end-to-end tests in tests/e2e/ (see Testing)
+node_modules/               Development only (axe-core), git-ignored; never loaded by the tool
 ```
 
 Planned by later sessions (not yet present): `analysis/` (S15). The target layout is in `audit/AUDIT-REPORT.md` section 4.
@@ -64,13 +66,15 @@ Planned by later sessions (not yet present): `analysis/` (S15). The target layou
 ## Files
 
 - `CLAUDE.md` — Repository rules, technical conventions, visual system, workflow and testing
-- `.gitignore` — Ignores `tests/e2e/screenshots/` (S11)
+- `.gitignore` — Ignores `tests/e2e/screenshots/` (S11) and `node_modules/` (S14)
 - `README.md` — What the tool is, its status, how to run it locally and how to run the tests
 - `LICENSE` — `PLACEHOLDER: licence to be chosen by the owner`
-- `package.json` — `"type": "module"`; version 0.12.0 (= `APP_VERSION`); scripts `test`, `lint`, `schema` and `e2e`; no dependencies
+- `package.json` — `"type": "module"`; version 0.13.0 (= `APP_VERSION`); scripts `test`, `lint`, `schema`, `fairness`, `timing` and `e2e`; no runtime dependencies; one devDependency, `axe-core` 4.14.1 (exact), used by the e2e tests only (S14)
+- `package-lock.json` — Lock file for the devDependency (S14)
 - `cohort.html` — The coach and programme view (S13): header lockup with a link to the student tool, `main#cohort`, footer with versions, live region. Loads `src/cohort/main.js`; stores nothing
-- `index.html` — The application shell page: header lockup and navigation (Your skills, Profile, Progress when available, Settings), storage notice area, `main#app`, footer with version and a link to the legacy prototype, live region. Loads `src/app/main.js`
-- `legacy/skills-assessment-hult.html` — The original single-file prototype (scoringVersion 0.1.0), moved here unchanged from the repository root in S0. Line references in the audit and in `docs/SCORING.md` refer to this file. Exempt from lint through the allowlist in `tests/lint.mjs`
+- `index.html` — The application shell page: header lockup and navigation (Your skills, Profile, Progress when available, Settings), storage notice area, `main#app`, footer with version (the link to the legacy prototype was removed in S14), live region. Loads `src/app/main.js`
+- `legacy/skills-assessment-hult.html` — The original single-file prototype (scoringVersion 0.1.0), moved here unchanged from the repository root in S0. Line references in the audit and in `docs/SCORING.md` refer to this file. Exempt from lint through the allowlist in `tests/lint.mjs`. Archived: not linked from the tool since S14
+- `legacy/README.md` — Archive note (S14): why the prototype is kept, what uses it, that the tool no longer links to it
 - `audit/AUDIT-REPORT.md` — Audit of the prototype against the brief: parameters, findings with severity and line references, premise challenges, target architecture, recommended measures, validation roadmap
 - `audit/BUILD-PLAN.md` — The rebuild plan: decisions log, global rules, sessions S0 to S15, dependency map, human inputs required
 - `audit/README.md` — Index of the audit and commands to reproduce the evidence
@@ -89,6 +93,9 @@ Planned by later sessions (not yet present): `analysis/` (S15). The target layou
 - `docs/data-schema.json` — The data model as JSON Schema, with the export file as `#/$defs/exportBundle` (S12), generated from `src/core/schema.js` by `npm run schema`; never edited by hand
 - `docs/COHORT.md` — The coach and programme view (S13): what it does and does not do, import and deduplication, consent rules, who is included in each view, every statistical method, provisional settings
 - `docs/VALIDATION-PLAN.md` — Pilot protocol, analyses and change thresholds (written in S15); provisional rules to be set from pilot data (S6)
+- `docs/ACCESSIBILITY.md` — WCAG 2.2 A and AA checklist (S14): every criterion pass, fail or n/a with its evidence, the fixes made, and what still needs assistive-technology testing
+- `docs/FAIRNESS-REVIEW.md` — Fairness review of the content (S14): every flagged sentence and its suggested rewrite; generated by `npm run fairness`, never edited by hand
+- `docs/TIMING.md` — Modelled time per step from the scripted typical-pace run (S14); generated by `npm run timing`, never edited by hand
 - `docs/DESIGN.md` — Pointer to the Visual style section of this file
 - `docs/CHANGELOG.md` — Changes by session, including every `scoringVersion` bump
 - `docs/OPEN-DECISIONS.md` — Every open decision for the owner or Hult and every outstanding piece of human review work, with who, when it is needed and the source; resolved items with date and where the answer is recorded
@@ -99,17 +106,17 @@ Planned by later sessions (not yet present): `analysis/` (S15). The target layou
 - `styleguide.html` — Living specimen page of every token and component in every state, for visual review; hover and focus specimens are derived from the real rules at load time
 - `assets/hult-logo.png` — Hult logo, one copy extracted unchanged from the prototype's base64 PNG (640x737, transparent padding cropped in CSS). Replace with an official SVG when supplied
 - `assets/favicon.svg`, `assets/favicon.png` — Favicon (geometric, palette colours), SVG with a 32px PNG fallback
-- `src/core/version.js` — `SCHEMA_VERSION` (4), `APP_VERSION` (0.12.0), `SCORING_VERSION` (1.6.0-draft)
+- `src/core/version.js` — `SCHEMA_VERSION` (5), `APP_VERSION` (0.13.0), `SCORING_VERSION` (1.6.0-draft)
 - `src/core/rng.js` — Seeded generator (mulberry32), `seedFromString`, `randomSeed`, unbiased `int(n)` and Fisher-Yates `shuffle`
 - `src/core/ids.js` — Pseudonymous participant codes (`P-XXXX-XXXXC`, Crockford base 32 with a check character) and record IDs (`S-`, `A-`, `R-`)
 - `src/core/schema.js` — Data model as JSDoc types and field definitions; `validate()`, `assertValid()`, `toJsonSchema()` (records and the export file); `EXPORT_FORMAT`
 - `src/core/json-schema.js` — Validator for the JSON Schema subset used by `docs/data-schema.json` (S12); fails on unsupported keywords
-- `src/core/migrate.js` — Migration chain (1 to 2, S5; 2 to 3, S6; 3 to 4, S9) and `migrate(bundle)`
-- `src/core/store.js` — Storage adapter interface (including `clear()`); `LocalStorageAdapter` (prefix `skills5c:v4:`, try/catch, memory fallback with notice), `MemoryAdapter`, `migrateStoredNamespaces`, `mountStorageNotice`
+- `src/core/migrate.js` — Migration chain (1 to 2, S5; 2 to 3, S6; 3 to 4, S9; 4 to 5, S14) and `migrate(bundle)`
+- `src/core/store.js` — Storage adapter interface (including `clear()`); `LocalStorageAdapter` (prefix `skills5c:v5:`, try/catch, memory fallback with notice), `MemoryAdapter`, `migrateStoredNamespaces`, `mountStorageNotice`
 - `src/core/timing.js` — End-timestamp timers with pause, extend, accommodation multiplier, untimed mode, snapshot and restore; `startTicker`, `formatMs`
 - `src/core/router.js` — Hash routes `#/hub`, `#/skill/<id>`, `#/task/<skill>/<task>` (redirected), `#/results/<skill>`, `#/profile`, `#/progress`, `#/start[/<step>]`, `#/run/<sittingId>/<stepId>`, `#/settings`
 - `src/skills/registry.js` — `SKILL_MODULES` (the five skills, S6), `EXAMPLE_MODULES`, `SKILL_CATALOGUE` (the five skills, accents and facets), `SELF_REPORT_STEP`, `validateManifest` (including a task's `report`, S11, and optional `itemCorrect`, S12), `validateContent`, `validateResultsContent` (S11), `INDICATOR_KINDS`, `createRegistry`, `loadSkills`, `stepsFor`
-- `src/skills/runner.js` — `runStep` (loads content, mounts, autosaves every response, resumes, scores, saves), `runTask`, `itemsFor`, `firstForm`, `otherForm`, `assignForm`, `isProgrammeEnd`
+- `src/skills/runner.js` — `runStep` (loads content, mounts, autosaves every response, resumes, records active time `activeMs` (S14), scores, saves), `runTask`, `itemsFor`, `firstForm`, `otherForm`, `assignForm`, `isProgrammeEnd`
 - `src/skills/common/self-report.js` — Self-report component (S6): one facet per screen, labelled Likert radio groups, Back and Next, autosave and resume, retrospective screen at the end of the programme
 - `src/skills/common/self-report-score.js` — Self-report scoring (scoringVersion 1.0.0-draft): agreement scale, reverse keying, facet and skill means, retrospective means, response-quality indicators
 - `src/skills/critical/report.js`, `creativity/report.js`, `communication/report.js`, `curiosity/report.js`, `collaboration/report.js`, `_example/report.js` — What each task's results show (S11): indicator definitions (score field, label, kind, facet, chance marker, summary flag, plain sentence); no headline is chosen where D-12, D-31 or D-36 is open
@@ -214,6 +221,14 @@ Planned by later sessions (not yet present): `analysis/` (S15). The target layou
 - `tests/cohort-fixture.mjs` — Twelve participants' export files made by the real runner and scorers, with varied answers, both form orders, mixed consent and language answers (not a test file)
 - `tests/e2e/cohort.e2e.mjs` — Playwright tests of `cohort.html` (S13): import of many files, every view, screenshots at 1280px and 390px, drill-down and removal, cohort CSV downloads, keyboard access to the Choose files button, no storage use
 - `tests/critical.test.mjs` — Critical thinking tasks (S7): content rules, keys recomputed from item data, scoring, adversarial patterns (select-all, select-none, fixed card choices, always-first, always-100% confidence)
+- `tests/e2e/quality.e2e.mjs` — S14 quality pass (11 tests): every skill in both modes by keyboard only with a reload in every step and axe-core, text spacing, label-in-name and page-title checks on every screen; axe on the first run, results, profile, progress, the printed report, the coach view and the style guide; a 390px touch run of every skill in both modes with an export/import round trip; a 320px reflow run; extended time; reduced motion; no link to `legacy/`
+- `tests/e2e/student.mjs` — The scripted student shared by the quality tests and the timing run (not a test file): keyboard and touch input strategies, screen fingerprint, per-screen checks (`screenChecker`, `narrowChecks`, `manualChecks`), `onboard`, `playStep`, `runSkill`, `assertStored`, `configure` (base address, fake-clock tick)
+- `tests/e2e/support.mjs` — Helpers for the S14 tests (not a test file): static server, Playwright loader, `axeScan` (injects axe-core from `node_modules`), keyboard helpers (`tabToEl` with a focus-visible assertion, `kbPress`, `kbRadio`, `kbSelect`, `kbType`), `records`
+- `tests/e2e/time-skills.mjs` — Scripted typical-pace run (`npm run timing`, not part of `npm run e2e`): every skill by keyboard with a fake clock and the assumed pace in `PACE`; writes `docs/TIMING.md` from the recorded `activeMs`
+- `tests/fairness-scan.mjs` — Fairness scan of the content (S14; not a test file): sentences over 20 words, idioms, culture-specific references, possible passives; communication stimuli marked
+- `tests/fairness-rewrites.mjs` — One suggestion per flagged sentence (S14): a rewrite, `KEEP:` with the reason, or `STIM:` for a communication stimulus; none applied
+- `tests/write-fairness-review.mjs` — Writes `docs/FAIRNESS-REVIEW.md` (`npm run fairness`)
+- `tests/fairness.test.mjs` — The scanner's rules, a suggestion for every flag and none stale, stimuli never given a plain rewrite, `docs/FAIRNESS-REVIEW.md` up to date
 - `tests/e2e/hub.e2e.mjs` — Playwright end-to-end tests of the shell (`npm run e2e`), including a keyboard-only run with reloads mid-step, a full programme battery, a real skill's self-report, the critical thinking tasks, the creativity tasks (with a fake clock for expiry and extension), the communication tasks, the curiosity tasks and the collaboration tasks
 - `tests/write-data-schema.mjs` — Writes `docs/data-schema.json` (`npm run schema`)
 - `tests/legacy-scoring.test.mjs` — Characterisation tests asserting the prototype's current scores, ported from `audit/evidence/`
@@ -227,7 +242,7 @@ Keep this list current. Every session that adds, moves or removes a file updates
 
 These are non-negotiable.
 
-1. **No build step.** Vanilla JavaScript as ES modules, plain CSS, static HTML. No frameworks, no bundler, no transpiler, no runtime dependencies. Development-only tools (Node built-ins; Playwright and axe-core in later sessions) live in `tests/` and are never shipped to the browser.
+1. **No build step.** Vanilla JavaScript as ES modules, plain CSS, static HTML. No frameworks, no bundler, no transpiler, no runtime dependencies. Development-only tools (Node built-ins, Playwright, and axe-core as a devDependency since S14) are used from `tests/` only and are never shipped to the browser.
 2. **Served over HTTP.** ES modules do not load from `file://`. Opening the files directly is not supported (decided 2026-11-26, `audit/BUILD-PLAN.md` decisions log); the `file://` rule of the slides repository does not apply here.
 3. **System fonts only.** No web fonts.
 4. **No network calls of any kind.** No CDN links, no `fetch` or `XMLHttpRequest` to remote hosts, no analytics, no remote images. Student data never leaves the browser unless the student exports a file. Any future LLM scoring sits behind a disabled adapter (audit F-5).
@@ -390,12 +405,14 @@ Abstract shapes in accent colours appear on every page. They are empty elements 
 
 ## Testing
 
-Requires Node 18 or later; no `npm install` is needed for the current tests.
+Requires Node 18 or later; no `npm install` is needed for `npm test` and `npm run lint`. The e2e tests need Playwright with Chromium and `npm install` for axe-core (S14).
 
 ```sh
 npm test        # node --test tests/*.test.mjs
 npm run lint    # node tests/lint.mjs
-npm run e2e     # node --test tests/e2e/*.e2e.mjs (needs Playwright and Chromium)
+npm run e2e     # node --test tests/e2e/*.e2e.mjs (needs Playwright, Chromium and axe-core)
+npm run fairness  # regenerates docs/FAIRNESS-REVIEW.md
+npm run timing    # scripted typical-pace run; regenerates docs/TIMING.md
 ```
 
 `npm test` runs every `tests/*.test.mjs` file with `node:test`. The script uses a shell glob rather than `node --test tests/`, because Node 22 treats a bare directory argument as a module path and fails.
@@ -419,7 +436,7 @@ npm run e2e     # node --test tests/e2e/*.e2e.mjs (needs Playwright and Chromium
 - A count of `PLACEHOLDER:` strings per file, printed as a warning
 - `styles/tokens.css`: every reference token (`REFERENCE_TOKENS`) still has its `slides/CLAUDE.md` value, and every pair in `CONTRAST_PAIRS` meets its level: 4.5:1 for `text`, 3:1 for `large` (24px, or 18.66px bold) and `ui` (boundaries, focus, state marks). Values are resolved through `var()`, `rgb()` and `color-mix(in srgb, …)`. Add a row whenever a component puts a new colour on a new surface
 
-`npm run e2e` (S5) serves the repository with a built-in Node static server, opens `index.html?example` in Chromium with Playwright and tests the shell: a keyboard-only first run and assessment with reloads mid-step (exact resume, option order kept, form recorded by participant-ID parity), practice feedback and separate storage, exit confirmation and resume, a programme battery, settings and reset, and a returning code. Every test fails on any request to another host or any page error. Playwright is resolved from the project or, failing that, the global installation; it is a development tool only. `tests/e2e/results.e2e.mjs` (S11) seeds storage from `tests/results-fixture.mjs` and tests the results views, the printed report and keyboard navigation, writing screenshots and `report.pdf` to `tests/e2e/screenshots/` (or `$E2E_SCREENSHOTS`). `tests/e2e/cohort.e2e.mjs` (S13) opens `cohort.html`, gives it export files from `tests/cohort-fixture.mjs` and fails on any use of browser storage. S14 extends this and adds axe-core accessibility checks.
+`npm run e2e` (S5) serves the repository with a built-in Node static server, opens `index.html?example` in Chromium with Playwright and tests the shell: a keyboard-only first run and assessment with reloads mid-step (exact resume, option order kept, form recorded by participant-ID parity), practice feedback and separate storage, exit confirmation and resume, a programme battery, settings and reset, and a returning code. Every test fails on any request to another host or any page error. Playwright is resolved from the project or, failing that, the global installation; it is a development tool only. `tests/e2e/results.e2e.mjs` (S11) seeds storage from `tests/results-fixture.mjs` and tests the results views, the printed report and keyboard navigation, writing screenshots and `report.pdf` to `tests/e2e/screenshots/` (or `$E2E_SCREENSHOTS`). `tests/e2e/cohort.e2e.mjs` (S13) opens `cohort.html`, gives it export files from `tests/cohort-fixture.mjs` and fails on any use of browser storage. `tests/e2e/quality.e2e.mjs` (S14) runs every skill in both modes by keyboard only and by touch at 390px and 320px, with axe-core on every screen (serious or critical violations fail), scripted checks for WCAG criteria axe does not cover, an export/import round trip, extended time and reduced motion; see `docs/ACCESSIBILITY.md`. `tests/fairness.test.mjs` fails if `docs/FAIRNESS-REVIEW.md` is out of date (`npm run fairness`) or a flagged sentence has no suggestion in `tests/fairness-rewrites.mjs`.
 
 To reproduce the audit evidence, see `audit/README.md`.
 

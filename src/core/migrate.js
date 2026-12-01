@@ -96,6 +96,17 @@ function v3to4(b) {
 }
 
 /**
+ * Version 4 to 5 (S14): task attempts and self-reports may carry `activeMs`, optional, the
+ * active time on the step recorded by the runner from schema 5 on. Version 4 records have no
+ * such field and are not given one: their active time is unknown, not zero.
+ * @param {Bundle} b
+ * @returns {Bundle}
+ */
+function v4to5(b) {
+  return { ...b, schemaVersion: 5, records: { ...(b.records || {}) } };
+}
+
+/**
  * The real migration chain.
  * @type {Migration[]}
  */
@@ -103,6 +114,7 @@ export const MIGRATIONS = [
   { from: 1, to: 2, describe: 'consent.toolUse; sitting skillId, windowId, programme; attempt status and timestamps', migrate: v1to2 },
   { from: 2, to: 3, describe: 'optional retrospective and quality on self-reports; no change to existing records', migrate: v2to3 },
   { from: 3, to: 4, describe: 'optional coachScorable on task attempts; no change to existing records', migrate: v3to4 },
+  { from: 4, to: 5, describe: 'optional activeMs on task attempts and self-reports; no change to existing records', migrate: v4to5 },
 ];
 
 /**

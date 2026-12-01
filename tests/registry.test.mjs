@@ -209,6 +209,56 @@ test('runStep autosaves after every response and resumes at the next item', asyn
   assert.equal((await store.list('taskAttempt')).length, 1);
 });
 
+test('runStep records active time on the step, adds to it on resume and saves it on exit (S14)', async () => {
+  const store = new MemoryAdapter();
+  const sitting = fx.sitting();
+  let clock = Date.parse('2026-10-01T10:00:00.000Z');
+  const now = () => clock;
+  const a = stepwiseSkill();
+  const first = runStep({ skill: a.skill, step: a.step, sitting, store, el: null, now });
+  await tick();
+  assert.equal((await store.list('taskAttempt'))[0].activeMs, 0, 'starts at zero');
+  clock += 4000;
+  await a.answer();
+  assert.equal((await store.list('taskAttempt'))[0].activeMs, 4000, 'saved with every response');
+  clock += 1500;
+  await first.cancel();
+  let [saved] = await store.list('taskAttempt');
+  assert.equal(saved.activeMs, 5500, 'saved when the student leaves the step');
+  assert.deepEqual(validate('taskAttempt', saved).errors, []);
+
+  clock += 3_600_000; // an hour away from the step is not counted
+  const b = stepwiseSkill();
+  const second = runStep({ skill: b.skill, step: b.step, sitting, store, el: null, now, existing: saved });
+  await tick();
+  clock += 2000;
+  await b.answer();
+  clock += 500;
+  await b.answer();
+  const done = await second.done;
+  assert.equal(done.activeMs, 8000);
+  assert.deepEqual(validate('taskAttempt', done).errors, []);
+});
+
+test('runStep does not start active time on a record saved before schema 5 (S14)', async () => {
+  const store = new MemoryAdapter();
+  const sitting = fx.sitting();
+  const a = stepwiseSkill();
+  const first = runStep({ skill: a.skill, step: a.step, sitting, store, el: null });
+  await tick();
+  await a.answer();
+  await first.cancel();
+  const [saved] = await store.list('taskAttempt');
+  delete saved.activeMs;
+  const b = stepwiseSkill();
+  const second = runStep({ skill: b.skill, step: b.step, sitting, store, el: null, existing: saved });
+  await tick();
+  await b.answer();
+  await b.answer();
+  const done = await second.done;
+  assert.equal(done.activeMs, undefined, 'a partial total is never recorded');
+});
+
 test('rngFor gives the same order for an item on every mount', async () => {
   const seen = [];
   for (let i = 0; i < 2; i++) {

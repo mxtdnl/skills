@@ -20,17 +20,17 @@ export default skillManifest('communication', {
   // No task is timed.
   tasks: [
     {
-      id: 'cm-t1', label: 'Which is clearer?', type: 'paired-choice', estMinutes: 6, facets: FACETS,
+      id: 'cm-t1', label: 'Which is clearer?', type: 'paired-choice', estMinutes: 8, facets: FACETS,
       loadContent: () => import('../../../content/communication/cm-t1.js'),
       mount: clearer.mount, score: clearer.score, itemCorrect: clearer.itemCorrect,
     },
     {
-      id: 'cm-t2', label: 'Spot the problem', type: 'diagnosis', estMinutes: 6, facets: FACETS,
+      id: 'cm-t2', label: 'Spot the problem', type: 'diagnosis', estMinutes: 7, facets: FACETS,
       loadContent: () => import('../../../content/communication/cm-t2.js'),
       mount: spot.mount, score: spot.score, itemCorrect: spot.itemCorrect,
     },
     {
-      id: 'cm-t3', label: 'Rewrite', type: 'rewrite', estMinutes: 8, facets: FACETS, coachScored: true,
+      id: 'cm-t3', label: 'Rewrite', type: 'rewrite', estMinutes: 4, facets: FACETS, coachScored: true,
       loadContent: () => import('../../../content/communication/cm-t3.js'),
       mount: rewrite.mount, score: rewrite.score,
       // Shown on the results page: the rewrite has no automated score (docs/SCORING.md, CM-T3).
