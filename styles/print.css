@@ -31,7 +31,8 @@ body:has(#print-report) > :not(#print-report) { display: none !important; }
 .print-table tr[data-skill] th { border-left: 4px solid var(--accent); text-transform: none; letter-spacing: 0; font-size: 10pt; }
 
 .print-banner { padding: 5mm 6mm; margin-bottom: 5mm; }
-.print-banner .banner-eyebrow { font-size: 9pt; }
+/* 14pt bold is large text (WCAG): white on burnt orange (Communication) is 4.49:1, large text only (S14, axe). */
+.print-banner .banner-eyebrow { font-size: 14pt; }
 .print-banner .banner-title { font-size: 20pt; margin: 0; }
 .print-section { margin: 6mm 0 3mm; font-size: 12pt; text-transform: uppercase; letter-spacing: 0.08em; }
 .print-report .card { padding: 4mm 5mm; margin-bottom: 4mm; }

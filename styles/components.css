@@ -1010,6 +1010,13 @@ a.skill-tile:hover {
 .notices:empty { display: none; }
 .notices > .notice { margin-top: var(--space-4); }
 .breadcrumb { margin: 0 0 var(--space-4); font-size: 0.9rem; }
+/* Narrow screens (S14): breadcrumb links are touch targets of at least 44px, and the hub's
+   large lead square moves up and right so that it no longer sits behind the code and
+   last-activity labels (muted text over the shape fell to 4.39:1, axe at 390px). */
+@media (max-width: 40rem) {
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: var(--touch); }
+  .hub > .hub-lead-shape { --geo-size: 12rem !important; top: -7rem !important; right: -6rem !important; } /* over the inline position */
+}
 
 /* ---------------------------------------------------------------- page frame */
 
@@ -1474,14 +1481,18 @@ fieldset.consent-choices {
 .team-members-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
 .team-members-head .task-ideas-subhead { margin: 0; }
 .team-log {
-  display: grid;
-  gap: var(--space-2);
   max-height: 26rem;
   margin: 0;
   padding: var(--space-2);
   overflow-y: auto;
-  list-style: none;
   background: var(--bg-deep);
+}
+.team-log-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .team-line {
   max-width: 85%;

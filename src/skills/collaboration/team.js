@@ -124,16 +124,20 @@ export function mount(el, ctx) {
     const wrap = make('div', 'card team-log-card');
     const h = make('h2', 'task-ideas-subhead', 'The discussion');
     h.id = 'team-log-heading';
-    const log = make('ol', 'team-log');
+    // The scrolling region is the log (a live region a keyboard user can focus and scroll); the
+    // lines are a list inside it, since a list given role="log" is no longer a list (S14, axe).
+    const log = make('div', 'team-log');
     log.setAttribute('role', 'log');
     log.setAttribute('aria-labelledby', h.id);
     log.tabIndex = 0;
+    const list = make('ol', 'team-log-list');
     for (const e of state.log) {
       const li = make('li', `team-line${e.who === YOU ? ' mine' : ''}`);
       li.dataset.kind = e.kind;
       li.append(make('span', 'team-speaker', e.who === YOU ? 'You' : mate(e.who).name), make('span', 'team-said', lineFor(e)));
-      log.append(li);
+      list.append(li);
     }
+    log.append(list);
     wrap.append(h, log);
     return { wrap, log };
   }

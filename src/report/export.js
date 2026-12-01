@@ -207,6 +207,7 @@ export function scoreRows(bundle, registry) {
       for (const [k, v] of entries) row(`${step}.${k}`, facets.has(k) ? k : null, v, 'mean 1-5');
       for (const [k, v] of Object.entries(r.retrospective || {})) row(`${step}.retrospective.${k}`, facets.has(k) ? k : null, v, 'mean 1-5');
       for (const [k, v] of Object.entries(r.quality || {})) row(`${step}.quality.${k}`, null, v, 'indicator');
+      if (typeof r.activeMs === 'number') row(`${step}.activeMs`, null, r.activeMs, 'ms');
       continue;
     }
     const task = skill ? skill.tasks.find((t) => t.id === r.taskId) : null;
@@ -218,6 +219,7 @@ export function scoreRows(bundle, registry) {
       row(`${r.taskId}.${k}`, facets.has(k) ? k : ind && ind.facet, v, scaleOf(ind));
     }
     if (typeof r.coachScorable === 'boolean') row(`${r.taskId}.coachScorable`, null, r.coachScorable, 'flag');
+    if (typeof r.activeMs === 'number') row(`${r.taskId}.activeMs`, null, r.activeMs, 'ms');
   }
   return rows;
 }

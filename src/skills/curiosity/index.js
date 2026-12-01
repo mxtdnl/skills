@@ -28,7 +28,7 @@ export default skillManifest('curiosity', {
   // CU-T1 is untimed; CU-T2 has 3 minutes of writing plus instructions.
   tasks: [
     {
-      id: 'cu-t1', label: 'Finding out', type: 'information-seeking', estMinutes: 8, facets: ['CU1'],
+      id: 'cu-t1', label: 'Finding out', type: 'information-seeking', estMinutes: 6, facets: ['CU1'],
       loadContent: () => import('../../../content/curiosity/cu-t1.js'),
       mount: seek.mount, score: seekScore,
     },

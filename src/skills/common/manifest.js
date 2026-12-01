@@ -23,8 +23,9 @@ export function skillManifest(id, { loadSelfReport, tasks = [], report = {}, loa
     facets,
     selfReport: {
       label: 'About you',
-      // PROVISIONAL: 8 or 9 statements on 3 or 4 screens; to be replaced by pilot timings.
-      estMinutes: 3,
+      // PROVISIONAL: 8 or 9 statements on 3 or 4 screens. Set in S14 from the scripted typical-pace
+      // run (docs/TIMING.md, assumptions D-58); to be replaced by pilot timings (activeMs).
+      estMinutes: 2,
       loadContent: loadSelfReport,
       mount,
       score: selfReportScorer(facets.map((f) => f.code)),

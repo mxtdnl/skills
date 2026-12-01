@@ -117,3 +117,16 @@ test('the real 3 -> 4 migration leaves version 3 records unchanged apart from sc
     });
   }
 });
+
+test('the real 4 -> 5 migration (S14) leaves version 4 records unchanged apart from schemaVersion and adds no active time', () => {
+  const v4 = migrate(realV1(), { target: 4 }).bundle;
+  const { bundle, applied } = migrate(v4, { target: 5 });
+  assert.deepEqual(applied, ['4->5: optional activeMs on task attempts and self-reports; no change to existing records']);
+  for (const [type, list] of Object.entries(bundle.records)) {
+    list.forEach((r, i) => {
+      assert.deepEqual({ ...r, schemaVersion: 4 }, v4.records[type][i], `${type} ${r.id}`);
+      assert.equal(r.activeMs, undefined, `${type} ${r.id}: unknown active time is not set to zero`);
+      assert.deepEqual(validate(type, { ...r, schemaVersion: SCHEMA_VERSION }).errors, [], `${type} ${r.id}`);
+    });
+  }
+});

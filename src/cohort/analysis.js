@@ -122,16 +122,20 @@ export function measureLabel(skill, measure) {
     if (field === 'skill') return 'Self-report: whole skill';
     if (field.startsWith('retrospective.')) return `Self-report, looking back: ${facet(field.slice(14)) || field.slice(14)}`;
     if (field.startsWith('quality.')) return `Self-report response quality: ${field.slice(8)}`;
+    if (field === 'activeMs') return 'Self-report: active time (ms)';
     return `Self-report: ${facet(field) || field}`;
   }
   const task = skill ? skill.tasks.find((t) => t.id === step) : null;
   const name = task ? `${task.label} (${step.toUpperCase()})` : step;
   if (field === 'rawScore') return `${name}: raw score`;
+  if (field === 'activeMs') return `${name}: active time (ms)`;
   const ind = task && task.report ? task.report.indicators.find((i) => i.key === field) : null;
   return `${name}: ${ind ? ind.label : facet(field) || field}`;
 }
 
-const NOT_DISTRIBUTED = new Set(['indicator', 'flag']);
+// Active time (scale 'ms', S14) is listed in the drill-down and the CSV files only: it is a
+// pilot measure of duration, not a skill measure, so it gets no distribution or change table.
+const NOT_DISTRIBUTED = new Set(['indicator', 'flag', 'ms']);
 
 /** The histogram bins for a measure, from its scale and values. */
 export function binsFor(scale, values) {
