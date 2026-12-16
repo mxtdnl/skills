@@ -65,13 +65,18 @@ src/cohort/      S13: coach and programme view (loaded by cohort.html)
   load.js        read many export files, deduplicate, merge, consent, rescore
   analysis.js    completion, distributions, item analysis, start and end, quality, DIF, cohort CSV files
   histogram.js   accessible SVG histogram
+analysis/        S15: pilot analysis scripts for Node, development only (never loaded by a page)
+  run.mjs        command line: reads cohort CSV files, writes report.md and CSV tables
+  config.mjs     windows, retest interval, cut-offs of the decision rules (PLACEHOLDER)
+  lib/           load (merge and filter), analyses, psychometrics (omega, DIF, ICC, equating, SEM), rules
+  synthetic/     SYNTHETIC test data and its generator
 content/
   _example/      example content for the stub
   <skill>/       item banks, from S6 (self-report.js; one file per task from S7, for example critical/ct-t1.js); results.js (S11, draft): what each measure captures and misses, development suggestions
   common/        results.js (S11, draft): shared self-report measure note, reflection prompts, limitations
 ```
 
-Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. `cohort.html` (S13) is the coach and programme view: a separate page that loads `src/cohort/main.js`, reads students' export files into memory and shows cohort-level analyses; see `docs/COHORT.md`.
+Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. `cohort.html` (S13) is the coach and programme view: a separate page that loads `src/cohort/main.js`, reads students' export files into memory and shows cohort-level analyses; see `docs/COHORT.md`. `analysis/` (S15) holds Node scripts for the pilot analyses (`docs/VALIDATION-PLAN.md`, `analysis/README.md`); they import `src/stats/`, `src/report/csv.js`, the registry and the content, but nothing in `src/` imports them.
 
 ## Routes
 

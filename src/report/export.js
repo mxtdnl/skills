@@ -16,10 +16,22 @@ import { SELF_REPORT_STEP } from '../skills/registry.js';
 import { stepDef } from './rescore.js';
 import { toCsv } from './csv.js';
 
-export const RESPONSE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'seed', 'skillId', 'taskId', 'itemId', 'itemStatus',
-  'response', 'correct', 'rtMs', 'shownAt', 'scoringVersion', 'appVersion', 'evaluationConsent']);
-export const SCORE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'skillId', 'measure', 'facet', 'value', 'scale',
-  'scoringVersion', 'evaluationConsent']);
+// windowId, sittingStartedAt and englishFirstLanguage were added in S15 (appVersion 0.14.0), so
+// that the pilot analyses (analysis/) can pair sittings by window, check the retest interval and
+// form the language-background groups from the CSV files alone.
+export const RESPONSE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'windowId', 'sittingStartedAt', 'seed', 'skillId', 'taskId',
+  'itemId', 'itemStatus', 'response', 'correct', 'rtMs', 'shownAt', 'scoringVersion', 'appVersion', 'englishFirstLanguage', 'evaluationConsent']);
+export const SCORE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'windowId', 'sittingStartedAt', 'skillId', 'measure', 'facet',
+  'value', 'scale', 'scoringVersion', 'englishFirstLanguage', 'evaluationConsent']);
+
+/**
+ * The participant's answer to the optional language question ('yes', 'no' or
+ * 'prefer-not-to-say'), or null when it was skipped (docs/CONSENT.md, Optional language question).
+ */
+export function englishFirstLanguage(bundle) {
+  const p = bundle.records.participant[0];
+  return p && p.consent && p.consent.languageBackground === true && p.languageBackground ? p.languageBackground.englishFirstLanguage : null;
+}
 
 const byStart = (a, b) => (a.startedAt === b.startedAt ? a.id.localeCompare(b.id) : a.startedAt.localeCompare(b.startedAt));
 
@@ -144,6 +156,7 @@ function ordered(bundle) {
 export async function responseRows(bundle, registry) {
   const sittings = new Map(bundle.records.sitting.map((s) => [s.id, s]));
   const cache = new Map();
+  const language = englishFirstLanguage(bundle);
   const rows = [];
   for (const r of ordered(bundle)) {
     const s = sittings.get(r.sittingId);
@@ -158,6 +171,8 @@ export async function responseRows(bundle, registry) {
         sittingId: s.id,
         mode: s.mode,
         formId: s.formId,
+        windowId: s.windowId,
+        sittingStartedAt: s.startedAt,
         seed: s.seed,
         skillId: r.skillId,
         taskId: r.type === 'selfReport' ? SELF_REPORT_STEP : r.taskId,
@@ -169,6 +184,7 @@ export async function responseRows(bundle, registry) {
         shownAt: x.shownAt,
         scoringVersion: r.scoringVersion,
         appVersion: s.appVersion,
+        englishFirstLanguage: language,
         evaluationConsent: bundle.evaluationConsent,
       });
     }
@@ -191,15 +207,16 @@ function scaleOf(ind) {
  */
 export function scoreRows(bundle, registry) {
   const sittings = new Map(bundle.records.sitting.map((s) => [s.id, s]));
+  const language = englishFirstLanguage(bundle);
   const rows = [];
   for (const r of ordered(bundle)) {
     const s = sittings.get(r.sittingId);
     const skill = registry.get(r.skillId);
     const facets = new Set((skill ? skill.facets : []).map((f) => f.code));
     const row = (measure, facet, value, scale) => rows.push({
-      participantId: bundle.participantId, sittingId: s.id, mode: s.mode, formId: s.formId, skillId: r.skillId,
-      measure, facet: facet || null, value: value === undefined ? null : value, scale: scale || null,
-      scoringVersion: r.scoringVersion, evaluationConsent: bundle.evaluationConsent,
+      participantId: bundle.participantId, sittingId: s.id, mode: s.mode, formId: s.formId, windowId: s.windowId, sittingStartedAt: s.startedAt,
+      skillId: r.skillId, measure, facet: facet || null, value: value === undefined ? null : value, scale: scale || null,
+      scoringVersion: r.scoringVersion, englishFirstLanguage: language, evaluationConsent: bundle.evaluationConsent,
     });
     if (r.type === 'selfReport') {
       const step = SELF_REPORT_STEP;

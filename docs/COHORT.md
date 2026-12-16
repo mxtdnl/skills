@@ -105,7 +105,7 @@ Every scale carries the marker **"Descriptive, requires n >= PLACEHOLDER: minimu
 
 ### Cohort export
 
-Two files for R, SPSS or Excel, `skills5c-cohort-<YYYY-MM-DD>-responses.csv` and `-scores.csv`: the rows of each consenting student's `responses.csv` and `scores.csv` (`docs/DATA-SCHEMA.md`, CSV export), concatenated, with the same columns, after rescoring. Every row therefore carries `participantId`, `evaluationConsent` (always `true` here) and `scoringVersion` (the current one, except for records that could not be rescored). Practice rows are included and marked by `mode`, as in the student export (D-49).
+Two files for R, SPSS or Excel, `skills5c-cohort-<YYYY-MM-DD>-responses.csv` and `-scores.csv`: the rows of each consenting student's `responses.csv` and `scores.csv` (`docs/DATA-SCHEMA.md`, CSV export), concatenated, with the same columns, after rescoring. Every row therefore carries `participantId`, `evaluationConsent` (always `true` here) and `scoringVersion` (the current one, except for records that could not be rescored), and since S15 the sitting's `windowId` and `sittingStartedAt` and the student's `englishFirstLanguage`. These files are the input of the pilot analysis scripts (`analysis/`, `docs/VALIDATION-PLAN.md`). Practice rows are included and marked by `mode`, as in the student export (D-49).
 
 ## Provisional settings
 

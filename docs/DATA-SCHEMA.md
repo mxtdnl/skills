@@ -324,14 +324,19 @@ Long format, two files. Both are UTF-8 with a byte order mark (so that Excel rea
 
 Only **complete** task attempts and self-reports are written to the CSV files. In-progress records are in the JSON file only. Practice sittings are included; the `mode` column tells them apart, and practice is never evidence.
 
-Both files end with an `evaluationConsent` column (`true` or `false`, the same value on every row: the file-level value above), so that a single file carries its own consent marker.
+Both files end with an `englishFirstLanguage` column and an `evaluationConsent` column (`true` or `false`, the same value on every row: the file-level value above), so that a single file carries its own consent marker. `englishFirstLanguage` is the student's answer to the optional language question (`yes`, `no` or `prefer-not-to-say`), the same on every row, and empty when the question was skipped (`consent.languageBackground` false); it is used only for the fairness analyses of the pilot (`docs/CONSENT.md`; `docs/VALIDATION-PLAN.md`, Analyses 3).
+
+Since S15 (appVersion 0.14.0) both files also carry the sitting's `windowId` and its start time `sittingStartedAt`, so that the pilot analyses (`analysis/`) can pair sittings by programme window and check the retest interval from the CSV files alone (D-63). Files exported earlier lack these three columns; `analysis/run.mjs` refuses them and asks for the cohort files to be downloaded again from `cohort.html`, which reads the JSON files.
 
 **responses.csv**: one row per recorded item response, in the order recorded. An item answered more than once (a changed answer, a draft of a timed list or a rewrite, the two phases of CT-T3) has one row per recording; the scoring rules say which one counts.
 
 | Column | Notes |
 |---|---|
 | `participantId`, `sittingId` | |
-| `mode`, `formId`, `seed` | From the sitting |
+| `mode`, `formId` | From the sitting |
+| `windowId` | From the sitting: `self`, `programme:<code>` (for example `programme:SEP26-2`), or empty for practice (S15) |
+| `sittingStartedAt` | The sitting's `startedAt` (S15) |
+| `seed` | From the sitting |
 | `skillId`, `taskId` | `taskId` is `self-report` for self-report items |
 | `itemId` | |
 | `itemStatus` | `draft` or `reviewed`, from the item bank in this build (`content/<skill>/`); `unknown` if the item is not in this build's content |
@@ -340,18 +345,22 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | `rtMs`, `shownAt` | As stored |
 | `scoringVersion` | Of the task attempt or self-report |
 | `appVersion` | Of the sitting |
+| `englishFirstLanguage` | See above (S15) |
 | `evaluationConsent` | See above |
 
 **scores.csv**: one row per stored score value.
 
 | Column | Notes |
 |---|---|
-| `participantId`, `sittingId`, `mode`, `formId`, `skillId` | |
+| `participantId`, `sittingId`, `mode`, `formId` | |
+| `windowId`, `sittingStartedAt` | From the sitting, as in responses.csv (S15) |
+| `skillId` | |
 | `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), `<taskId>.coachScorable` where set, and `<taskId>.activeMs` where recorded (S14). For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only), `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) and `self-report.activeMs` where recorded |
 | `facet` | The facet code when the field is a facet score, or the facet the task's results definition (`src/skills/<skill>/report.js`) gives the field; otherwise empty |
 | `value` | The stored value; empty when null (not computed, not enough answers, or scoring disabled) |
 | `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; `ms` for `activeMs` (milliseconds of active time, not a score); empty where the results definition does not describe the field |
 | `scoringVersion` | Of the record |
+| `englishFirstLanguage` | See above (S15) |
 | `evaluationConsent` | See above |
 
 ## Import

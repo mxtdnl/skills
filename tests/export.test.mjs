@@ -345,6 +345,30 @@ test('responses.csv: one row per recorded response of every complete step, with 
   assert.ok(!rows.some((r) => r.sittingId === open.sittingId && r.taskId === open.taskId));
 });
 
+test('both CSV files carry the sitting window, the sitting start and the language answer (S15)', async () => {
+  const b = await buildExport(fx.store, { now: NOW });
+  const sittings = new Map(b.records.sitting.map((s) => [s.id, s]));
+  for (const rows of [await responseRows(b, reg), scoreRows(b, reg)]) {
+    assert.ok(rows.length);
+    for (const r of rows) {
+      assert.equal(r.windowId, sittings.get(r.sittingId).windowId);
+      assert.equal(r.sittingStartedAt, sittings.get(r.sittingId).startedAt);
+      assert.equal(r.englishFirstLanguage, null, 'the fixture participant skipped the language question');
+    }
+    assert.ok(rows.some((r) => r.windowId === 'programme:SEP26-1') && rows.some((r) => r.windowId === 'programme:SEP26-2'));
+    assert.ok(rows.filter((r) => r.mode === 'practice').every((r) => r.windowId === null));
+  }
+  // A participant who answered the question: their answer on every row.
+  const answered = structuredClone(b);
+  answered.records.participant[0].consent.languageBackground = true;
+  answered.records.participant[0].languageBackground = { englishFirstLanguage: 'no' };
+  assert.ok(scoreRows(answered, reg).every((r) => r.englishFirstLanguage === 'no'));
+  assert.ok((await responseRows(answered, reg)).every((r) => r.englishFirstLanguage === 'no'));
+  // The answer is not written if consent to the question is false, even if a value is present.
+  answered.records.participant[0].consent.languageBackground = false;
+  assert.ok(scoreRows(answered, reg).every((r) => r.englishFirstLanguage === null));
+});
+
 test('scores.csv: one row per stored score value, null left empty, with facet and scale', async () => {
   const b = await buildExport(fx.store, { now: NOW });
   const text = scoresCsv(b, reg);

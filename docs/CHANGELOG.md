@@ -19,7 +19,49 @@
 
 ## Release checklist for scoringVersion 1.0.0
 
-To be written in Session 15.
+Written in S15. **Nothing has been frozen and no tag has been made.** The freeze happens only when every box below is ticked and the owner confirms in writing; the owner, not Claude, ticks the boxes. The number itself is open (D-66): the drafts are numbered 1.0.0-draft to 1.6.0-draft, so a release called 1.0.0 would sort below them.
+
+Freeze before the first start-of-programme sitting whose data will be used for evaluation (audit section 6, item 6). After the freeze, every score of an evaluated cohort is computed under the frozen version; any later change to scoring is a new version, and results under different versions are compared only after rescoring from raw responses.
+
+**1. All items reviewed**
+
+- [ ] Hult has reviewed the construct definitions with `docs/REVIEW-CHECKLIST.md` (R-1).
+- [ ] Every self-report, task, practice and retrospective item has been reviewed and approved by Hult staff, and its `status` changed from `"draft"` to `"reviewed"` (R-2, R-3, R-7, R-9, R-12, R-13, R-15, R-17). No item in a form or the practice pool is `draft`.
+- [ ] Every source behind an answer has been opened and confirmed (R-8 for CT-T3, R-14 for CU-T1); the IPIP attributions are confirmed (R-5).
+- [ ] The creativity frequency tables are rebuilt from coded pilot responses (R-10).
+- [ ] The results content (measure notes, development suggestions, reflection prompts) is reviewed (R-18).
+- [ ] Every fairness suggestion is accepted, changed or rejected (R-21), the interface text has had its plain-English check (R-22), and the retrospective item wording is decided (D-57).
+- [ ] Every remaining `PLACEHOLDER:` in `content/` and `src/` is replaced or deliberately kept with a reason (`npm run lint` counts them).
+
+**2. Collaboration SJT keys supplied**
+
+- [ ] The keying rule is decided and recorded in `docs/SCORING.md` (D-4).
+- [ ] The expert panel has rated all 92 CO-T1 responses (R-16), and every key in `content/collaboration/co-t1.js` is a number from 1 to 4.
+- [ ] With the keys in place, CO-T1 is scored (`keysReady` true, `agreement` computed) and its "Not scored yet" note no longer shows; `tests/collaboration.test.mjs` is updated from placeholder keys to real keys.
+
+**3. Pilot run**
+
+- [ ] Ethics and data protection approval are recorded (D-6; `docs/VALIDATION-PLAN.md`, Data protection and ethics).
+- [ ] The pilot design inputs are set (D-9, D-62, D-70), and the cut-offs in `analysis/config.mjs` are set before the pilot data are analysed.
+- [ ] Cognitive interviews are done and their revisions made (R-6, rule CI-1).
+- [ ] The pilot and its retest subsample have run, and `analysis/run.mjs` has been run on the cohort files, with the commit, configuration and date recorded.
+- [ ] The main results are reproduced in a statistics package (R-20).
+- [ ] The review panel has decided every flagged item; the forms are final and parallel or equated (D-68); every resulting change has its own scoring version and documentation.
+- [ ] The provisional rules in `docs/VALIDATION-PLAN.md` are each confirmed or changed from the pilot (D-10, D-32, D-34, D-58, D-59), and `estMinutes` comes from the pilot's active times.
+
+**4. Thresholds set**
+
+- [ ] D-44 is decided, and `docs/VALIDATION-PLAN.md`, Change thresholds, records per-measure reliabilities, SDs and thresholds, replacing "None set" (R-19).
+- [ ] `RCI_CONFIG` in `src/report/rci.js` holds those values; `enabled` and `thresholdsRecorded` are switched on only if the owner decides to show change information (D-69).
+- [ ] The minimum n for cohort item statistics is set (D-51).
+- [ ] The open scoring decisions that affect what is frozen are settled: headline scores (D-12, D-31, D-36), self-report forms (D-1), CM-T1 and CM-T2 parts (D-26), coach scoring of CM-T3 (D-30), CU-T2 review (D-34), and the remaining creativity and collaboration rules (D-18 to D-21, D-38 to D-40).
+
+**5. Freeze (only after the owner confirms)**
+
+- [ ] Set `SCORING_VERSION` in `src/core/version.js` to the number chosen under D-66, without `-draft`.
+- [ ] Add the release section to `docs/SCORING.md` and a row to the table above, with what changed since 1.6.0-draft.
+- [ ] Run `npm test`, `npm run lint` and `npm run e2e`; check that rescoring every pilot record under the new version gives the documented results (`src/report/rescore.js`).
+- [ ] Commit on its own branch, and tag the release only when the owner says so.
 
 ## Sessions
 
@@ -203,3 +245,13 @@ To be written in Session 15.
 - **Legacy prototype archived**: the footer link in `index.html` removed; `legacy/README.md` added; `README.md` status rewritten. The prototype itself is unchanged.
 - **scoringVersion unchanged (1.6.0-draft)**: no scoring rule changed; `activeMs` is recorded, not scored. appVersion 0.12.0 to 0.13.0.
 - Docs: `docs/OPEN-DECISIONS.md` (D-57 to D-61, R-21 to R-23; D-10 updated), `README.md`, `CLAUDE.md`, `audit/BUILD-PLAN.md` decisions log. Unit tests: 2 runner tests of active time (`tests/registry.test.mjs`), the 4 to 5 migration (`tests/migrate.test.mjs`).
+
+### S15. Pilot protocol and validation readiness (2026-12-16)
+
+- **`docs/VALIDATION-PLAN.md` written**: pilot aims; sample and recruitment with every number a `PLACEHOLDER:` for Hult; the cognitive interview protocol (5 to 10 students including second-language speakers, think-aloud and standard probes, rule CI-1); the counterbalanced form design (randomly equivalent groups at window 1, counterbalanced single group at the retest); the retest subsample (14 to 28 days, alternate form at window 2 by default, D-62); the analyses (alpha with a bootstrap interval, omega, item analysis, Mantel-Haenszel and standardised-difference DIF by language background, form comparison with mean and linear equating, retest r and ICC, SEM and RCI candidates, active time, response quality); item decision rules IR-1 to IR-7, FR-1 and RR-1 with `PLACEHOLDER:` cut-offs; what the tool displays before and after the pilot; programme evaluation options A to E (D-67); data protection and ethics steps (`PLACEHOLDER: Hult process`). No statistic or threshold was invented; the Change thresholds section still says "None set".
+- **`analysis/`**: Node scripts (`npm run analysis`) that read any number of responses.csv and scores.csv files (plain or gzip), merge and filter them (consent, programme codes, windows, earliest sitting per window), and write `report.md` and eight CSV tables. They reuse `src/stats/`; new statistics are in `analysis/lib/psychometrics.mjs`. Every cut-off is in `analysis/config.mjs` as a `PLACEHOLDER:`; a rule whose cut-off is not set reports "not set" and still gives the statistic. The tool never loads these files.
+- **SYNTHETIC fixture** (`analysis/synthetic/`, `npm run synthetic`): cohort CSV files for 120 invented participants, generated with the real runner, scorers, export and cohort import, with a planted noise item, DIF item and form difference. Labelled synthetic in the file names, a README, the programme code (SYNTH) and the report banner. Used only to test the scripts.
+- **CSV export columns** (D-63): responses.csv and scores.csv gain `windowId`, `sittingStartedAt` and `englishFirstLanguage`, for the student's files and the cohort files. appVersion 0.13.0 to 0.14.0 (`package-lock.json` brought from 0.12.0 to match). **No schema change** (schemaVersion 5) and **scoringVersion unchanged (1.6.0-draft)**: no scoring rule or stored score changes.
+- **Release checklist** for the frozen scoring version added above. Nothing frozen, nothing tagged.
+- Tests: `tests/analysis.test.mjs` (12 tests: statistics against hand-worked values, file reading and merging, item values, rules, the synthetic fixture current, planted properties found, no network); one new test in `tests/export.test.mjs` for the new columns.
+- Docs: `docs/DATA-SCHEMA.md`, `docs/COHORT.md`, `docs/ARCHITECTURE.md`, `docs/OPEN-DECISIONS.md` (D-62 to D-70; D-6, D-9, D-51, D-52, D-55, R-4, R-6, R-19 and R-20 updated), `audit/BUILD-PLAN.md` decisions log, `README.md`, `CLAUDE.md`, `analysis/README.md`, `analysis/synthetic/README.md`. `.gitignore` adds `analysis/out/`.
