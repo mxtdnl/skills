@@ -8,7 +8,9 @@
 //      student's own facts with a Share button each, "Ask a teammate" (a teammate and an option),
 //      "Propose a decision" (an option) and "Finish without a team decision" (confirmed).
 //   3. The outcome. Assessment mode then ends with no feedback; practice shows what was shared,
-//      what came out and what never came out, and the best option on all the facts.
+//      what came out and what never came out, and the best option on all the facts. Practice does
+//      not say that teammates tell their own facts only when asked: that is the scored behaviour,
+//      so it is explained on the results page after an assessment instead (D-37, decided 2026-12-17).
 //
 // Every action is recorded at once (ctx.record) and the screen is rebuilt by replaying the actions
 // (team-model.js replay), so a reload resumes exactly. The student's facts are shown in an order
@@ -259,13 +261,13 @@ export function mount(el, ctx) {
       for (const f of item.facts.filter((x) => x.heldBy === t.id)) {
         const out = state.revealed.includes(f.id);
         const li = make('li');
-        li.append(make('strong', null, `${t.name}: `), doc.createTextNode(`${f.text} `), make('span', `tag${out ? ' correct' : ''}`, out ? 'You asked, and this came out' : 'Never came out'));
+        li.append(make('strong', null, `${t.name}: `), doc.createTextNode(`${f.text} `), make('span', `tag${out ? ' correct' : ''}`, out ? 'Came out' : 'Never came out'));
         theirs.append(li);
       }
     }
     box.append(theirs);
     box.append(
-      make('p', null, 'In this task, most of the facts that point to the best option were known by one person each. Your teammates told what only they knew when you asked them about an option, and not otherwise. Their first views were based on the facts everyone already knew.'),
+      make('p', null, 'In this task, most of the facts that point to the best option were known by one person each. Your teammates\' first views were based on the facts everyone already knew.'),
       make('p', null, 'Real teams often do the same: discussions tend to focus on what everyone already knows, and facts that only one person holds are easily missed. Sharing what only you know, and asking each person what they know before deciding, helps a team decide well.'),
       make('p', 'small quiet', 'This is practice: it is not stored as a result.'));
     return box;

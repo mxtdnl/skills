@@ -242,9 +242,12 @@ test('adversarial: random selection scores at chance on CM-T1 and CM-T2', () => 
 
 // ------------------------------------------------------------------ CM-T3 Rewrite
 
-test('CM-T3 content: one passage per form, a five-point checklist, a model and a note on every point', () => {
-  assert.equal(t3.formA.length, 1);
-  assert.equal(t3.formB.length, 1);
+test('CM-T3 content: two passages per form, one of each genre, a five-point checklist, a model and a note on every point', () => {
+  assert.equal(t3.formA.length, 2);
+  assert.equal(t3.formB.length, 2);
+  for (const form of [t3.formA, t3.formB]) assert.deepEqual(form.map((it) => it.genre).sort(), ['academic', 'business'], 'genre is not confounded with form (D-27)');
+  assert.deepEqual(t3.formA.map((it) => it.genre), ['academic', 'business']);
+  assert.deepEqual(t3.formB.map((it) => it.genre), ['business', 'academic'], 'the genre order is balanced across forms');
   assert.ok(t3.practice.length >= 1);
   assert.deepEqual(t3.RUBRIC.map((p) => p.id), ['mainPoint', 'words', 'reasons', 'references', 'register']);
   assert.deepEqual(new Set(t3.RUBRIC.map((p) => p.facet)), new Set(FACETS), 'the checklist covers every facet');
@@ -256,22 +259,30 @@ test('CM-T3 content: one passage per form, a five-point checklist, a model and a
   }
 });
 
-test('CM-T3 scoring: no automated score; coach-scorable only for a finished, non-empty rewrite', () => {
+test('CM-T3 scoring: no automated score; coach-scorable only when every rewrite started is finished and non-empty', () => {
   const form = t3.formA;
-  const id = form[0].id;
-  const done = (text, extra = {}) => attempt([[id, { text, final: true, stage: 'check', selfCheck: { mainPoint: 'yes' }, copiedOriginal: false, ...extra }]]);
-  assert.deepEqual(scoreRewrite(done('Dear Ms Patel, could I move group?'), form), { rawScore: null, score: null, coachScorable: true });
-  assert.deepEqual(scoreRewrite(done('   '), form), { rawScore: null, score: null, coachScorable: false });
-  assert.deepEqual(scoreRewrite(done('Some text', { final: false }), form), { rawScore: null, score: null, coachScorable: false });
-  assert.deepEqual(scoreRewrite(attempt([]), form), { rawScore: null, score: null, coachScorable: false });
-  assert.deepEqual(scoreRewrite(attempt([[id, 'not an object']]), form), { rawScore: null, score: null, coachScorable: false });
+  const [a, b] = form.map((it) => it.id);
+  const resp = (text, extra = {}) => ({ text, final: true, stage: 'check', selfCheck: { mainPoint: 'yes' }, copiedOriginal: false, ...extra });
+  const both = (ta, tb, extra = {}) => attempt([[a, resp(ta, extra)], [b, resp(tb, extra)]]);
+  const none = { rawScore: null, score: null, coachScorable: false, unchangedRewrites: 0 };
+  assert.deepEqual(scoreRewrite(both('Dear Ms Patel, could I move group?', 'Dear Mr Okafor, your delivery is late.'), form), { rawScore: null, score: null, coachScorable: true, unchangedRewrites: 0 });
+  assert.deepEqual(scoreRewrite(both('Dear Ms Patel', '   '), form), none, 'an empty second rewrite');
+  assert.deepEqual(scoreRewrite(attempt([[a, resp('Some text')], [b, resp('Some text', { final: false })]]), form), none, 'an unfinished second rewrite');
+  assert.deepEqual(scoreRewrite(attempt([]), form), none);
+  assert.deepEqual(scoreRewrite(attempt([[a, 'not an object']]), form), none);
+  // A practice sitting answers one passage of the practice pool.
+  const p = t3.practice;
+  assert.equal(scoreRewrite(attempt([[p[1].id, resp('A shorter, clearer notice.')]]), p).coachScorable, true);
   // Nothing about the text changes the result: keyword salad, the original pasted back and a
-  // careful rewrite are all simply stored for a coach (audit B-1).
-  const salad = scoreRewrite(done('main point first clear reason because therefore plain audience tone'), form);
-  const pasted = scoreRewrite(done(form[0].passage), form);
-  const careful = scoreRewrite(done(form[0].model), form);
+  // careful rewrite are all simply stored for a coach (audit B-1). Only the D-29 count differs.
+  const salad = scoreRewrite(both('main point first clear reason because therefore plain audience tone', 'reader tone reason'), form);
+  const careful = scoreRewrite(both(form[0].model, form[1].model), form);
+  const pasted = scoreRewrite(both(form[0].passage, `  ${form[1].passage.replace(/ /g, '\n')}  `), form);
   assert.deepEqual(salad, careful);
-  assert.deepEqual(pasted, careful);
+  assert.deepEqual({ ...pasted, unchangedRewrites: 0 }, careful);
+  assert.equal(pasted.unchangedRewrites, 2, 'the original unchanged, apart from spaces and line breaks (D-29)');
+  const edited = scoreRewrite(both(form[0].passage.replace('hey!!', 'Dear Ms Patel,'), form[1].passage), form);
+  assert.equal(edited.unchangedRewrites, 1, 'any edit counts as changed');
 });
 
 test('the runner stores the rewrite text and self-check, a null score and coachScorable on completion', async () => {

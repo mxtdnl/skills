@@ -87,7 +87,7 @@ function programmeEntry(app) {
   const error = h('p', { class: 'field-error', id: 'programme-error', attrs: { role: 'alert' } });
   const input = h('input', { type: 'text', id: 'programme-code', class: 'input input-code', autocomplete: 'off', spellcheck: false, attrs: { 'aria-describedby': 'programme-hint programme-error', autocapitalize: 'characters' } });
   const messages = {
-    format: 'That is not a sitting code. Codes are letters or numbers, a hyphen and one digit, for example SEP26-1. Check the code your coach gave you.',
+    format: 'That is not a sitting code. Codes are letters or numbers, a hyphen and one digit, sometimes followed by E, for example SEP26-1 or SEP26-2E. Check the code your coach gave you.',
     used: 'You have already used this sitting code. Each code is used once.',
     active: 'Finish your current programme sitting first.',
     empty: 'No skills are available yet, so a programme sitting cannot start.',
@@ -112,14 +112,14 @@ function programmeEntry(app) {
       confirmLabel: 'Start the sitting',
     });
     if (!ok) return;
-    for (const s of newProgrammeSittings({ participant: app.data.participant, code: check.code, window: check.window, skillOrder: order })) {
+    for (const s of newProgrammeSittings({ participant: app.data.participant, code: check.code, window: check.window, end: check.end, skillOrder: order })) {
       await app.store.save('sitting', s);
     }
     announce(`Programme sitting ${check.code} started.`);
     app.refresh();
   } },
   h('label', { class: 'field-label', attrs: { for: 'programme-code' }, text: 'Sitting code' }),
-  h('p', { class: 'field-hint', id: 'programme-hint', text: 'Your coach gives you a code at the start and at the end of your programme, for example SEP26-1.' }),
+  h('p', { class: 'field-hint', id: 'programme-hint', text: 'Your coach gives you a code at the start and at the end of your programme, for example SEP26-1 at the start and SEP26-2E at the end.' }),
   h('div', { class: 'inline-form' }, input, h('button', { type: 'submit', class: 'btn', text: 'Start' })),
   error);
 

@@ -1,5 +1,5 @@
 // Scoring for the communication tasks (docs/SCORING.md, Communication tasks; scoringVersion
-// 1.3.0-draft). Pure functions of the attempt's raw responses and the form's items.
+// 1.3.0-draft; CM-T3 changed in 1.7.0-draft). Pure functions of the attempt's raw responses and the form's items.
 //
 // The legacy Message Editing formulas (keyword matching, "concision", "specificity", "novelty";
 // audit A-7, B-1, E-1) are not used and nothing is ported from them. The receptive tasks (CM-T1,
@@ -99,27 +99,58 @@ export function spotCorrect(item, r) {
 }
 
 /**
- * The rewrite of an attempt: the latest response to one of the form's items.
+ * The latest response to one passage of the form.
+ * @returns {{ itemId: string, text: string, final: boolean, selfCheck: Object<string, string> | null, answered: boolean }}
+ */
+function rewriteOf(attempt, itemId) {
+  const last = [...(attempt.itemResponses || [])].reverse().find((r) => r && r.itemId === itemId);
+  const r = last && last.response && typeof last.response === 'object' ? last.response : null;
+  return {
+    itemId,
+    text: r && typeof r.text === 'string' ? r.text : '',
+    final: Boolean(r && r.final === true),
+    selfCheck: r && r.selfCheck && typeof r.selfCheck === 'object' ? r.selfCheck : null,
+    answered: Boolean(last),
+  };
+}
+
+/**
+ * The rewrites of an attempt, one per passage the student started, in the form's order. An
+ * assessment form has two passages (D-27); a practice sitting answers one of the practice pool.
+ */
+export function latestRewrites(attempt, form) {
+  return form.map((it) => rewriteOf(attempt, it.id)).filter((r) => r.answered);
+}
+
+/**
+ * The rewrite of an attempt: the latest response to any of the form's items.
  * @returns {{ itemId: string | null, text: string, final: boolean, selfCheck: Object<string, string> | null }}
  */
 export function latestRewrite(attempt, form) {
   const ids = new Set(form.map((it) => it.id));
   const last = [...(attempt.itemResponses || [])].reverse().find((r) => r && ids.has(r.itemId));
-  const r = last && last.response && typeof last.response === 'object' ? last.response : null;
-  return {
-    itemId: last ? last.itemId : null,
-    text: r && typeof r.text === 'string' ? r.text : '',
-    final: Boolean(r && r.final === true),
-    selfCheck: r && r.selfCheck && typeof r.selfCheck === 'object' ? r.selfCheck : null,
-  };
+  if (!last) return { itemId: null, text: '', final: false, selfCheck: null };
+  const { answered, ...r } = rewriteOf(attempt, last.itemId);
+  return r;
 }
+
+/** Text compared for D-29: spaces and line breaks collapsed, ends trimmed. Nothing else changes. */
+const normalise = (t) => String(t).replace(/\s+/g, ' ').trim();
 
 /**
  * CM-T3. No automated quality score (audit/BUILD-PLAN.md S9): rawScore and score are null. The
- * attempt is coach-scorable when it holds a finished, non-empty rewrite.
- * @returns {{ rawScore: null, score: null, coachScorable: boolean }}
+ * attempt is coach-scorable when it holds at least one rewrite and every passage the student
+ * started holds a finished, non-empty rewrite (scoringVersion 1.7.0-draft: two passages per form,
+ * D-27; the component completes an assessment only after both are finished). unchangedRewrites counts the finished rewrites that are the original
+ * passage unchanged apart from spaces, for the coach (D-29); it is not a score.
+ * @param {object} attempt
+ * @param {object[]} form  the items of the sitting's form or the practice pool
+ * @returns {{ rawScore: null, score: null, coachScorable: boolean, unchangedRewrites: number }}
  */
 export function scoreRewrite(attempt, form) {
-  const r = latestRewrite(attempt, form);
-  return { rawScore: null, score: null, coachScorable: r.final && r.text.trim().length > 0 };
+  const rewrites = latestRewrites(attempt, form);
+  const coachScorable = rewrites.length > 0 && rewrites.every((r) => r.final && r.text.trim().length > 0);
+  const passage = new Map(form.map((it) => [it.id, it.passage]));
+  const unchangedRewrites = rewrites.filter((r) => r.final && typeof passage.get(r.itemId) === 'string' && normalise(r.text) === normalise(passage.get(r.itemId))).length;
+  return { rawScore: null, score: null, coachScorable, unchangedRewrites };
 }

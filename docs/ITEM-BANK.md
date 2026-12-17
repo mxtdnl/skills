@@ -20,8 +20,9 @@ Set in Session 3; applied from Session 6. The full contract is in `docs/ARCHITEC
 Practice items and assessment items are separate pools and never mix.
 
 - **Form A and form B** are parallel: the same facets, with the same number of items per facet, and no shared item. A participant takes one form at the start of the programme and the other at the end, counterbalanced (`docs/DATA-SCHEMA.md`, form assignment).
+- **Self-reports are the exception (D-1, 2026-12-17).** Their items were written as two parallel sets, exported as `setA` and `setB`. Both forms show every item of both sets, set A then set B (`sameForms: true`; `formA` and `formB` are the same list), so a self-report's change between the start and the end is not mixed with a difference between forms. The pool letter in a self-report ID names the set.
 - **Practice** pools are written with each task (S7 to S10). A self-report has no practice pool.
-- **Retrospective** (self-reports only, S6): one item per facet, asked only in an end-of-programme sitting, after the form's items. The same retrospective items are used whichever form the participant takes at the end.
+- **Retrospective** (self-reports only, S6): one item per facet, asked only in an end-of-programme sitting (a code ending in E), after the form's items. Reworded on 2026-12-17 under new IDs (D-57); the S6 items R01 to R03 or R04 are retired and kept in the table below. The same retrospective items are used whichever form the participant takes at the end.
 
 ## Self-report item fields
 
@@ -100,7 +101,7 @@ Defined in S9 (`content/communication/cm-t1.js`, `cm-t2.js`, `cm-t3.js`; scoring
 
 The checklist itself (`RUBRIC`: `mainPoint`, `words`, `reasons`, `references`, `register`) and its answers (`SELF_CHECK`: yes, partly, not yet) are exported by `cm-t3.js`.
 
-Writing rules applied (checked where possible in `tests/communication.test.mjs`): plain UK English for readers of English as a second language; straight quotes; each CM-T1 pair differs on one dimension only, so the other three reasons are false of it; CM-T2 passages are unmarked and have exactly one problem sentence; forms A and B parallel in dimension or problem, facet and genre, in the same order; business and academic passages in equal numbers on each form of CM-T1 and CM-T2 (one CM-T3 passage per form cannot cover both; D-27); keys spread across positions. Names in the passages are chosen from several languages and are fictional.
+Writing rules applied (checked where possible in `tests/communication.test.mjs`): plain UK English for readers of English as a second language; straight quotes; each CM-T1 pair differs on one dimension only, so the other three reasons are false of it; CM-T2 passages are unmarked and have exactly one problem sentence; forms A and B parallel in dimension or problem, facet and genre, in the same order; business and academic passages in equal numbers on each form of CM-T1 and CM-T2 and on each form of CM-T3, which has two passages per form since 2026-12-17 (D-27): form A academic then business, form B business then academic; keys spread across positions. Names in the passages are chosen from several languages and are fictional.
 
 ## Curiosity task item fields
 
@@ -174,7 +175,7 @@ For task items, review should also check that the key is the single defensible a
 
 ### Self-report items (S6)
 
-Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 3 from the IPIP, 100 new. All draft.
+Self-report items (S6). 86 set items (43 per set; since D-1 both forms show both sets) and 17 retrospective items in use, plus 17 retired retrospective items (D-57); 3 from the IPIP, the rest new. All items in use are draft.
 
 | ID | Measure | Facet | Pool | Key | Text | Source | Status |
 |---|---|---|---|---|---|---|---|
@@ -196,9 +197,12 @@ Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 
 | CO-SR-B07 | CO-SR | CO3 | B | - | After my group makes a decision, I keep arguing against it. | New (written for this tool) | draft |
 | CO-SR-B08 | CO-SR | CO3 | B | + | I raise concerns about my group's direction early in a project. | New (written for this tool) | draft |
 | CO-SR-B09 | CO-SR | CO3 | B | - | When a teammate's work has a problem, I say nothing to them about it. | New (written for this tool) | draft |
-| CO-SR-R01 | CO-SR | CO1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at sharing information with my group and asking for theirs. | New (written for this tool) | draft |
-| CO-SR-R02 | CO-SR | CO2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at organising group work and doing my share on time. | New (written for this tool) | draft |
-| CO-SR-R03 | CO-SR | CO3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at raising disagreements and giving feedback in a group. | New (written for this tool) | draft |
+| CO-SR-R01 | CO-SR | CO1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at sharing information with my group and asking for theirs. | New (written for this tool) | retired (D-57) |
+| CO-SR-R02 | CO-SR | CO2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at organising group work and doing my share on time. | New (written for this tool) | retired (D-57) |
+| CO-SR-R03 | CO-SR | CO3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at raising disagreements and giving feedback in a group. | New (written for this tool) | retired (D-57) |
+| CO-SR-R04 | CO-SR | CO1 | Retrospective | + | At the start of the programme, I was good at sharing information with my group and asking for theirs. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CO-SR-R05 | CO-SR | CO2 | Retrospective | + | At the start of the programme, I was good at organising group work and doing my share on time. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CO-SR-R06 | CO-SR | CO3 | Retrospective | + | At the start of the programme, I was good at raising disagreements and giving feedback in a group. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 | CU-SR-A01 | CU-SR | CU1 | A | + | When I notice a gap in what I know, I look for the answer. | New (written for this tool) | draft |
 | CU-SR-A02 | CU-SR | CU1 | A | + | When a fact surprises me, I look for the explanation. | New (written for this tool) | draft |
 | CU-SR-A03 | CU-SR | CU1 | A | - | I look for information only when a task requires it. | New (written for this tool) | draft |
@@ -217,9 +221,12 @@ Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 
 | CU-SR-B07 | CU-SR | CU3 | B | - | I prefer to stay with subjects that I already know well. | New (written for this tool) | draft |
 | CU-SR-B08 | CU-SR | CU3 | B | + | I love to hear about other countries and cultures. | IPIP V330: IPIP scale for VIA-IS Curiosity [Cur] (key: ipip.ori.org/newVIAKey.htm). Original: "Love to hear about other countries and cultures." | draft |
 | CU-SR-B09 | CU-SR | CU3 | B | - | When I hear an unfamiliar view, I dismiss it quickly. | New (written for this tool) | draft |
-| CU-SR-R01 | CU-SR | CU1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at finding out about things I did not know. | New (written for this tool) | draft |
-| CU-SR-R02 | CU-SR | CU2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at asking why and how questions. | New (written for this tool) | draft |
-| CU-SR-R03 | CU-SR | CU3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at exploring unfamiliar subjects and views. | New (written for this tool) | draft |
+| CU-SR-R01 | CU-SR | CU1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at finding out about things I did not know. | New (written for this tool) | retired (D-57) |
+| CU-SR-R02 | CU-SR | CU2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at asking why and how questions. | New (written for this tool) | retired (D-57) |
+| CU-SR-R03 | CU-SR | CU3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at exploring unfamiliar subjects and views. | New (written for this tool) | retired (D-57) |
+| CU-SR-R04 | CU-SR | CU1 | Retrospective | + | At the start of the programme, I was good at finding out about things I did not know. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CU-SR-R05 | CU-SR | CU2 | Retrospective | + | At the start of the programme, I was good at asking why and how questions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CU-SR-R06 | CU-SR | CU3 | Retrospective | + | At the start of the programme, I was good at exploring unfamiliar subjects and views. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 | CT-SR-A01 | CT-SR | CT1 | A | + | I look for cases that could prove a rule wrong. | New (written for this tool) | draft |
 | CT-SR-A02 | CT-SR | CT1 | A | - | I treat a conclusion as proven when it seems likely. | New (written for this tool) | draft |
 | CT-SR-A03 | CT-SR | CT2 | A | + | I look for unstated assumptions in an argument. | New (written for this tool) | draft |
@@ -236,10 +243,14 @@ Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 
 | CT-SR-B06 | CT-SR | CT3 | B | - | I defend my view even when new evidence goes against it. | New (written for this tool) | draft |
 | CT-SR-B07 | CT-SR | CT4 | B | + | I am careful with results that come from a small group of people. | New (written for this tool) | draft |
 | CT-SR-B08 | CT-SR | CT4 | B | - | I trust a survey result without asking how many people took part. | New (written for this tool) | draft |
-| CT-SR-R01 | CT-SR | CT1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at working out what follows logically from information. | New (written for this tool) | draft |
-| CT-SR-R02 | CT-SR | CT2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at judging the strength of an argument. | New (written for this tool) | draft |
-| CT-SR-R03 | CT-SR | CT3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at matching my confidence to the evidence. | New (written for this tool) | draft |
-| CT-SR-R04 | CT-SR | CT4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at reasoning with numbers, samples and chance. | New (written for this tool) | draft |
+| CT-SR-R01 | CT-SR | CT1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at working out what follows logically from information. | New (written for this tool) | retired (D-57) |
+| CT-SR-R02 | CT-SR | CT2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at judging the strength of an argument. | New (written for this tool) | retired (D-57) |
+| CT-SR-R03 | CT-SR | CT3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at matching my confidence to the evidence. | New (written for this tool) | retired (D-57) |
+| CT-SR-R04 | CT-SR | CT4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at reasoning with numbers, samples and chance. | New (written for this tool) | retired (D-57) |
+| CT-SR-R05 | CT-SR | CT1 | Retrospective | + | At the start of the programme, I was good at working out what follows logically from information. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R06 | CT-SR | CT2 | Retrospective | + | At the start of the programme, I was good at judging the strength of an argument. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R07 | CT-SR | CT3 | Retrospective | + | At the start of the programme, I was good at matching my confidence to the evidence. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R08 | CT-SR | CT4 | Retrospective | + | At the start of the programme, I was good at reasoning with numbers, samples and chance. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 | CR-SR-A01 | CR-SR | CR1 | A | + | When I look for ideas, I keep going after the obvious ones. | New (written for this tool) | draft |
 | CR-SR-A02 | CR-SR | CR1 | A | - | I run out of ideas quickly. | New (written for this tool) | draft |
 | CR-SR-A03 | CR-SR | CR2 | A | + | I come up with very different kinds of solution to the same problem. | New (written for this tool) | draft |
@@ -256,10 +267,14 @@ Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 
 | CR-SR-B06 | CR-SR | CR3 | B | - | I find it hard to think of ideas that are new to other people. | New (written for this tool) | draft |
 | CR-SR-B07 | CR-SR | CR4 | B | + | I turn a vague situation into a specific problem that I can work on. | New (written for this tool) | draft |
 | CR-SR-B08 | CR-SR | CR4 | B | - | I wait for someone else to say what the problem is. | New (written for this tool) | draft |
-| CR-SR-R01 | CR-SR | CR1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing many ideas. | New (written for this tool) | draft |
-| CR-SR-R02 | CR-SR | CR2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing different kinds of idea. | New (written for this tool) | draft |
-| CR-SR-R03 | CR-SR | CR3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing ideas that few other people think of. | New (written for this tool) | draft |
-| CR-SR-R04 | CR-SR | CR4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at spotting problems that nobody has stated. | New (written for this tool) | draft |
+| CR-SR-R01 | CR-SR | CR1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing many ideas. | New (written for this tool) | retired (D-57) |
+| CR-SR-R02 | CR-SR | CR2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing different kinds of idea. | New (written for this tool) | retired (D-57) |
+| CR-SR-R03 | CR-SR | CR3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing ideas that few other people think of. | New (written for this tool) | retired (D-57) |
+| CR-SR-R04 | CR-SR | CR4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at spotting problems that nobody has stated. | New (written for this tool) | retired (D-57) |
+| CR-SR-R05 | CR-SR | CR1 | Retrospective | + | At the start of the programme, I was good at producing many ideas. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R06 | CR-SR | CR2 | Retrospective | + | At the start of the programme, I was good at producing different kinds of idea. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R07 | CR-SR | CR3 | Retrospective | + | At the start of the programme, I was good at producing ideas that few other people think of. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R08 | CR-SR | CR4 | Retrospective | + | At the start of the programme, I was good at spotting problems that nobody has stated. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 | CM-SR-A01 | CM-SR | CM1 | A | + | In my emails, I state the main point in the first sentence. | New (written for this tool) | draft |
 | CM-SR-A02 | CM-SR | CM1 | A | + | I check that each "it" or "they" in my writing refers to only one thing. | New (written for this tool) | draft |
 | CM-SR-A03 | CM-SR | CM1 | A | - | In my writing, the main point comes after a lot of background. | New (written for this tool) | draft |
@@ -278,9 +293,12 @@ Self-report items (S6). 86 form items (43 per form) and 17 retrospective items; 
 | CM-SR-B07 | CM-SR | CM3 | B | - | I give conclusions in my writing without giving reasons. | New (written for this tool) | draft |
 | CM-SR-B08 | CM-SR | CM3 | B | + | In my writing, I show the steps from the facts to my conclusion. | New (written for this tool) | draft |
 | CM-SR-B09 | CM-SR | CM3 | B | - | I leave the reader to work out why my conclusion follows. | New (written for this tool) | draft |
-| CM-SR-R01 | CM-SR | CM1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at making the main point of my writing clear. | New (written for this tool) | draft |
-| CM-SR-R02 | CM-SR | CM2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at adapting my writing to the reader. | New (written for this tool) | draft |
-| CM-SR-R03 | CM-SR | CM3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at explaining the reasons behind my conclusions in writing. | New (written for this tool) | draft |
+| CM-SR-R01 | CM-SR | CM1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at making the main point of my writing clear. | New (written for this tool) | retired (D-57) |
+| CM-SR-R02 | CM-SR | CM2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at adapting my writing to the reader. | New (written for this tool) | retired (D-57) |
+| CM-SR-R03 | CM-SR | CM3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at explaining the reasons behind my conclusions in writing. | New (written for this tool) | retired (D-57) |
+| CM-SR-R04 | CM-SR | CM1 | Retrospective | + | At the start of the programme, I was good at making the main point of my writing clear. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CM-SR-R05 | CM-SR | CM2 | Retrospective | + | At the start of the programme, I was good at adapting my writing to the reader. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CM-SR-R06 | CM-SR | CM3 | Retrospective | + | At the start of the programme, I was good at explaining in writing the reasons behind my conclusions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 
 ### Critical thinking task items (S7)
 
@@ -459,7 +477,9 @@ All `status: "draft"`, written for this tool.
 | ID | Pool | Genre | Reader | Goal |
 |---|---|---|---|---|
 | CM-T3-A01 | Form A | academic | Ms Patel, the programme administrator. You have never met. | Ask Ms Patel to move you to a different group for the strategy project, so that Ms Patel can decide quickly. |
+| CM-T3-A02 | Form A | business | Mr Okafor, a client who rents equipment from your company. He does not know how your warehouse works. | Tell Mr Okafor that his delivery will be one day late, and ask whether the new day suits him. |
 | CM-T3-B01 | Form B | business | The head of sales. They are not a technical specialist, and they must decide by Friday. | Ask the head of sales to approve a delay to the app update, so that they can decide by Friday. |
+| CM-T3-B02 | Form B | academic | Dr Lindqvist, your dissertation supervisor. You have met twice. | Ask Dr Lindqvist to move your meeting next week to another day. Make it easy to choose a new time. |
 | CM-T3-P01 | Practice | academic | A lecturer you have not met. They teach your Monday marketing class. | Ask the lecturer whether your essay can be longer than the word limit. |
 | CM-T3-P02 | Practice | business | Customers of an online shop, reading a notice on the shop's website. | Tell customers whether their order may be late, and why. |
 

@@ -1,4 +1,7 @@
-// CM-T3 Rewrite (content/communication/cm-t3.js). One passage per sitting, untimed.
+// CM-T3 Rewrite (content/communication/cm-t3.js). Untimed. An assessment form has two passages,
+// one academic and one business (D-27), taken one after the other in the form's order ("Message 1
+// of 2"); a practice sitting has one practice passage, chosen with the sitting's seed. Each
+// passage goes through the screens below.
 //
 //   1. Write: who the reader is, what the rewrite must achieve, the original passage, and a text
 //      box. "Copy the original into the box" lets the student edit the original instead of writing
@@ -8,9 +11,10 @@
 //      Partly or Not yet. Back returns to the text.
 //   3. Practice only: an example rewrite with a note on each checklist point.
 //
-// Response (one item): { text, final, stage: 'write' | 'check', selfCheck: { <rubric id>: 'yes' |
+// Response (per passage): { text, final, stage: 'write' | 'check', selfCheck: { <rubric id>: 'yes' |
 // 'partly' | 'no' } , copiedOriginal }. Drafts (final false) are recorded as the student writes and
-// answers, so a reload resumes with the text and answers as they were; the latest response counts.
+// answers, so a reload resumes at the first unfinished passage with its text and answers as they
+// were; the latest response to each passage counts.
 // Nothing is scored automatically: src/skills/communication/score.js scoreRewrite returns a null
 // score and the coach-scorable flag.
 
@@ -35,20 +39,43 @@ export function mount(el, ctx) {
   root.dataset.task = ctx.taskId;
   el.replaceChildren(root);
 
-  // The item: the one already answered, else one practice item chosen by the sitting's seed, or
-  // the form's only item (as the creativity idea lists do).
-  const answered = [...ctx.resume].reverse().find((r) => ctx.items.some((it) => it.id === r.itemId));
-  const item = answered
-    ? ctx.items.find((it) => it.id === answered.itemId)
-    : ctx.items[ctx.mode === 'practice' ? ctx.rng.int(ctx.items.length) : 0];
-  const last = answered && answered.response && typeof answered.response === 'object' ? answered.response : {};
-  let text = typeof last.text === 'string' ? last.text : '';
-  let stage = last.stage === 'check' ? 'check' : 'write';
-  const selfCheck = { ...(last.selfCheck && typeof last.selfCheck === 'object' ? last.selfCheck : {}) };
-  let copiedOriginal = last.copiedOriginal === true;
-  let finished = last.final === true;
-  let savedText = text;
-  const shownAt = ctx.now();
+  // The passages: every item of the assessment form, in order; in practice one item, the one
+  // already answered or else one chosen by the sitting's seed (as the creativity idea lists do).
+  const lastFor = (id) => [...ctx.resume].reverse().find((r) => r.itemId === id);
+  let sequence;
+  if (ctx.mode === 'practice') {
+    const answered = [...ctx.resume].reverse().find((r) => ctx.items.some((it) => it.id === r.itemId));
+    sequence = [answered ? ctx.items.find((it) => it.id === answered.itemId) : ctx.items[ctx.rng.int(ctx.items.length)]];
+  } else {
+    sequence = ctx.items.slice();
+  }
+  const isFinal = (it) => { const r = lastFor(it.id); return Boolean(r && r.response && r.response.final === true); };
+  let index = sequence.findIndex((it) => !isFinal(it));
+  if (index === -1) index = sequence.length - 1;
+
+  let item;
+  let text;
+  let stage;
+  let selfCheck;
+  let copiedOriginal;
+  let finished;
+  let savedText;
+  let shownAt;
+  function load(i) {
+    index = i;
+    item = sequence[i];
+    const answered = lastFor(item.id);
+    const last = answered && answered.response && typeof answered.response === 'object' ? answered.response : {};
+    text = typeof last.text === 'string' ? last.text : '';
+    stage = last.stage === 'check' ? 'check' : 'write';
+    selfCheck = { ...(last.selfCheck && typeof last.selfCheck === 'object' ? last.selfCheck : {}) };
+    copiedOriginal = last.copiedOriginal === true;
+    finished = last.final === true;
+    savedText = text;
+    shownAt = ctx.now();
+  }
+  load(index);
+  const lastPassage = () => index === sequence.length - 1;
 
   let draftTimer = null;
   function save(final = false) {
@@ -60,7 +87,7 @@ export function mount(el, ctx) {
   const scheduleDraft = () => { clearTimeout(draftTimer); draftTimer = setTimeout(() => save(), DRAFT_DELAY_MS); };
 
   function header() {
-    const ctxCard = contextCard(make, 'The reader', item.reader);
+    const ctxCard = contextCard(make, sequence.length > 1 ? `Message ${index + 1} of ${sequence.length}: the reader` : 'The reader', item.reader);
     ctxCard.append(make('p', 'task-goal', item.goal));
     return ctxCard;
   }
@@ -171,7 +198,7 @@ export function mount(el, ctx) {
     const back = make('button', 'btn btn-ghost', 'Back to your rewrite');
     back.type = 'button';
     back.addEventListener('click', () => { stage = 'write'; save(); render(); });
-    const submit = make('button', 'btn', 'Finish');
+    const submit = make('button', 'btn', lastPassage() ? 'Finish' : 'Next message');
     submit.type = 'submit';
     row.append(back, submit);
     form.append(error, row);
@@ -187,6 +214,7 @@ export function mount(el, ctx) {
       finished = true;
       save(true);
       if (ctx.mode === 'practice') feedback();
+      else if (!lastPassage()) { load(index + 1); render(); }
       else ctx.complete();
     });
 
@@ -228,6 +256,7 @@ export function mount(el, ctx) {
 
   function render() {
     if (finished) { if (ctx.mode === 'practice') feedback(); else ctx.complete(); return; }
+    // load() has moved past every finished passage, so `finished` is true only for the last one.
     if (stage === 'check' && text.trim()) checkScreen();
     else { stage = 'write'; writeScreen(); }
   }

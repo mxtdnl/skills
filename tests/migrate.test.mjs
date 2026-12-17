@@ -130,3 +130,19 @@ test('the real 4 -> 5 migration (S14) leaves version 4 records unchanged apart f
     });
   }
 });
+
+test('the real 5 -> 6 migration (D-2) records programme.end, true at an even window as before', () => {
+  const v5 = migrate(realV1(), { target: 5 }).bundle;
+  const assessment = v5.records.sitting.find((s) => s.mode === 'assessment');
+  const prog = (code, window, position) => ({ ...assessment, id: window === 1 ? 'S-AAAAAAAAAAAAAAAA' : 'S-BBBBBBBBBBBBBBBB', windowId: `programme:${code}`, programme: { code, window, skillOrder: [assessment.skillId], position } });
+  const withProgramme = { ...v5, records: { ...v5.records, sitting: [...v5.records.sitting, prog('SEP26-1', 1, 0), prog('SEP26-2', 2, 0)] } };
+  const { bundle, applied } = migrate(withProgramme, { target: 6 });
+  assert.deepEqual(applied, ['5->6: programme.end on programme sittings, true at an even window as before']);
+  const byId = new Map(bundle.records.sitting.map((s) => [s.id, s]));
+  assert.equal(byId.get('S-AAAAAAAAAAAAAAAA').programme.end, false);
+  assert.equal(byId.get('S-BBBBBBBBBBBBBBBB').programme.end, true, 'a version 5 sitting at window 2 stays an end-of-programme sitting');
+  assert.equal(byId.get('S-BBBBBBBBBBBBBBBB').programme.code, 'SEP26-2', 'the code is not changed');
+  for (const s of withProgramme.records.sitting.filter((x) => !x.programme)) assert.deepEqual({ ...byId.get(s.id), schemaVersion: 5 }, s);
+  assert.equal(withProgramme.records.sitting.at(-1).programme.end, undefined, 'the input is not mutated');
+  assert.ok(bundle.records.sitting.every((s) => validate('sitting', s).errors.length === 0));
+});

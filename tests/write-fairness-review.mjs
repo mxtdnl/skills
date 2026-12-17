@@ -62,7 +62,7 @@ export async function buildReview() {
   p(`| **Total** | **${flagged.length}** | ${KINDS.map((k) => `**${counts[k]}**`).join(' | ')} |`, '');
   p('## Recurring patterns', '');
   p('These patterns account for many flags. A reviewer can accept or reject each pattern once.', '');
-  p('- **Retrospective self-report items** (`*-SR-R0*`, asked at the end of the programme): "Looking back, at the start of the programme I would have rated myself as good at ..." is 21 to 25 words long and uses a conditional perfect. The suggestion is "At the start of the programme, I was good at ...", with "Looking back" left to the screen\'s introduction. The wording change could alter how students answer (retrospective pretest items, audit D-5), so it needs the owner\'s decision as well as the reviewers\' (D-57).');
+  p('- **Retrospective self-report items** (asked at the end of the programme): the earlier stem, "Looking back, at the start of the programme I would have rated myself as good at ...", was 21 to 25 words long with a conditional perfect. The owner adopted the suggested "At the start of the programme, I was good at ..." on 2026-12-17 (D-57); the items have new IDs and are no longer flagged.');
   p('- **CT-T1 explanations**: "The rule is broken only by ..." becomes "Only ... breaks the rule."');
   p('- **"It cannot be worked out from this information."** (CT-T4 options) becomes "You cannot tell from this information."');
   p('- **"... is contested"** (CU-T1 answers) becomes "researchers disagree about ...". "Contested" is also a field in the item bank, so the word stays in the documentation.');

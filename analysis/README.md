@@ -38,7 +38,7 @@ npm run analysis:synthetic
 | `scales.csv` | Per skill, step, form and facet: n, alpha with bootstrap interval, omega, alpha without flagged self-reports, DIF group sizes |
 | `items.csv` | Per item: difficulty, item-rest correlation, alpha if deleted, modal share, loading, MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
 | `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check |
-| `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes` |
+| `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes`, and for timed steps the number of attempts and of attempts the student extended (`timedAttempts`, `extendedAttempts`; D-21) |
 | `rci-candidates.json` | Candidate RCI parameters in the shape of `RCI_CONFIG.parameters`, marked "not applied" (D-44) |
 
 No output describes an individual student. The RCI check counts retest pairs beyond the criterion and names no one.

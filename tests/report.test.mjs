@@ -136,7 +136,7 @@ test('the results model: every task and facet, nothing combined, every facet fla
     for (const banned of ['composite', 'overall', 'rank', 'level']) assert.ok(![...k].some((x) => x.toLowerCase() === banned), `${s.id}: ${banned}`);
     // The model has no single skill performance score
     assert.ok(!('score' in m) && !('performance' in m));
-    assert.equal(m.sitting.window, 'Programme sitting SEP26-2 (end of programme)');
+    assert.equal(m.sitting.window, 'Programme sitting SEP26-2E (end of programme)');
   }
 });
 

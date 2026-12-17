@@ -5,7 +5,7 @@
 // 1. Keyboard only: every skill in Practice and Assessment, every step, using Tab, Shift+Tab,
 //    the arrow keys, Space and Enter only (no mouse). The page is reloaded once in every step,
 //    after its first answer, and must resume exactly. axe-core runs on every new screen; any
-//    violation of impact serious or critical fails the test. The focused control must always
+//    violation, of any impact, fails the test (D-61). The focused control must always
 //    show a visible focus indicator.
 // 2. 390px touch run of every skill in both modes (taps, no mouse): no sideways scrolling and
 //    no touch target under 44px on any screen, axe on every screen; then an export of the
@@ -81,7 +81,7 @@ for (const skillId of SKILLS) {
 
 test('axe: first run, settings and dialogs, results, profile, progress, the printed report, the coach view and the style guide', async (t) => {
   const failures = [];
-  const scan = async (page, label) => failures.push(...(await axeScan(page, label)).serious);
+  const scan = async (page, label) => failures.push(...(await axeScan(page, label)).failing);
 
   // First run, by keyboard, every screen
   const { page } = await open(t);
@@ -148,7 +148,7 @@ test('axe: first run, settings and dialogs, results, profile, progress, the prin
   await cp.locator('h1').first().waitFor();
   await scan(cp, 'styleguide.html');
 
-  assert.deepEqual(failures, [], `axe: serious or critical violations\n${failures.join('\n')}`);
+  assert.deepEqual(failures, [], `axe: violations (every impact fails, D-61)\n${failures.join('\n')}`);
 });
 
 // ---------------------------------------------------------------------------

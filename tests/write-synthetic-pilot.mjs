@@ -7,7 +7,9 @@
 // the files have exactly the format the coach view writes. The pilot design of
 // docs/VALIDATION-PLAN.md is followed: everyone sits window 1; the equating group sits window 2 (the
 // other form) within a week; the retest group sits window 3 (the same form) 14 to 28 days later,
-// with two participants outside that interval so that the exclusion rule is exercised.
+// with two participants outside that interval so that the exclusion rule is exercised. No pilot
+// code ends in E, so no pilot sitting is an end-of-programme sitting and no retrospective item is
+// asked (D-63, decided 2026-12-17).
 //
 // Answers are then set from a simple latent-trait model with a seeded generator, and every record
 // is rescored with the real scorers:
@@ -63,6 +65,10 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
   const uniform = () => (rng.int(2 ** 30) + 0.5) / 2 ** 30;
   const normal = () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
   const random = (bytes) => { for (let i = 0; i < bytes.length; i += 1) bytes[i] = rng.int(256); };
+  // Task answers have their own stream, so that adding or removing self-report items does not
+  // change them (the self-reports grew from 8 or 9 items to 16 or 18 with D-1).
+  const taskRng = createRng(seed + 1);
+  const taskUniform = () => (taskRng.int(2 ** 30) + 0.5) / 2 ** 30;
   const order = SKILL_CATALOGUE.map((s) => s.id);
   const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
   // The planted DIF item: the form A item of CT-T2 of middling difficulty (b nearest 0), so that
@@ -120,8 +126,8 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
         let b = itemB(it.id);
         if (it.formId === 'B') b += PLANTED.formBShift;
         if (it.id === difItem && language === 'no') b += PLANTED.difShift;
-        const right = uniform() < 1 / (1 + Math.exp(-(1.2 * level(rec) - b)));
-        x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + rng.int(3)) % 4 };
+        const right = taskUniform() < 1 / (1 + Math.exp(-(1.2 * level(rec) - b)));
+        x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + taskRng.int(3)) % 4 };
       }
     }
     const { records } = await rescoreRecords(all, reg, { onlyOutdated: false });

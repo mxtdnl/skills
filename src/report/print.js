@@ -54,7 +54,7 @@ export function buildPrintReport({ participantId, printedAt, entries, prompts, l
       ...model.tasks.map((t) => taskCard(t, model.measures[t.id], labels)),
       h('h3', { class: 'print-section', text: 'Your own view' }),
       selfReportCard(model.selfReport, model.measures['self-report']),
-      sideBySide(model.facets, prompts, { headingLevel: 'h3' }),
+      sideBySide(model.facets, prompts, { headingLevel: 'h3', landmark: false }),
       markerLegend(),
       h('h3', { class: 'print-section', text: 'Ideas to work on' }),
       h('ul', { class: 'print-suggestions' }, ...model.facets.flatMap((f) => f.suggestions.map((s) => h('li', {},
@@ -71,7 +71,7 @@ export function buildPrintReport({ participantId, printedAt, entries, prompts, l
     h('p', { class: 'small quiet', text: `Participant code ${participantId}. Printed on ${formatDate(printedAt)}.` }),
   );
 
-  return h('div', { id: 'print-report', class: 'print-report' }, cover, ...pages, limits);
+  return h('div', { id: 'print-report', class: 'print-report', attrs: { role: 'main', 'aria-label': 'Printed report' } }, cover, ...pages, limits);
 }
 
 /** Put the report in the page (replacing any earlier one) and open the print dialog. */

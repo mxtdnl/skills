@@ -59,7 +59,7 @@ export async function cohortFiles({ n = 12, seed = 7, reg = null } = {}) {
     const clock = { t: Date.parse('2026-09-07T09:00:00.000Z') + k * 3600000 };
     for (const window of [1, 2]) {
       if (window === 2) clock.t = Date.parse('2027-06-07T09:00:00.000Z') + k * 3600000;
-      for (const s of newProgrammeSittings({ participant: p, code: `SEP26-${window}`, window, skillOrder: order, now: () => clock.t })) {
+      for (const s of newProgrammeSittings({ participant: p, code: `SEP26-${window}${window === 2 ? 'E' : ''}`, window, end: window === 2, skillOrder: order, now: () => clock.t })) {
         s.seed = 5000 + k * 10 + window;
         await store.save('sitting', s);
         const skill = r.get(s.skillId);

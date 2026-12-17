@@ -1,8 +1,9 @@
 // Rewrite task for Communication (CM-T3; docs/CONSTRUCTS.md section 5). DRAFT. New items written
 // for this tool.
 //
-// One short passage per form. The student rewrites it for the named reader, then checks their own
-// rewrite against the five-point checklist below. The text and the self-check are stored; there
+// Two short passages per form, one academic and one business (D-27, decided 2026-12-17). The
+// student rewrites each for the named reader, then checks their own rewrite against the
+// five-point checklist below. The text and the self-check are stored; there
 // is NO automated quality score (audit/BUILD-PLAN.md S9). The attempt is flagged coach-scorable,
 // and a coach may score it later with the same checklist. An optional language-model rubric scorer
 // exists only as a disabled interface (src/skills/communication/llm-scorer.js; D-8).
@@ -20,9 +21,10 @@
 //   notes      per checklist point: what the original did and how the model deals with it; shown
 //              in practice mode and available to coaches
 //
-// Form A is academic (a student writing to a programme administrator) and form B is business (a
-// team member writing to a manager): with one passage per form, the two genres cannot both appear
-// on one form (docs/OPEN-DECISIONS.md D-27).
+// Each form has one academic and one business passage, so genre is not confounded with form
+// (D-27). The parallel pairs are A01 with B02 (academic: a student writing to a member of staff)
+// and A02 with B01 (business: an employee writing to someone outside their team or above them).
+// A01 and B01 are the S9 passages; A02 and B02 were added on 2026-12-17.
 
 /**
  * The self-check checklist. The same five points are used by the student (self-check), by a coach
@@ -58,6 +60,18 @@ export const formA = [
       references: 'In the original, "it" and "they" are used for several things (the problem, the move, the tutor and parents), and "another one" could mean another group or another project. The model names each thing.',
       register: '"hey!!" and lower-case writing are too casual for an administrator the student has never met. The model uses a formal greeting, polite wording and a formal closing.',
     }),
+  rewrite('CM-T3-A02', 'business',
+    'Mr Okafor, a client who rents equipment from your company. He does not know how your warehouse works.',
+    'Tell Mr Okafor that his delivery will be one day late, and ask whether the new day suits him.',
+    'Hi mate!! Quick one re PO 4471, things on the dispatch side have gone a bit sideways this week, nothing major. They have moved it to Thurs instead of Weds. Let me know if that works or not.',
+    'Dear Mr Okafor, Your equipment delivery (order 4471) will arrive one day late, on Thursday instead of Wednesday. Could you tell us whether Thursday suits you? The delay is because our warehouse has fewer staff than usual this week. We cannot prepare every order on time. We are sorry for the inconvenience. Kind regards, [your name]',
+    {
+      mainPoint: 'The original says that the delivery is late only in its second sentence, after a vague comment. The model starts with the late delivery and the new day, so Mr Okafor knows at once what has changed.',
+      words: '"re", "PO", "dispatch side", "gone a bit sideways", "Thurs" and "Weds" are abbreviations, company terms or an idiom. The model uses full, everyday words, and says "order" instead of "PO".',
+      reasons: '"Things have gone a bit sideways" does not say why the delivery is late. The model gives a reason. (The reason in the model is made up for this example: in a real message, give the real reason.)',
+      references: 'In the original, "They" (who?) and "it" (the order, the delivery or the problem?) are unclear. The model names the delivery and the warehouse.',
+      register: '"Hi mate!!" and "nothing major" are too casual for a client, and play down a problem that affects him. The model uses a formal greeting, apologises and closes politely.',
+    }),
 ];
 
 export const formB = [
@@ -72,6 +86,18 @@ export const formB = [
       reasons: 'The original gives a finding and a request but not the link between them. The model explains why a delay helps: the problem can be fixed before more customers leave.',
       references: 'In the original, "they" (who?), "the release" (which?) and "it" (the delay or the problem?) are unclear. The model names the product team, the app update and the delay.',
       register: '"but whatever" sounds careless about the reader\'s campaign, which is not suitable when asking a senior colleague for a decision. The model is polite and takes the effect on the campaign seriously.',
+    }),
+  rewrite('CM-T3-B02', 'academic',
+    'Dr Lindqvist, your dissertation supervisor. You have met twice.',
+    'Ask Dr Lindqvist to move your meeting next week to another day. Make it easy to choose a new time.',
+    'Hiya, sorry to bother u but next week is kinda crazy cos of the mock exams and the careers fair and stuff. It clashes with one of them. Would it be poss to do it another day? lmk',
+    'Dear Dr Lindqvist, Could we move our meeting next week to another day? It is on Tuesday at 10 am, when I have a mock exam. I am free on Wednesday and Thursday at any time. I am sorry for the change, and thank you. Kind regards, [your name]',
+    {
+      mainPoint: 'The original asks its question only near the end, after a list of things that are happening. The model asks first, so Dr Lindqvist knows at once what is needed.',
+      words: '"u", "kinda", "cos", "poss" and "lmk" are text-message abbreviations or slang that a supervisor may not expect or know. The model uses full words.',
+      reasons: '"Kinda crazy" and "and stuff" do not say what the problem is. The model says exactly what the meeting clashes with. (The day and time in the model are made up for this example: in a real email, give the real ones.)',
+      references: 'In the original, "It" could mean the meeting or next week. "One of them" could mean the exams or the fair, and "do it" is unclear. The model names the meeting and the exam.',
+      register: '"Hiya" and "lmk" are too casual for a supervisor. The model uses a formal greeting, offers other times and closes politely.',
     }),
 ];
 

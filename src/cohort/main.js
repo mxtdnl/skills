@@ -181,7 +181,7 @@ function completionSection() {
     String(r.participants), String(r.sittings), String(r.complete), `${r.stepsComplete} of ${r.stepsStarted}`,
   ]);
   return section('completion', 'All skills', 'Completion by skill and mode', 3,
-    rows.length ? table('Completion by skill and mode', ['Skill', 'Mode', 'Window', 'Students', 'Sittings', 'Sittings complete', 'Steps complete of steps started'], rows)
+    rows.length ? table('Completion table: skill, mode and window', ['Skill', 'Mode', 'Window', 'Students', 'Sittings', 'Sittings complete', 'Steps complete of steps started'], rows)
       : h('p', { text: 'No sittings yet.' }));
 }
 
@@ -230,15 +230,15 @@ function changeSection() {
   const rows = [];
   for (const c of list) {
     for (const [name, r] of [['Both orders', c.all], ['A then B', c.AB], ['B then A', c.BA]]) {
-      rows.push([name === 'Both orders' ? c.label : '', name, String(r.n), fmt(r.meanStart), fmt(r.meanEnd), signed(r.meanChange), ci(r.lo, r.hi)]);
+      rows.push([c.label, name, String(r.n), fmt(r.meanStart), fmt(r.meanEnd), signed(r.meanChange), ci(r.lo, r.hi)]);
     }
-    rows.push(['', 'Form difference, B minus A (estimate)', '', '', '', signed(c.formEffect), '']);
+    rows.push([c.label, 'Form difference, B minus A (estimate)', '', '', '', signed(c.formEffect), '']);
   }
   return section('change', skill.label, 'Start and end of the programme', 6,
     h('div', { class: 'banner', dataset: { accent: '8' }, attrs: { role: 'note' } },
       h('p', { class: 'banner-eyebrow', text: 'Please read first' }),
       h('p', { class: 'banner-text', text: A.CHANGE_NOTE })),
-    h('p', { text: 'Students with an assessment at both window 1 (start) and window 2 (end) of a programme sitting are paired. Change is end minus start; the interval is a 95% t interval of the mean change. Half of a counterbalanced cohort takes form A first and half form B first, so the two orders together separate form difficulty from change: the form difference is half the difference between the two orders\' mean changes. If the orders differ, the forms are not equally hard and the change in one order alone is misleading. Self-report forms A and B have different statements (D-1).' }),
+    h('p', { text: 'Students with an assessment at both window 1 (start) and window 2 (end) of a programme sitting are paired. Change is end minus start; the interval is a 95% t interval of the mean change. Half of a counterbalanced cohort takes form A first and half form B first, so the two orders together separate form difficulty from change: the form difference is half the difference between the two orders\' mean changes. If the orders differ, the forms are not equally hard and the change in one order alone is misleading. Since 1.7.0-draft both self-report forms show the same statements (D-1), so for the self-reports the form difference should be near zero.' }),
     tagNote('Descriptive'),
     rows.length ? table(`Start and end: ${skill.label}`, ['Measure', 'Form order', 'Pairs', 'Mean at start', 'Mean at end', 'Mean change', '95% interval'], rows, 'change-table')
       : h('p', { text: 'No student in the programme analyses has both a start and an end sitting of this skill.' }));

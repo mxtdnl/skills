@@ -107,6 +107,26 @@ function v4to5(b) {
 }
 
 /**
+ * Version 5 to 6 (D-2, decided 2026-12-17): a programme sitting records `programme.end`, true
+ * when the sitting is at the end of the programme (a coach's code ending in E, for example
+ * SEP26-2E). Before version 6 the end was inferred from an even window, so version 5 programme
+ * sittings get `end: true` at an even window and `false` otherwise, which keeps every stored
+ * sitting's meaning; the code itself is not changed.
+ * @param {Bundle} b
+ * @returns {Bundle}
+ */
+function v5to6(b) {
+  const r = b.records || {};
+  const records = { ...r };
+  if (r.sitting) {
+    records.sitting = r.sitting.map((s) => (s && s.programme && typeof s.programme === 'object' && s.programme.end === undefined
+      ? { ...s, programme: { ...s.programme, end: s.programme.window % 2 === 0 } }
+      : s));
+  }
+  return { ...b, schemaVersion: 6, records };
+}
+
+/**
  * The real migration chain.
  * @type {Migration[]}
  */
@@ -115,6 +135,7 @@ export const MIGRATIONS = [
   { from: 2, to: 3, describe: 'optional retrospective and quality on self-reports; no change to existing records', migrate: v2to3 },
   { from: 3, to: 4, describe: 'optional coachScorable on task attempts; no change to existing records', migrate: v3to4 },
   { from: 4, to: 5, describe: 'optional activeMs on task attempts and self-reports; no change to existing records', migrate: v4to5 },
+  { from: 5, to: 6, describe: 'programme.end on programme sittings, true at an even window as before', migrate: v5to6 },
 ];
 
 /**

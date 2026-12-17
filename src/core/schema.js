@@ -48,7 +48,9 @@ import { SCHEMA_VERSION } from './version.js';
 /**
  * @typedef {object} ProgrammeInfo
  * @property {string} code                     coach-provided sitting code, normalised
- * @property {number} window                   window number from the code (1 = start, 2 = end, ...)
+ * @property {number} window                   window number from the code (1, 2, ...); odd windows get the first form
+ * @property {boolean} end                     true when the code ends in E (for example SEP26-2E): the end of the
+ *                                             programme, where the retrospective items are asked (schema 6, D-2)
  * @property {string[]} skillOrder             the fixed skill order of the full battery
  * @property {number} position                 this sitting's index in skillOrder
  */
@@ -107,6 +109,7 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {TimingLog} [timing]              set on completion of a timed task
  * @property {object} [timerSnapshot]          timing.js snapshot while in progress, for resuming
  * @property {boolean} [coachScorable]        set on completion of a task with no automated score (CM-T3): true when the attempt holds work for a coach to score (schema 4)
+ * @property {number} [unchangedRewrites]      CM-T3 only, on completion: finished rewrites identical to their original apart from spaces (schema 6, D-29)
  * @property {number} [activeMs]               active time on the task, page visible, summed over visits (schema 5)
  */
 
@@ -244,12 +247,13 @@ export const RECORDS = {
       participantId: PARTICIPANT_ID,
       skillId: SLUG,
       mode: { type: 'string', enum: ['practice', 'assessment'] },
-      windowId: { type: ['string', 'null'], pattern: '^(self|programme:[A-Z0-9]{2,12}-[1-9])$' },
+      windowId: { type: ['string', 'null'], pattern: '^(self|programme:[A-Z0-9]{2,12}-[1-9]E?)$' },
       programme: {
         type: ['object', 'null'],
         properties: {
-          code: { type: 'string', pattern: '^[A-Z0-9]{2,12}-[1-9]$' },
+          code: { type: 'string', pattern: '^[A-Z0-9]{2,12}-[1-9]E?$' },
           window: { type: 'integer', minimum: 1, maximum: 9 },
+          end: { type: 'boolean', description: 'End of the programme: true when the code ends in E, and for sittings migrated from schema 5 at an even window. Retrospective items are asked only here. Added in schema version 6 (D-2).' },
           skillOrder: { type: 'array', items: SLUG },
           position: { type: 'integer', minimum: 0 },
         },
@@ -282,6 +286,12 @@ export const RECORDS = {
         type: 'boolean',
         optional: true,
         description: 'Set on completion of a task that has no automated score (CM-T3 Rewrite): true when the attempt holds a finished response for a coach to score. Added in schema version 4.',
+      },
+      unchangedRewrites: {
+        type: 'integer',
+        minimum: 0,
+        optional: true,
+        description: 'CM-T3 Rewrite, set on completion: the number of finished rewrites that are the original passage unchanged, apart from spaces and line breaks, for the coach (D-29). Not a score. Added in schema version 6.',
       },
       timing: {
         type: 'object',
@@ -402,7 +412,7 @@ function progressRules(r, errors) {
     if (r.completedAt !== null) errors.push({ path: '$.completedAt', message: 'must be null while in progress' });
     if (r.score !== null) errors.push({ path: '$.score', message: 'must be null while in progress' });
     if ('rawScore' in r && r.rawScore !== null) errors.push({ path: '$.rawScore', message: 'must be null while in progress' });
-    for (const k of ['quality', 'retrospective', 'coachScorable']) if (r[k] !== undefined) errors.push({ path: `$.${k}`, message: 'is set only on completion' });
+    for (const k of ['quality', 'retrospective', 'coachScorable', 'unchangedRewrites']) if (r[k] !== undefined) errors.push({ path: `$.${k}`, message: 'is set only on completion' });
   }
   if (r.status === 'complete' && r.timerSnapshot !== undefined) errors.push({ path: '$.timerSnapshot', message: 'is kept only while in progress' });
   if (typeof r.completedAt === 'string' && Date.parse(r.completedAt) < Date.parse(r.startedAt)) errors.push({ path: '$.completedAt', message: 'is before startedAt' });
@@ -427,7 +437,11 @@ const CROSS_FIELD = {
     if (r.mode === 'assessment' && r.windowId === null) errors.push({ path: '$.windowId', message: 'is required in assessment mode' });
     if (r.programme) {
       if (r.windowId !== `programme:${r.programme.code}`) errors.push({ path: '$.windowId', message: 'must be programme:<code> for a programme sitting' });
-      if (Number(r.programme.code.slice(-1)) !== r.programme.window) errors.push({ path: '$.programme.window', message: 'must match the last digit of the code' });
+      const m = /-([1-9])(E?)$/.exec(r.programme.code);
+      if (!m || Number(m[1]) !== r.programme.window) errors.push({ path: '$.programme.window', message: 'must match the digit at the end of the code' });
+      // A code ending in E is always the end. The converse does not hold: sittings from before
+      // schema 6 were the end at an even window without an E, and keep that meaning (migrate.js).
+      if (m && m[2] === 'E' && r.programme.end !== true) errors.push({ path: '$.programme.end', message: 'must be true when the code ends in E' });
       if (r.programme.skillOrder[r.programme.position] !== r.skillId) errors.push({ path: '$.programme.position', message: 'must point at this sitting\'s skill in skillOrder' });
     } else if (r.windowId !== null && r.windowId !== 'self') errors.push({ path: '$.windowId', message: 'must be "self" outside a programme sitting' });
   },

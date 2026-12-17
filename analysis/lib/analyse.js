@@ -11,7 +11,7 @@ import { counterbalancedEquating } from './equating.js';
 import { testRetest } from './retest.js';
 import { measurementError, rciCheck } from './sem.js';
 import { applyRules } from './rules.js';
-import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes } from './data.js';
+import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts } from './data.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -129,7 +129,9 @@ export function describeSample(data, config) {
 
 /** Active time per step at the first sitting, against the step's estMinutes (D-58, D-59). */
 export function durations(data, registry, config) {
+  const ext = extendedAttempts(data, config);
   return activeTimes(data, config).map(({ skillId, step, minutes }) => {
+    const e = ext.get(`${skillId}|${step}`) || null;
     const skill = registry.get(skillId);
     const s = skill ? stepsFor(skill, 'assessment').find((x) => x.id === step) : null;
     return {
@@ -139,6 +141,8 @@ export function durations(data, registry, config) {
       q3: minutes.length ? quantile(minutes, 0.75) : null,
       p90: minutes.length ? quantile(minutes, 0.9) : null,
       estMinutes: s ? s.estMinutes : null,
+      timed: e ? e.timed : null,
+      extended: e ? e.extended : null,
     };
   });
 }

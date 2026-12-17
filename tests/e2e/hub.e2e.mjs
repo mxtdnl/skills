@@ -325,7 +325,7 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   await page.locator('#programme-code').fill('nope');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await page.locator('#programme-error', { hasText: 'not a sitting code' }).waitFor();
-  await page.locator('#programme-code').fill('sep26-2');
+  await page.locator('#programme-code').fill('sep26-2e');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await page.locator('dialog').getByRole('button', { name: 'Start the sitting' }).click();
   await page.locator('h1', { hasText: 'Full battery' }).waitFor();
@@ -336,9 +336,9 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   assert.equal(r.sitting.length, ORDER.length);
   const byPosition = [...r.sitting].sort((a, b) => a.programme.position - b.programme.position);
   for (const [i, s] of byPosition.entries()) {
-    assert.deepEqual(s.programme, { code: 'SEP26-2', window: 2, skillOrder: ORDER, position: i });
+    assert.deepEqual(s.programme, { code: 'SEP26-2E', window: 2, end: true, skillOrder: ORDER, position: i });
     assert.equal(s.skillId, ORDER[i]);
-    assert.equal(s.windowId, 'programme:SEP26-2');
+    assert.equal(s.windowId, 'programme:SEP26-2E');
     assert.notEqual(s.formId, firstForm(r.participant[0].id), 'window 2 takes the second form');
   }
 
@@ -388,12 +388,15 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
       await page.locator('.step-complete').waitFor();
       continue;
     }
-    // Communication rewrite (S9): copy the original, then answer the self-check and finish.
+    // Communication rewrite (S9; two messages since D-27): copy each original, answer the
+    // self-check, then "Next message" and finally "Finish".
     if (await page.locator('.task-rewrite').count()) {
-      await page.getByRole('button', { name: 'Copy the original into the box' }).click();
-      await page.getByRole('button', { name: 'Next: check your rewrite' }).click();
-      for (const fs of await page.locator('.task-self-check .likert').all()) await fs.locator('.likert-option').first().click();
-      await page.getByRole('button', { name: 'Finish', exact: true }).click();
+      for (const button of ['Next message', 'Finish']) {
+        await page.getByRole('button', { name: 'Copy the original into the box' }).click();
+        await page.getByRole('button', { name: 'Next: check your rewrite' }).click();
+        for (const fs of await page.locator('.task-self-check .likert').all()) await fs.locator('.likert-option').first().click();
+        await page.getByRole('button', { name: button, exact: true }).click();
+      }
       await page.locator('.step-complete').waitFor();
       continue;
     }
@@ -549,9 +552,9 @@ test('a real skill\'s self-report: one facet per screen, every point labelled, r
   await page.getByRole('button', { name: 'Start assessment' }).click();
   await page.locator('dialog').getByRole('button', { name: 'Start assessment' }).click();
 
-  // Four facets, so four screens of two statements each
+  // Four facets, so four screens of four statements each (sets A and B, D-1)
   await page.locator('.progress-count', { hasText: 'Part 1 of 4' }).waitFor();
-  assert.equal(await page.locator('.likert').count(), 2);
+  assert.equal(await page.locator('.likert').count(), 4);
   assert.deepEqual(await page.locator('.likert').first().locator('.likert-label').allTextContents(),
     ['Strongly disagree', 'Disagree', 'Neither agree nor disagree', 'Agree', 'Strongly agree']);
 
@@ -559,7 +562,7 @@ test('a real skill\'s self-report: one facet per screen, every point labelled, r
   await page.locator('.likert').first().locator('.likert-option').nth(3).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('.field-error', { hasText: 'not answered yet' }).waitFor();
-  await page.locator('.likert').nth(1).locator('.likert-option').nth(1).click();
+  for (const i of [1, 2, 3]) await page.locator('.likert').nth(i).locator('.likert-option').nth(1).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('.progress-count', { hasText: 'Part 2 of 4' }).waitFor();
   await page.locator('.likert').first().locator('.likert-option').nth(4).click();
@@ -892,11 +895,21 @@ test('communication: practice explains each key; the passage is unmarked; the re
     await page.locator('.step-complete').waitFor();
     await page.locator('.step-complete a.btn').first().click();
   }
-  await page.locator('.task-rewrite').waitFor();
-  await page.locator('textarea').fill('Could you approve a short delay to the app update by Friday?');
-  await page.getByRole('button', { name: 'Next: check your rewrite' }).click();
-  for (const fs of await page.locator('.task-self-check .likert').all()) await fs.locator('.likert-option').first().click();
-  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  // Two messages, one of each genre (D-27): "Message 1 of 2" ends with "Next message".
+  const texts = ['Could you approve a short delay to the app update by Friday?', 'Could we move our meeting next week to another day?'];
+  for (const [i, text] of texts.entries()) {
+    await page.locator('.task-rewrite').waitFor();
+    await page.locator('.task-context .eyebrow', { hasText: `Message ${i + 1} of 2` }).waitFor();
+    await page.locator('textarea').fill(text);
+    await page.getByRole('button', { name: 'Next: check your rewrite' }).click();
+    for (const fs of await page.locator('.task-self-check .likert').all()) await fs.locator('.likert-option').first().click();
+    await page.getByRole('button', { name: i === 0 ? 'Next message' : 'Finish', exact: true }).click();
+    if (i === 0) {
+      // A reload between the messages resumes at the second one.
+      await page.reload();
+      await page.locator('.task-context .eyebrow', { hasText: 'Message 2 of 2' }).waitFor();
+    }
+  }
   await page.locator('.step-complete').waitFor();
   assert.equal(await page.locator('.task-rewrite-feedback').count(), 0, 'no example rewrite in assessment mode');
 
@@ -914,9 +927,11 @@ test('communication: practice explains each key; the passage is unmarked; the re
   assert.equal(rw.score, null);
   assert.equal(rw.rawScore, null);
   assert.equal(rw.coachScorable, true);
+  assert.equal(rw.unchangedRewrites, 0);
+  const finals = rw.itemResponses.filter((x) => x.response.final);
+  assert.deepEqual(finals.map((x) => x.itemId.slice(-3)), sitting.formId === 'A' ? ['A01', 'A02'] : ['B01', 'B02']);
+  assert.deepEqual(finals.map((x) => x.response.text), texts);
   const last = rw.itemResponses.at(-1);
-  assert.match(last.itemId, /^CM-T3-[AB]01$/);
-  assert.equal(last.response.text, 'Could you approve a short delay to the app update by Friday?');
   assert.equal(last.response.final, true);
   assert.deepEqual(Object.values(last.response.selfCheck), ['yes', 'yes', 'yes', 'yes', 'yes']);
   assert.equal(sitting.scoringVersion, SCORING_VERSION);
@@ -1120,7 +1135,7 @@ test('collaboration: the SJT rates every response on a labelled scale and resume
   const fb = page.locator('.team-feedback');
   await fb.waitFor();
   assert.equal(await fb.locator('.tag', { hasText: 'You shared this' }).count(), 2);
-  assert.equal(await fb.locator('.tag', { hasText: 'You asked, and this came out' }).count(), 2);
+  assert.equal(await fb.locator('.tag', { hasText: /^Came out$/ }).count(), 2);
   assert.equal(await fb.locator('.tag', { hasText: 'Never came out' }).count(), 2);
   await page.getByRole('button', { name: 'Finish', exact: true }).click();
   await page.locator('.step-complete').waitFor();
