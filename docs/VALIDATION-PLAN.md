@@ -19,7 +19,7 @@ The pilot is a study of the measures, not of the students. Its aims, in the orde
 5. **Form equivalence.** The difference between forms A and B on every measure is estimated, so that a start-to-end change is not a form difference (audit D-2), and equating constants are available.
 6. **Stability.** Test-retest reliability over 2 to 4 weeks, with no intervention between the sittings.
 7. **Measurement error and change thresholds.** The standard error of measurement and the Reliable Change Index parameters per measure, so that the owner can decide whether any change message may be shown (audit D-3; `src/report/rci.js`).
-8. **Practicalities.** Real durations per step (`activeMs`) to replace the modelled `estMinutes` (D-58), completion and drop-out per step, and response-quality flag rates (D-10).
+8. **Practicalities.** Real durations per step (`activeMs`) to replace the modelled `estMinutes` (D-58), completion and drop-out per step, response-quality flag rates (D-10), and the number of timed attempts extended by the student (D-21).
 9. **Task-specific questions** already raised: creativity norms to replace the provisional frequency bands (R-10); the CU-T2 rule set against human coding of the questions (D-34); whether CU-T1 gap targeting is reliable at all with 16 questions and 6 tokens; whether CO-T2 scores vary enough from one case per form (D-36); the SJT's reliability and form equivalence once keyed (D-4, D-38, R-16). See R-6.
 
 The pilot does not test whether the programme develops the skills. That is the programme evaluation, below, and it needs measures that have passed the pilot.
@@ -79,7 +79,7 @@ Before the pilot sample is invited, and before items are frozen for it.
 
 **Allocation.** Which students form the equating group and which the retest subsample: `PLACEHOLDER: method, to be set by Hult` (random allocation is preferable to self-selection). Alternatively everyone sits all three windows; this is simpler for students but puts the other form between the test and the retest (D-63).
 
-**Known issue.** Window 2 is an even window, so the tool treats it as the end of a programme and asks the retrospective self-report items ("Looking back, at the start of the programme ..."), which do not make sense in a pilot. They are scored separately and never enter a skill score or any pilot analysis, but they lengthen the sitting and may confuse students; D-63 records the options.
+**End of programme (D-63, settled 2026-12-17).** Since schema version 6 the end of a programme is marked by a sitting code ending in E (for example `SEP26-2E`), not by an even window. Pilot codes have no E, so the window 2 and window 3 sittings ask no retrospective self-report items.
 
 **One build.** The pilot runs on one version of the tool. Item content and scoring must not change during the pilot; `appVersion` and `scoringVersion` are recorded on every sitting and record, and the analysis is run with the same build (it reads item keying from the build's content files).
 
@@ -222,7 +222,7 @@ The programme evaluation asks whether students' skills change over the programme
 | 2. Comparison group | Students not taking the programme (`PLACEHOLDER: which group, if any is available`) sit the same two windows over the same period | Change in the comparison group estimates change without the programme; the difference between the groups' changes is the estimate of interest | Groups differ in who chose the programme; needs baseline comparison and, ideally, adjustment for baseline differences; recruiting a group with no stake in the tool |
 | 3. Cross-sectional comparison | At one time point, students at the start and students at the end of the programme (different cohorts) | Quick; no attrition between sittings | Cohort differences are confounded with the programme; selection by who stays to the end |
 | 4. Staggered start | Where the programme starts at different times for different groups, compare groups that have and have not yet started at the same date | Controls for season and maturation over the same period | Only possible if the timetable allows; groups may differ |
-| 5. Retrospective self-report (supplement) | The retrospective items at window 2 ("Looking back ...") beside the window 1 self-report | Shows response shift in self-reports | Recall bias; self-report only; never a substitute for 2 to 4 |
+| 5. Retrospective self-report (supplement) | The retrospective items at the end-of-programme sitting (code ending in E; "At the start of the programme, I was good at ...") beside the window 1 self-report | Shows response shift in self-reports | Recall bias; self-report only; never a substitute for 2 to 4 |
 
 Whatever the option, the analysis plan is written and dated before the end-of-programme data are seen (`PLACEHOLDER: where it is registered`); it names the primary measures (no more than `PLACEHOLDER: number`, to limit multiple comparisons), the minimum sample, how attrition is described (students with a start but no end sitting, compared on their start scores), and how the form difference and the equating constants from the pilot are applied. Effects are reported with intervals, per measure, with no composite across skills.
 

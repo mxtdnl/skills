@@ -138,7 +138,7 @@ test('merge by sitting ID: only what is missing is added, and the report says wh
 
 test('a finished copy replaces an unfinished one, and completes its sitting', async () => {
   const full = await buildExport(fx.store, { now: NOW });
-  const sitting = full.records.sitting.find((s) => s.skillId === 'critical' && s.windowId === 'programme:SEP26-2');
+  const sitting = full.records.sitting.find((s) => s.skillId === 'critical' && s.windowId === 'programme:SEP26-2E');
   const target = await empty();
   await mergeImport(target, JSON.stringify(full), { registry: reg });
   // Make this browser's copy of one task unfinished, and the sitting incomplete.
@@ -359,6 +359,16 @@ test('scores.csv: one row per stored score value, null left empty, with facet an
   assert.ok(rows.some((r) => r.measure.startsWith('self-report.retrospective.') && r.facet));
   assert.ok(rows.some((r) => r.measure === 'self-report.quality.straightLining' && /^(true|false)$/.test(r.value)));
   assert.ok(rows.some((r) => r.measure === 'cm-t3.coachScorable' && r.value === 'true'));
+  // D-29: rewrites left as the original, for the coach; an indicator, not a score.
+  assert.ok(rows.some((r) => r.measure === 'cm-t3.unchangedRewrites' && r.value === '0' && r.scale === 'indicator'));
+  // D-21: time added to a timed task, so that analyses can flag extended attempts. The fixture's
+  // runner records no timer, so one is added to a CR-T1 attempt here.
+  assert.ok(!rows.some((r) => r.measure.endsWith('.extendedMs')), 'no timer, no extendedMs row');
+  const withTimer = structuredClone(b);
+  const cr = withTimer.records.taskAttempt.find((r) => r.taskId === 'cr-t1' && r.status === 'complete');
+  cr.timing = { limitMs: 180000, multiplier: 1, extendedMs: 60000, pausedMs: 0, expired: true };
+  const ext = scoreRows(withTimer, reg).filter((r) => r.measure === 'cr-t1.extendedMs');
+  assert.deepEqual(ext.map((r) => [r.sittingId, r.value, r.scale]), [[cr.sittingId, 60000, 'ms']]);
   // The SJT is not scored while its keys are placeholders: its scores are empty, never 0.
   const sjt = rows.filter((r) => r.measure === 'co-t1.agreement');
   assert.ok(sjt.length && sjt.every((r) => r.value === ''));

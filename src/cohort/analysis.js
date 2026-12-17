@@ -129,6 +129,8 @@ export function measureLabel(skill, measure) {
   const name = task ? `${task.label} (${step.toUpperCase()})` : step;
   if (field === 'rawScore') return `${name}: raw score`;
   if (field === 'activeMs') return `${name}: active time (ms)`;
+  if (field === 'extendedMs') return `${name}: time added by the student (ms)`;
+  if (field === 'unchangedRewrites') return `${name}: rewrites left as the original`;
   const ind = task && task.report ? task.report.indicators.find((i) => i.key === field) : null;
   return `${name}: ${ind ? ind.label : facet(field) || field}`;
 }
@@ -355,21 +357,27 @@ export function qualitySummary(participants, skills) {
 
 // ---------------------------------------------------------------- cohort CSV files
 
-/** responses.csv for the whole cohort: the participants' rows, one file, same columns as the student export. */
+/**
+ * Practice is never evidence (docs/CONSENT.md), so the cohort files carry assessment rows only
+ * (D-49, decided 2026-12-17). The student's own Settings export still includes practice.
+ */
+const assessmentOnly = (rows) => rows.filter((r) => r.mode !== 'practice');
+
+/** responses.csv for the whole cohort: the participants' assessment rows, same columns as the student export. */
 export async function cohortResponsesCsv(participants, registry) {
   const rows = [];
   for (const p of participants) rows.push(...await responseRows(bundleOf(p), registry));
-  return toCsv(RESPONSE_COLUMNS, rows);
+  return toCsv(RESPONSE_COLUMNS, assessmentOnly(rows));
 }
 
-/** scores.csv for the whole cohort. */
+/** scores.csv for the whole cohort (assessment rows only). */
 export function cohortScoresCsv(participants, registry) {
-  return toCsv(SCORE_COLUMNS, participants.flatMap((p) => scoreRows(bundleOf(p), registry)));
+  return toCsv(SCORE_COLUMNS, assessmentOnly(participants.flatMap((p) => scoreRows(bundleOf(p), registry))));
 }
 
 /** sittings.csv for the whole cohort (S15): window, form order and language background per sitting. */
 export function cohortSittingsCsv(participants) {
-  return toCsv(SITTING_COLUMNS, participants.flatMap((p) => sittingRows(bundleOf(p))));
+  return toCsv(SITTING_COLUMNS, assessmentOnly(participants.flatMap((p) => sittingRows(bundleOf(p)))));
 }
 
 /** File name for a cohort CSV: skills5c-cohort-<YYYY-MM-DD>-<kind>.csv (local date). */

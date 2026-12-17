@@ -57,14 +57,15 @@ export function firstForm(participantId) {
 }
 
 /**
- * True for an assessment sitting at the end of the programme: a programme sitting whose window
- * is even (window 2 is the end; the same parity rule as assignForm). Only these sittings show a
- * self-report's retrospective items (audit D-5).
+ * True for an assessment sitting at the end of the programme: a programme sitting whose code
+ * ends in E (`programme.end`, schema 6; D-2 and D-63, decided 2026-12-17). The window number sets
+ * only the form (assignForm). Only these sittings show a self-report's retrospective items
+ * (audit D-5).
  * @param {object} sitting
  * @returns {boolean}
  */
 export function isProgrammeEnd(sitting) {
-  return Boolean(sitting && sitting.mode === 'assessment' && sitting.programme && sitting.programme.window % 2 === 0);
+  return Boolean(sitting && sitting.mode === 'assessment' && sitting.programme && sitting.programme.end === true);
 }
 
 /** @param {'A' | 'B'} formId */
@@ -260,6 +261,8 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
     // Tasks with no automated score (scoringVersion 1.3.0-draft: the communication rewrite) say
     // whether the attempt holds work for a coach to score.
     if (isTask && typeof result.coachScorable === 'boolean') record.coachScorable = result.coachScorable;
+    // CM-T3 (scoringVersion 1.7.0-draft, D-29): how many rewrites are the original unchanged.
+    if (isTask && Number.isInteger(result.unchangedRewrites)) record.unchangedRewrites = result.unchangedRewrites;
     record.scoringVersion = SCORING_VERSION;
     record.status = 'complete';
     record.updatedAt = iso();

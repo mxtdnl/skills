@@ -116,7 +116,7 @@ export async function buildStore({ programmeEvaluation = true, reg = null } = {}
   let seed = 1000;
   for (const window of [1, 2]) {
     if (window === 2) clock.t = Date.parse('2027-06-07T09:00:00.000Z');
-    const sittings = newProgrammeSittings({ participant: p, code: `SEP26-${window}`, window, skillOrder: order, now: () => clock.t });
+    const sittings = newProgrammeSittings({ participant: p, code: `SEP26-${window}${window === 2 ? 'E' : ''}`, window, end: window === 2, skillOrder: order, now: () => clock.t });
     for (const s of sittings) {
       s.seed = seed++;
       await store.save('sitting', s);

@@ -205,8 +205,10 @@ export function validateResultsContent(content, m) {
 /**
  * Check a content module: { formA, formB, practice }, each an array of items with a unique id
  * and status 'draft' or 'reviewed'. Practice and assessment pools never share an item (global
- * rule); forms A and B never share an item either (parallel forms, audit D-2). A self-report may
- * also export `retrospective` (end-of-programme items, S6), whose ids are checked the same way.
+ * rule); forms A and B never share an item either (parallel forms, audit D-2), unless the module
+ * exports `sameForms: true`, in which case the two forms must list exactly the same items in the
+ * same order (the self-reports, D-1). A self-report may also export `retrospective`
+ * (end-of-programme items, S6), whose ids are checked the same way.
  * @param {any} content
  * @returns {string[]}
  */
@@ -214,7 +216,14 @@ export function validateContent(content) {
   const errs = [];
   if (!content || typeof content !== 'object') return ['content: must be an object'];
   const seen = new Map();
-  const pools = ['formA', 'formB', 'practice', ...(content.retrospective !== undefined ? ['retrospective'] : [])];
+  const same = content.sameForms === true;
+  if (content.sameForms !== undefined && !same) errs.push('sameForms: must be true when present');
+  if (same) {
+    const ids = (list) => (Array.isArray(list) ? list.map((it) => it && it.id).join('|') : null);
+    if (ids(content.formA) !== ids(content.formB)) errs.push('formB: must list the same items as formA, in the same order (sameForms)');
+  }
+  const pools = [...(same ? ['formA'] : ['formA', 'formB']), 'practice', ...(content.retrospective !== undefined ? ['retrospective'] : [])];
+  if (same && !Array.isArray(content.formB)) errs.push('formB: must be an array');
   for (const pool of pools) {
     const list = content[pool];
     if (!Array.isArray(list)) { errs.push(`${pool}: must be an array`); continue; }

@@ -46,8 +46,9 @@ export function describeSitting(sitting) {
   const mode = sitting.mode === 'assessment' ? 'Assessment sitting' : 'Practice';
   let window = 'Self-directed';
   if (sitting.programme) {
-    const end = sitting.programme.window % 2 === 0;
-    window = `Programme sitting ${sitting.programme.code} (${end ? 'end' : 'start'} of programme)`;
+    const p = sitting.programme;
+    const when = p.end === true ? 'end of programme' : p.window === 1 ? 'start of programme' : `window ${p.window}`;
+    window = `Programme sitting ${p.code} (${when})`;
   }
   return { mode, window, form: `Form ${sitting.formId}`, formId: sitting.formId };
 }

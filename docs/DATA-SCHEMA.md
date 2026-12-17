@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 5, `appVersion` 0.14.0, `scoringVersion` 1.6.0-draft.
+Current values: `schemaVersion` 6, `appVersion` 0.15.0, `scoringVersion` 1.7.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -93,8 +93,9 @@ One occasion on which a participant works through the steps of one skill (its se
 
 | Field | Type | Notes |
 |---|---|---|
-| `code` | string | The coach's sitting code, normalised to upper case, for example `SEP26-1` |
-| `window` | integer, 1 to 9 | The last digit of the code: 1 for the start of the programme, 2 for the end |
+| `code` | string | The coach's sitting code, normalised to upper case, for example `SEP26-1` or `SEP26-2E`: 2 to 12 letters or digits, a hyphen, a digit from 1 to 9, and an optional E for the end of the programme |
+| `window` | integer, 1 to 9 | The digit in the code. It sets the form (odd: the first form, even: the other) |
+| `end` | boolean | True when the code ends in E: an end-of-programme sitting, which asks the retrospective items. Added in schema version 6 (D-2, D-63); migrated sittings get `window` even, as before |
 | `skillOrder` | array of slugs | The fixed order of the battery, the same on every sitting of the battery |
 | `position` | integer | This sitting's index in `skillOrder` |
 
@@ -115,7 +116,7 @@ Per-task seeds are derived as `seedFromString("<seed>:<skillId>:<taskId>")`, so 
   - `"programme:<code>"`: started with a coach's sitting code. The code starts a full battery: one assessment sitting per available skill, created together, in the fixed canonical order (`SKILL_CATALOGUE` in `src/skills/registry.js`), each recording that order in `programme.skillOrder`. Steps are taken in that order; practice and self-directed assessment are unavailable until the battery is complete. Each code can be used once.
 - Sitting code format: 2 to 12 letters or digits, a hyphen and one window digit (`^[A-Z0-9]{2,12}-[1-9]$`, after normalising case and removing spaces). The code is not verified against any list: the tool has no server, so any well-formed code is accepted.
 - A sitting is complete when every step has a complete record; `completedAt` is then set.
-- **End of programme (S6).** A programme sitting at an even window (2, the end) is an end-of-programme sitting (`isProgrammeEnd`, `src/skills/runner.js`), the same parity rule as form assignment. Only these sittings ask the self-report's retrospective items (audit D-5). No field records this; it follows from `programme.window`.
+- **End of programme (S6; schema 6).** A programme sitting with `programme.end` true, from a code that ends in E (for example `SEP26-2E`), is an end-of-programme sitting (`isProgrammeEnd`, `src/skills/runner.js`). Only these sittings ask the self-report's retrospective items (audit D-5). Until schema 5 the end was inferred from an even window; separating the two lets a pilot use a second window without the retrospective items (D-2, D-63). A code ending in E must set `end` true, and the window must equal the digit in the code (`validate()`).
 
 ### TaskAttempt
 
@@ -141,6 +142,7 @@ One attempt at one task within a sitting.
 | `timing` | timing log | no | Present for completed timed tasks |
 | `coachScorable` | boolean | no | Set on completion of a task with no automated score (CM-T3 Rewrite): true when the attempt holds a finished, non-empty response for a coach to score. Never set while in progress. Added in schema version 4 |
 | `activeMs` | number, at least 0 | no | Active time on the step in milliseconds: see [Active time](#active-time-activems). Added in schema version 5 |
+| `unchangedRewrites` | integer, at least 0 | no | Set on completion of CM-T3: the number of finished rewrites identical to their original once spaces and line breaks are collapsed (D-29). Not a score. Never set while in progress. Added in schema version 6 |
 
 Item response:
 
@@ -270,6 +272,7 @@ To add a version, follow the steps at the top of `src/core/migrate.js`.
 | 2 | 3 | Adds `retrospective` and `quality` (both optional, set only on completion) to self-reports. No existing record changes; version 2 self-reports keep their stub scores (scoringVersion 0.3.0) and can be re-scored from their raw responses | S6 |
 | 3 | 4 | Adds `coachScorable` (optional, set only on completion) to task attempts. No existing record changes: no version 3 record holds a communication task | S9 |
 | 4 | 5 | Adds `activeMs` (optional) to task attempts and self-reports. No existing record changes: version 4 records are not given an `activeMs`, because their active time is unknown | S14 |
+| 5 | 6 | Adds `programme.end` to programme sittings, set to true at an even window, the rule until version 5, so a migrated sitting keeps its meaning. Adds `unchangedRewrites` (optional, set only on completion) to task attempts; migrated CM-T3 attempts are not given one and can be rescored | Owner decisions 2026-12-17 |
 
 ## Export formats
 
@@ -288,9 +291,9 @@ The complete participant record: the participant (consent, language background i
 ```json
 {
   "format": "skills5c-export",
-  "schemaVersion": 4,
-  "appVersion": "0.12.0",
-  "scoringVersion": "1.6.0-draft",
+  "schemaVersion": 6,
+  "appVersion": "0.15.0",
+  "scoringVersion": "1.7.0-draft",
   "exportedAt": "2027-06-08T10:00:00.000Z",
   "participantId": "P-0000-00000",
   "evaluationConsent": true,
@@ -322,7 +325,7 @@ The complete participant record: the participant (consent, language background i
 
 Long format, two files (the coach view adds a third, [sittings.csv](#sittingscsv-s15)). All are UTF-8 with a byte order mark (so that Excel reads them as UTF-8), have a header row, end every row with CRLF, and follow RFC 4180: a field containing a comma, a double quote, a carriage return or a line feed is enclosed in double quotes, with every double quote inside it doubled. An empty cell means no value (null); it never means zero. Numbers are written in full, never rounded. Booleans are `true` or `false`.
 
-Only **complete** task attempts and self-reports are written to the CSV files. In-progress records are in the JSON file only. Practice sittings are included; the `mode` column tells them apart, and practice is never evidence.
+Only **complete** task attempts and self-reports are written to the CSV files. In-progress records are in the JSON file only. The student's own files include practice sittings; the `mode` column tells them apart, and practice is never evidence. The coach view's cohort files leave practice rows out (D-49).
 
 Both files end with an `evaluationConsent` column (`true` or `false`, the same value on every row: the file-level value above), so that a single file carries its own consent marker.
 
@@ -347,10 +350,10 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | Column | Notes |
 |---|---|
 | `participantId`, `sittingId`, `mode`, `formId`, `skillId` | |
-| `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), `<taskId>.coachScorable` where set, and `<taskId>.activeMs` where recorded (S14). For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only), `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) and `self-report.activeMs` where recorded |
+| `measure` | `<step>.<field>`. For a task: `<taskId>.rawScore`, `<taskId>.<score field>` for every field of its `score` (for example `ct-t3.brier`, `co-t1.agreement`), `<taskId>.coachScorable` and `<taskId>.unchangedRewrites` where set (CM-T3), `<taskId>.extendedMs` for a timed task (time added by the student's extensions, D-21), and `<taskId>.activeMs` where recorded (S14). For a self-report: `self-report.<facet code>` and `self-report.skill`, `self-report.retrospective.<facet code>` (end of programme only), `self-report.quality.<indicator>` (coach view only; see [SelfReport](#selfreport)) and `self-report.activeMs` where recorded |
 | `facet` | The facet code when the field is a facet score, or the facet the task's results definition (`src/skills/<skill>/report.js`) gives the field; otherwise empty |
 | `value` | The stored value; empty when null (not computed, not enough answers, or scoring disabled) |
-| `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; `ms` for `activeMs` (milliseconds of active time, not a score); empty where the results definition does not describe the field |
+| `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; `indicator` also for `unchangedRewrites`; `ms` for `activeMs` and `extendedMs` (milliseconds, not a score); empty where the results definition does not describe the field |
 | `scoringVersion` | Of the record |
 | `evaluationConsent` | See above |
 
@@ -376,7 +379,7 @@ Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `descr
 **Refused as a whole**, with a plain message and nothing written, when the file:
 
 - is not JSON, or not `format: "skills5c-export"`;
-- has a `schemaVersion` this build does not know: not an integer from 1 to the current version ("This file uses data format version N, which this tool does not recognise. Nothing was imported."), or newer than this build ("... which is newer than this version of the tool (4). Use the latest version of the tool to import it."). There has never been a schema version 0; the legacy prototype's text export (audit L-1) is refused as not JSON;
+- has a `schemaVersion` this build does not know: not an integer from 1 to the current version ("This file uses data format version N, which this tool does not recognise. Nothing was imported."), or newer than this build ("... which is newer than this version of the tool (6). Use the latest version of the tool to import it."). There has never been a schema version 0; the legacy prototype's text export (audit L-1) is refused as not JSON;
 - has a record list that is not a list of objects, or a record type this build does not know;
 - holds no participant, or more than one code;
 - belongs to another code than the one set up in this browser. A browser holds one participant; files of many participants are read by the coach view (S13).
@@ -399,4 +402,4 @@ Session 12. Code: `src/report/merge.js` (`readExportFile`, `mergeImport`, `descr
 
 ## Cohort files (S13)
 
-The coach and programme view (`cohort.html`) reads many students' JSON export files at once, with the checks, migration and rescoring of [Import](#import), and keeps them in memory only. It writes three cohort files, `skills5c-cohort-<YYYY-MM-DD>-responses.csv`, `-scores.csv` and (since S15) `-sittings.csv`: the rows of each consenting student's responses.csv, scores.csv and sittings.csv concatenated, with exactly the columns above. Only students whose latest file has `evaluationConsent: true` are included. Rules for deduplication, consent and every analysis: `docs/COHORT.md`.
+The coach and programme view (`cohort.html`) reads many students' JSON export files at once, with the checks, migration and rescoring of [Import](#import), and keeps them in memory only. It writes three cohort files, `skills5c-cohort-<YYYY-MM-DD>-responses.csv`, `-scores.csv` and (since S15) `-sittings.csv`: the assessment rows of each consenting student's responses.csv, scores.csv and sittings.csv concatenated, with exactly the columns above. Practice rows are left out, as the consent wording promises (D-49). Only students whose latest file has `evaluationConsent: true` are included. Rules for deduplication, consent and every analysis: `docs/COHORT.md`.

@@ -88,8 +88,8 @@ export async function records(page) {
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa', 'best-practice'];
 
 /**
- * Run axe-core on the page as it stands. Returns the violations of impact serious or critical,
- * as short strings, plus every violation for the report. Decorative motion is settled first so
+ * Run axe-core on the page as it stands. Returns every violation, of any impact, as short strings
+ * (`failing`: the e2e tests fail on any of them, D-61, decided 2026-12-17), plus the raw list. Decorative motion is settled first so
  * that colour checks see final colours.
  */
 export async function axeScan(page, label) {
@@ -100,11 +100,10 @@ export async function axeScan(page, label) {
     const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
     return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => `${n.target.join(' ')} :: ${n.failureSummary.replace(/\s+/g, ' ').slice(0, 300)}`) }));
   }, AXE_TAGS);
-  const serious = result.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   return {
     label,
     all: result,
-    serious: serious.map((v) => `${label}: [${v.impact}] ${v.id} (${v.help})\n    ${v.nodes.slice(0, 5).join('\n    ')}`),
+    failing: result.map((v) => `${label}: [${v.impact}] ${v.id} (${v.help})\n    ${v.nodes.slice(0, 5).join('\n    ')}`),
   };
 }
 

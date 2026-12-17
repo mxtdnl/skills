@@ -16,8 +16,25 @@
 | 1.4.0-draft | [Curiosity tasks](#curiosity-tasks-scoringversion-140-draft) | Adds the two curiosity tasks (S10a): information seeking scored against the student's own ratings, and question generation classified by a rule set. Earlier scoring unchanged. Draft: items not yet reviewed, thresholds provisional, no pilot data |
 | 1.5.0-draft | [Collaboration tasks](#collaboration-tasks-scoringversion-150-draft) | Adds the two collaboration tasks (S10b): the situational judgement test, whose scoring is disabled until expert keys exist, and the hidden-profile team task with disclosed scripted teammates. Earlier scoring unchanged. Draft: items not yet reviewed, SJT keys not supplied, no pilot data |
 | 1.6.0-draft | [Item-level correctness and rescoring](#item-level-correctness-and-rescoring-scoringversion-160-draft) | Adds the item-level `correct` rule used in the responses export (S12) and the rescore utility. No stored score changes: every score computed under 1.5.0-draft is reproduced exactly. Draft, as before |
+| 1.7.0-draft | [Owner decisions of 17 December 2026](#owner-decisions-of-17-december-2026-scoringversion-170-draft) | Self-report forms show every item of sets A and B (D-1) with reworded retrospective items (D-57); creativity accepts a single listed word (D-18); CM-T3 has two passages per form and counts unchanged rewrites (D-27, D-29); headline indicators chosen for CU-T1 and CO-T2 (D-31, D-36, D-41). Draft, as before |
 
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
+
+---
+
+## Owner decisions of 17 December 2026, scoringVersion 1.7.0-draft
+
+The owner settled a group of open decisions on 2026-12-17 (`docs/OPEN-DECISIONS.md`, Resolved; decisions log in `audit/BUILD-PLAN.md`). The scoring changes are listed here. The sections below are updated where a rule changed, and a rule that did not change is not repeated. **Scores under 1.7.0-draft are not comparable with 1.6.0-draft scores for the self-reports, CR-T1, CR-T2 and CM-T3.** No data have been collected with students, so no stored record is affected in practice. Rescoring a 1.6.0-draft record gives the new rules (`src/report/rescore.js`).
+
+- **Self-reports, both forms identical (D-1).** Forms A and B now both show all the items of sets A and B (16 statements for Critical thinking and Creativity, 18 for the others), set A then set B, one screen per facet. The content module exports `sameForms: true`, and `validateContent` then requires the two forms to list the same items in the same order. The formulas are unchanged, but facet means now average twice as many items. Any change between the start and the end is therefore not mixed with a difference between forms. Item IDs keep their A and B letters, which now name the set.
+- **Retrospective wording (D-57).** The stem is "At the start of the programme, I was good at ...". The items have new IDs (`CO-SR-R04` to `-R06`, `CU-SR-R04` to `-R06`, `CT-SR-R05` to `-R08`, `CR-SR-R05` to `-R08`, `CM-SR-R04` to `-R06`), and the earlier IDs are retired. Retrospective means from the two wordings are not comparable. No end-of-programme sitting has taken place, so no such data exist.
+- **End of programme (D-2, D-63).** Retrospective items are asked only when the coach's code ends in E (for example `SEP26-2E`), which sets `programme.end` (schema 6). The window number now sets only the form. Pilot codes have no E, so pilot window 2 asks no retrospective items.
+- **Single-word ideas (D-18).** A line with one meaningful word is valid when that word matches a frequency-table entry or a category keyword and the line has no filler words, for example "drum" or "use it as a sled". "Just keep stuff in it lol" is still too short. The on-screen advice ("in at least two words") is unchanged.
+- **Table ties (D-20).** No change: the rarer band still wins. The commoner band was considered and rejected, because 20 of the 186 table examples would then fall to a commoner band (for example "keep a small fish" would score as storage, 0 points, not 2).
+- **CM-T3 (D-27, D-29).** Two passages per form, one academic and one business. `coachScorable` is true when the attempt holds at least one rewrite and every passage started holds a finished, non-empty rewrite. The new field `unchangedRewrites` counts the finished rewrites that are identical to the original after spaces and line breaks are collapsed. It is shown to coaches (scale `indicator`), and it is not a score.
+- **Headlines (D-12, D-31, D-36, D-41).** CU-T1: `gapAdvantage` is the headline and the profile summary; `gapTargeting` is still shown with the base rate as a marker. CO-T2: `pooling` is the headline and the summary, listed first; the other four values are still shown. CT-T3: no headline, and the indices are shown separately, as before (`CT3` stays as stored). No `CU1` or `CO1` field is added to the score objects, because the headline is an existing field.
+- **Extended time (D-21).** No scoring change. scores.csv gains `<task>.extendedMs` (scale `ms`) for timed tasks, and the pilot analysis counts extended attempts per step (`durations.csv`, `report.md`).
+- **Explanations after the assessment (D-33, D-37).** The CU-T1 gap rule and the CO-T2 rule that teammates tell their facts only when asked are now explained in the results notes after an assessment, not in practice. CO-T2 practice tags read "Came out" or "Never came out". No scoring change.
 
 ---
 
@@ -56,7 +73,7 @@ Session 11 adds the results views. **They compute no stored score**: every value
 - **Nothing is combined** (audit B-6). Each task shows its own indicators; the self-report facet means are shown beside the tasks, never blended with them. There is no composite, no overall level, no "strong / developing / emerging" band, no radar chart, and no ranking or "highest / lowest" wording across skills or facets (`tests/report.test.mjs`, `tests/e2e/results.e2e.mjs`). Skills always appear in the canonical order.
 - **Indicators.** Each task's `report.indicators` names the score fields it shows. Kinds and display: `proportion` (0 to 1, shown as a whole percentage, bar 0 to 100%); `count` (a number, no bar); `ratio` (value "of" another field, for example flexibility of `categoriesAvailable`); `mean` (one decimal place on a stated range, for example originality 0 to 2, CU-T1 ratings 1 to 5); `signed` (a difference of proportions, shown in percentage points with a sign, bar centred on zero); `binary` (Yes or No). Values are rounded only for display.
 - **Comparison marker.** Where `docs/SCORING.md` states a chance level, the bar carries a marker and the text says "Guessing would give about ..." (CT-T2 and CT-T4 25%, CT-T3 accuracy 50%, CM-T1 version 50% and reason 25%, CM-T2 20% for both parts). For CU-T1 the marker is the student's own `gapBaseRate`. Nothing else is compared with anything.
-- **Headlines not chosen.** Where a headline is open (D-12, D-31, D-36), all indices are shown side by side. Which indicators summarise a task on the profile is D-41.
+- **Headlines.** CT-T3 has no headline: all indices are shown side by side (D-12, decided 2026-12-17). The CU-T1 headline is `gapAdvantage` (D-31) and the CO-T2 headline is `pooling` (D-36). These are the summary indicators on the profile (D-41); every indicator is still shown on the results page.
 - **Missing and unscored.** A null value is shown as "Not shown" with a reason, never as a default (audit B-5). A task with no automated score (CO-T1 while keys are placeholders, CM-T3 always) shows its `unscoredNote` instead of values. A step with no complete record in the sitting is reported as missing.
 - **Self-report** facet means are shown on the 1 to 5 agreement scale with every statement turned so that 5 means more of the facet. The response-quality indicators and retrospective means are not shown to the student.
 - **Side by side.** Per facet, the student's own view (self-report facet mean) and the task indicators of that facet are shown in two columns, with reflection questions. They are never subtracted or compared numerically: the scales and the kinds of evidence differ.
@@ -102,10 +119,10 @@ This replaces the legacy Public Goods Game (scoringVersion 0.1.0, below). **Noth
 | `decided` | 1 if the team reached a decision, else 0 |
 | `decisionCorrect` | 1 if the team's decision is the best option on all the facts, else 0 (0 when the student finished without a decision) |
 
-`rawScore` is `decisionCorrect`. Which field, or which combination, is the headline CO1 score is open (D-36); the score object has no `CO1` field until it is decided.
+`rawScore` is `decisionCorrect`. The headline is `pooling` (D-36, decided 2026-12-17): the profile shows it as the summary, and the results page lists it first. The score object has no separate `CO1` field.
 
 - **Adversarial checks** (`tests/collaboration.test.mjs`). Sharing every fact at once and then proposing, without asking, always ends in the wrong decision (the common facts plus the student's own favour a wrong option), with no targeted questions and a lower `pooling` than sharing and asking every teammate about every option, which always ends in the right decision. Proposing at random without other actions is only ever accepted for a wrong option (0 correct in 2,000 simulated attempts per case). Choosing every action at random (share, ask or propose equally often) gives fewer correct decisions than picking one of the three options at random (below 1/3 per case). Random behaviour with few proposals and many questions does reach the best option more often, because random questions still bring facts out; it shows in `questions` being much larger than `targetedQuestions`.
-- **Practice** ends with the best option on all the facts, the student's own unshared facts marked "You shared this" or "Not shared", the teammates' unshared facts marked "You asked, and this came out" or "Never came out", and a short explanation of hidden profiles, including that the teammates told what only they knew when asked (D-37). No feedback in assessment mode.
+- **Practice** ends with the best option on all the facts, the student's own unshared facts marked "You shared this" or "Not shared", the teammates' unshared facts marked "Came out" or "Never came out", and a short explanation of hidden profiles. Since 1.7.0-draft it does not say that the teammates tell what only they knew when asked (D-37): that is the scored behaviour, so it is explained in a results note after an assessment instead. No feedback in assessment mode.
 
 ### Records from earlier versions
 
@@ -135,11 +152,11 @@ This replaces the legacy Information Gap score (scoringVersion 0.1.0, below). **
 | `meanCuriosity`, `meanKnowledge` | means of the complete ratings; null if none |
 | `rated`, `gaps`, `unlocks`, `gapUnlocks`, `tokensUnused` | counts |
 
-`rawScore` is `gapUnlocks`. The proportion of unlocks spent on gaps is the measure the build plan asks for; read alone it rises with the number of questions a student rates as gaps (a student who rates every question as a gap scores 1 whatever they unlock), so `gapBaseRate` and `gapAdvantage` are stored beside it. Which of the two is the headline CU1 score is open (D-31); the score object has no `CU1` field until it is decided.
+`rawScore` is `gapUnlocks`. The proportion of unlocks spent on gaps is the measure the build plan asks for; read alone it rises with the number of questions a student rates as gaps (a student who rates every question as a gap scores 1 whatever they unlock), so `gapBaseRate` and `gapAdvantage` are stored beside it. The headline is `gapAdvantage` (D-31, decided 2026-12-17), which is 0 on average for random unlocking. The score object has no separate `CU1` field.
 
 - **Reading time** is recorded with every `read` response and **not scored** until the pilot. `readingTimes(attempt, form)` sums it per unlocked answer for later analysis; nothing in `score` uses it.
 - **Chance.** Random unlocking, always unlocking the same six questions, and always unlocking the first six listed all give a mean `gapAdvantage` of 0 (checked by simulation over 20,000 random rating patterns per form in `tests/curiosity.test.mjs`).
-- **Practice** ends with a summary of the student's own choices (the questions unlocked, with their two ratings) and a short explanation that finding out has a cost here. It does not state the scoring rule (D-33). No feedback in assessment mode.
+- **Practice** ends with a summary of the student's own choices (the questions unlocked, with their two ratings) and a short explanation that finding out has a cost here. It does not state the scoring rule (D-33). The rule (the knowledge and curiosity thresholds) is explained in a results note after an assessment. No feedback in assessment mode.
 - **Answers.** Every answer carries its sources in item metadata and shows them under the answer. Contested questions say so in the answer, cite at least two sources, and show a "Researchers disagree" tag (audit A-3).
 
 ### CU-T2 Asking questions (question generation, facet CU2)
@@ -203,10 +220,10 @@ This replaces the legacy Message Editing score (scoringVersion 0.1.0, below). **
 
 ### CM-T3 Rewrite (stored, not scored)
 
-- One passage per form (form A academic, form B business; D-27); practice shows one of two practice passages, chosen with the sitting's seed. Each passage contains all five problems the checklist names. Untimed.
+- Two passages per form since 1.7.0-draft, one academic and one business (D-27): form A has A01 (academic) and then A02 (business), and form B has B01 (business) and then B02 (academic). They are taken one after the other ("Message 1 of 2"). Practice shows one of two practice passages, chosen with the sitting's seed. Each passage contains all five problems the checklist names. Untimed.
 - The student rewrites it in a text box, optionally starting from a copy of the original ("Copy the original into the box", to keep the production load low; D-29), then answers a five-point self-check (`RUBRIC` in `content/communication/cm-t3.js`): main point first; words suit the reader; reasons given; references unambiguous; tone suits the reader and situation. Each point is answered `yes`, `partly` or `no` (shown as "Not yet").
 - **Response**: `{ text, final, stage, selfCheck, copiedOriginal }`. Drafts (`final: false`) are recorded 1.5 seconds after the last change to the text, at every self-check answer and when moving between the two screens; the latest response counts.
-- **No automated quality score** (audit/BUILD-PLAN.md S9). `rawScore` and `score` are null. The self-check is the student's own judgement and is not a score. The attempt records **`coachScorable`**: true when its latest response is final and its text is not empty, false otherwise. How a coach records ratings, and whether they enter any communication score, is open (D-30; S13).
+- **No automated quality score** (audit/BUILD-PLAN.md S9). `rawScore` and `score` are null. The self-check is the student's own judgement and is not a score. The attempt records **`coachScorable`**: true when it holds at least one rewrite and the latest response to every passage started is final with text that is not empty, and false otherwise. It also records **`unchangedRewrites`**: the number of finished rewrites identical to their original once spaces and line breaks are collapsed (D-29). This is shown to coaches and is not a score. How a coach records ratings, and whether they enter any communication score, is open (D-30).
 - Practice shows one example rewrite (described as one of many good answers) and a note on each checklist point.
 
 ### Language-model rubric scoring (disabled)
@@ -252,13 +269,13 @@ Lines are classified in order, each against the valid lines before it (`analyse`
 | Status | Rule | Credit |
 |---|---|---|
 | `non-words` | the line has no letters or digits, or fewer than half of its content tokens are recognised | none |
-| `too-short` | fewer than 2 meaningful words (`MIN_MEANINGFUL_WORDS`), or no core word (only the object's name and general words, for example "use the box") | none |
+| `too-short` | no core word (only the object's name and general words, for example "use the box"), or fewer than 2 meaningful words (`MIN_MEANINGFUL_WORDS`), unless the one meaningful word matches a table entry or a category keyword and the line has no filler word (1.7.0-draft, D-18) | none |
 | `duplicate` | the same idea as an earlier valid line: the core sets are equal, or one is a subset of the other (when the smaller has at least 2 words), or their Jaccard overlap is at least 0.6 (`DUPLICATE_OVERLAP`) | none |
 | `valid` | otherwise | scored |
 
-The students are told the rule: "Write each idea on its own line, in at least two words." A single-word idea such as "drum" is therefore not scored (`docs/OPEN-DECISIONS.md` D-18).
+The students are advised: "Write each idea on its own line, in at least two words." Since 1.7.0-draft a single listed word such as "drum" is also scored, if the line has no filler word (D-18). An unlisted single word in no category is still too short.
 
-**Table match.** A valid line matches a frequency-table entry when, for every word group of the entry, at least one of the group's alternatives occurs in the line's canonical tokens (a multi-word alternative must occur as consecutive tokens). The entry is found *in* the idea; an idea is never matched because it is contained in an entry (no reverse substring; audit B-2). If several entries match: the one with more groups (more specific) wins; then the rarer band; then the entry whose words come first in the line; then the first listed (D-20).
+**Table match.** A valid line matches a frequency-table entry when, for every word group of the entry, at least one of the group's alternatives occurs in the line's canonical tokens (a multi-word alternative must occur as consecutive tokens). The entry is found *in* the idea; an idea is never matched because it is contained in an entry (no reverse substring; audit B-2). If several entries match: the one with more groups (more specific) wins; then the rarer band; then the entry whose words come first in the line; then the first listed (D-20, kept on 2026-12-17: a rare idea often contains a common word, such as "keep" in "keep a small fish").
 
 **Category.** A matched line takes its entry's category. An unmatched line takes the category with the most keyword hits (whole canonical tokens or consecutive phrases; at least one hit; a tie goes to the category listed first). A line with no hit has no category and earns no flexibility credit. There is no "Other" category.
 
@@ -377,7 +394,7 @@ accuracy        = mean(o)
 meanConfidence  = mean(c)
 overconfidence  = meanConfidence - accuracy          positive: more sure than right
 brier           = mean((c - o)^2)                    0 is best; answering every item at 50% gives 0.25
-CT3             = 1 - brier                          PROVISIONAL headline (D-12)
+CT3             = 1 - brier                          stored; not a headline (D-12: indices shown separately)
 answered        = n
 ```
 
@@ -418,8 +435,8 @@ This replaces the legacy self-assessment entirely (audit A-8, A-9, C-2): there a
 
 ### Items and responses
 
-- Each form has 8 or 9 statements: three per facet for Collaboration, Curiosity and Communication; two per facet for Critical thinking and Creativity. Forms A and B have the same facets with the same number of items each, and share no item.
-- Every item records its `keying`: `+` (agreeing means more of the facet) or `-` (agreeing means less). Each form has 4 or 5 items of each keying, and each facet has both keyings across the two forms.
+- The items were written as two parallel sets, A and B, of 8 or 9 statements each: three per facet for Collaboration, Curiosity and Communication, and two per facet for Critical thinking and Creativity. Since 1.7.0-draft **both forms show every item of both sets** (16 or 18 statements; D-1), so forms A and B are identical for the self-report (`sameForms`).
+- Every item records its `keying`: `+` (agreeing means more of the facet) or `-` (agreeing means less). Each set has 4 or 5 items of each keying, and each facet has both keyings.
 - Response: an integer from 1 to 5 on the agreement scale, every point labelled: 1 Strongly disagree, 2 Disagree, 3 Neither agree nor disagree, 4 Agree, 5 Strongly agree.
 - Every answer and every change of answer is recorded. **The latest response to each item counts.** A response that is not an integer from 1 to 5 makes the item missing.
 - Items on the form taken are scored; responses to any other item ID are ignored.
@@ -441,13 +458,13 @@ skill        = mean of the facet means (each facet weighs the same)
 
 **Missing items.** The rule above is the only treatment of missing data: no imputation, and no default value (unlike the legacy 0.5, audit B-5). The number answered and missing is recorded in `quality`. The component asks for an answer to every statement before moving on, so missing items arise only from records changed outside the component.
 
-**Straight-lining.** Answering every statement the same way gives exactly the score those answers imply, with no penalty and no adjustment. Because each form is balanced for keying, this lands near the midpoint: for example, all "Agree" (4) on Collaboration form A gives CO1 3.33, CO2 2.67, CO3 3.33, skill 3.11; all "Neither" (3) gives 3 everywhere. Across every form, answering all 1, 2, 4 or 5 gives a skill mean within 0.5 of 3 (`tests/self-report.test.mjs`).
+**Straight-lining.** Answering every statement the same way gives exactly the score those answers imply, with no penalty and no adjustment. Because each set is balanced for keying, this lands near the midpoint: for example, all "Agree" (4) on Collaboration set A gives CO1 3.33, CO2 2.67, CO3 3.33, skill 3.11; all "Neither" (3) gives 3 everywhere. Across every form, answering all 1, 2, 4 or 5 gives a skill mean within 0.5 of 3 (`tests/self-report.test.mjs`).
 
 ### Retrospective items (end of programme)
 
-Each skill has one retrospective item per facet ("Looking back, at the start of the programme I would have rated myself as good at ..."), rated on the same agreement scale, positively keyed. They are a mitigation for response-shift bias (audit D-5; Howard, 1980).
+Each skill has one retrospective item per facet ("At the start of the programme, I was good at ...", since 1.7.0-draft with new IDs; D-57), introduced on screen with "Think back to the start of the programme", rated on the same agreement scale, positively keyed. They are a mitigation for response-shift bias (audit D-5; Howard, 1980).
 
-- Asked only in an end-of-programme sitting: a programme sitting at an even window (`isProgrammeEnd`, `src/skills/runner.js`). They come on a final screen after the form's items.
+- Asked only in an end-of-programme sitting: a programme sitting whose code ends in E, which sets `programme.end` (`isProgrammeEnd`, `src/skills/runner.js`; schema 6, D-2). Before schema 6 the end was an even window, and migrated sittings keep that meaning. The items come on a final screen after the form's items.
 - Stored as `retrospective: { <facet code>: mean of the facet's answered retrospective items, or null }` on the SelfReport record.
 - Never part of `score`, and never compared with the start-of-programme score in the student view. How "then" and "now" ratings are compared is for the validation plan (S15).
 

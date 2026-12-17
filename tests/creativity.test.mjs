@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import { validateContent, validateManifest, stepsFor } from '../src/skills/registry.js';
 import creativity from '../src/skills/creativity/index.js';
 import { loadDictionary, tokenise, canonical, prepareLine } from '../src/skills/creativity/text.js';
-import { analyse, indicators, score, compile, linesOf, MIN_FLUENCY_FOR_ORIGINALITY, MAX_LINES } from '../src/skills/creativity/ideas-score.js';
+import { analyse, indicators, score, compile, linesOf, MIN_FLUENCY_FOR_ORIGINALITY, MAX_LINES, BAND_POINTS } from '../src/skills/creativity/ideas-score.js';
 import { creativitySummary } from '../src/skills/creativity/summary.js';
 import * as llm from '../src/skills/creativity/llm-scorer.js';
 import * as t1 from '../content/creativity/cr-t1.js';
@@ -157,6 +157,29 @@ test('unscorable lines are detected and never credited', () => {
   assert.equal(r[5].duplicateOf, 4);
   const s = indicators(r, BOX);
   assert.deepEqual([s.fluency, s.nonWords, s.tooShort, s.duplicates, s.entered], [1, 2, 3, 3, 9]);
+});
+
+test('a single word counts when it is a listed idea or a category keyword, with no filler (D-18)', () => {
+  const one = (line) => analyse([line], BOX)[0];
+  // A one-word use that matches the table or a category keyword is an idea.
+  const stool = one('stool');
+  assert.equal(stool.status, 'valid');
+  assert.equal(stool.entry, one('sit on it as a stool').entry);
+  // Not a listed idea and in no category: still too short.
+  assert.equal(one('zorb').status, 'non-words');
+  assert.equal(one('purple').status, 'too-short');
+  // Filler words never carry a single word.
+  assert.equal(one('just stool lol').status, 'too-short');
+  // The object's own name is never an idea.
+  assert.equal(one('box').status, 'too-short');
+});
+
+test('equally specific entries: the rarer band wins, so a rare idea that contains a common word keeps its credit (D-20)', () => {
+  const [both] = analyse(['cut out a stencil for painting'], BOX);
+  assert.equal(both.entry, 'box-stencil');
+  assert.equal(both.points, BAND_POINTS.rare);
+  const [fish] = analyse(['keep a small fish'], JAR);
+  assert.equal(fish.entry, 'jar-fish', '"keep" alone would match the common storage entry');
 });
 
 test('different ideas that share a word are not duplicates', () => {

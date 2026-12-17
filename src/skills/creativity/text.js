@@ -183,9 +183,11 @@ export function prepareLine(line, task) {
   let content = 0;
   let recognised = 0;
   let meaningful = 0;
+  let filler = 0;
   const core = [];
   for (const raw of tokens) {
     let t = raw;
+    if (FILLER.has(t)) filler += 1;
     const isStop = STOP.has(t) || FILLER.has(t);
     if (!isStop && !/^\d+$/.test(t)) {
       content += 1;
@@ -206,7 +208,7 @@ export function prepareLine(line, task) {
     }
     stems.push(canonical(t, known));
   }
-  return { text, tokens, stems, content, recognised, meaningful, core };
+  return { text, tokens, stems, content, recognised, meaningful, filler, core };
 }
 
 // Generic words are compared by their stems, so every form of them is listed.

@@ -30,7 +30,7 @@ export default skillManifest('communication', {
       mount: spot.mount, score: spot.score, itemCorrect: spot.itemCorrect,
     },
     {
-      id: 'cm-t3', label: 'Rewrite', type: 'rewrite', estMinutes: 4, facets: FACETS, coachScored: true,
+      id: 'cm-t3', label: 'Rewrite', type: 'rewrite', estMinutes: 7, facets: FACETS, coachScored: true,
       loadContent: () => import('../../../content/communication/cm-t3.js'),
       mount: rewrite.mount, score: rewrite.score,
       // Shown on the results page: the rewrite has no automated score (docs/SCORING.md, CM-T3).

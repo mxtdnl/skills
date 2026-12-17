@@ -77,6 +77,7 @@ test('records of one participant from two files merge by ID; a finished copy rep
   const last = early.records.taskAttempt.at(-1);
   Object.assign(last, { status: 'in-progress', rawScore: null, score: null, completedAt: null, itemResponses: last.itemResponses.slice(0, 1) });
   delete last.coachScorable;
+  delete last.unchangedRewrites;
   const s = early.records.sitting.find((x) => x.id === last.sittingId);
   s.completedAt = null;
   const res = await addFiles(emptyCohort(), [{ name: 'early.json', text: JSON.stringify(early) }, { name: 'late.json', text: f.text }], { registry: fx.registry });
@@ -176,7 +177,7 @@ test('item analysis: keyed self-report matrices and task correctness, one row pe
   const sr = scales.find((s) => s.skillId === 'critical' && s.step === 'self-report' && s.formId === 'A' && s.facet === 'CT1');
   const takingA = ps.filter((p) => p.records.sitting.some((s) => s.skillId === 'critical' && s.formId === 'A'));
   assert.equal(sr.respondents, takingA.length);
-  assert.deepEqual(sr.items.map((i) => i.keying), ['+', '-']);
+  assert.deepEqual(sr.items.map((i) => i.keying), ['+', '-', '+', '-'], 'set A then set B (D-1)');
   // The matrix is the keyed latest answer: check one cell against the raw response.
   const p0 = takingA[0];
   const sitting = p0.records.sitting.find((s) => s.skillId === 'critical' && s.formId === 'A');
@@ -200,7 +201,7 @@ test('item analysis: keyed self-report matrices and task correctness, one row pe
   // Tasks without an item key have no scale.
   assert.ok(!scales.some((s) => ['cr-t1', 'cu-t1', 'cu-t2', 'co-t1', 'co-t2', 'cm-t3'].includes(s.step)));
   // Whole-skill self-report scale.
-  assert.ok(scales.some((s) => s.skillId === 'critical' && s.step === 'self-report' && s.facet === null && s.items.length === 8));
+  assert.ok(scales.some((s) => s.skillId === 'critical' && s.step === 'self-report' && s.facet === null && s.items.length === 16));
 });
 
 test('start versus end: paired by participant, split by form order', () => {
@@ -262,6 +263,30 @@ test('cohort CSV files: the participants\' rows, consenting participants only, t
   assert.equal(responses.length, n);
   assert.deepEqual(Object.keys(responses[0]), [...RESPONSE_COLUMNS]);
   assert.equal(A.cohortFilename(new Date(2027, 5, 8), 'scores'), 'skills5c-cohort-2027-06-08-scores.csv');
+});
+
+test('cohort CSV files carry no practice rows (D-49): practice is never evidence', async () => {
+  const [p] = evaluationSet(cohort);
+  const s = p.records.sitting.find((x) => x.mode === 'assessment');
+  const practice = { ...s, id: 'S-PRACTICE-D49', mode: 'practice', windowId: null, programme: null };
+  const copy = (list) => list.filter((r) => r.sittingId === s.id).map((r) => ({ ...r, id: `${r.id}-D49`, sittingId: practice.id }));
+  const withPractice = {
+    ...p,
+    records: {
+      sitting: [...p.records.sitting, practice],
+      taskAttempt: [...p.records.taskAttempt, ...copy(p.records.taskAttempt)],
+      selfReport: [...p.records.selfReport, ...copy(p.records.selfReport)],
+    },
+  };
+  const own = await responseRows(bundleOf(withPractice), fx.registry);
+  assert.ok(own.some((r) => r.mode === 'practice'), 'the student export keeps practice rows');
+  const responses = parseCsvObjects(await A.cohortResponsesCsv([withPractice], fx.registry));
+  const scores = parseCsvObjects(A.cohortScoresCsv([withPractice], fx.registry));
+  const sittings = parseCsvObjects(A.cohortSittingsCsv([withPractice]));
+  for (const rows of [responses, scores, sittings]) {
+    assert.ok(rows.length > 0);
+    assert.ok(rows.every((r) => r.mode !== 'practice' && r.sittingId !== practice.id));
+  }
 });
 
 test('cohort sittings.csv (S15): one row per sitting with window, form and language background', () => {

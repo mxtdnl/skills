@@ -22,51 +22,51 @@ The scripted student gives a fixed set of answers (for example, three ideas in e
 
 | Skill | Step | Modelled minutes | `estMinutes` |
 |---|---|---:|---:|
-| Collaboration | About you (`self-report`) | 1.9 | 2 |
-| Collaboration | Team situations (`co-t1`) | 9.1 | 10 |
-| Collaboration | Team decision (`co-t2`) | 6.5 | 7 |
-| **Collaboration** | **all steps** | **17.5** | **19** |
-| Curiosity | About you (`self-report`) | 1.8 | 2 |
-| Curiosity | Finding out (`cu-t1`) | 5.9 | 6 |
+| Collaboration | About you (`self-report`) | 3.2 | 4 |
+| Collaboration | Team situations (`co-t1`) | 9.5 | 10 |
+| Collaboration | Team decision (`co-t2`) | 6.2 | 7 |
+| **Collaboration** | **all steps** | **19.0** | **21** |
+| Curiosity | About you (`self-report`) | 3.1 | 4 |
+| Curiosity | Finding out (`cu-t1`) | 6.0 | 6 |
 | Curiosity | Asking questions (`cu-t2`) | 3.5 | 4 |
-| **Curiosity** | **all steps** | **11.2** | **12** |
-| Critical thinking | About you (`self-report`) | 1.9 | 2 |
+| **Curiosity** | **all steps** | **12.6** | **14** |
+| Critical thinking | About you (`self-report`) | 3.0 | 4 |
 | Critical thinking | Conditional reasoning (`ct-t1`) | 3.7 | 4 |
-| Critical thinking | Arguments and evidence (`ct-t2`) | 5.4 | 6 |
-| Critical thinking | How sure are you? (`ct-t3`) | 4.0 | 4 |
-| Critical thinking | Numbers and chance (`ct-t4`) | 3.7 | 4 |
-| **Critical thinking** | **all steps** | **18.7** | **20** |
-| Creativity | About you (`self-report`) | 1.6 | 2 |
+| Critical thinking | Arguments and evidence (`ct-t2`) | 5.5 | 6 |
+| Critical thinking | How sure are you? (`ct-t3`) | 4.4 | 4 |
+| Critical thinking | Numbers and chance (`ct-t4`) | 3.8 | 4 |
+| **Critical thinking** | **all steps** | **20.4** | **22** |
+| Creativity | About you (`self-report`) | 2.8 | 4 |
 | Creativity | Alternate uses (`cr-t1`) | 3.2 | 4 |
 | Creativity | Problem finding (`cr-t2`) | 3.2 | 4 |
-| **Creativity** | **all steps** | **8.1** | **10** |
-| Communication | About you (`self-report`) | 1.9 | 2 |
+| **Creativity** | **all steps** | **9.2** | **12** |
+| Communication | About you (`self-report`) | 3.2 | 4 |
 | Communication | Which is clearer? (`cm-t1`) | 7.6 | 8 |
 | Communication | Spot the problem (`cm-t2`) | 7.0 | 7 |
-| Communication | Rewrite (`cm-t3`) | 3.3 | 4 |
-| **Communication** | **all steps** | **19.9** | **21** |
+| Communication | Rewrite (`cm-t3`) | 5.8 | 7 |
+| **Communication** | **all steps** | **23.8** | **26** |
 
 ## Practice
 
 | Skill | Step | Modelled minutes | `estMinutes` |
 |---|---|---:|---:|
 | Collaboration | Team situations (`co-t1`) | 3.8 | 10 |
-| Collaboration | Team decision (`co-t2`) | 7.1 | 7 |
-| **Collaboration** | **all steps** | **10.9** | **17** |
-| Curiosity | Finding out (`cu-t1`) | 5.0 | 6 |
-| Curiosity | Asking questions (`cu-t2`) | 5.6 | 4 |
-| **Curiosity** | **all steps** | **10.6** | **10** |
+| Collaboration | Team decision (`co-t2`) | 6.9 | 7 |
+| **Collaboration** | **all steps** | **10.7** | **17** |
+| Curiosity | Finding out (`cu-t1`) | 4.5 | 6 |
+| Curiosity | Asking questions (`cu-t2`) | 5.5 | 4 |
+| **Curiosity** | **all steps** | **10.0** | **10** |
 | Critical thinking | Conditional reasoning (`ct-t1`) | 6.3 | 4 |
 | Critical thinking | Arguments and evidence (`ct-t2`) | 3.3 | 6 |
 | Critical thinking | How sure are you? (`ct-t3`) | 3.0 | 4 |
 | Critical thinking | Numbers and chance (`ct-t4`) | 2.8 | 4 |
-| **Critical thinking** | **all steps** | **15.5** | **18** |
+| **Critical thinking** | **all steps** | **15.4** | **18** |
 | Creativity | Alternate uses (`cr-t1`) | 5.2 | 4 |
-| Creativity | Problem finding (`cr-t2`) | 4.2 | 4 |
-| **Creativity** | **all steps** | **9.4** | **8** |
-| Communication | Which is clearer? (`cm-t1`) | 6.2 | 8 |
+| Creativity | Problem finding (`cr-t2`) | 4.4 | 4 |
+| **Creativity** | **all steps** | **9.5** | **8** |
+| Communication | Which is clearer? (`cm-t1`) | 6.1 | 8 |
 | Communication | Spot the problem (`cm-t2`) | 7.9 | 7 |
-| Communication | Rewrite (`cm-t3`) | 5.6 | 4 |
-| **Communication** | **all steps** | **19.7** | **19** |
+| Communication | Rewrite (`cm-t3`) | 5.6 | 7 |
+| **Communication** | **all steps** | **19.6** | **22** |
 
 `estMinutes` is the figure the hub and skill pages show ("about N min"). It is set per step, and the same figure is shown for Practice and Assessment; it was set in S14 to the modelled Assessment time rounded up to the next whole minute.

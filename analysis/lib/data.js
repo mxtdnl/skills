@@ -195,6 +195,27 @@ export function firstValues(entry, config) {
   return [...entry.people.values()].map((p) => p[config.windows.first]).filter((x) => x && ok(x.value));
 }
 
+/**
+ * Timed attempts per step in the first window, and how many were extended with "Add 1 minute",
+ * from `<step>.extendedMs` (D-21: extended attempts are scored like others and flagged here).
+ * @returns {Map<string, { timed: number, extended: number }>} keyed `<skillId>|<step>`
+ */
+export function extendedAttempts(data, config) {
+  const out = new Map();
+  for (const r of data.scores) {
+    const m = /^(.+)\.extendedMs$/.exec(r.measure);
+    if (!m || !ok(r.value)) continue;
+    const s = data.sittings.get(r.sittingId);
+    if (!s || s.window !== config.windows.first) continue;
+    const key = `${r.skillId}|${m[1]}`;
+    if (!out.has(key)) out.set(key, { timed: 0, extended: 0 });
+    const e = out.get(key);
+    e.timed += 1;
+    if (r.value > 0) e.extended += 1;
+  }
+  return out;
+}
+
 /** Active time per step (minutes) in the first window, from `<step>.activeMs`. */
 export function activeTimes(data, config) {
   const out = new Map();

@@ -43,10 +43,24 @@ test('every skill has a valid self-report content module with no practice pool',
   }
 });
 
-test('each form has 8 to 10 items, covers every facet, and forms A and B are parallel', () => {
+test('both forms show the same items, every item of sets A and B (D-1)', () => {
+  for (const s of SKILL_CATALOGUE) {
+    const c = content[s.id];
+    assert.equal(c.sameForms, true, s.id);
+    assert.deepEqual(c.formA.map((it) => it.id), [...c.setA, ...c.setB].map((it) => it.id), `${s.id}: form A is set A then set B`);
+    assert.deepEqual(c.formB.map((it) => it.id), c.formA.map((it) => it.id), `${s.id}: form B is form A`);
+    assert.ok(c.formA.length >= 16 && c.formA.length <= 20, `${s.id}: ${c.formA.length} items`);
+  }
+  // validateContent refuses forms that differ when sameForms is set.
+  const c = content.critical;
+  assert.deepEqual(validateContent({ ...c, formB: c.setB }), ['formB: must list the same items as formA, in the same order (sameForms)']);
+  assert.deepEqual(validateContent({ ...c, formB: [...c.formA].reverse() }), ['formB: must list the same items as formA, in the same order (sameForms)']);
+});
+
+test('each set has 8 to 10 items, covers every facet, and sets A and B are parallel', () => {
   for (const s of SKILL_CATALOGUE) {
     const codes = facetsOf(s.id);
-    for (const form of ['formA', 'formB']) {
+    for (const form of ['setA', 'setB']) {
       const items = content[s.id][form];
       assert.ok(items.length >= 8 && items.length <= 10, `${s.id} ${form}: ${items.length} items`);
       for (const it of items) assert.ok(codes.includes(it.facet), `${it.id}: facet ${it.facet} is not a facet of ${s.id}`);
@@ -54,21 +68,21 @@ test('each form has 8 to 10 items, covers every facet, and forms A and B are par
     }
     for (const code of codes) {
       const n = (form) => content[s.id][form].filter((it) => it.facet === code).length;
-      assert.equal(n('formA'), n('formB'), `${s.id} ${code}: same number of items on both forms`);
+      assert.equal(n('setA'), n('setB'), `${s.id} ${code}: same number of items in both sets`);
     }
   }
 });
 
 test('keying is recorded per item and balanced: about half positive, half negative', () => {
   for (const s of SKILL_CATALOGUE) {
-    for (const form of ['formA', 'formB']) {
+    for (const form of ['setA', 'setB', 'formA']) {
       const items = content[s.id][form];
       for (const it of items) assert.ok(it.keying === '+' || it.keying === '-', `${it.id}: keying`);
       const pos = items.filter((it) => it.keying === '+').length;
       assert.ok(Math.abs(pos - (items.length - pos)) <= 1, `${s.id} ${form}: ${pos} positive of ${items.length}`);
     }
     for (const code of facetsOf(s.id)) {
-      const both = [...content[s.id].formA, ...content[s.id].formB].filter((it) => it.facet === code);
+      const both = [...content[s.id].setA, ...content[s.id].setB].filter((it) => it.facet === code);
       assert.ok(both.some((it) => it.keying === '+') && both.some((it) => it.keying === '-'), `${s.id} ${code}: both keyings`);
     }
   }
@@ -77,7 +91,7 @@ test('keying is recorded per item and balanced: about half positive, half negati
 test('items are drafts with a recorded source; IPIP items cite their code, scale and original wording', () => {
   for (const s of SKILL_CATALOGUE) {
     const c = content[s.id];
-    for (const it of [...c.formA, ...c.formB, ...c.retrospective]) {
+    for (const it of [...c.setA, ...c.setB, ...c.retrospective]) {
       assert.equal(it.status, 'draft', it.id);
       assert.match(it.id, new RegExp(`^${it.facet.slice(0, 2)}-SR-[ABR]\\d{2}$`), it.id);
       assert.ok(it.source && (it.source.type === 'new' || it.source.type === 'ipip'), `${it.id}: source`);
@@ -95,7 +109,7 @@ test('statements are plain: one sentence, straight quotes, no double negatives, 
   const seen = new Set();
   for (const s of SKILL_CATALOGUE) {
     const c = content[s.id];
-    for (const it of [...c.formA, ...c.formB, ...c.retrospective]) {
+    for (const it of [...c.setA, ...c.setB, ...c.retrospective]) {
       assert.match(it.text, /^[A-Z][^.!?]*\.$/, `${it.id}: one sentence ending in a full stop`);
       assert.doesNotMatch(it.text, /[‘’“”]/, `${it.id}: straight quotes`);
       const negations = (it.text.match(/\b(not|never|no|nobody|nothing|without|n't)\b|n't\b/gi) || []).length;
@@ -111,7 +125,7 @@ test('statements are plain: one sentence, straight quotes, no double negatives, 
 
 test('no forced-choice or faking items exist', () => {
   for (const s of SKILL_CATALOGUE) {
-    for (const it of [...content[s.id].formA, ...content[s.id].formB, ...content[s.id].retrospective]) {
+    for (const it of [...content[s.id].setA, ...content[s.id].setB, ...content[s.id].retrospective]) {
       assert.ok(!('options' in it) && !('scores' in it), `${it.id}: no forced-choice fields`);
       assert.doesNotMatch(it.text, /^I have never\b/i, `${it.id}: no lie-scale item`);
       assert.deepEqual(Object.keys(it).filter((k) => !['id', 'status', 'facet', 'keying', 'text', 'source', 'retrospective'].includes(k)), [], it.id);
@@ -119,14 +133,14 @@ test('no forced-choice or faking items exist', () => {
   }
 });
 
-test('one retrospective item per facet, positively keyed, with the "Looking back" stem', () => {
+test('one retrospective item per facet, positively keyed, with the D-57 stem', () => {
   for (const s of SKILL_CATALOGUE) {
     const r = content[s.id].retrospective;
     assert.deepEqual(r.map((it) => it.facet), facetsOf(s.id), s.id);
     for (const it of r) {
       assert.equal(it.retrospective, true);
       assert.equal(it.keying, '+');
-      assert.ok(it.text.startsWith('Looking back, at the start of the programme I would have rated myself as'), it.id);
+      assert.ok(it.text.startsWith('At the start of the programme, I was good at '), it.id);
     }
   }
 });
@@ -178,7 +192,7 @@ test('real content: answering in the direction of the facet gives 5, the opposit
 });
 
 test('the score is on the 1 to 5 scale and has only facet codes and "skill": no consistency statistic', () => {
-  const items = content.critical.formA;
+  const items = content.critical.setA;
   const out = scoreSelfReport({ responses: answers(items, 3) }, items, facetsOf('critical'));
   assert.deepEqual(Object.keys(out.score), ['CT1', 'CT2', 'CT3', 'CT4', 'skill']);
   for (const v of Object.values(out.score)) assert.ok(v >= 1 && v <= 5);
@@ -189,7 +203,7 @@ test('the score is on the 1 to 5 scale and has only facet codes and "skill": no 
 // ---------------------------------------------------------------------------- straight-lining
 
 test('straight-liners get the score their answers imply, with no penalty, and the quality flag set', () => {
-  const items = content.collaboration.formA;
+  const items = content.collaboration.setA;
   const codes = facetsOf('collaboration');
   for (let v = 1; v <= 5; v++) {
     const out = scoreSelfReport({ responses: answers(items, v) }, items, codes);
@@ -227,7 +241,7 @@ test('straight-lining on every form of every skill stays within half a point of 
 });
 
 test('varied answers are not flagged; long identical runs and fast responding are', () => {
-  const items = content.communication.formB;
+  const items = content.communication.setB;
   const codes = facetsOf('communication');
   const varied = scoreSelfReport({ responses: answers(items, (it) => (it.keying === '+' ? 4 : 2)) }, items, codes).quality;
   assert.equal(varied.straightLining, false);
@@ -265,7 +279,7 @@ test('time per item is the gap between answers on the same screen', () => {
 // ---------------------------------------------------------------------------- missing items
 
 test('missing items are handled explicitly: a facet needs at least half its items answered', () => {
-  const items = content.collaboration.formA; // three items per facet
+  const items = content.collaboration.setA; // three items per facet
   const codes = facetsOf('collaboration');
   const all = answers(items, (it) => (it.keying === '+' ? 5 : 1));
   const without = (ids) => all.filter((r) => !ids.includes(r.itemId));
@@ -285,7 +299,7 @@ test('missing items are handled explicitly: a facet needs at least half its item
   assert.equal(two.quality.missing, 2);
 
   // Two items per facet (critical thinking): one answered is half, which is enough.
-  const ct = content.critical.formA;
+  const ct = content.critical.setA;
   const ctAll = answers(ct, (it) => (it.keying === '+' ? 4 : 2));
   const half = scoreSelfReport({ responses: ctAll.filter((r) => r.itemId !== 'CT-SR-A01') }, ct, facetsOf('critical'));
   assert.equal(half.score.CT1, 4);
@@ -295,7 +309,7 @@ test('missing items are handled explicitly: a facet needs at least half its item
 });
 
 test('no responses: every score null, quality says nothing was answered and flags nothing', () => {
-  const items = content.curiosity.formB;
+  const items = content.curiosity.setB;
   const out = scoreSelfReport({ responses: [] }, items, facetsOf('curiosity'));
   assert.deepEqual(out.score, { CU1: null, CU2: null, CU3: null, skill: null });
   assert.deepEqual(out.quality, { items: 9, answered: 0, missing: 9, straightLining: false, medianItemMs: null, fastResponding: false, longestRun: 0, longRun: false });
@@ -321,10 +335,15 @@ test('invalid values count as missing; other forms\' items are ignored; the late
 
 // ---------------------------------------------------------------------------- retrospective
 
-test('isProgrammeEnd is true only for assessment sittings in an even programme window', () => {
-  const prog = (window) => fx.sitting({ windowId: `programme:SEP26-${window}`, programme: { code: `SEP26-${window}`, window, skillOrder: ['_example'], position: 0 } });
+test('isProgrammeEnd is true only for assessment sittings whose code ends in E (D-2)', () => {
+  const prog = (window, end = false) => {
+    const code = `SEP26-${window}${end ? 'E' : ''}`;
+    return fx.sitting({ windowId: `programme:${code}`, programme: { code, window, end, skillOrder: ['_example'], position: 0 } });
+  };
   assert.equal(isProgrammeEnd(prog(1)), false);
-  assert.equal(isProgrammeEnd(prog(2)), true);
+  assert.equal(isProgrammeEnd(prog(2)), false, 'an even window is not the end without E (pilot window 2, D-63)');
+  assert.equal(isProgrammeEnd(prog(2, true)), true);
+  assert.equal(isProgrammeEnd(prog(3, true)), true, 'a programme with three windows ends at 3');
   assert.equal(isProgrammeEnd(fx.sitting()), false);
   assert.equal(isProgrammeEnd(fx.sitting({ mode: 'practice', formId: 'practice', windowId: null })), false);
 });
@@ -341,16 +360,16 @@ async function runSelfReport(skillId, sitting, respond) {
 
 test('retrospective items are shown and scored only in an end-of-programme sitting, apart from the skill score', async () => {
   const base = { skillId: 'creativity', formId: 'B' };
-  const start = await runSelfReport('creativity', fx.sitting({ ...base, windowId: 'programme:SEP26-1', programme: { code: 'SEP26-1', window: 1, skillOrder: ['creativity'], position: 0 } }), (it) => (it.keying === '+' ? 4 : 2));
+  const start = await runSelfReport('creativity', fx.sitting({ ...base, windowId: 'programme:SEP26-1', programme: { code: 'SEP26-1', window: 1, end: false, skillOrder: ['creativity'], position: 0 } }), (it) => (it.keying === '+' ? 4 : 2));
   assert.equal(start.shown.some((it) => it.retrospective), false);
   assert.equal(start.record.retrospective, undefined);
 
-  const endSitting = fx.sitting({ ...base, windowId: 'programme:SEP26-2', programme: { code: 'SEP26-2', window: 2, skillOrder: ['creativity'], position: 0 } });
+  const endSitting = fx.sitting({ ...base, windowId: 'programme:SEP26-2E', programme: { code: 'SEP26-2E', window: 2, end: true, skillOrder: ['creativity'], position: 0 } });
   const end = await runSelfReport('creativity', endSitting, (it) => (it.retrospective ? 2 : it.keying === '+' ? 4 : 2));
-  assert.deepEqual(end.shown.filter((it) => it.retrospective).map((it) => it.id), ['CR-SR-R01', 'CR-SR-R02', 'CR-SR-R03', 'CR-SR-R04']);
+  assert.deepEqual(end.shown.filter((it) => it.retrospective).map((it) => it.id), ['CR-SR-R05', 'CR-SR-R06', 'CR-SR-R07', 'CR-SR-R08']);
   assert.deepEqual(end.record.retrospective, { CR1: 2, CR2: 2, CR3: 2, CR4: 2 });
   assert.deepEqual(end.record.score, start.record.score, 'retrospective answers never change the skill score');
-  assert.equal(end.record.quality.items, 8, 'quality is computed over the form\'s items only');
+  assert.equal(end.record.quality.items, 16, 'quality is computed over the form\'s items only (sets A and B, D-1)');
   assert.deepEqual(validate('selfReport', end.record).errors, []);
 
   const self = await runSelfReport('creativity', fx.sitting(base), () => 3);
@@ -361,7 +380,10 @@ test('a completed self-report stores score, quality and the current scoringVersi
   const { record } = await runSelfReport('collaboration', fx.sitting({ skillId: 'collaboration' }), () => 4);
   assert.equal(record.scoringVersion, SCORING_VERSION);
   assert.equal(record.quality.straightLining, true);
-  assert.equal(record.score.skill, 28 / 9);
+  const items = content.collaboration.formA;
+  const codes = facetsOf('collaboration');
+  const facet = (c) => { const f = items.filter((it) => it.facet === c); return f.reduce((n, it) => n + (it.keying === '+' ? 4 : 2), 0) / f.length; };
+  assert.equal(record.score.skill, codes.reduce((n, c) => n + facet(c), 0) / codes.length);
   assert.deepEqual(validate('selfReport', record).errors, []);
 });
 

@@ -162,7 +162,7 @@ Renders the task into `el` and returns an optional cleanup function. It builds D
 | `formId` | `"A"`, `"B"` or `"practice"` |
 | `items` | The item array for this mode and form, chosen by the runner |
 | `rng` | Seeded generator for this task in this sitting (`src/core/rng.js`). Use it for every random choice |
-| `programmeEnd` | True in an end-of-programme sitting (S6; `isProgrammeEnd` in `src/skills/runner.js`): a programme sitting at an even window. The self-report's retrospective items are then at the end of `items` |
+| `programmeEnd` | True in an end-of-programme sitting (S6; `isProgrammeEnd` in `src/skills/runner.js`): a programme sitting whose code ends in E (`programme.end`, schema 6). The self-report's retrospective items are then at the end of `items` |
 | `now()` | Clock in epoch milliseconds. Use it for `shownAt` |
 | `createTimer(limitMs, options)` | A timer with the participant's accommodation multiplier already applied (`src/core/timing.js`). Pass `null` for untimed |
 | `record({ itemId, response, shownAt, answeredAt? })` | Record one raw response and autosave. `shownAt` and `answeredAt` are epoch ms; the runner stores `shownAt` as ISO and computes `rtMs`. Returns a Promise that resolves when saved |

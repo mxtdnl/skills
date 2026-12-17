@@ -221,7 +221,10 @@ export function scoreRows(bundle, registry) {
       row(`${r.taskId}.${k}`, facets.has(k) ? k : ind && ind.facet, v, scaleOf(ind));
     }
     if (typeof r.coachScorable === 'boolean') row(`${r.taskId}.coachScorable`, null, r.coachScorable, 'flag');
+    if (Number.isInteger(r.unchangedRewrites)) row(`${r.taskId}.unchangedRewrites`, null, r.unchangedRewrites, 'indicator');
     if (typeof r.activeMs === 'number') row(`${r.taskId}.activeMs`, null, r.activeMs, 'ms');
+    // Timed tasks: time added with "Add 1 minute", so analyses can flag extended attempts (D-21).
+    if (r.timing && typeof r.timing.extendedMs === 'number') row(`${r.taskId}.extendedMs`, null, r.timing.extendedMs, 'ms');
   }
   return rows;
 }

@@ -17,7 +17,7 @@ import { icc2, correlationWithCi, testRetest } from '../analysis/lib/retest.js';
 import { measurementError, rciCheck } from '../analysis/lib/sem.js';
 import { applyRules, RULES } from '../analysis/lib/rules.js';
 import { loadPilot, cellValue } from '../analysis/lib/read.js';
-import { itemValues } from '../analysis/lib/data.js';
+import { itemValues, extendedAttempts } from '../analysis/lib/data.js';
 import { analysePilot } from '../analysis/lib/analyse.js';
 import { markdown, rciCandidates, SYNTHETIC_BANNER } from '../analysis/lib/report.js';
 import { PILOT_CONFIG, mergeConfig, isSet } from '../analysis/config.js';
@@ -338,6 +338,10 @@ test('pipeline on the synthetic fixture: labelled synthetic, design recovered', 
   // The retest correlation of a self-report measure is positive and gives a usable SEM.
   const sk = results.measures.find((m) => m.skillId === 'critical' && m.measure === 'self-report.skill');
   assert.ok(sk.retest.result.correlation.r > 0.5 && sk.sem.retest.sem > 0);
+  // The synthetic runner records no timer, so no step has extended-attempt counts (D-21).
+  assert.ok(results.durations.every((d) => d.timed === null && d.extended === null));
+  // No pilot code ends in E, so no retrospective item is asked or scored (D-63).
+  assert.ok(!results.measures.some((m) => m.measure.includes('retrospective')));
 });
 
 test('pipeline: default settings apply no rule, and the candidate RCI file is marked as not applied', () => {
@@ -375,4 +379,15 @@ test('the analysis scripts make no network calls', async () => {
     const src = await readFile(join('analysis', f), 'utf8');
     assert.ok(!/node:(https?|net|dgram|tls)|\bfetch\(|XMLHttpRequest/.test(src), f);
   }
+});
+
+test('extended attempts (D-21): timed attempts per step in the first window, and how many added time', () => {
+  const sittings = new Map([['S1', { window: 1 }], ['S2', { window: 1 }], ['S3', { window: 2 }]]);
+  const row = (sittingId, measure, value) => ({ sittingId, skillId: 'creativity', measure, value });
+  const data = { sittings, scores: [
+    row('S1', 'cr-t1.extendedMs', 0), row('S2', 'cr-t1.extendedMs', 60000), row('S3', 'cr-t1.extendedMs', 60000),
+    row('S1', 'cr-t1.activeMs', 200000), row('S1', 'cr-t1.fluency', 6),
+  ] };
+  const out = extendedAttempts(data, { windows: { first: 1 } });
+  assert.deepEqual([...out.entries()], [['creativity|cr-t1', { timed: 2, extended: 1 }]], 'window 2 is not counted');
 });

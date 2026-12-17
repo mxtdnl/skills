@@ -113,9 +113,10 @@ export function markerLegend() {
   return h('p', { class: 'marker-legend small quiet' }, h('span', { class: 'legend-swatch marker', attrs: { 'aria-hidden': 'true' } }), ' A dark marker on a bar shows what guessing, or choosing at random, would give.');
 }
 
-export function sideBySide(facets, prompts, { headingLevel = 'h2' } = {}) {
+export function sideBySide(facets, prompts, { headingLevel = 'h2', landmark = true } = {}) {
   const titleId = `calibration-title-${++panels}`;
-  return h('section', { class: 'calibration', attrs: { 'aria-labelledby': titleId } },
+  // The printed report repeats this panel once per skill, so there it is not a landmark (axe landmark-unique, D-61).
+  return h(landmark ? 'section' : 'div', { class: 'calibration', attrs: landmark ? { 'aria-labelledby': titleId } : {} },
     h(headingLevel, { id: titleId, text: 'Your view and the tasks, side by side' }),
     h('p', { class: 'lede', text: 'The questionnaire shows how you see yourself; the tasks show what you did in a few short exercises. They use different scales and different kinds of evidence, so one cannot be subtracted from the other, and neither is the "true" answer. Use them together as a starting point for reflection.' }),
     h('div', { class: 'calibration-grid' }, ...facets.map((f) => h('article', { class: 'card calibration-facet', dataset: { facet: f.code } },

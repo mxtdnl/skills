@@ -89,8 +89,8 @@ export function measuresCsv(results) {
 }
 
 export function durationsCsv(results) {
-  return toCsv(['skillId', 'step', 'n', 'medianMinutes', 'q1Minutes', 'q3Minutes', 'p90Minutes', 'estMinutes'],
-    results.durations.map((d) => ({ skillId: d.skillId, step: d.step, n: d.n, medianMinutes: d.median, q1Minutes: d.q1, q3Minutes: d.q3, p90Minutes: d.p90, estMinutes: d.estMinutes })));
+  return toCsv(['skillId', 'step', 'n', 'medianMinutes', 'q1Minutes', 'q3Minutes', 'p90Minutes', 'estMinutes', 'timedAttempts', 'extendedAttempts'],
+    results.durations.map((d) => ({ skillId: d.skillId, step: d.step, n: d.n, medianMinutes: d.median, q1Minutes: d.q1, q3Minutes: d.q3, p90Minutes: d.p90, estMinutes: d.estMinutes, timedAttempts: d.timed, extendedAttempts: d.extended })));
 }
 
 /**
@@ -198,8 +198,8 @@ export function markdown(results, config, { generatedAt } = {}) {
     })));
 
   L.push('## Active time per step (first sitting)', '');
-  L.push('Minutes with the step on screen and the page visible, idle time included (D-59). Compare with estMinutes before the invitation states a duration (D-58).', '');
-  L.push(mdTable(['Skill', 'Step', 'n', 'Median', 'Q1 to Q3', '90th percentile', 'estMinutes'],
-    results.durations.map((d) => [d.skillId, d.step, d.n, f1(d.median), `${f1(d.q1)} to ${f1(d.q3)}`, f1(d.p90), cell(d.estMinutes)])));
+  L.push('Minutes with the step on screen and the page visible, idle time included (D-59). Compare with estMinutes before the invitation states a duration (D-58). Extended: timed attempts where the student added time; they are scored like the others (D-21), so check whether the results change without them.', '');
+  L.push(mdTable(['Skill', 'Step', 'n', 'Median', 'Q1 to Q3', '90th percentile', 'estMinutes', 'Extended'],
+    results.durations.map((d) => [d.skillId, d.step, d.n, f1(d.median), `${f1(d.q1)} to ${f1(d.q3)}`, f1(d.p90), cell(d.estMinutes), d.timed ? `${d.extended} of ${d.timed}` : ''])));
   return L.join('\n');
 }

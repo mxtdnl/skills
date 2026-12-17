@@ -9,8 +9,10 @@
 //                 how many ideas were written (audit E-1)
 // Lines that cannot be scored are counted by reason and never credited:
 //   non-words     no letters or digits, or most of the content words are not English words
-//   too-short     fewer than two meaningful words, or nothing beyond the object's name and
-//                 general verbs such as "use" or "make"
+//   too-short     nothing beyond the object's name and general verbs such as "use" or "make", or
+//                 fewer than two meaningful words, unless the one word matches a table entry or a
+//                 category keyword and the line has no filler words (for example "drum" or "use it
+//                 as a sled"; D-18, scoringVersion 1.7.0-draft)
 //   duplicate     the same idea as an earlier valid line (same words, a subset, or a large overlap)
 //
 // Matching is by whole normalised stems only. An idea matches a table entry when every one of the
@@ -29,7 +31,7 @@ export const UNLISTED_POINTS = 2;
 export const UNPLACED_POINTS = 1;
 /** Originality needs at least this many valid ideas, else it is null. PROVISIONAL. */
 export const MIN_FLUENCY_FOR_ORIGINALITY = 3;
-/** Minimum meaningful words per idea. */
+/** Minimum meaningful words per idea, unless a single word matches the table or a category (D-18). */
 export const MIN_MEANINGFUL_WORDS = 2;
 /** Overlap (Jaccard index of the ideas' core words) at or above which two ideas are the same. */
 export const DUPLICATE_OVERLAP = 0.6;
@@ -84,8 +86,10 @@ const RANK = { rare: 0, occasional: 1, common: 2 };
 
 /**
  * The best matching entry: the most word groups (most specific); then the rarer band (an idea
- * that contains a rarer listed idea gets credit for it); then the entry whose words come first in
- * the idea; then the first listed. Null if none matches.
+ * that contains a rarer listed idea gets credit for it: rare ideas often contain a common word,
+ * such as "keep a small fish", so the commoner band would under-credit them; D-20, decided
+ * 2026-12-17); then the entry whose words come first in the idea; then the first listed. Null if
+ * none matches.
  */
 function matchEntry(stems, task) {
   let best = null;
@@ -169,12 +173,16 @@ export function analyse(lines, item) {
     const p = prepareLine(line, task);
     const base = { text: p.text, category: null, entry: null, band: null, points: null, duplicateOf: null };
     if (p.tokens.length === 0 || (p.content > 0 && p.recognised / p.content < 0.5)) { out.push({ ...base, status: 'non-words' }); return; }
-    if (p.meaningful < MIN_MEANINGFUL_WORDS || p.core.length === 0) { out.push({ ...base, status: 'too-short' }); return; }
+    if (p.core.length === 0) { out.push({ ...base, status: 'too-short' }); return; }
+    const entry = matchEntry(p.stems, task);
+    const category = entry ? entry.category : matchCategory(p.stems, task);
+    // One meaningful word counts only when it is itself a listed idea or a category keyword and
+    // the line has no filler words, so "drum" or "use it as a sled" counts but "just keep stuff in
+    // it lol" does not (D-18).
+    if (p.meaningful < MIN_MEANINGFUL_WORDS && !(p.meaningful === 1 && p.filler === 0 && (entry || category))) { out.push({ ...base, status: 'too-short' }); return; }
     const earlier = valid.find((v) => sameIdea(v.core, p.core));
     if (earlier) { out.push({ ...base, status: 'duplicate', duplicateOf: earlier.index }); return; }
     valid.push({ index, core: p.core });
-    const entry = matchEntry(p.stems, task);
-    const category = entry ? entry.category : matchCategory(p.stems, task);
     const points = entry ? BAND_POINTS[entry.freq] : category ? UNLISTED_POINTS : UNPLACED_POINTS;
     out.push({ ...base, status: 'valid', category, entry: entry ? entry.id : null, band: entry ? entry.freq : null, points });
   });

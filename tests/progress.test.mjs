@@ -25,9 +25,11 @@ function selfReport(sitting, status = 'complete') {
 }
 
 test('sitting codes: letters or digits, a hyphen and a window digit; normalised to upper case', () => {
-  assert.deepEqual(parseSittingCode(' sep26-1 '), { code: 'SEP26-1', window: 1 });
-  assert.deepEqual(parseSittingCode('HULT 2027-2'), { code: 'HULT2027-2', window: 2 });
-  for (const bad of ['', 'SEP26', 'SEP26-0', 'S-1', 'SEP26-12', 'SEP_26-1', 'ABCDEFGHIJKLM-1', null]) assert.equal(parseSittingCode(bad), null, String(bad));
+  assert.deepEqual(parseSittingCode(' sep26-1 '), { code: 'SEP26-1', window: 1, end: false });
+  assert.deepEqual(parseSittingCode('HULT 2027-2'), { code: 'HULT2027-2', window: 2, end: false });
+  assert.deepEqual(parseSittingCode('sep26-2e'), { code: 'SEP26-2E', window: 2, end: true }, 'E marks the end of the programme (D-2)');
+  assert.deepEqual(parseSittingCode('SEP26-3E'), { code: 'SEP26-3E', window: 3, end: true }, 'any window can be the end');
+  for (const bad of ['', 'SEP26', 'SEP26-0', 'S-1', 'SEP26-12', 'SEP_26-1', 'ABCDEFGHIJKLM-1', 'SEP26-E', 'SEP26-2EE', 'SEP26-2X', null]) assert.equal(parseSittingCode(bad), null, String(bad));
 });
 
 test('new sittings are valid records', () => {
@@ -48,15 +50,17 @@ test('a programme battery has one sitting per skill, in the fixed order, with th
     assert.equal(s.windowId, programmeWindowId('SEP26-1'));
     assert.equal(s.formId, firstForm(participant.id));
   }
-  const end = newProgrammeSittings({ participant, code: 'SEP26-2', window: 2, skillOrder: order, now });
+  assert.ok(start.every((s) => s.programme.end === false));
+  const end = newProgrammeSittings({ participant, code: 'SEP26-2E', window: 2, end: true, skillOrder: order, now });
   assert.ok(end.every((s) => s.formId !== firstForm(participant.id)), 'the end-of-programme window takes the other form');
+  assert.ok(end.every((s) => s.programme.end === true && validate('sitting', s).errors.length === 0));
 });
 
 test('checkProgrammeCode refuses malformed, used and overlapping codes', () => {
   const data = empty();
   assert.deepEqual(checkProgrammeCode(data, 'nope', ['_example']), { ok: false, reason: 'format' });
   assert.deepEqual(checkProgrammeCode(data, 'sep26-1', []), { ok: false, reason: 'empty' });
-  assert.deepEqual(checkProgrammeCode(data, 'sep26-1', ['_example']), { ok: true, code: 'SEP26-1', window: 1 });
+  assert.deepEqual(checkProgrammeCode(data, 'sep26-1', ['_example']), { ok: true, code: 'SEP26-1', window: 1, end: false });
   data.sittings.push(...newProgrammeSittings({ participant, code: 'SEP26-1', window: 1, skillOrder: ['_example'], now }));
   assert.deepEqual(checkProgrammeCode(data, 'SEP26-1', ['_example']), { ok: false, reason: 'used' });
   assert.deepEqual(checkProgrammeCode(data, 'SEP26-2', ['_example']), { ok: false, reason: 'active' });

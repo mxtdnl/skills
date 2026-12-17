@@ -182,9 +182,11 @@ export async function scanContent() {
   for (const file of files()) {
     const rel = relative(ROOT, file).split('\\').join('/');
     const mod = await import(pathToFileURL(file).href);
+    const visited = new Set(); // the same item can be exported twice (self-report sets and forms, D-1)
     for (const [exportName, value] of Object.entries(mod)) {
       const list = Array.isArray(value) ? value : [value];
       for (const [i, entry] of list.entries()) {
+        if (entry && typeof entry === 'object') { if (visited.has(entry)) continue; visited.add(entry); }
         const itemId = entry && typeof entry === 'object' && typeof entry.id === 'string' ? entry.id : `${exportName}${Array.isArray(value) ? `[${i}]` : ''}`;
         for (const [path, text] of strings(entry, '')) {
           const stimulus = entry && typeof entry === 'object' ? stimulusNote(rel, entry, path) : null;
@@ -205,8 +207,10 @@ export async function scanTotals() {
   let sents = 0;
   for (const file of files()) {
     const mod = await import(pathToFileURL(file).href);
+    const visited = new Set();
     for (const value of Object.values(mod)) {
       for (const entry of Array.isArray(value) ? value : [value]) {
+        if (entry && typeof entry === 'object') { if (visited.has(entry)) continue; visited.add(entry); }
         for (const [, text] of strings(entry, '')) { strs += 1; sents += sentences(text).length; }
       }
     }

@@ -1,5 +1,5 @@
 // A complete set of records for the results tests (S11): one participant who has finished two
-// programme sittings (SEP26-1 and SEP26-2) of all five skills. The score objects have the shape
+// programme sittings (SEP26-1 and SEP26-2E, the end) of all five skills. The score objects have the shape
 // each task's score() returns (docs/SCORING.md); the values are invented for testing only and are
 // not results of any person. Not a test file (no .test. in the name). Used by
 // tests/report.test.mjs and tests/e2e/results.e2e.mjs.
@@ -71,13 +71,13 @@ export function resultsRecords() {
   const selfReports = [];
   const attempts = [];
   for (const window of [1, 2]) {
-    const code = `SEP26-${window}`;
+    const code = `SEP26-${window}${window === 2 ? 'E' : ''}`;
     const formId = window === 1 ? firstForm(PID) : otherForm(firstForm(PID));
     const day = window === 1 ? 10 : 24;
     ORDER.forEach((skillId, position) => {
       const s = {
         type: 'sitting', schemaVersion: SCHEMA_VERSION, id: id('S'), participantId: PID, skillId, mode: 'assessment',
-        windowId: `programme:${code}`, programme: { code, window, skillOrder: ORDER.slice(), position }, formId, seed: 1000 + position,
+        windowId: `programme:${code}`, programme: { code, window, end: window === 2, skillOrder: ORDER.slice(), position }, formId, seed: 1000 + position,
         appVersion: APP_VERSION, scoringVersion: SCORING_VERSION, startedAt: at(day, position * 10), completedAt: at(day, position * 10 + 9),
       };
       sittings.push(s);

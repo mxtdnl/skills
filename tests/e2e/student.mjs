@@ -102,7 +102,7 @@ export const entered = (page) => page.evaluate(() => ({
 
 /**
  * Every check run on each new screen, collecting failures.
- *   axe      axe-core, serious and critical violations (support.mjs)
+ *   axe      axe-core, violations of every impact (support.mjs; D-61)
  *   narrow   no sideways scroll and 44px targets (narrowChecks)
  *   manual   checks for WCAG criteria axe does not cover: text spacing (1.4.12), label in name
  *            (2.5.3) and a page title naming the view (2.4.2) (manualChecks)
@@ -110,7 +110,7 @@ export const entered = (page) => page.evaluate(() => ({
 export function screenChecker(page, { axe = true, narrow = false, manual = false } = {}) {
   const seen = new Set();
   const failures = [];
-  /** Moderate and minor axe violations: reported, not failing (D-61). */
+  /** Kept for the diagnostics: empty since D-61 made every axe violation a failure. */
   const minor = new Set();
   const counts = { screens: 0 };
   return {
@@ -124,8 +124,7 @@ export function screenChecker(page, { axe = true, narrow = false, manual = false
       counts.screens += 1;
       if (axe) {
         const r = await axeScan(page, label);
-        failures.push(...r.serious);
-        for (const v of r.all) if (v.impact !== 'serious' && v.impact !== 'critical') minor.add(`[${v.impact}] ${v.id}: ${v.nodes[0]}`);
+        failures.push(...r.failing);
       }
       if (narrow) failures.push(...(await narrowChecks(page, label)));
       if (manual) failures.push(...(await manualChecks(page, label)));
@@ -439,7 +438,8 @@ export async function playStep(page, { io, checker, label, reload }) {
         await io.press(page, page.getByRole('button', { name: 'Finish', exact: true }));
       } else if (await page.locator('.task-self-check').count()) {
         await answerRadios(page, io, () => 0);
-        await io.press(page, page.getByRole('button', { name: 'Finish', exact: true }));
+        // Assessment forms have two messages (D-27): "Next message" after the first, then "Finish".
+        await io.press(page, page.getByRole('button', { name: /^(Finish|Next message)$/ }));
       } else {
         await io.press(page, page.getByRole('button', { name: 'Copy the original into the box' }));
         const text = await page.locator('.task textarea').inputValue();

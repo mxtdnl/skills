@@ -45,16 +45,18 @@ function byStart(a, b) {
 
 /**
  * Normalise a coach's sitting code: upper case, spaces removed. The format is 2 to 12 letters
- * or digits, a hyphen and a window digit, for example "SEP26-1" (start of programme) and
- * "SEP26-2" (end). Returns null if malformed.
+ * or digits, a hyphen, a window digit and, at the end of the programme only, the letter E: for
+ * example "SEP26-1" (start of programme) and "SEP26-2E" (end). The E is the only thing that marks
+ * the end (D-2): "SEP26-2" is a second window that is not the end, such as pilot window 2.
+ * Returns null if malformed.
  * @param {string} input
- * @returns {{ code: string, window: number } | null}
+ * @returns {{ code: string, window: number, end: boolean } | null}
  */
 export function parseSittingCode(input) {
   if (typeof input !== 'string') return null;
   const code = input.toUpperCase().replace(/\s+/g, '');
-  const m = /^[A-Z0-9]{2,12}-([1-9])$/.exec(code);
-  return m ? { code, window: Number(m[1]) } : null;
+  const m = /^[A-Z0-9]{2,12}-([1-9])(E?)$/.exec(code);
+  return m ? { code, window: Number(m[1]), end: m[2] === 'E' } : null;
 }
 
 /** The stored record (attempt or self-report) of one step in one sitting, or null. */
@@ -177,7 +179,7 @@ export function activeProgramme(data, getSkill) {
 
 /**
  * Check a programme code before starting a battery.
- * @returns {{ ok: true, code: string, window: number } | { ok: false, reason: 'format' | 'used' | 'active' | 'empty' }}
+ * @returns {{ ok: true, code: string, window: number, end: boolean } | { ok: false, reason: 'format' | 'used' | 'active' | 'empty' }}
  */
 export function checkProgrammeCode(data, input, skillOrder) {
   const parsed = parseSittingCode(input);
@@ -193,14 +195,14 @@ export function checkProgrammeCode(data, input, skillOrder) {
  * fixed order given, each recording the order and its position in it. The form of every skill is
  * set by the window number (assignForm).
  */
-export function newProgrammeSittings({ participant, code, window, skillOrder, now = () => Date.now() }) {
+export function newProgrammeSittings({ participant, code, window, end = false, skillOrder, now = () => Date.now() }) {
   const formId = assignForm({ participantId: participant.id, programmeWindow: window });
   return skillOrder.map((skillId, position) => newSitting({
     participant,
     skillId,
     mode: 'assessment',
     windowId: programmeWindowId(code),
-    programme: { code, window, skillOrder: skillOrder.slice(), position },
+    programme: { code, window, end: Boolean(end), skillOrder: skillOrder.slice(), position },
     formId,
     now,
   }));

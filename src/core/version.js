@@ -5,6 +5,6 @@
 // APP_VERSION     the application release; matches package.json "version".
 // SCORING_VERSION bumped on every change to any scoring function; documented in docs/SCORING.md.
 
-export const SCHEMA_VERSION = 5;
-export const APP_VERSION = '0.14.0';
-export const SCORING_VERSION = '1.6.0-draft';
+export const SCHEMA_VERSION = 6;
+export const APP_VERSION = '0.15.0';
+export const SCORING_VERSION = '1.7.0-draft';

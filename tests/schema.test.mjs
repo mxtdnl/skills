@@ -77,10 +77,12 @@ test('records from another schema version are rejected until migrated', () => {
 test('assessment sittings need a window; programme sittings record their code, window and order', () => {
   assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: null })), ['$.windowId is required in assessment mode']);
   assert.ok(errorsOf('sitting', fx.sitting({ windowId: 'later' })).some((e) => e.startsWith('$.windowId does not match')));
-  const programme = { code: 'SEP26-1', window: 1, skillOrder: ['collaboration', '_example'], position: 1 };
+  const programme = { code: 'SEP26-1', window: 1, end: false, skillOrder: ['collaboration', '_example'], position: 1 };
   assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-1', programme })), []);
   assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'self', programme })), ['$.windowId must be programme:<code> for a programme sitting']);
-  assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-1', programme: { ...programme, window: 2 } })), ['$.programme.window must match the last digit of the code']);
+  assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-1', programme: { ...programme, window: 2 } })), ['$.programme.window must match the digit at the end of the code']);
+  assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-2E', programme: { ...programme, code: 'SEP26-2E', window: 2, end: false } })), ['$.programme.end must be true when the code ends in E']);
+  assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-2E', programme: { ...programme, code: 'SEP26-2E', window: 2, end: true } })), []);
   assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-1', programme: { ...programme, position: 0 } })), ["$.programme.position must point at this sitting's skill in skillOrder"]);
   assert.deepEqual(errorsOf('sitting', fx.sitting({ windowId: 'programme:SEP26-1', programme: null })), ['$.windowId must be "self" outside a programme sitting']);
 });
