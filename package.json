@@ -1,6 +1,6 @@
 {
   "name": "skills5c",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "description": "Hult 5C skills assessment: formative self-reflection, coaching input and programme evaluation",
   "type": "module",
@@ -10,7 +10,10 @@
     "schema": "node tests/write-data-schema.mjs",
     "fairness": "node tests/write-fairness-review.mjs",
     "timing": "node tests/e2e/time-skills.mjs",
-    "e2e": "node --test tests/e2e/*.e2e.mjs"
+    "e2e": "node --test tests/e2e/*.e2e.mjs",
+    "synthetic": "node tests/write-synthetic-pilot.mjs",
+    "analysis": "node analysis/run.js",
+    "analysis:synthetic": "node analysis/run.js --responses analysis/fixtures/synthetic/synthetic-responses.csv --scores analysis/fixtures/synthetic/synthetic-scores.csv --sittings analysis/fixtures/synthetic/synthetic-sittings.csv --out analysis/output/synthetic"
   },
   "devDependencies": {
     "axe-core": "4.14.1"

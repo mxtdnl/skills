@@ -1,0 +1,165 @@
+// Writes the SYNTHETIC pilot fixture, analysis/fixtures/synthetic/ (S15): `npm run synthetic`.
+// Development only. The data are invented, to test the analysis scripts; they are not evidence
+// about any item or measure and must never be presented as results.
+//
+// Each synthetic participant is run through the real runner and scorers (runScripted, from
+// tests/export-fixture.mjs) in programme sittings with the codes SYNTH-1, SYNTH-2 and SYNTH-3, so
+// the files have exactly the format the coach view writes. The pilot design of
+// docs/VALIDATION-PLAN.md is followed: everyone sits window 1; the equating group sits window 2 (the
+// other form) within a week; the retest group sits window 3 (the same form) 14 to 28 days later,
+// with two participants outside that interval so that the exclusion rule is exercised.
+//
+// Answers are then set from a simple latent-trait model with a seeded generator, and every record
+// is rescored with the real scorers:
+//   level theta ~ N(0, 1) per participant; retest level theta + N(0, 0.3)
+//   self-report answer = round(3 + 1.1 theta + N(0, 0.8)), clamped to 1..5, reversed for "-" items
+//   CT-T2 and CT-T4: correct with probability 1 / (1 + exp(-(1.2 theta - b))), b from the item ID,
+//     plus 0.5 on form B (a planted form difference), plus 1.5 for the "no" language group on one
+//     form A item of CT-T2 (planted DIF), so the scripts can be checked to find both. With about
+//     20 students per language group the DIF statistics are unstable; the planted item is found
+//     with this seed, and the fixture is deterministic, but a larger effect is not reliably found
+//     with a sample this small either. That is a property of small samples, not of the method.
+// Language: every fifth participant did not answer; the others alternate "no" and "yes". Three
+// participants have not agreed to programme evaluation and are left out by the coach view's export.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { MemoryAdapter } from '../src/core/store.js';
+import { SKILL_CATALOGUE, stepsFor } from '../src/skills/registry.js';
+import { newProgrammeSittings } from '../src/app/progress.js';
+import { newParticipantId, newRecordId } from '../src/core/ids.js';
+import { createRng, seedFromString } from '../src/core/rng.js';
+import { SCHEMA_VERSION } from '../src/core/version.js';
+import { buildExport } from '../src/report/export.js';
+import { rescoreRecords } from '../src/report/rescore.js';
+import { emptyCohort, addFiles, evaluationSet } from '../src/cohort/load.js';
+import { cohortResponsesCsv, cohortScoresCsv, cohortSittingsCsv } from '../src/cohort/analysis.js';
+import { runScripted, registry as loadRegistry } from './export-fixture.mjs';
+
+export const SYNTHETIC_DIR = 'analysis/fixtures/synthetic';
+export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5 });
+const DAY = 86400000;
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+async function itemIndex(reg) {
+  const map = new Map();
+  for (const c of SKILL_CATALOGUE) {
+    const skill = reg.get(c.id);
+    for (const def of [skill.selfReport, ...skill.tasks]) {
+      const content = await def.loadContent();
+      for (const pool of ['formA', 'formB', 'practice', 'retrospective']) for (const it of content[pool] || []) map.set(it.id, { ...it, formId: pool === 'formB' ? 'B' : pool === 'formA' ? 'A' : null });
+    }
+  }
+  return map;
+}
+
+/**
+ * Build the synthetic cohort and its three CSV files.
+ * @param {{ equating?: number, retest?: number, seed?: number }} [opts]
+ */
+export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 } = {}) {
+  const reg = await loadRegistry();
+  const items = await itemIndex(reg);
+  const rng = createRng(seed);
+  const uniform = () => (rng.int(2 ** 30) + 0.5) / 2 ** 30;
+  const normal = () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
+  const random = (bytes) => { for (let i = 0; i < bytes.length; i += 1) bytes[i] = rng.int(256); };
+  const order = SKILL_CATALOGUE.map((s) => s.id);
+  const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
+  // The planted DIF item: the form A item of CT-T2 of middling difficulty (b nearest 0), so that
+  // the effect is not hidden by a floor or a ceiling.
+  const difItem = (await reg.get('critical').tasks.find((t) => t.id === PLANTED.difTask).loadContent()).formA
+    .map((it) => it.id).sort((a, b) => Math.abs(itemB(a)) - Math.abs(itemB(b)) || a.localeCompare(b))[0];
+  const total = equating + retest;
+  const files = [];
+  for (let k = 0; k < total; k += 1) {
+    const id = newParticipantId(random);
+    const consent = !(k === 5 || k === 17 || k === total - 2);
+    const language = k % 5 === 4 ? null : (k % 2 ? 'yes' : 'no');
+    const p = {
+      type: 'participant', schemaVersion: SCHEMA_VERSION, id, createdAt: '2027-01-11T09:00:00.000Z',
+      consent: { noticeVersion: 'consent-2026-11-27', givenAt: '2027-01-11T09:00:00.000Z', toolUse: true, programmeEvaluation: consent, languageBackground: language !== null },
+      ...(language !== null ? { languageBackground: { englishFirstLanguage: language } } : {}),
+    };
+    const isRetest = k >= equating;
+    const start = Date.parse('2027-01-11T09:00:00.000Z') + k * 3600000;
+    // Retest intervals 14 to 28 days, except two participants at 10 and 35 days (excluded).
+    const gap = isRetest ? ([10, 35][k - equating] || 14 + ((k - equating) % 15)) : 1 + (k % 6);
+    const plan = [[1, start], [isRetest ? 3 : 2, start + gap * DAY]];
+    const store = new MemoryAdapter();
+    await store.save('participant', p);
+    const clock = { t: 0 };
+    for (const [window, t] of plan) {
+      clock.t = t;
+      for (const s of newProgrammeSittings({ participant: p, code: `SYNTH-${window}`, window, skillOrder: order, now: () => clock.t })) {
+        s.seed = 9000 + k * 10 + window;
+        await store.save('sitting', s);
+        const skill = reg.get(s.skillId);
+        for (const step of stepsFor(skill, s.mode)) await runScripted({ skill, step, sitting: s, store, clock });
+        await store.save('sitting', { ...s, completedAt: new Date(clock.t).toISOString() });
+      }
+    }
+    // The store lists records by their random IDs; put them in a fixed order before drawing answers.
+    const fixed = (a, b) => a.startedAt.localeCompare(b.startedAt) || a.skillId.localeCompare(b.skillId) || String(a.taskId || '').localeCompare(String(b.taskId || ''));
+    const all = { sitting: (await store.list('sitting')).sort(fixed), taskAttempt: (await store.list('taskAttempt')).sort(fixed), selfReport: (await store.list('selfReport')).sort(fixed) };
+    const windowOf = new Map(all.sitting.map((s) => [s.id, s.programme.window]));
+    const theta = normal();
+    const thetaRetest = theta + 0.3 * normal();
+    const level = (rec) => (windowOf.get(rec.sittingId) === 3 ? thetaRetest : theta);
+    for (const rec of all.selfReport) {
+      for (const x of rec.responses) {
+        const it = items.get(x.itemId);
+        if (!it || !Number.isInteger(x.response)) continue;
+        const v = clamp(Math.round(3 + 1.1 * level(rec) + 0.8 * normal()), 1, 5);
+        x.response = it.keying === '-' ? 6 - v : v;
+      }
+    }
+    for (const rec of all.taskAttempt.filter((a) => a.taskId === 'ct-t2' || a.taskId === 'ct-t4')) {
+      for (const x of rec.itemResponses) {
+        const it = items.get(x.itemId);
+        if (!it) continue;
+        let b = itemB(it.id);
+        if (it.formId === 'B') b += PLANTED.formBShift;
+        if (it.id === difItem && language === 'no') b += PLANTED.difShift;
+        const right = uniform() < 1 / (1 + Math.exp(-(1.2 * level(rec) - b)));
+        x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + rng.int(3)) % 4 };
+      }
+    }
+    const { records } = await rescoreRecords(all, reg, { onlyOutdated: false });
+    // The runner gives sittings and records random IDs; replace them with seeded ones, in a fixed
+    // order, so that the fixture is the same on every run.
+    const ids = new Map();
+    const sorted = [...records.sitting].sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.programme.position - b.programme.position);
+    for (const x of sorted) {
+      ids.set(x.id, newRecordId('S', random));
+      for (const t of ['selfReport', 'taskAttempt']) {
+        const mine = records[t].filter((r) => r.sittingId === x.id).sort((a, b) => a.startedAt.localeCompare(b.startedAt) || String(a.taskId).localeCompare(String(b.taskId)));
+        for (const r of mine) ids.set(r.id, newRecordId(r.id.slice(0, 1), random));
+      }
+    }
+    const remap = (rec) => ({ ...rec, id: ids.get(rec.id) || rec.id, ...(rec.sittingId ? { sittingId: ids.get(rec.sittingId) } : {}) });
+    const fresh = new MemoryAdapter();
+    await fresh.save('participant', p);
+    for (const t of ['sitting', 'selfReport', 'taskAttempt']) for (const rec of records[t]) await fresh.save(t, remap(rec));
+    const bundle = await buildExport(fresh, { now: () => plan[1][1] + DAY });
+    files.push({ name: `synthetic-${k}.json`, text: JSON.stringify(bundle) });
+  }
+  const { cohort } = await addFiles(emptyCohort(), files, { registry: reg });
+  const ps = evaluationSet(cohort);
+  return {
+    registry: reg,
+    difItem,
+    csv: {
+      responses: await cohortResponsesCsv(ps, reg),
+      scores: cohortScoresCsv(ps, reg),
+      sittings: cohortSittingsCsv(ps),
+    },
+  };
+}
+
+const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+if (isMain) {
+  const { csv, difItem } = await syntheticPilot();
+  await mkdir(SYNTHETIC_DIR, { recursive: true });
+  for (const [kind, text] of Object.entries(csv)) await writeFile(`${SYNTHETIC_DIR}/synthetic-${kind}.csv`, text);
+  console.log(`Wrote ${SYNTHETIC_DIR}/synthetic-{responses,scores,sittings}.csv (SYNTHETIC; planted DIF item ${difItem}).`);
+}

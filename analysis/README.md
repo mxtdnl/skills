@@ -1,0 +1,65 @@
+# Pilot analysis scripts
+
+Scripts that run the pilot analyses of `docs/VALIDATION-PLAN.md` (Analyses) on the merged cohort CSV files. Session 15. Development tools: they run in Node 18 or later, need no installation, reuse the tool's own statistics (`src/stats/`), CSV parser (`src/report/csv.js`), item content and RCI formula (`src/report/rci.js`), and make no network calls. They are never loaded by the student tool or the coach view.
+
+**Status.** Tested on hand-worked examples and on synthetic data only (`tests/analysis.test.mjs`). Every cut-off and minimum sample size is a `PLACEHOLDER:` until Hult confirms it in `docs/VALIDATION-PLAN.md` (D-51, D-62); until then the scripts compute and report every statistic but apply no decision rule. An independent check in R or SPSS is outstanding (R-20). Written in Node; R is an option if the owner prefers (D-66).
+
+## Input
+
+The three files from `cohort.html`, Export the cohort, after importing every pilot student's JSON export:
+
+| File | Rows | Used for |
+|---|---|---|
+| `responses.csv` | one per recorded item response | item matrices (self-report answers, task `correct`) |
+| `scores.csv` | one per stored score value | equating, test-retest, SEM, RCI, active time, response-quality flags |
+| `sittings.csv` | one per sitting | programme window, form, start time, language background (S15; D-64) |
+
+Formats: `docs/DATA-SCHEMA.md`, CSV export. Only rows with `evaluationConsent` true, from assessment sittings in a programme window, are used; practice and self-directed sittings are left out and counted. Item keying and form membership are read from this build's content files, so run the scripts with the build the pilot used (`appVersion` in `sittings.csv`).
+
+## Running
+
+```sh
+node analysis/run.js --responses responses.csv --scores scores.csv --sittings sittings.csv --out analysis/output/pilot
+```
+
+Options: `--out` (default `analysis/output/`, git-ignored: never commit real data or output) and `--config settings.json`, a JSON file with the same shape as `PILOT_CONFIG` in `config.js`, merged over it, for example `{ "programmeCodes": ["PILOT"], "minN": { "dif": 50 } }` (the number is an illustration of the format, not a proposal). Set values only once they are recorded in `docs/VALIDATION-PLAN.md`.
+
+On the synthetic fixture:
+
+```sh
+npm run analysis:synthetic
+```
+
+## Output
+
+| File | Contents |
+|---|---|
+| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, active time per step |
+| `scales.csv` | Per skill, step, form and facet: n, alpha with bootstrap interval, omega, alpha without flagged self-reports, DIF group sizes |
+| `items.csv` | Per item: difficulty, item-rest correlation, alpha if deleted, modal share, loading, MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
+| `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check |
+| `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes` |
+| `rci-candidates.json` | Candidate RCI parameters in the shape of `RCI_CONFIG.parameters`, marked "not applied" (D-44) |
+
+No output describes an individual student. The RCI check counts retest pairs beyond the criterion and names no one.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `run.js` | Command line: reads the files, runs every analysis, writes the output |
+| `config.js` | `PILOT_CONFIG`: windows, retest interval, groups, intervals, bootstrap, minimum n and rule cut-offs (placeholders) |
+| `lib/read.js` | Parsing and filtering of the three CSV files |
+| `lib/data.js` | Item matrices per scale, score tables per measure, equating and retest pairs, active times |
+| `lib/analyse.js` | Runs every analysis |
+| `lib/omega.js` | One-factor principal-axis model and omega total |
+| `lib/dif.js` | Mantel-Haenszel and standardised mean difference, matched on the scale total |
+| `lib/equating.js` | Counterbalanced mean and linear equating with bootstrap intervals |
+| `lib/retest.js` | Pearson r with Fisher interval, ICC(A,1) and ICC(C,1) |
+| `lib/sem.js` | SEM, change at the RCI criterion, RCI check |
+| `lib/distributions.js` | Incomplete gamma, normal and chi-square distributions |
+| `lib/rules.js` | Item decision rules IR-1 to IR-7 |
+| `lib/report.js` | Markdown summary, CSV tables, candidate RCI parameters |
+| `fixtures/synthetic/` | SYNTHETIC test data (see its README); `npm run synthetic` regenerates it with `tests/write-synthetic-pilot.mjs` |
+
+Formulas are in the header comment of each file and in `docs/VALIDATION-PLAN.md`, Analyses.

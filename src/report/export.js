@@ -20,6 +20,8 @@ export const RESPONSE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mo
   'response', 'correct', 'rtMs', 'shownAt', 'scoringVersion', 'appVersion', 'evaluationConsent']);
 export const SCORE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'skillId', 'measure', 'facet', 'value', 'scale',
   'scoringVersion', 'evaluationConsent']);
+export const SITTING_COLUMNS = Object.freeze(['participantId', 'sittingId', 'skillId', 'mode', 'windowId', 'programmeCode', 'window', 'formId', 'seed',
+  'startedAt', 'completedAt', 'appVersion', 'scoringVersion', 'englishFirstLanguage', 'evaluationConsent']);
 
 const byStart = (a, b) => (a.startedAt === b.startedAt ? a.id.localeCompare(b.id) : a.startedAt.localeCompare(b.startedAt));
 
@@ -222,6 +224,39 @@ export function scoreRows(bundle, registry) {
     if (typeof r.activeMs === 'number') row(`${r.taskId}.activeMs`, null, r.activeMs, 'ms');
   }
   return rows;
+}
+
+/**
+ * sittings.csv rows (S15): one per sitting, in the order started, with the programme window and
+ * the participant's language background, which the other two files do not carry. The pilot
+ * analysis (analysis/) joins them to responses.csv and scores.csv by sittingId. The language
+ * answer is written only when the participant agreed to the language question; otherwise empty.
+ */
+export function sittingRows(bundle) {
+  const p = bundle.records.participant[0];
+  const language = p && p.consent && p.consent.languageBackground && p.languageBackground ? p.languageBackground.englishFirstLanguage : null;
+  return bundle.records.sitting.map((s) => ({
+    participantId: bundle.participantId,
+    sittingId: s.id,
+    skillId: s.skillId,
+    mode: s.mode,
+    windowId: s.windowId,
+    programmeCode: s.programme ? s.programme.code : null,
+    window: s.programme ? s.programme.window : null,
+    formId: s.formId,
+    seed: s.seed,
+    startedAt: s.startedAt,
+    completedAt: s.completedAt,
+    appVersion: s.appVersion,
+    scoringVersion: s.scoringVersion,
+    englishFirstLanguage: language,
+    evaluationConsent: bundle.evaluationConsent,
+  }));
+}
+
+/** sittings.csv as text (UTF-8 with BOM, RFC 4180). */
+export function sittingsCsv(bundle) {
+  return toCsv(SITTING_COLUMNS, sittingRows(bundle));
 }
 
 /** responses.csv as text (UTF-8 with BOM, RFC 4180). */

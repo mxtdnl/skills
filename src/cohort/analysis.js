@@ -7,7 +7,7 @@
 
 import { SKILL_CATALOGUE, SELF_REPORT_STEP } from '../skills/registry.js';
 import { itemsFor } from '../skills/runner.js';
-import { scoreRows, responseRows, RESPONSE_COLUMNS, SCORE_COLUMNS } from '../report/export.js';
+import { scoreRows, responseRows, sittingRows, RESPONSE_COLUMNS, SCORE_COLUMNS, SITTING_COLUMNS } from '../report/export.js';
 import { latestResponses, keyed } from '../skills/common/self-report-score.js';
 import { toCsv } from '../report/csv.js';
 import { finite, mean, sd, median, histogram } from '../stats/descriptive.js';
@@ -365,6 +365,11 @@ export async function cohortResponsesCsv(participants, registry) {
 /** scores.csv for the whole cohort. */
 export function cohortScoresCsv(participants, registry) {
   return toCsv(SCORE_COLUMNS, participants.flatMap((p) => scoreRows(bundleOf(p), registry)));
+}
+
+/** sittings.csv for the whole cohort (S15): window, form order and language background per sitting. */
+export function cohortSittingsCsv(participants) {
+  return toCsv(SITTING_COLUMNS, participants.flatMap((p) => sittingRows(bundleOf(p))));
 }
 
 /** File name for a cohort CSV: skills5c-cohort-<YYYY-MM-DD>-<kind>.csv (local date). */

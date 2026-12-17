@@ -39,7 +39,7 @@ src/report/      S11: results
   model.js       pure results model: per task, per facet, self-report; confidence flag; progress availability
   collect.js     latest complete sitting of each skill, with its results content
   rci.js         Reliable Change Index behind a configuration flag (off; placeholder parameters)
-  export.js      S12: the JSON export (built and validated before download), responses.csv and scores.csv rows
+  export.js      S12: the JSON export (built and validated before download), responses.csv and scores.csv rows; S15: sittings.csv rows (coach view)
   csv.js         S12: RFC 4180 writing (UTF-8 with BOM) and parsing
   merge.js       S12: import: read and migrate a file, rescore, merge by sitting ID, plain report
   rescore.js     S12: recompute stored scores from raw responses under the current scoringVersion
@@ -70,6 +70,8 @@ content/
   <skill>/       item banks, from S6 (self-report.js; one file per task from S7, for example critical/ct-t1.js); results.js (S11, draft): what each measure captures and misses, development suggestions
   common/        results.js (S11, draft): shared self-report measure note, reflection prompts, limitations
 ```
+
+Pilot analysis (S15): `analysis/` holds Node scripts, run from the command line only and never loaded by a page, that read the cohort CSV files and run the analyses of `docs/VALIDATION-PLAN.md`; they import `src/stats/`, `src/report/csv.js`, `src/report/rci.js` and the skill registry, so the pilot computes with the tool's own code. See `analysis/README.md`.
 
 Design system (S4): `styles/` (tokens, base, components), `assets/` and `styleguide.html`; see `docs/DESIGN.md`. `cohort.html` (S13) is the coach and programme view: a separate page that loads `src/cohort/main.js`, reads students' export files into memory and shows cohort-level analyses; see `docs/COHORT.md`.
 

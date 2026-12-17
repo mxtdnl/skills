@@ -8,7 +8,7 @@
 
 - Runs entirely in the coach's browser, like the student tool (CLAUDE.md, Technical conventions 4). Files are read with the File API from a file picker or drag and drop.
 - **Stores nothing.** The files are held in memory only: closing or reloading the page clears them, and the page never touches `localStorage` or any other browser storage (`tests/e2e/cohort.e2e.mjs` fails if it does). The coach keeps the files themselves (D-56).
-- Sends nothing anywhere. The only output is the two CSV files the coach chooses to download.
+- Sends nothing anywhere. The only output is the three CSV files the coach chooses to download.
 
 ## Import
 
@@ -79,7 +79,7 @@ Each bin includes its lower edge and excludes its upper edge, except the last, w
 - **Cronbach's alpha**: k / (k - 1) x (1 - sum of item variances / variance of the total), sample variances. Undefined below two items or two complete cases, or when the total has no variance.
 - **Confidence interval for alpha**: percentile bootstrap. Complete cases are resampled with replacement 1,000 times with the seeded generator of `src/core/rng.js` (seed 1), so the same data always give the same interval; resamples in which alpha is undefined are skipped and counted. The interval is the 2.5th and 97.5th percentiles (type 7) of the resampled alphas.
 
-Every scale carries the marker **"Descriptive, requires n >= PLACEHOLDER: minimum n to be set in docs/VALIDATION-PLAN.md"** (`DESCRIPTIVE_NOTE`) until D-51 is decided. McDonald's omega (audit C-2) is not computed: it needs a factor model, which is planned for the pilot analysis (S15).
+Every scale carries the marker **"Descriptive, requires n >= PLACEHOLDER: minimum n to be set in docs/VALIDATION-PLAN.md"** (`DESCRIPTIVE_NOTE`) until D-51 is decided. McDonald's omega (audit C-2) is not computed here: it needs a factor model, which the pilot analysis fits (`analysis/lib/omega.js`, `docs/VALIDATION-PLAN.md`, Analyses).
 
 ### Start and end of the programme
 
@@ -101,11 +101,11 @@ Every scale carries the marker **"Descriptive, requires n >= PLACEHOLDER: minimu
 - Groups come from the optional question "Is English your first language?" (`languageBackground.englishFirstLanguage`), present only when the student agreed to it. "No" is the focal group and "Yes" the reference group; "I prefer not to say" and no answer are left out.
 - For each item of each scale (as in Item analysis): the difficulty in each group (available answers in that group) and the difference, focal minus reference, with the mean difference over the scale's items beside it. An item whose difference stands out from the scale's mean difference is a candidate for review.
 - Not shown unless each group has at least 10 students on the scale and on the item (PROVISIONAL, `ANALYSIS_CONFIG.difMinGroupN`; D-52).
-- It is a screen, not a DIF test: students are not matched on ability, so a difference may be a real difference between the groups. A matched method (for example Mantel-Haenszel) belongs to the pilot analysis.
+- It is a screen, not a DIF test: students are not matched on ability, so a difference may be a real difference between the groups. The matched methods (Mantel-Haenszel and the standardised mean difference) are in the pilot analysis (`analysis/lib/dif.js`).
 
 ### Cohort export
 
-Two files for R, SPSS or Excel, `skills5c-cohort-<YYYY-MM-DD>-responses.csv` and `-scores.csv`: the rows of each consenting student's `responses.csv` and `scores.csv` (`docs/DATA-SCHEMA.md`, CSV export), concatenated, with the same columns, after rescoring. Every row therefore carries `participantId`, `evaluationConsent` (always `true` here) and `scoringVersion` (the current one, except for records that could not be rescored). Practice rows are included and marked by `mode`, as in the student export (D-49).
+Three files for R, SPSS or Excel, `skills5c-cohort-<YYYY-MM-DD>-responses.csv`, `-scores.csv` and `-sittings.csv`: the rows of each consenting student's `responses.csv` and `scores.csv` (`docs/DATA-SCHEMA.md`, CSV export), concatenated, with the same columns, after rescoring; and, since S15, one row per sitting with the programme window, code, form and language background (`docs/DATA-SCHEMA.md`, sittings.csv; D-64), which the pilot analysis scripts (`analysis/`, `docs/VALIDATION-PLAN.md`) need to pair sittings and form language groups. Every row therefore carries `participantId`, `evaluationConsent` (always `true` here) and `scoringVersion` (the current one, except for records that could not be rescored). Practice rows are included and marked by `mode`, as in the student export (D-49).
 
 ## Provisional settings
 
