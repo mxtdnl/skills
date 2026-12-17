@@ -151,7 +151,7 @@ Rules to be applied to every assessment item after the pilot. A rule that fires 
 | Coach view | Every item statistic marked "Descriptive, requires n >= PLACEHOLDER" | The marker shows the minimum n confirmed under D-51 |
 | Never, before or after | A composite score across skills or facets, a rank, a percentile against other students, a radar chart (D-45), or any individual change claim without the conditions above | |
 
-## ## Provisional rules to be set from pilot data
+## Provisional rules to be set from pilot data
 
 Rules fixed before any data exists. Each must be reviewed against the pilot and recorded here with its evidence.
 
