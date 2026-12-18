@@ -24,7 +24,8 @@ import { PILOT_CONFIG, mergeConfig, isSet } from '../analysis/config.js';
 import { runPilotAnalysis, parseArgs } from '../analysis/run.js';
 import { sd } from '../src/stats/descriptive.js';
 import { toCsv } from '../src/report/csv.js';
-import { SITTING_COLUMNS, RESPONSE_COLUMNS, SCORE_COLUMNS } from '../src/report/export.js';
+import { SITTING_COLUMNS, RESPONSE_COLUMNS, SCORE_COLUMNS, practiceColumns, parsePracticeByTask } from '../src/report/export.js';
+import { ols, practiceAdjustedChange, exposureOf } from '../analysis/lib/practice.js';
 import { RCI_CONFIG } from '../src/report/rci.js';
 import { syntheticPilot, SYNTHETIC_DIR, PLANTED } from './write-synthetic-pilot.mjs';
 
@@ -366,7 +367,7 @@ test('run.js writes every output file and refuses missing inputs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'pilot-'));
   const f = (k) => join(SYNTHETIC_DIR, `synthetic-${k}.csv`);
   const { files } = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), out: dir });
-  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'rci-candidates.json']);
+  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json']);
   assert.ok((await readFile(join(dir, 'report.md'), 'utf8')).startsWith('# Pilot analysis\n\n> **SYNTHETIC DATA.'));
   await assert.rejects(runPilotAnalysis({ responses: f('responses'), out: dir }), /--responses, --scores and --sittings/);
   assert.deepEqual(parseArgs(['--out', 'x', '--scores', 'y']), { out: 'x', scores: 'y' });
@@ -390,4 +391,67 @@ test('extended attempts (D-21): timed attempts per step in the first window, and
   ] };
   const out = extendedAttempts(data, { windows: { first: 1 } });
   assert.deepEqual([...out.entries()], [['creativity|cr-t1', { timed: 2, extended: 1 }]], 'window 2 is not counted');
+});
+
+// ------------------------------------------------------------------ S16: practice exposure (D-69)
+
+test('ols against a hand-worked simple regression', () => {
+  // x = 0, 1, 2, 3; y = 1, 3, 2, 5. xbar 1.5, ybar 2.75, Sxx 5, Sxy 5.5: slope 1.1, intercept 1.1.
+  // Fitted 1.1, 2.2, 3.3, 4.4; residuals -0.1, 0.8, -1.3, 0.6; RSS 2.70; df 2; sigma^2 1.35.
+  // SE(slope) = sqrt(1.35 / 5) = 0.519615; SE(intercept) = sqrt(1.35 (1/4 + 2.25/5)) = 0.972111.
+  // t(0.975, 2) = 4.302653 (table), so the slope interval is 1.1 +- 2.235720.
+  const fit = ols([[1, 0], [1, 1], [1, 2], [1, 3]], [1, 3, 2, 5]);
+  close(fit.coef[0], 1.1, 1e-9); close(fit.coef[1], 1.1, 1e-9);
+  close(fit.se[1], 0.519615, 1e-6); close(fit.se[0], 0.972111, 1e-6);
+  assert.equal(fit.df, 2);
+  close(fit.ci[1].lo, 1.1 - 2.235720, 1e-4); close(fit.ci[1].hi, 1.1 + 2.235720, 1e-4);
+  assert.equal(ols([[1, 1], [1, 1], [1, 1]], [1, 2, 3]), null, 'singular');
+  assert.equal(ols([[1, 0], [1, 1]], [1, 2]), null, 'no residual degrees of freedom');
+});
+
+test('practiceAdjustedChange recovers an exact model, and says when practice or order cannot be estimated', () => {
+  // change = 0.2 + 0.1 order + 0.05 practice, exactly, order +-0.5.
+  const people = [['AB', 0], ['AB', 2], ['AB', 4], ['BA', 0], ['BA', 1], ['BA', 3]].map(([order, practice]) => ({ order, practice, change: 0.2 + 0.1 * (order === 'BA' ? 0.5 : -0.5) + 0.05 * practice }));
+  const r = practiceAdjustedChange(people);
+  assert.equal(r.n, 6); assert.equal(r.anyPractice, 4);
+  close(r.model.intercept.estimate, 0.2); close(r.model.order.estimate, 0.1); close(r.model.practice.estimate, 0.05);
+  close(r.model.practice.se, 0, 1e-9);
+  assert.equal(r.reason, null);
+  const flat = practiceAdjustedChange(people.map((p) => ({ ...p, practice: 2 })));
+  assert.equal(flat.model.practice, null);
+  assert.match(flat.reason, /does not vary/);
+  const oneOrder = practiceAdjustedChange(people.map((p) => ({ ...p, order: 'AB' })));
+  assert.equal(oneOrder.model.order, null);
+  assert.match(oneOrder.reason, /one form order/);
+  assert.equal(practiceAdjustedChange(people.slice(0, 3)).model, null, 'fewer than 4');
+});
+
+test('practice columns: empty off programme sittings, not recorded for migrated ones, round trip of practiceByTask', () => {
+  const tasks = [{ taskId: 'ct-t1', attempts: 3, completed: 2, activeMs: 4000 }, { taskId: 'ct-t2', attempts: 0, completed: 0, activeMs: 0 }];
+  const prog = { programme: { code: 'X1-1' }, practiceExposure: { recordedAt: '2027-01-01T00:00:00.000Z', tasks } };
+  const c = practiceColumns(prog);
+  assert.deepEqual(c, { practiceRecorded: true, practiceAttempts: 3, practiceCompleted: 2, practiceActiveMs: 4000, practiceByTask: 'ct-t1:3:2:4000;ct-t2:0:0:0' });
+  assert.deepEqual(parsePracticeByTask(c.practiceByTask), tasks);
+  const unknown = practiceColumns({ ...prog, practiceExposure: { ...prog.practiceExposure, tasks: [{ ...tasks[0], activeMs: null }] } });
+  assert.equal(unknown.practiceActiveMs, null);
+  assert.deepEqual(parsePracticeByTask(unknown.practiceByTask), [{ ...tasks[0], activeMs: null }]);
+  assert.equal(practiceColumns({ programme: { code: 'X1-1' }, practiceExposure: null }).practiceRecorded, false);
+  assert.equal(practiceColumns({ programme: null }).practiceRecorded, null);
+  assert.deepEqual(parsePracticeByTask(''), []);
+  assert.deepEqual(exposureOf({ recorded: true, tasks }, null), { attempts: 3, activeMs: 4000 }, 'all tasks for a self-report measure');
+  assert.equal(exposureOf(null, 'ct-t1'), null);
+});
+
+test('synthetic fixture: practice exposure by task is reported, and the planted CT-T4 practice effect is found', () => {
+  const t = results.practice.find((x) => x.taskId === PLANTED.practiceTask);
+  assert.ok(t.first.n > 0 && t.between.n > 0);
+  assert.equal(t.first.notRecorded, 0);
+  assert.ok(t.between.meanAttempts > 0);
+  const ct4 = results.measures.find((m) => m.measure === 'ct-t4.CT4').practice;
+  const ct2 = results.measures.find((m) => m.measure === 'ct-t2.CT2').practice;
+  assert.ok(ct4.model.practice.estimate > 0 && ct4.model.practice.ci.lo > 0, 'the planted effect: positive, interval above zero');
+  assert.ok(ct2.model.practice.ci.lo < 0 && ct2.model.practice.ci.hi > 0, 'no planted effect on CT-T2: the interval includes zero');
+  const md = markdown(results, TEST_CONFIG, {});
+  assert.match(md, /## Practice exposure by task/);
+  assert.match(md, /with practice as a covariate/);
 });

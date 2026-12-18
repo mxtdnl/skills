@@ -5,8 +5,8 @@
 //   npm run analysis:synthetic           runs on the synthetic fixture into analysis/output/synthetic/
 //
 // Input: the three cohort files from cohort.html (Export the cohort). Output in --out (default
-// analysis/output/, git-ignored): report.md, scales.csv, items.csv, measures.csv, durations.csv and
-// rci-candidates.json. See analysis/README.md and docs/VALIDATION-PLAN.md.
+// analysis/output/, git-ignored): report.md, scales.csv, items.csv, measures.csv, durations.csv,
+// practice.csv (S16) and rci-candidates.json. See analysis/README.md and docs/VALIDATION-PLAN.md.
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadDictionary } from '../src/skills/creativity/text.js';
@@ -14,7 +14,7 @@ import { loadSkills, SKILL_MODULES } from '../src/skills/registry.js';
 import { PILOT_CONFIG, mergeConfig } from './config.js';
 import { readPilotFiles } from './lib/read.js';
 import { analysePilot } from './lib/analyse.js';
-import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, rciCandidates, SYNTHETIC_BANNER } from './lib/report.js';
+import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, practiceCsv, rciCandidates, SYNTHETIC_BANNER } from './lib/report.js';
 
 export function parseArgs(argv) {
   const args = {};
@@ -43,6 +43,7 @@ export async function runPilotAnalysis({ responses, scores, sittings, out = 'ana
     'items.csv': itemsCsv(results),
     'measures.csv': measuresCsv(results),
     'durations.csv': durationsCsv(results),
+    'practice.csv': practiceCsv(results),
     'rci-candidates.json': `${JSON.stringify(rciCandidates(results), null, 2)}\n`,
   };
   for (const [name, text] of Object.entries(files)) await writeFile(join(out, name), text);

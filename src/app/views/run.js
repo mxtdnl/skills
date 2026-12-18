@@ -6,7 +6,7 @@ import { h, accentOf, confirmDialog, announce } from '../dom.js';
 import { stepsFor } from '../../skills/registry.js';
 import { runStep } from '../../skills/runner.js';
 import { toHash } from '../../core/router.js';
-import { loadData, recordFor, stepAllowed, nextStep, sittingState, nextProgrammeStep, activeProgramme } from '../progress.js';
+import { loadData, recordFor, stepAllowed, nextStep, sittingState, nextProgrammeStep, activeProgramme, withholdRules } from '../progress.js';
 
 export async function runView(app, { sittingId, stepId }) {
   const sitting = await app.store.load('sitting', sittingId);
@@ -62,6 +62,7 @@ export async function runView(app, { sittingId, stepId }) {
     async after() {
       const handle = runStep({
         skill, step, sitting, store: app.store, el: stage, existing, multiplier,
+        withholdRules: withholdRules(app.data, app.getSkill),
         onSaveError: () => { saveStatus.textContent = 'Your last answer could not be saved.'; },
       });
       app.running = handle;

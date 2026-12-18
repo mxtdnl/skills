@@ -11,7 +11,7 @@
 // the pilot's sitting codes. Everything left out is counted.
 import { readFile } from 'node:fs/promises';
 import { parseCsvObjects } from '../../src/report/csv.js';
-import { SITTING_COLUMNS, RESPONSE_COLUMNS, SCORE_COLUMNS } from '../../src/report/export.js';
+import { SITTING_COLUMNS, RESPONSE_COLUMNS, SCORE_COLUMNS, parsePracticeByTask } from '../../src/report/export.js';
 
 const codeStem = (code) => (code ? code.replace(/-\d$/, '') : null);
 
@@ -59,6 +59,8 @@ export function loadPilot(texts, config) {
       seed: Number(s.seed),
       englishFirstLanguage: s.englishFirstLanguage || null,
       complete: Boolean(s.completedAt),
+      // Practice before the sitting (S16): null for a sitting with no record (schema 6 data).
+      practice: s.practiceRecorded === 'true' ? { recorded: true, tasks: parsePracticeByTask(s.practiceByTask) } : null,
     });
   }
   const known = new Set(sittingsRaw.map((x) => x.sittingId));

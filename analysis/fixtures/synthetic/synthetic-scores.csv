@@ -160,8 +160,8 @@ P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -173,8 +173,8 @@ P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-02GC-PEB0S,S-TY4X6JSZQT4A9XRC,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-02GC-PEB0S,S-5XDAY0E8XWNEACV4,assessment,B,communication,self-report.CM1,CM1,3.8333333333333335,mean 1-5,1.7.0-draft,true
 P-02GC-PEB0S,S-5XDAY0E8XWNEACV4,assessment,B,communication,self-report.CM2,CM2,3.6666666666666665,mean 1-5,1.7.0-draft,true
@@ -495,8 +495,8 @@ P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-1PDR-SHWTT,S-HJS9NG26Z482M9NF,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-1PDR-SHWTT,S-M1G28SYQ5BN6NA08,assessment,A,communication,self-report.CM1,CM1,3,mean 1-5,1.7.0-draft,true
 P-1PDR-SHWTT,S-M1G28SYQ5BN6NA08,assessment,A,communication,self-report.CM2,CM2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -635,8 +635,8 @@ P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-1PDR-SHWTT,S-75Z1ANPBQ0XHVSQ7,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-1PDR-SHWTT,S-JA8213FEDE58VTAH,assessment,A,communication,self-report.CM1,CM1,2.1666666666666665,mean 1-5,1.7.0-draft,true
 P-1PDR-SHWTT,S-JA8213FEDE58VTAH,assessment,A,communication,self-report.CM2,CM2,2,mean 1-5,1.7.0-draft,true
@@ -798,8 +798,8 @@ P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -811,8 +811,8 @@ P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-C4NVEY3D9YETC6DA,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-28YZ-X9Z40,S-CTP9FN7RNEWGCBFW,assessment,B,collaboration,self-report.CO1,CO1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-28YZ-X9Z40,S-CTP9FN7RNEWGCBFW,assessment,B,collaboration,self-report.CO2,CO2,2.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -1021,8 +1021,8 @@ P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-28YZ-X9Z40,S-D7K1KVGSAQEQBMXM,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-28YZ-X9Z40,S-PTXRWRYE6X97N8AG,assessment,B,curiosity,self-report.CU1,CU1,3.3333333333333335,mean 1-5,1.7.0-draft,true
 P-28YZ-X9Z40,S-PTXRWRYE6X97N8AG,assessment,B,curiosity,self-report.CU2,CU2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -1080,8 +1080,8 @@ P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -1093,8 +1093,8 @@ P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-352W-9TP85,S-5TRVN05BDMG9JQRV,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-352W-9TP85,S-8ZMD6G3PMA5C40MX,assessment,A,communication,self-report.CM1,CM1,3.1666666666666665,mean 1-5,1.7.0-draft,true
 P-352W-9TP85,S-8ZMD6G3PMA5C40MX,assessment,A,communication,self-report.CM2,CM2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -1362,8 +1362,8 @@ P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-352W-9TP85,S-J07TJCPR2MGXSHHB,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -1471,8 +1471,8 @@ P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -1484,8 +1484,8 @@ P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-N65P8YNM89BF61S2,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-3CQ0-FZCQB,S-QB2Y6W3BCGM3Y42N,assessment,A,creativity,self-report.CR1,CR1,2.5,mean 1-5,1.7.0-draft,true
 P-3CQ0-FZCQB,S-QB2Y6W3BCGM3Y42N,assessment,A,creativity,self-report.CR2,CR2,2.75,mean 1-5,1.7.0-draft,true
@@ -1676,8 +1676,8 @@ P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -1689,8 +1689,8 @@ P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-3CQ0-FZCQB,S-EKFAMWG1CYFQJA6B,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-3CQ0-FZCQB,S-VT84J17W3VN8G05W,assessment,B,curiosity,self-report.CU1,CU1,1.8333333333333333,mean 1-5,1.7.0-draft,true
 P-3CQ0-FZCQB,S-VT84J17W3VN8G05W,assessment,B,curiosity,self-report.CU2,CU2,1.6666666666666667,mean 1-5,1.7.0-draft,true
@@ -1911,8 +1911,8 @@ P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RBQT18MT1T579VH3,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-3JEE-BJP1Q,S-Z4FN6A2MAH9FF0QK,assessment,A,communication,self-report.CM1,CM1,3.5,mean 1-5,1.7.0-draft,true
 P-3JEE-BJP1Q,S-Z4FN6A2MAH9FF0QK,assessment,A,communication,self-report.CM2,CM2,2.6666666666666665,mean 1-5,1.7.0-draft,true
@@ -2087,8 +2087,8 @@ P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-3JEE-BJP1Q,S-RKTFJ1QB95HQA8HX,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-3JEE-BJP1Q,S-ZHCXR0C90K0SMZWJ,assessment,B,collaboration,self-report.CO1,CO1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-3JEE-BJP1Q,S-ZHCXR0C90K0SMZWJ,assessment,B,collaboration,self-report.CO2,CO2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -2211,8 +2211,8 @@ P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-3XEP-JMHSC,S-MFRCBJ0K47P6R5VT,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -2319,8 +2319,8 @@ P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -2332,8 +2332,8 @@ P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
+P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
 P-3XEP-JMHSC,S-24K8WNX8HBE52DSX,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-3XEP-JMHSC,S-3Z84FGBSH2RNKG9A,assessment,B,collaboration,self-report.CO1,CO1,2,mean 1-5,1.7.0-draft,true
 P-3XEP-JMHSC,S-3Z84FGBSH2RNKG9A,assessment,B,collaboration,self-report.CO2,CO2,2.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -2536,8 +2536,8 @@ P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -2549,8 +2549,8 @@ P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-65TWWTHPVTZV1PCT,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-418H-PYWD5,S-G03NZ8SSY7DXZDXN,assessment,B,communication,self-report.CM1,CM1,4,mean 1-5,1.7.0-draft,true
 P-418H-PYWD5,S-G03NZ8SSY7DXZDXN,assessment,B,communication,self-report.CM2,CM2,4,mean 1-5,1.7.0-draft,true
@@ -2815,8 +2815,8 @@ P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t2.rawScore,,8,raw,1.7.0-draft,true
-P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t2.CT2,CT2,1,proportion,1.7.0-draft,true
+P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -2828,8 +2828,8 @@ P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-418H-PYWD5,S-JXMDS8MAKG5E9Y64,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-4EBG-EYZG0,S-6MQSV88J2W4Y605Y,assessment,A,communication,self-report.CM1,CM1,3.5,mean 1-5,1.7.0-draft,true
 P-4EBG-EYZG0,S-6MQSV88J2W4Y605Y,assessment,A,communication,self-report.CM2,CM2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -2992,8 +2992,8 @@ P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -3005,8 +3005,8 @@ P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-W2VM4A7X4143ZH5P,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-4EBG-EYZG0,S-8YVAKVQ89AG20QN9,assessment,B,collaboration,self-report.CO1,CO1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-4EBG-EYZG0,S-8YVAKVQ89AG20QN9,assessment,B,collaboration,self-report.CO2,CO2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -3110,8 +3110,8 @@ P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-4EBG-EYZG0,S-NDNWCZTBDMAA1YM5,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-4EBG-EYZG0,S-SADJG22GDJEXV380,assessment,B,creativity,self-report.CR1,CR1,3.5,mean 1-5,1.7.0-draft,true
 P-4EBG-EYZG0,S-SADJG22GDJEXV380,assessment,B,creativity,self-report.CR2,CR2,2.75,mean 1-5,1.7.0-draft,true
@@ -3236,8 +3236,8 @@ P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
+P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-5KQR-S73Q7,S-8207HSS7P21Y0KYC,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -3499,8 +3499,8 @@ P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-5KQR-S73Q7,S-JZ18J6KP5DEK88KJ,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-5KQR-S73Q7,S-NZ1S7S0C9NDGB7F3,assessment,A,curiosity,self-report.CU1,CU1,4,mean 1-5,1.7.0-draft,true
 P-5KQR-S73Q7,S-NZ1S7S0C9NDGB7F3,assessment,A,curiosity,self-report.CU2,CU2,4.333333333333333,mean 1-5,1.7.0-draft,true
@@ -3700,8 +3700,8 @@ P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
+P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -3713,8 +3713,8 @@ P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-X4HP4KC4TWYZ0ST0,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-5XQY-XJAFF,S-01MMX0N4Z2C8R1FN,assessment,A,collaboration,self-report.CO1,CO1,1.5,mean 1-5,1.7.0-draft,true
 P-5XQY-XJAFF,S-01MMX0N4Z2C8R1FN,assessment,A,collaboration,self-report.CO2,CO2,2,mean 1-5,1.7.0-draft,true
@@ -3890,8 +3890,8 @@ P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-5XQY-XJAFF,S-VP8X1MTR86F4D0FE,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-7VX4KHVJXWE5BDAS,assessment,B,collaboration,self-report.CO1,CO1,3.1666666666666665,mean 1-5,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-7VX4KHVJXWE5BDAS,assessment,B,collaboration,self-report.CO2,CO2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -4054,8 +4054,8 @@ P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -4067,8 +4067,8 @@ P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-GPPA04BEABA264DN,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-2GE09CDQJFJKZF2K,assessment,A,communication,self-report.CM1,CM1,3.1666666666666665,mean 1-5,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-2GE09CDQJFJKZF2K,assessment,A,communication,self-report.CM2,CM2,3,mean 1-5,1.7.0-draft,true
@@ -4154,8 +4154,8 @@ P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -4167,8 +4167,8 @@ P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-MGZDZE50DFDMBYN5,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-SXNSZ2RS4Z23KHT8,assessment,A,curiosity,self-report.CU1,CU1,3.3333333333333335,mean 1-5,1.7.0-draft,true
 P-6D5Z-1ZA6S,S-SXNSZ2RS4Z23KHT8,assessment,A,curiosity,self-report.CU2,CU2,3.5,mean 1-5,1.7.0-draft,true
@@ -4371,8 +4371,8 @@ P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-EFV0QAR4Q62TNSX5,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -4443,8 +4443,8 @@ P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -4456,8 +4456,8 @@ P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-8CA7CGHJG8944E8N,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-95HQ2TMRKFR6P50R,assessment,A,curiosity,self-report.CU1,CU1,3,mean 1-5,1.7.0-draft,true
 P-6Y1Q-VV1KC,S-95HQ2TMRKFR6P50R,assessment,A,curiosity,self-report.CU2,CU2,3,mean 1-5,1.7.0-draft,true
@@ -4620,8 +4620,8 @@ P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-7GHF-NDHGE,S-2N65WBGGKC22A22P,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -4939,8 +4939,8 @@ P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-7GHF-NDHGE,S-QH8G1TD88F4M2GE7,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -5129,8 +5129,8 @@ P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
+P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-Y881R6EAAYD4Q8CJ,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-7SWV-3SZJA,S-6410XR4VMWKCM0QT,assessment,A,curiosity,self-report.CU1,CU1,1.1666666666666667,mean 1-5,1.7.0-draft,true
 P-7SWV-3SZJA,S-6410XR4VMWKCM0QT,assessment,A,curiosity,self-report.CU2,CU2,1.6666666666666667,mean 1-5,1.7.0-draft,true
@@ -5228,8 +5228,8 @@ P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -5241,8 +5241,8 @@ P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-7SWV-3SZJA,S-NZD57D55WBDJZ3WY,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-7SWV-3SZJA,S-VZR51W5QJHFGX96H,assessment,A,communication,self-report.CM1,CM1,1.5,mean 1-5,1.7.0-draft,true
 P-7SWV-3SZJA,S-VZR51W5QJHFGX96H,assessment,A,communication,self-report.CM2,CM2,1.5,mean 1-5,1.7.0-draft,true
@@ -5328,8 +5328,8 @@ P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -5341,8 +5341,8 @@ P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-8DW2ZQ2D3D59VCZN,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-7TD0-DDMB3,S-PN1903D2PNXQ1JXZ,assessment,A,communication,self-report.CM1,CM1,2.1666666666666665,mean 1-5,1.7.0-draft,true
 P-7TD0-DDMB3,S-PN1903D2PNXQ1JXZ,assessment,A,communication,self-report.CM2,CM2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -5505,8 +5505,8 @@ P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -5518,8 +5518,8 @@ P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-7TD0-DDMB3,S-0VM4X0ZJJ3ZRMKB3,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-7TD0-DDMB3,S-4D4RJ5KNWM2NYZ4K,assessment,B,communication,self-report.CM1,CM1,2.6666666666666665,mean 1-5,1.7.0-draft,true
 P-7TD0-DDMB3,S-4D4RJ5KNWM2NYZ4K,assessment,B,communication,self-report.CM2,CM2,2,mean 1-5,1.7.0-draft,true
@@ -5682,8 +5682,8 @@ P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-8EV2-FSY43,S-7KNZHF4WZJB50HWK,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -5872,8 +5872,8 @@ P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-8EV2-FSY43,S-DPGP5MCF2FXDS5YW,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8EV2-FSY43,S-E1FXCW2QH04X00GP,assessment,A,communication,self-report.CM1,CM1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-8EV2-FSY43,S-E1FXCW2QH04X00GP,assessment,A,communication,self-report.CM2,CM2,2.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -6138,8 +6138,8 @@ P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -6151,8 +6151,8 @@ P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-7X8M3JSZPBHQEB1F,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8EWW-KFFVA,S-S67T13BEX51YX0AJ,assessment,A,creativity,self-report.CR1,CR1,3.5,mean 1-5,1.7.0-draft,true
 P-8EWW-KFFVA,S-S67T13BEX51YX0AJ,assessment,A,creativity,self-report.CR2,CR2,2.5,mean 1-5,1.7.0-draft,true
@@ -6213,8 +6213,8 @@ P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
-P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
+P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -6226,8 +6226,8 @@ P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-8EWW-KFFVA,S-DBSEKD6W8E0GE0QH,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8EWW-KFFVA,S-EY44FD95FM1NV8R0,assessment,B,creativity,self-report.CR1,CR1,2.5,mean 1-5,1.7.0-draft,true
 P-8EWW-KFFVA,S-EY44FD95FM1NV8R0,assessment,B,creativity,self-report.CR2,CR2,3.75,mean 1-5,1.7.0-draft,true
@@ -6430,8 +6430,8 @@ P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -6443,8 +6443,8 @@ P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-5KFK5G6KS47Z7SYM,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8F1F-JQK72,S-5QGQMRSSQ7XWWGRD,assessment,B,curiosity,self-report.CU1,CU1,3.6666666666666665,mean 1-5,1.7.0-draft,true
 P-8F1F-JQK72,S-5QGQMRSSQ7XWWGRD,assessment,B,curiosity,self-report.CU2,CU2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -6567,8 +6567,8 @@ P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-8F1F-JQK72,S-CFVZS94Y39C3NB78,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -6744,8 +6744,8 @@ P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-8TXR-J6DSK,S-H2X6ZKNBPF8BDWZS,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -6986,8 +6986,8 @@ P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -6999,8 +6999,8 @@ P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-8TXR-J6DSK,S-A4B78FYH839HM88A,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8TXR-J6DSK,S-VQAPZNXRYGWPBNDB,assessment,A,creativity,self-report.CR1,CR1,2.5,mean 1-5,1.7.0-draft,true
 P-8TXR-J6DSK,S-VQAPZNXRYGWPBNDB,assessment,A,creativity,self-report.CR2,CR2,1.5,mean 1-5,1.7.0-draft,true
@@ -7240,8 +7240,8 @@ P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
+P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -7253,8 +7253,8 @@ P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-WNJ0SAZJXYN76HHV,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,self-report.CT1,CT1,3.75,mean 1-5,1.7.0-draft,true
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,self-report.CT2,CT2,4,mean 1-5,1.7.0-draft,true
@@ -7288,8 +7288,8 @@ P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-8TXV-KQK3G,S-5DB5DP6HN3HD10SP,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8TXV-KQK3G,S-9RPWEN77HPF0ZDN2,assessment,B,creativity,self-report.CR1,CR1,4.25,mean 1-5,1.7.0-draft,true
 P-8TXV-KQK3G,S-9RPWEN77HPF0ZDN2,assessment,B,creativity,self-report.CR2,CR2,3.5,mean 1-5,1.7.0-draft,true
@@ -7557,8 +7557,8 @@ P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -7570,8 +7570,8 @@ P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
+P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
 P-8V6H-BBXW7,S-Z8MB0V05ZDZD5EGP,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-8V6H-BBXW7,S-ZEZJ1EV7KY0MKVBA,assessment,B,curiosity,self-report.CU1,CU1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-8V6H-BBXW7,S-ZEZJ1EV7KY0MKVBA,assessment,B,curiosity,self-report.CU2,CU2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -7875,8 +7875,8 @@ P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -7888,8 +7888,8 @@ P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-89KY6QZ09CB9SW4P,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-9AGZ-V3RB1,S-94Y6QV07TTBF3XK3,assessment,A,creativity,self-report.CR1,CR1,3.75,mean 1-5,1.7.0-draft,true
 P-9AGZ-V3RB1,S-94Y6QV07TTBF3XK3,assessment,A,creativity,self-report.CR2,CR2,2.75,mean 1-5,1.7.0-draft,true
@@ -8048,8 +8048,8 @@ P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -8061,8 +8061,8 @@ P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-9AGZ-V3RB1,S-B2CV2ZMDVCBN8PYM,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-9AGZ-V3RB1,S-J0C1ZT8ENQF5YJH8,assessment,B,curiosity,self-report.CU1,CU1,3.3333333333333335,mean 1-5,1.7.0-draft,true
 P-9AGZ-V3RB1,S-J0C1ZT8ENQF5YJH8,assessment,B,curiosity,self-report.CU2,CU2,3.6666666666666665,mean 1-5,1.7.0-draft,true
@@ -8233,8 +8233,8 @@ P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -8246,8 +8246,8 @@ P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
+P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-B0DN9PYF14AS3TF1,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-9QYB-TX34X,S-J74KHEQGWJ2X4AH9,assessment,B,curiosity,self-report.CU1,CU1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-9QYB-TX34X,S-J74KHEQGWJ2X4AH9,assessment,B,curiosity,self-report.CU2,CU2,2.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -8419,8 +8419,8 @@ P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-9QYB-TX34X,S-735TWM4BQD2H1ASY,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-9QYB-TX34X,S-A2GVSXFMEHAZ44VF,assessment,B,collaboration,self-report.CO1,CO1,2.5,mean 1-5,1.7.0-draft,true
 P-9QYB-TX34X,S-A2GVSXFMEHAZ44VF,assessment,B,collaboration,self-report.CO2,CO2,2.6666666666666665,mean 1-5,1.7.0-draft,true
@@ -8547,8 +8547,8 @@ P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
-P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
+P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-A00G-0D1CA,S-4NTJ8G0KCWZVRB9J,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -8691,8 +8691,8 @@ P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -8704,8 +8704,8 @@ P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-A00G-0D1CA,S-86DYH7VA1Y2H1MG2,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-A00G-0D1CA,S-CRG78YXEMCPKY8HE,assessment,B,communication,self-report.CM1,CM1,4.333333333333333,mean 1-5,1.7.0-draft,true
 P-A00G-0D1CA,S-CRG78YXEMCPKY8HE,assessment,B,communication,self-report.CM2,CM2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -9010,8 +9010,8 @@ P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-AKV8-Q3JHV,S-Z9Z7M1GT3RCMXSQE,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -9128,8 +9128,8 @@ P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-AKV8-Q3JHV,S-MCGP7784MBQ192DS,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-AKV8-Q3JHV,S-PR0XG43C3KGVFQ5K,assessment,B,communication,self-report.CM1,CM1,2.3333333333333335,mean 1-5,1.7.0-draft,true
 P-AKV8-Q3JHV,S-PR0XG43C3KGVFQ5K,assessment,B,communication,self-report.CM2,CM2,2.5,mean 1-5,1.7.0-draft,true
@@ -9299,8 +9299,8 @@ P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -9312,8 +9312,8 @@ P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-AXNT-J139V,S-R8Z50N70GZY8T783,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-AXNT-J139V,S-WE0FK45W8NK71BBQ,assessment,B,collaboration,self-report.CO1,CO1,3.6666666666666665,mean 1-5,1.7.0-draft,true
 P-AXNT-J139V,S-WE0FK45W8NK71BBQ,assessment,B,collaboration,self-report.CO2,CO2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -9718,8 +9718,8 @@ P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -9731,8 +9731,8 @@ P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-ZY6BWS00TMWVXG2D,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-B8AZ-D6X3B,S-69VACCC61DCPBN52,assessment,A,creativity,self-report.CR1,CR1,3.75,mean 1-5,1.7.0-draft,true
 P-B8AZ-D6X3B,S-69VACCC61DCPBN52,assessment,A,creativity,self-report.CR2,CR2,3.75,mean 1-5,1.7.0-draft,true
@@ -9825,8 +9825,8 @@ P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -9838,8 +9838,8 @@ P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-B8AZ-D6X3B,S-FJBXE5F1PZ6DY37J,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-B8AZ-D6X3B,S-Q0QWM8D417Z7A5P0,assessment,A,collaboration,self-report.CO1,CO1,3.6666666666666665,mean 1-5,1.7.0-draft,true
 P-B8AZ-D6X3B,S-Q0QWM8D417Z7A5P0,assessment,A,collaboration,self-report.CO2,CO2,3.6666666666666665,mean 1-5,1.7.0-draft,true
@@ -10072,8 +10072,8 @@ P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -10085,8 +10085,8 @@ P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-B8JZ-JXK86,S-QCKYBD5MQA7BR45P,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-B8JZ-JXK86,S-7KX7K663MS89K27R,assessment,A,communication,self-report.CM1,CM1,2.5,mean 1-5,1.7.0-draft,true
 P-B8JZ-JXK86,S-7KX7K663MS89K27R,assessment,A,communication,self-report.CM2,CM2,2.5,mean 1-5,1.7.0-draft,true
@@ -10389,8 +10389,8 @@ P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -10402,8 +10402,8 @@ P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-QN2W8KA4JCDDEC9F,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-BRS9-WS8MJ,S-WKX8SE19AMFRWETP,assessment,A,curiosity,self-report.CU1,CU1,3,mean 1-5,1.7.0-draft,true
 P-BRS9-WS8MJ,S-WKX8SE19AMFRWETP,assessment,A,curiosity,self-report.CU2,CU2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -10530,8 +10530,8 @@ P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-BRS9-WS8MJ,S-X0YCBY26YRWRB42J,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -10780,8 +10780,8 @@ P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -10793,8 +10793,8 @@ P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-VAPNK78ZV5RVE0PK,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-D0S7-F53AP,S-2VP1SAT7QQHZAYXH,assessment,A,creativity,self-report.CR1,CR1,3,mean 1-5,1.7.0-draft,true
 P-D0S7-F53AP,S-2VP1SAT7QQHZAYXH,assessment,A,creativity,self-report.CR2,CR2,3.25,mean 1-5,1.7.0-draft,true
@@ -10905,8 +10905,8 @@ P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-D0S7-F53AP,S-3S53WZ2KK4CB5N6K,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-D0S7-F53AP,S-GT844AH0E8FG4HV8,assessment,A,communication,self-report.CM1,CM1,3.5,mean 1-5,1.7.0-draft,true
 P-D0S7-F53AP,S-GT844AH0E8FG4HV8,assessment,A,communication,self-report.CM2,CM2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -11065,8 +11065,8 @@ P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -11078,8 +11078,8 @@ P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-FFNDQT2DCPQT9935,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-DH61-728GJ,S-KNK8WZQJFGT7ACFP,assessment,A,curiosity,self-report.CU1,CU1,1.8333333333333333,mean 1-5,1.7.0-draft,true
 P-DH61-728GJ,S-KNK8WZQJFGT7ACFP,assessment,A,curiosity,self-report.CU2,CU2,1.8333333333333333,mean 1-5,1.7.0-draft,true
@@ -11255,8 +11255,8 @@ P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-DH61-728GJ,S-NABZEW6GMDG1DRHQ,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-DH61-728GJ,S-PJ2YKS249PAGQH4W,assessment,B,curiosity,self-report.CU1,CU1,1.6666666666666667,mean 1-5,1.7.0-draft,true
 P-DH61-728GJ,S-PJ2YKS249PAGQH4W,assessment,B,curiosity,self-report.CU2,CU2,1.6666666666666667,mean 1-5,1.7.0-draft,true
@@ -11488,8 +11488,8 @@ P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -11501,8 +11501,8 @@ P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-X6X2W1JAN2397Q6P,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-E3Q5-RRCH8,S-5VTHZ3J27MS6YRAM,assessment,A,communication,self-report.CM1,CM1,2.1666666666666665,mean 1-5,1.7.0-draft,true
 P-E3Q5-RRCH8,S-5VTHZ3J27MS6YRAM,assessment,A,communication,self-report.CM2,CM2,1.6666666666666667,mean 1-5,1.7.0-draft,true
@@ -11595,8 +11595,8 @@ P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -11608,8 +11608,8 @@ P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-E3Q5-RRCH8,S-JW4VMS0THK1FGTNS,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-E3Q5-RRCH8,S-NK3Q1KYP6YJK2K6H,assessment,A,collaboration,self-report.CO1,CO1,1.6666666666666667,mean 1-5,1.7.0-draft,true
 P-E3Q5-RRCH8,S-NK3Q1KYP6YJK2K6H,assessment,A,collaboration,self-report.CO2,CO2,1.8333333333333333,mean 1-5,1.7.0-draft,true
@@ -11890,8 +11890,8 @@ P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-EQQ3-W46TQ,S-3H7BQCCJW8YKKNB1,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-EQQ3-W46TQ,S-56ESB081N37JBH3B,assessment,A,creativity,self-report.CR1,CR1,2,mean 1-5,1.7.0-draft,true
 P-EQQ3-W46TQ,S-56ESB081N37JBH3B,assessment,A,creativity,self-report.CR2,CR2,2.25,mean 1-5,1.7.0-draft,true
@@ -12164,8 +12164,8 @@ P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
-P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
+P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -12177,8 +12177,8 @@ P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-SQ74Z4G2Z7AB35JH,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-GFWN-8YW6M,S-WG4PTBVKQH9HS2PD,assessment,A,communication,self-report.CM1,CM1,4.666666666666667,mean 1-5,1.7.0-draft,true
 P-GFWN-8YW6M,S-WG4PTBVKQH9HS2PD,assessment,A,communication,self-report.CM2,CM2,4.166666666666667,mean 1-5,1.7.0-draft,true
@@ -12373,8 +12373,8 @@ P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t2.rawScore,,8,raw,1.7.0-draft,true
-P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t2.CT2,CT2,1,proportion,1.7.0-draft,true
+P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
+P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -12386,8 +12386,8 @@ P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-GFWN-8YW6M,S-RP8NPEQGWXM32XR2,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,self-report.CT1,CT1,2.75,mean 1-5,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,self-report.CT2,CT2,3.5,mean 1-5,1.7.0-draft,true
@@ -12408,8 +12408,8 @@ P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-HQQF-0W31W,S-0B7WGARME4P244QV,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -12727,8 +12727,8 @@ P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -12740,8 +12740,8 @@ P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-HQQF-0W31W,S-RTHGAGN4DF7AXFK4,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-J16W-VNY8F,S-5R4RV4A897AC33MF,assessment,A,creativity,self-report.CR1,CR1,4.5,mean 1-5,1.7.0-draft,true
 P-J16W-VNY8F,S-5R4RV4A897AC33MF,assessment,A,creativity,self-report.CR2,CR2,4.75,mean 1-5,1.7.0-draft,true
@@ -12802,8 +12802,8 @@ P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -12815,8 +12815,8 @@ P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-J16W-VNY8F,S-F7FRE44B0ZAND0M3,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-J16W-VNY8F,S-R1FHXN7BGVQQ7ZZ6,assessment,A,communication,self-report.CM1,CM1,4.333333333333333,mean 1-5,1.7.0-draft,true
 P-J16W-VNY8F,S-R1FHXN7BGVQQ7ZZ6,assessment,A,communication,self-report.CM2,CM2,4.166666666666667,mean 1-5,1.7.0-draft,true
@@ -13226,8 +13226,8 @@ P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -13239,8 +13239,8 @@ P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-J438-1NB22,S-V5M1F5NV16S86F0Z,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-J438-1NB22,S-VNEAAMVTSKW4GP5E,assessment,B,communication,self-report.CM1,CM1,3.1666666666666665,mean 1-5,1.7.0-draft,true
 P-J438-1NB22,S-VNEAAMVTSKW4GP5E,assessment,B,communication,self-report.CM2,CM2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -13402,8 +13402,8 @@ P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -13415,8 +13415,8 @@ P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-J438-1NB22,S-R4SA1JCFZ9WH6A60,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-J438-1NB22,S-Y10EAANVMEVTXWCH,assessment,A,collaboration,self-report.CO1,CO1,3.5,mean 1-5,1.7.0-draft,true
 P-J438-1NB22,S-Y10EAANVMEVTXWCH,assessment,A,collaboration,self-report.CO2,CO2,3.5,mean 1-5,1.7.0-draft,true
@@ -13612,8 +13612,8 @@ P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-JCC5-ZD3H1,S-Y4893X1CRE4AAQET,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -13719,8 +13719,8 @@ P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -13732,8 +13732,8 @@ P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-JCC5-ZD3H1,S-8RT8NSH017WS9MNC,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-JCC5-ZD3H1,S-FGAZYYJ5648ZNRNR,assessment,A,collaboration,self-report.CO1,CO1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-JCC5-ZD3H1,S-FGAZYYJ5648ZNRNR,assessment,A,collaboration,self-report.CO2,CO2,2.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -13901,8 +13901,8 @@ P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -13914,8 +13914,8 @@ P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-KBE4M3W1SBHTYMSC,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-KC07-TT46Y,S-PTBJDCFT4J8VH95E,assessment,B,communication,self-report.CM1,CM1,2.3333333333333335,mean 1-5,1.7.0-draft,true
 P-KC07-TT46Y,S-PTBJDCFT4J8VH95E,assessment,B,communication,self-report.CM2,CM2,1.5,mean 1-5,1.7.0-draft,true
@@ -14014,8 +14014,8 @@ P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t4.rawScore,,0,raw,1.7.0-draft,true
-P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t4.CT4,CT4,0,proportion,1.7.0-draft,true
+P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-KC07-TT46Y,S-3WE205M50D2FVC6S,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-KC07-TT46Y,S-A186910KNQ821Z82,assessment,B,creativity,self-report.CR1,CR1,2.25,mean 1-5,1.7.0-draft,true
 P-KC07-TT46Y,S-A186910KNQ821Z82,assessment,B,creativity,self-report.CR2,CR2,1.75,mean 1-5,1.7.0-draft,true
@@ -14280,8 +14280,8 @@ P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -14293,8 +14293,8 @@ P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-NZJA69CRZMQXY9EK,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-Z8MNSE30B4RMTY9J,assessment,A,creativity,self-report.CR1,CR1,1.75,mean 1-5,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-Z8MNSE30B4RMTY9J,assessment,A,creativity,self-report.CR2,CR2,1.75,mean 1-5,1.7.0-draft,true
@@ -14497,8 +14497,8 @@ P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
+P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-M0VQ-FEC2Q,S-V3YWZ5R6CKYWM9NA,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -14609,8 +14609,8 @@ P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -14622,8 +14622,8 @@ P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
-P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
+P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-B75JWH7B0SK1PCRG,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-MEHZ-JQMFG,S-BA0VVCJYZV9D52TP,assessment,A,collaboration,self-report.CO1,CO1,3.8333333333333335,mean 1-5,1.7.0-draft,true
 P-MEHZ-JQMFG,S-BA0VVCJYZV9D52TP,assessment,A,collaboration,self-report.CO2,CO2,3.5,mean 1-5,1.7.0-draft,true
@@ -14811,8 +14811,8 @@ P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
+P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -14824,8 +14824,8 @@ P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-MEHZ-JQMFG,S-SG4BR0F6HH8PTKA1,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-MEHZ-JQMFG,S-Z44E06QHGEMP6F5G,assessment,A,creativity,self-report.CR1,CR1,3.25,mean 1-5,1.7.0-draft,true
 P-MEHZ-JQMFG,S-Z44E06QHGEMP6F5G,assessment,A,creativity,self-report.CR2,CR2,4,mean 1-5,1.7.0-draft,true
@@ -15028,8 +15028,8 @@ P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
+P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -15041,8 +15041,8 @@ P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-QSH0FFJMP96J0Y0C,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-RBKX-K5A9E,S-21YW98P7S3X6EFFY,assessment,A,collaboration,self-report.CO1,CO1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-RBKX-K5A9E,S-21YW98P7S3X6EFFY,assessment,A,collaboration,self-report.CO2,CO2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -15205,8 +15205,8 @@ P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -15218,8 +15218,8 @@ P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-RBKX-K5A9E,S-Y8E3383J2M4QSBXX,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-SGSP-8RT8T,S-2T4GFHZ9MK4MTDZX,assessment,A,collaboration,self-report.CO1,CO1,4.166666666666667,mean 1-5,1.7.0-draft,true
 P-SGSP-8RT8T,S-2T4GFHZ9MK4MTDZX,assessment,A,collaboration,self-report.CO2,CO2,4,mean 1-5,1.7.0-draft,true
@@ -15345,8 +15345,8 @@ P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -15358,8 +15358,8 @@ P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
-P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
+P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-KQEY8B2F1PATVXH1,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-SGSP-8RT8T,S-T9JPZ47HKXVHJYYH,assessment,A,curiosity,self-report.CU1,CU1,4,mean 1-5,1.7.0-draft,true
 P-SGSP-8RT8T,S-T9JPZ47HKXVHJYYH,assessment,A,curiosity,self-report.CU2,CU2,4.166666666666667,mean 1-5,1.7.0-draft,true
@@ -15454,8 +15454,8 @@ P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-SGSP-8RT8T,S-DM9V44BHT3EJ5HPK,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -15736,8 +15736,8 @@ P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-V9DN-M11SD,S-NPS8FHSKX9RD8AJR,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -15913,8 +15913,8 @@ P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -15926,8 +15926,8 @@ P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-V9DN-M11SD,S-TQ3985JRT3818TSG,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-VGKA-8ST6Q,S-B75PT8QC8A6Q275M,assessment,A,curiosity,self-report.CU1,CU1,4.5,mean 1-5,1.7.0-draft,true
 P-VGKA-8ST6Q,S-B75PT8QC8A6Q275M,assessment,A,curiosity,self-report.CU2,CU2,4.166666666666667,mean 1-5,1.7.0-draft,true
@@ -15985,8 +15985,8 @@ P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t2.rawScore,,8,raw,1.7.0-draft,true
+P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t2.CT2,CT2,1,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -15998,8 +15998,8 @@ P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-C6RMZ9F2HXAS7MVK,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-VGKA-8ST6Q,S-GK77DR7NFM2FN0X9,assessment,A,creativity,self-report.CR1,CR1,3.75,mean 1-5,1.7.0-draft,true
 P-VGKA-8ST6Q,S-GK77DR7NFM2FN0X9,assessment,A,creativity,self-report.CR2,CR2,4,mean 1-5,1.7.0-draft,true
@@ -16194,8 +16194,8 @@ P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
+P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-VGKA-8ST6Q,S-837XX9RZ6G5PQ7TB,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -16371,8 +16371,8 @@ P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-VRD9-2C47P,S-HSNHCWH2QRWX6Z6C,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -16548,8 +16548,8 @@ P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -16561,8 +16561,8 @@ P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-VRD9-2C47P,S-CSFDK6HR8N2SZ3NV,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-VRD9-2C47P,S-VN7C11SMHT08JBVF,assessment,B,creativity,self-report.CR1,CR1,2.5,mean 1-5,1.7.0-draft,true
 P-VRD9-2C47P,S-VN7C11SMHT08JBVF,assessment,B,creativity,self-report.CR2,CR2,2.5,mean 1-5,1.7.0-draft,true
@@ -16766,8 +16766,8 @@ P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t2.rawScore,,7,raw,1.7.0-draft,true
+P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t2.CT2,CT2,0.875,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -16779,8 +16779,8 @@ P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-T7ES7K79SJ0EYQFC,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-W0ZD-H21Q7,S-WE8FC61J77HW9AQN,assessment,B,communication,self-report.CM1,CM1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-W0ZD-H21Q7,S-WE8FC61J77HW9AQN,assessment,B,communication,self-report.CM2,CM2,3.5,mean 1-5,1.7.0-draft,true
@@ -16878,8 +16878,8 @@ P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-W0ZD-H21Q7,S-DPSHK7XH91R04HW8,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-W0ZD-H21Q7,S-GGGXYNTVCNM7ES1T,assessment,A,curiosity,self-report.CU1,CU1,2.8333333333333335,mean 1-5,1.7.0-draft,true
 P-W0ZD-H21Q7,S-GGGXYNTVCNM7ES1T,assessment,A,curiosity,self-report.CU2,CU2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -17043,8 +17043,8 @@ P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t2.rawScore,,6,raw,1.7.0-draft,true
-P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t2.CT2,CT2,0.75,proportion,1.7.0-draft,true
+P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -17056,8 +17056,8 @@ P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-AK8QPZW6A9DEED92,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WHT2-FA5Z6,S-VE91JW7JGHKX046T,assessment,A,communication,self-report.CM1,CM1,2.6666666666666665,mean 1-5,1.7.0-draft,true
 P-WHT2-FA5Z6,S-VE91JW7JGHKX046T,assessment,A,communication,self-report.CM2,CM2,3.5,mean 1-5,1.7.0-draft,true
@@ -17200,8 +17200,8 @@ P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-WHT2-FA5Z6,S-5577KNPHY3SWRBZM,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WHT2-FA5Z6,S-9MR6RJB8WJ7TQ8TX,assessment,A,curiosity,self-report.CU1,CU1,3.3333333333333335,mean 1-5,1.7.0-draft,true
 P-WHT2-FA5Z6,S-9MR6RJB8WJ7TQ8TX,assessment,A,curiosity,self-report.CU2,CU2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -17474,8 +17474,8 @@ P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
-P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
+P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -17487,8 +17487,8 @@ P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-PMWS1TZ0EWJMEEKA,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WJE7-JET16,S-Y6QJ122MH74FVDG1,assessment,A,communication,self-report.CM1,CM1,3.8333333333333335,mean 1-5,1.7.0-draft,true
 P-WJE7-JET16,S-Y6QJ122MH74FVDG1,assessment,A,communication,self-report.CM2,CM2,3.3333333333333335,mean 1-5,1.7.0-draft,true
@@ -17696,8 +17696,8 @@ P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-WJE7-JET16,S-W3JYX25AW9AQBQVK,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WYNV-E8V3Y,S-035DB7HQD1ATBT65,assessment,A,creativity,self-report.CR1,CR1,3,mean 1-5,1.7.0-draft,true
 P-WYNV-E8V3Y,S-035DB7HQD1ATBT65,assessment,A,creativity,self-report.CR2,CR2,3,mean 1-5,1.7.0-draft,true
@@ -17804,8 +17804,8 @@ P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-KTNEXQJ1AR37PAGX,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WYNV-E8V3Y,S-MEDGF92D5K5MFY1W,assessment,A,curiosity,self-report.CU1,CU1,3,mean 1-5,1.7.0-draft,true
 P-WYNV-E8V3Y,S-MEDGF92D5K5MFY1W,assessment,A,curiosity,self-report.CU2,CU2,3.1666666666666665,mean 1-5,1.7.0-draft,true
@@ -17928,8 +17928,8 @@ P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -17941,8 +17941,8 @@ P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t4.rawScore,,6,raw,1.7.0-draft,true
+P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t4.CT4,CT4,1,proportion,1.7.0-draft,true
 P-WYNV-E8V3Y,S-D29RGNHE8KESJ9RV,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-WYNV-E8V3Y,S-DHYDJT8KNSMZYXZZ,assessment,B,communication,self-report.CM1,CM1,3.5,mean 1-5,1.7.0-draft,true
 P-WYNV-E8V3Y,S-DHYDJT8KNSMZYXZZ,assessment,B,communication,self-report.CM2,CM2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -18149,8 +18149,8 @@ P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
-P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
+P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
+P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -18162,8 +18162,8 @@ P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-FM94K8H7B6AC9619,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-YJQS-JF7HQ,S-MS1THZ295KPP4C55,assessment,A,collaboration,self-report.CO1,CO1,1,mean 1-5,1.7.0-draft,true
 P-YJQS-JF7HQ,S-MS1THZ295KPP4C55,assessment,A,collaboration,self-report.CO2,CO2,1.5,mean 1-5,1.7.0-draft,true
@@ -18391,8 +18391,8 @@ P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t2.rawScore,,0,raw,1.7.0-draft,true
-P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t2.CT2,CT2,0,proportion,1.7.0-draft,true
+P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-YJQS-JF7HQ,S-XMEQPDQV0ZZMQQB5,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -18426,8 +18426,8 @@ P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -18439,8 +18439,8 @@ P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-073FC6YMRBTVG9ZY,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-Z2DK-N0FA1,S-69SNJHE1AWFCN968,assessment,A,curiosity,self-report.CU1,CU1,1.5,mean 1-5,1.7.0-draft,true
 P-Z2DK-N0FA1,S-69SNJHE1AWFCN968,assessment,A,curiosity,self-report.CU2,CU2,1.6666666666666667,mean 1-5,1.7.0-draft,true
@@ -18688,8 +18688,8 @@ P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-Z2DK-N0FA1,S-GCME71SRP3Y8D05J,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-Z2DK-N0FA1,S-PGTTPA19YHHRSP94,assessment,A,collaboration,self-report.CO1,CO1,1.3333333333333333,mean 1-5,1.7.0-draft,true
 P-Z2DK-N0FA1,S-PGTTPA19YHHRSP94,assessment,A,collaboration,self-report.CO2,CO2,1.3333333333333333,mean 1-5,1.7.0-draft,true
@@ -18922,8 +18922,8 @@ P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -18935,8 +18935,8 @@ P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
+P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-MHQC5NKHQHG0BP55,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,self-report.CT1,CT1,1.75,mean 1-5,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,self-report.CT2,CT2,1.75,mean 1-5,1.7.0-draft,true
@@ -18957,8 +18957,8 @@ P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -18970,8 +18970,8 @@ P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-ZAZF-5AQSY,S-CPB8VPNYYNPJ6YK5,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZAZF-5AQSY,S-DFA1CB09F83G12PQ,assessment,A,creativity,self-report.CR1,CR1,2.75,mean 1-5,1.7.0-draft,true
 P-ZAZF-5AQSY,S-DFA1CB09F83G12PQ,assessment,A,creativity,self-report.CR2,CR2,2.75,mean 1-5,1.7.0-draft,true
@@ -19276,8 +19276,8 @@ P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
-P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
+P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
+P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -19289,8 +19289,8 @@ P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
-P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
+P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
+P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-ZK4XXZQBD93V80RR,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZPTH-FR0N4,S-GQMYSSR0GMS5RTQT,assessment,A,communication,self-report.CM1,CM1,2.6666666666666665,mean 1-5,1.7.0-draft,true
 P-ZPTH-FR0N4,S-GQMYSSR0GMS5RTQT,assessment,A,communication,self-report.CM2,CM2,2.8333333333333335,mean 1-5,1.7.0-draft,true
@@ -19393,8 +19393,8 @@ P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t4.rawScore,,4,raw,1.7.0-draft,true
-P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t4.CT4,CT4,0.6666666666666666,proportion,1.7.0-draft,true
+P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t4.rawScore,,5,raw,1.7.0-draft,true
+P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t4.CT4,CT4,0.8333333333333334,proportion,1.7.0-draft,true
 P-ZPTH-FR0N4,S-P5S3C18EMS04XC1D,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZPTH-FR0N4,S-Q4JGKP4W9ZA265SK,assessment,A,creativity,self-report.CR1,CR1,2.5,mean 1-5,1.7.0-draft,true
 P-ZPTH-FR0N4,S-Q4JGKP4W9ZA265SK,assessment,A,creativity,self-report.CR2,CR2,3.25,mean 1-5,1.7.0-draft,true
@@ -19557,8 +19557,8 @@ P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t2.rawScore,,3,raw,1.7.0-draft,true
+P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t2.CT2,CT2,0.375,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true
@@ -19570,8 +19570,8 @@ P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.answered,,10,,1.7.0-
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.revisionGain,CT3,0.6000000000000001,signed,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
-P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
+P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t4.rawScore,,2,raw,1.7.0-draft,true
+P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t4.CT4,CT4,0.3333333333333333,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-F26ZEA25V2ZK1MH6,assessment,A,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZWJC-15SAW,S-HY3DEWYRFX359ETX,assessment,A,collaboration,self-report.CO1,CO1,2.1666666666666665,mean 1-5,1.7.0-draft,true
 P-ZWJC-15SAW,S-HY3DEWYRFX359ETX,assessment,A,collaboration,self-report.CO2,CO2,2,mean 1-5,1.7.0-draft,true
@@ -19705,8 +19705,8 @@ P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t2.rawScore,,1,raw,1.7.0-draft,true
-P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t2.CT2,CT2,0.125,proportion,1.7.0-draft,true
+P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -19718,8 +19718,8 @@ P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.answered,,10,,1.7.0-
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.revisionAccuracy,CT3,1,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.revisionGain,CT3,3.700743415417188e-17,signed,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t3.activeMs,,29000,ms,1.7.0-draft,true
-P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t4.rawScore,,1,raw,1.7.0-draft,true
-P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t4.CT4,CT4,0.16666666666666666,proportion,1.7.0-draft,true
+P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t4.rawScore,,3,raw,1.7.0-draft,true
+P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t4.CT4,CT4,0.5,proportion,1.7.0-draft,true
 P-ZWJC-15SAW,S-6AH1MAV31TH8DDE1,assessment,B,critical,ct-t4.activeMs,,13250,ms,1.7.0-draft,true
 P-ZWJC-15SAW,S-DEYNN6T2XDA1SGXD,assessment,B,curiosity,self-report.CU1,CU1,1.6666666666666667,mean 1-5,1.7.0-draft,true
 P-ZWJC-15SAW,S-DEYNN6T2XDA1SGXD,assessment,B,curiosity,self-report.CU2,CU2,2,mean 1-5,1.7.0-draft,true
@@ -19984,8 +19984,8 @@ P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t2.rawScore,,5,raw,1.7.0-draft,true
+P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t2.CT2,CT2,0.625,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t3.rawScore,,6,raw,1.7.0-draft,true
 P-ZWW2-PGVY4,S-ZJV5Y5GHVNQGK81P,assessment,B,critical,ct-t3.CT3,CT3,0.715,proportion,1.7.0-draft,true
@@ -20056,8 +20056,8 @@ P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t1.CT1,CT1,0.5,proporti
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t1.abstract,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t1.deontic,CT1,0.5,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t1.activeMs,,17750,ms,1.7.0-draft,true
-P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t2.rawScore,,4,raw,1.7.0-draft,true
-P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t2.CT2,CT2,0.5,proportion,1.7.0-draft,true
+P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t2.rawScore,,2,raw,1.7.0-draft,true
+P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t2.CT2,CT2,0.25,proportion,1.7.0-draft,true
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t2.activeMs,,17750,ms,1.7.0-draft,true
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t3.rawScore,,2,raw,1.7.0-draft,true
 P-ZWW2-PGVY4,S-E1T2TH27X6YFQ9Y2,assessment,A,critical,ct-t3.CT3,CT3,0.5149999999999999,proportion,1.7.0-draft,true

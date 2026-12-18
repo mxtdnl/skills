@@ -6,6 +6,7 @@
 // Response: { lines: string[], final: boolean, elapsedMs: number }. Assessment mode gives no
 // feedback.
 
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { timedListTask } from '../common/timed-list.js';
 import { analyse, indicators, linesOf } from './questions-score.js';
 
@@ -35,11 +36,30 @@ function text(item) {
   };
 }
 
-function feedback({ lines, item, make }) {
+function feedback({ lines, item, make, ctx }) {
   const results = analyse(linesOf({ lines }), item);
   const s = indicators(results);
   const box = make('div', 'card card-top task-summary task-ideas-feedback');
   box.append(make('h2', null, 'Your questions'));
+  // Evaluation cohort (S16, D-69): which lines counted, but no label of the kind of each question
+  // and no explanation of the two kinds, which would teach the first-word rule.
+  if (ctx && ctx.withholdRules) {
+    box.append(make('p', null, results.length === 0
+      ? 'You did not write any questions this time.'
+      : `You wrote ${results.length} ${results.length === 1 ? 'line' : 'lines'}. ${s.questions} ${s.questions === 1 ? 'counts as a question' : 'count as different questions'}.`));
+    if (results.length) {
+      const list = make('ol', 'idea-list');
+      for (const r of results) {
+        const li = make('li', `idea-line ${r.status === 'scorable' ? 'counted' : 'not-counted'}`);
+        li.append(make('span', 'idea-text', r.text));
+        if (r.status !== 'scorable') li.append(make('span', 'idea-reason small', REASON[r.status]));
+        list.append(li);
+      }
+      box.append(list);
+    }
+    box.append(make('p', null, shown(WITHHELD.practice)), make('p', 'small quiet', 'This is practice: it is not stored as a result.'));
+    return box;
+  }
   box.append(make('p', null, results.length === 0
     ? 'You did not write any questions this time.'
     : `You wrote ${results.length} ${results.length === 1 ? 'line' : 'lines'}. ${s.questions} ${s.questions === 1 ? 'counts as a question' : 'count as different questions'}: ${s.explanatory} ${s.explanatory === 1 ? 'asks' : 'ask'} why, how or what if, and ${s.factual} ${s.factual === 1 ? 'asks' : 'ask'} for a fact.`));

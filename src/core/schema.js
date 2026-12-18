@@ -71,6 +71,15 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {string} scoringVersion
  * @property {string} startedAt
  * @property {string | null} completedAt
+ * @property {PracticeExposure | null} [practiceExposure]  programme sittings only (schema 7, S16): practice
+ *                                             before the sitting; null when not recorded (migrated)
+ */
+
+/**
+ * @typedef {object} PracticeExposure
+ * @property {string} recordedAt               the sitting's startedAt: practice started before it is counted
+ * @property {{ taskId: string, attempts: number, completed: number, activeMs: number | null }[]} tasks
+ *                                             one entry per task of the skill with a practice step
  */
 
 /**
@@ -264,6 +273,26 @@ export const RECORDS = {
       scoringVersion: VERSION,
       startedAt: ISO,
       completedAt: { type: ['string', 'null'], format: 'date-time' },
+      practiceExposure: {
+        type: ['object', 'null'],
+        optional: true,
+        description: 'Programme sittings only: practice task attempts in this browser started before the sitting, per task of the skill, as a snapshot taken when the sitting was created. Null when not recorded (programme sittings migrated from schema 6). Recorded for the pilot (D-69); never scored. Added in schema version 7.',
+        properties: {
+          recordedAt: ISO,
+          tasks: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                taskId: SLUG,
+                attempts: { type: 'integer', minimum: 0 },
+                completed: { type: 'integer', minimum: 0 },
+                activeMs: { type: ['number', 'null'], minimum: 0, description: 'Total active time of the counted attempts; null when any of them has none (from before schema 5).' },
+              },
+            },
+          },
+        },
+      },
     },
   },
   taskAttempt: {
@@ -444,6 +473,12 @@ const CROSS_FIELD = {
       if (m && m[2] === 'E' && r.programme.end !== true) errors.push({ path: '$.programme.end', message: 'must be true when the code ends in E' });
       if (r.programme.skillOrder[r.programme.position] !== r.skillId) errors.push({ path: '$.programme.position', message: 'must point at this sitting\'s skill in skillOrder' });
     } else if (r.windowId !== null && r.windowId !== 'self') errors.push({ path: '$.windowId', message: 'must be "self" outside a programme sitting' });
+    if (r.practiceExposure !== undefined && !r.programme) errors.push({ path: '$.practiceExposure', message: 'is recorded only on programme sittings' });
+    if (r.practiceExposure && Array.isArray(r.practiceExposure.tasks)) {
+      r.practiceExposure.tasks.forEach((t, i) => {
+        if (t && Number.isInteger(t.completed) && Number.isInteger(t.attempts) && t.completed > t.attempts) errors.push({ path: `$.practiceExposure.tasks[${i}].completed`, message: 'is more than attempts' });
+      });
+    }
   },
 };
 

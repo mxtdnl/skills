@@ -17,6 +17,7 @@
 // shuffled per sitting (ctx.rngFor('facts')), with nothing to say which of them the teammates also
 // know. DOM is built with createElement and textContent only (audit K-5).
 
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { maker } from '../common/ui.js';
 import { YOU, replay, factsOf, ownUnshared, bestOption } from './team-model.js';
 
@@ -243,6 +244,12 @@ export function mount(el, ctx) {
     const best = bestOption(item);
     const box = make('div', 'card card-top task-summary team-feedback');
     box.append(make('h2', null, 'What happened'));
+    // Evaluation cohort (S16, D-69): the outcome only. Which facts were hidden, which came out,
+    // and the explanation of hidden profiles would teach the strategy that scores pooling.
+    if (ctx.withholdRules) {
+      box.append(make('p', null, shown(WITHHELD.coT2)), make('p', 'small quiet', 'This is practice: it is not stored as a result.'));
+      return box;
+    }
     box.append(make('p', null, state.decision === best
       ? `The team chose ${inSentence(option(best).label)}, which is the best option when all the facts are put together.`
       : `When all the facts are put together, the best option is ${inSentence(option(best).label)}.`));

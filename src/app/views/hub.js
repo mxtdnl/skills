@@ -112,7 +112,7 @@ function programmeEntry(app) {
       confirmLabel: 'Start the sitting',
     });
     if (!ok) return;
-    for (const s of newProgrammeSittings({ participant: app.data.participant, code: check.code, window: check.window, end: check.end, skillOrder: order })) {
+    for (const s of newProgrammeSittings({ participant: app.data.participant, code: check.code, window: check.window, end: check.end, skillOrder: order, data: app.data, getSkill: app.getSkill })) {
       await app.store.save('sitting', s);
     }
     announce(`Programme sitting ${check.code} started.`);

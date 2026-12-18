@@ -7,6 +7,7 @@
 // Response (src/skills/creativity/ideas-score.js): { lines: string[], final: boolean,
 // elapsedMs: number }. Assessment mode gives no feedback.
 
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { timedListTask, LIMIT_MS, EXTEND_OFFER_MS, EXTEND_MS } from '../common/timed-list.js';
 import { analyse, indicators, linesOf } from './ideas-score.js';
 
@@ -53,6 +54,9 @@ function feedback({ lines, item, words, make, doc, ctx }) {
 
   const box = make('div', 'card card-top task-summary task-ideas-feedback');
   box.append(make('h2', null, `Your ${words.noun[1]}`));
+  // Evaluation cohort (S16, D-69): which lines counted, but no kinds of idea (used or not tried),
+  // no rare-idea tags and no count of kinds, which coach the flexibility and originality scores.
+  if (ctx.withholdRules) return withheldFeedback({ results, s, words, make, box });
   box.append(make('p', null, results.length === 0
     ? `You did not write any ${words.noun[1]} this time.`
     : `You wrote ${results.length} ${results.length === 1 ? 'line' : 'lines'}. ${s.fluency} ${s.fluency === 1 ? 'counts as a different idea' : 'count as different ideas'}, in ${s.flexibility} of the ${item.categories.length} kinds of ${words.noun[0]} this practice looks for.`));
@@ -92,6 +96,24 @@ function feedback({ lines, item, words, make, doc, ctx }) {
     if (unused.length > 3) box.append(make('p', 'small quiet', `There are ${unused.length - 3} more kinds you did not use. Next time, when ideas run out, try looking at the ${item.kind === 'uses' ? 'object' : 'situation'} from a different angle.`));
   }
   box.append(make('p', 'small quiet', 'This is practice: it is not stored as a result. Which ideas are rare is estimated by the authors for now, not yet measured from students\' answers.'));
+  return box;
+}
+
+function withheldFeedback({ results, s, words, make, box }) {
+  box.append(make('p', null, results.length === 0
+    ? `You did not write any ${words.noun[1]} this time.`
+    : `You wrote ${results.length} ${results.length === 1 ? 'line' : 'lines'}. ${s.fluency} ${s.fluency === 1 ? 'counts as a different idea' : 'count as different ideas'}.`));
+  if (results.length) {
+    const list = make('ol', 'idea-list');
+    for (const r of results) {
+      const li = make('li', `idea-line ${r.status === 'valid' ? 'counted' : 'not-counted'}`);
+      li.append(make('span', 'idea-text', r.text));
+      if (r.status !== 'valid') li.append(make('span', 'idea-reason small', REASON[r.status]));
+      list.append(li);
+    }
+    box.append(list);
+  }
+  box.append(make('p', null, shown(WITHHELD.practice)), make('p', 'small quiet', 'This is practice: it is not stored as a result.'));
   return box;
 }
 

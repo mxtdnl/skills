@@ -195,17 +195,49 @@ export function checkProgrammeCode(data, input, skillOrder) {
  * fixed order given, each recording the order and its position in it. The form of every skill is
  * set by the window number (assignForm).
  */
-export function newProgrammeSittings({ participant, code, window, end = false, skillOrder, now = () => Date.now() }) {
+export function newProgrammeSittings({ participant, code, window, end = false, skillOrder, now = () => Date.now(), data = null, getSkill = null }) {
   const formId = assignForm({ participantId: participant.id, programmeWindow: window });
-  return skillOrder.map((skillId, position) => newSitting({
-    participant,
-    skillId,
-    mode: 'assessment',
-    windowId: programmeWindowId(code),
-    programme: { code, window, end: Boolean(end), skillOrder: skillOrder.slice(), position },
-    formId,
-    now,
-  }));
+  return skillOrder.map((skillId, position) => {
+    const sitting = newSitting({
+      participant,
+      skillId,
+      mode: 'assessment',
+      windowId: programmeWindowId(code),
+      programme: { code, window, end: Boolean(end), skillOrder: skillOrder.slice(), position },
+      formId,
+      now,
+    });
+    const skill = getSkill && getSkill(skillId);
+    sitting.practiceExposure = data && skill ? practiceExposure(data, skill, sitting.startedAt) : null;
+    return sitting;
+  });
+}
+
+/**
+ * Practice exposure before a programme sitting (S16, D-69 option b; docs/DATA-SCHEMA.md,
+ * Practice exposure): for every task of the skill that has a practice step, the practice task
+ * attempts in this browser started before `before`, how many of them were completed, and their
+ * total active time. A snapshot taken when the programme sitting is created, so practice after
+ * it never changes it. `activeMs` is null when any counted attempt has no recorded active time
+ * (attempts from before schema 5).
+ * @param {object} data    loadData() result
+ * @param {object} skill   manifest
+ * @param {string} before  ISO date-time
+ * @returns {{ recordedAt: string, tasks: { taskId: string, attempts: number, completed: number, activeMs: number | null }[] }}
+ */
+export function practiceExposure(data, skill, before) {
+  const practiceIds = new Set(sittingsOf(data, skill.id, 'practice').map((s) => s.id));
+  const tasks = stepsFor(skill, 'practice').filter((s) => s.kind === 'task').map((step) => {
+    const list = data.attempts.filter((a) => practiceIds.has(a.sittingId) && a.taskId === step.id && a.startedAt < before);
+    const timed = list.every((a) => typeof a.activeMs === 'number');
+    return {
+      taskId: step.id,
+      attempts: list.length,
+      completed: list.filter((a) => a.status === 'complete').length,
+      activeMs: timed ? list.reduce((t, a) => t + a.activeMs, 0) : null,
+    };
+  });
+  return { recordedAt: before, tasks };
 }
 
 /**
@@ -239,3 +271,51 @@ export function stepAllowed(data, sitting, step, steps, getSkill) {
   }
   return true;
 }
+
+/**
+ * Is a programme battery complete? Every sitting of the code is complete: by `completedAt`, or,
+ * when a registry lookup is given, by its steps.
+ */
+function batteryComplete(data, code, getSkill) {
+  const sittings = programmeSittings(data, code);
+  return sittings.length > 0 && sittings.every((s) => {
+    if (s.completedAt) return true;
+    const skill = getSkill && getSkill(s.skillId);
+    return skill ? sittingState(data, s, stepsFor(skill, 'assessment')) === 'complete' : false;
+  });
+}
+
+/**
+ * Evaluation-cohort gating (S16, D-69 options a and b, decided by the owner 2026-12-18;
+ * docs/DATA-SCHEMA.md, Evaluation cohort). A student is in an evaluation cohort when:
+ *   - they have an assessment programme sitting whose code does not end in E (a start sitting,
+ *     complete or not), and
+ *   - no end battery (a code ending in E, `programme.end`) is complete that was started after
+ *     their latest start sitting.
+ * While this holds, the tool withholds every explanation that discloses a scoring rule. Consent
+ * plays no part: every student in a programme is treated alike, so the cohort is not split by an
+ * answer that can change later. A self-directed sitting never puts a student in the cohort.
+ *
+ * An end battery in progress does not end the cohort: everything is shown again once it is
+ * complete. A new start sitting after a completed end battery starts a new cohort.
+ *
+ * @param {object} data  loadData() result
+ * @param {(skillId: string) => object | undefined} [getSkill]  registry lookup, to judge completeness by steps
+ * @returns {{ inCohort: boolean, startCode: string | null, endCode: string | null }}
+ *   startCode: the latest start code; endCode: the completed end code that closed it, if any
+ */
+export function evaluationCohort(data, getSkill) {
+  const programme = data.sittings.filter((s) => s.mode === 'assessment' && s.programme);
+  const starts = programme.filter((s) => s.programme.end !== true);
+  if (!starts.length) return { inCohort: false, startCode: null, endCode: null };
+  const latestStart = starts.reduce((a, b) => (byStart(a, b) >= 0 ? a : b));
+  const endCodes = [...new Set(programme.filter((s) => s.programme.end === true).map((s) => s.programme.code))];
+  const closing = endCodes.find((code) => {
+    const first = programmeSittings(data, code)[0];
+    return first.startedAt >= latestStart.startedAt && batteryComplete(data, code, getSkill);
+  }) || null;
+  return { inCohort: closing === null, startCode: latestStart.programme.code, endCode: closing };
+}
+
+/** True while explanations that disclose a scoring rule are withheld (evaluationCohort). */
+export const withholdRules = (data, getSkill) => evaluationCohort(data, getSkill).inCohort;

@@ -21,7 +21,44 @@ export const RESPONSE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mo
 export const SCORE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'skillId', 'measure', 'facet', 'value', 'scale',
   'scoringVersion', 'evaluationConsent']);
 export const SITTING_COLUMNS = Object.freeze(['participantId', 'sittingId', 'skillId', 'mode', 'windowId', 'programmeCode', 'window', 'formId', 'seed',
-  'startedAt', 'completedAt', 'appVersion', 'scoringVersion', 'englishFirstLanguage', 'evaluationConsent']);
+  'startedAt', 'completedAt', 'appVersion', 'scoringVersion', 'englishFirstLanguage', 'evaluationConsent',
+  // S16 (D-69): practice before a programme sitting; docs/DATA-SCHEMA.md, sittings.csv.
+  'practiceRecorded', 'practiceAttempts', 'practiceCompleted', 'practiceActiveMs', 'practiceByTask']);
+
+/**
+ * The practice exposure columns of one sitting (S16). Empty for sittings that are not programme
+ * sittings; practiceRecorded false (and the rest empty) for a programme sitting with no record
+ * (migrated from schema 6). practiceByTask lists every practice task of the skill as
+ * taskId:attempts:completed:activeMs, separated by semicolons, with activeMs empty when unknown;
+ * practiceActiveMs is empty when any task's is.
+ */
+export function practiceColumns(s) {
+  const none = { practiceRecorded: null, practiceAttempts: null, practiceCompleted: null, practiceActiveMs: null, practiceByTask: null };
+  if (!s.programme) return none;
+  const x = s.practiceExposure;
+  if (!x || !Array.isArray(x.tasks)) return { ...none, practiceRecorded: false };
+  const total = (k) => x.tasks.reduce((t, e) => t + e[k], 0);
+  return {
+    practiceRecorded: true,
+    practiceAttempts: total('attempts'),
+    practiceCompleted: total('completed'),
+    practiceActiveMs: x.tasks.every((e) => typeof e.activeMs === 'number') ? total('activeMs') : null,
+    practiceByTask: x.tasks.map((e) => `${e.taskId}:${e.attempts}:${e.completed}:${typeof e.activeMs === 'number' ? e.activeMs : ''}`).join(';'),
+  };
+}
+
+/**
+ * Parse a practiceByTask cell back into entries (the pilot analysis, analysis/lib/data.js).
+ * @param {string | null} cell
+ * @returns {{ taskId: string, attempts: number, completed: number, activeMs: number | null }[]}
+ */
+export function parsePracticeByTask(cell) {
+  if (cell === null || cell === undefined || cell === '') return [];
+  return String(cell).split(';').map((part) => {
+    const [taskId, attempts, completed, activeMs] = part.split(':');
+    return { taskId, attempts: Number(attempts), completed: Number(completed), activeMs: activeMs === '' || activeMs === undefined ? null : Number(activeMs) };
+  });
+}
 
 const byStart = (a, b) => (a.startedAt === b.startedAt ? a.id.localeCompare(b.id) : a.startedAt.localeCompare(b.startedAt));
 
@@ -254,6 +291,7 @@ export function sittingRows(bundle) {
     scoringVersion: s.scoringVersion,
     englishFirstLanguage: language,
     evaluationConsent: bundle.evaluationConsent,
+    ...practiceColumns(s),
   }));
 }
 

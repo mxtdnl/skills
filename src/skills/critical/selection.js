@@ -10,6 +10,7 @@
 // if the cards chosen are exactly the key, so choosing every card, or none, is never correct
 // (audit B-4). Abstract and deontic items are reported as separate sub-scores (audit A-4).
 
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { maker, firstOpen, choiceCard, setPressed, lockAll, mark, feedbackBox, nextButton, KEYS } from '../common/ui.js';
 
 /**
@@ -135,6 +136,14 @@ export function mount(el, ctx) {
       lockAll(list);
       submit.remove();
       error.textContent = '';
+      // Evaluation cohort (S16, D-69): right or not, but no key, no card-by-card reasons and no
+      // worked explanation, which would teach the principle that keys every item.
+      if (ctx.withholdRules) {
+        const go = nextButton(make, last, next, ['Next problem', 'Finish']);
+        status.replaceChildren(feedbackBox(make, right, [shown(WITHHELD.ctT1)]), go);
+        go.focus();
+        return;
+      }
       const reasons = make('ul', 'task-reasons');
       for (const { b, cardIndex } of cards) {
         const mustTurn = key.includes(cardIndex);
