@@ -38,7 +38,7 @@ function script(taskId, item, i, ctx) {
     case 'ct-t2': case 'ct-t4': case 'pick': return [r({ choice: i % 3 ? item.key : (item.key + 1) % (item.options || [0, 1]).length, position: 0, order: [0, 1, 2, 3] })];
     case 'ct-t3': return [
       r({ phase: 'initial', choice: i % 2, confidence: [60, 70, 80, 90][i % 4] }),
-      ...(item.revision ? [r({ phase: 'revised', choice: item.key, confidence: 80 })] : []),
+      ...(item.revision ? [r({ phase: 'revised', choice: item.key, confidence: 80, evidenceId: item.revision.id })] : []),
     ];
     case 'cr-t1': case 'cr-t2': return [
       r({ lines: ['use it as a doorstop'], final: false, elapsedMs: 30000 }),

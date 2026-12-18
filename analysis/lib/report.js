@@ -27,7 +27,9 @@ export function scalesCsv(results) {
   const cols = ['skillId', 'step', 'formId', 'responseScale', 'facet', 'binary', 'respondents', 'n', 'alpha', 'alphaLo', 'alphaHi', 'bootstrapUsed', 'omega', 'omegaHeywood',
     // S18 (P-9): the method-factor model for negatively keyed items (lib/method.js).
     'mfUsable', 'mfOmegaTotal', 'mfOmegaHierarchical', 'mfMethodShare', 'mfSrmrOne', 'mfSrmrMethod', 'mfNegative', 'mfPositive',
-    'scoreMean', 'scoreSd', 'flaggedRecords', 'alphaUnflagged', 'nUnflagged', 'difFocalN', 'difReferenceN', 'difReported'];
+    'scoreMean', 'scoreSd', 'flaggedRecords', 'alphaUnflagged', 'nUnflagged', 'difFocalN', 'difReferenceN', 'difReported',
+    // S19 (D-74): proportion correct on matching-consistent and matching-inconsistent items (CT-T1 only).
+    'matchConsistentItems', 'matchConsistentP', 'matchInconsistentItems', 'matchInconsistentP', 'matchDifference'];
   return toCsv(cols, results.scales.map((s) => {
     const [focalN, refN] = Object.values(s.dif.n);
     return {
@@ -38,6 +40,9 @@ export function scalesCsv(results) {
       scoreMean: s.scoreMean, scoreSd: s.scoreSd,
       flaggedRecords: s.flaggedRecords, alphaUnflagged: s.alphaUnflagged, nUnflagged: s.nUnflagged,
       difFocalN: focalN, difReferenceN: refN, difReported: s.dif.reported,
+      matchConsistentItems: s.matching && s.matching.consistent.items, matchConsistentP: s.matching && s.matching.consistent.proportion,
+      matchInconsistentItems: s.matching && s.matching.inconsistent.items, matchInconsistentP: s.matching && s.matching.inconsistent.proportion,
+      matchDifference: s.matching && s.matching.difference,
     };
   }));
 }
@@ -55,7 +60,9 @@ function methodCells(mf) {
 export function itemsCsv(results) {
   const cols = ['skillId', 'step', 'formId', 'responseScale', 'facet', 'itemId', 'itemStatus', 'keying', 'answered', 'mean', 'difficulty', 'itemRest', 'alphaIfDeleted', 'modalShare', 'loading',
     'generalLoading', 'methodLoading',
-    'difMethod', 'difStrata', 'alphaMH', 'deltaMH', 'chi2MH', 'pMH', 'smd', 'smdSd', 'focalMatched', ...RULES.map((r) => r.id)];
+    'difMethod', 'difStrata', 'alphaMH', 'deltaMH', 'chi2MH', 'pMH', 'smd', 'smdSd', 'focalMatched', ...RULES.map((r) => r.id),
+    // S19 (D-74): CT-T1 items whose key is the cards named in the rule; blank for other items.
+    'matching'];
   const rows = [];
   for (const s of results.scales) {
     for (const it of s.items) {
@@ -65,6 +72,7 @@ export function itemsCsv(results) {
         answered: it.answered, mean: it.mean, difficulty: it.difficulty, itemRest: it.itemRest, alphaIfDeleted: it.alphaIfDeleted, modalShare: it.modalShare, loading: it.loading,
         generalLoading: s.methodFactor && s.methodFactor.usable ? it.generalLoading : null, methodLoading: s.methodFactor && s.methodFactor.usable ? it.methodLoading : null,
         difMethod: d.method, difStrata: d.strata, alphaMH: d.alphaMH, deltaMH: d.deltaMH, chi2MH: d.chi2MH, pMH: d.p, smd: d.smd, smdSd: d.smdSd, focalMatched: d.focalMatched,
+        matching: typeof it.matching === 'boolean' ? it.matching : null,
       };
       for (const r of RULES) {
         const dec = s.decisions.find((x) => x.itemId === it.id && x.rule === r.id);
@@ -128,6 +136,19 @@ export function practiceCsv(results) {
     firstN: t.first.n, firstNotRecorded: t.first.notRecorded, firstMeanAttempts: t.first.meanAttempts, firstMedianAttempts: t.first.medianAttempts, firstAnyShare: t.first.anyShare, firstMedianMinutes: t.first.medianMinutes,
     secondN: t.second.n, secondNotRecorded: t.second.notRecorded, secondMeanAttempts: t.second.meanAttempts, secondMedianAttempts: t.second.medianAttempts, secondAnyShare: t.second.anyShare, secondMedianMinutes: t.second.medianMinutes,
     betweenN: t.between.n, betweenMeanAttempts: t.between.meanAttempts, betweenAnyShare: t.between.anyShare, betweenLost: t.between.lost,
+  })));
+}
+
+/** calibration.csv (S19, D-73): CT-T3 per form, the Brier decomposition and the revision by evidence kind. */
+export const CALIBRATION_COLUMNS = ['formId', 'respondents', 'responses', 'accuracy', 'brier', 'calibration', 'resolution', 'uncertainty',
+  'diagnosticN', 'diagnosticMeanChange', 'nonDiagnosticN', 'nonDiagnosticMeanChange', 'misleadingN', 'misleadingMeanChange'];
+export function calibrationCsv(results) {
+  return toCsv(CALIBRATION_COLUMNS, (results.calibration || []).map((c) => ({
+    formId: c.formId, respondents: c.respondents, responses: c.murphy && c.murphy.n, accuracy: c.murphy && c.murphy.accuracy, brier: c.murphy && c.murphy.brier,
+    calibration: c.murphy && c.murphy.calibration, resolution: c.murphy && c.murphy.resolution, uncertainty: c.murphy && c.murphy.uncertainty,
+    diagnosticN: c.revision.diagnostic.n, diagnosticMeanChange: c.revision.diagnostic.meanChange,
+    nonDiagnosticN: c.revision.nonDiagnostic.n, nonDiagnosticMeanChange: c.revision.nonDiagnostic.meanChange,
+    misleadingN: c.revision.misleading.n, misleadingMeanChange: c.revision.misleading.meanChange,
   })));
 }
 
@@ -236,6 +257,20 @@ export function markdown(results, config, { generatedAt } = {}) {
   if (notApplied.size) L.push(mdTable(['Not applied because', 'Checks'], [...notApplied.entries()]));
   L.push(mdTable(['Item', 'Scale', 'Form', 'Rule'], review.map((d) => [d.itemId, d.scale.label, d.scale.formId, `${d.rule} ${RULES.find((r) => r.id === d.rule).name}`])));
   L.push('A rule marks an item for review by a Hult reviewer; it never drops an item. Item statistics are in items.csv.', '');
+
+  L.push('## CT-T1: matching-consistent and matching-inconsistent items (D-74)', '');
+  L.push('A matching-consistent item is one whose key is the cards named in the rule (the "if P then not Q" pattern), which choosing the named cards gets right without reasoning (Evans & Lynch, 1973). Proportion correct over all answered responses in each set. A large difference means much of the CT-T1 score can come from the heuristic; the owner decides from these figures whether to keep, drop or supplement those items (D-74).', '');
+  L.push(mdTable(['Scale', 'Form', 'Respondents', 'Consistent: items, proportion correct', 'Inconsistent: items, proportion correct', 'Difference'],
+    results.scales.filter((x) => x.matching).map((x) => [x.label, x.formId, x.respondents, `${x.matching.consistent.items}, ${f3(x.matching.consistent.proportion)}`,
+      `${x.matching.inconsistent.items}, ${f3(x.matching.inconsistent.proportion)}`, f3(x.matching.difference)])));
+
+  L.push('## CT-T3: Brier decomposition and revision by kind of evidence (D-73)', '');
+  L.push('Initial answers pooled over the group, per form (one record per participant: their earliest sitting on that form in the first or second window). Brier = calibration - resolution + uncertainty (Murphy, 1973), binned by the six confidence levels: calibration 0 is perfect, higher resolution means confidence separates right answers from wrong ones, and uncertainty depends only on the proportion correct. Group statistics only; with ten items per form they describe the cohort, not a student. Revision: mean change in the probability given to the correct answer after each kind of evidence; diagnostic evidence should raise it, non-diagnostic evidence should leave it, and misleading evidence should not lower it.', '');
+  const cal = results.calibration || [];
+  L.push(mdTable(['Form', 'Respondents', 'Responses', 'Accuracy', 'Brier', 'Calibration', 'Resolution', 'Uncertainty'],
+    cal.filter((c) => c.murphy).map((c) => [c.formId, c.respondents, c.murphy.n, f3(c.murphy.accuracy), f3(c.murphy.brier), f3(c.murphy.calibration), f3(c.murphy.resolution), f3(c.murphy.uncertainty)])));
+  L.push(mdTable(['Form', 'Diagnostic: n, mean change', 'Non-diagnostic: n, mean change', 'Misleading: n, mean change'],
+    cal.map((c) => [c.formId, ...['diagnostic', 'nonDiagnostic', 'misleading'].map((k) => `${c.revision[k].n}, ${f3(c.revision[k].meanChange)}`)])));
 
   L.push('## DIF by language background (matched on the scale total)', '');
   const difScales = results.scales.filter((x) => x.dif.reported);

@@ -5,6 +5,7 @@
 // (evaluationSet) and only assessment sittings: practice is never evidence. Every result is
 // descriptive and at group level; nothing here describes or compares an individual.
 
+import { matchingSplit } from '../stats/matching.js';
 import { SKILL_CATALOGUE, SELF_REPORT_STEP } from '../skills/registry.js';
 import { itemsFor } from '../skills/runner.js';
 import { scoreRows, responseRows, sittingRows, RESPONSE_COLUMNS, SCORE_COLUMNS, SITTING_COLUMNS } from '../report/export.js';
@@ -251,7 +252,7 @@ export async function buildScales(participants, registry) {
           scales.push({
             skillId: skill.id, skillLabel: skill.label, step, formId, facet, label: label + armLabel, responseScale: arm,
             range: isSelf ? { min: 1, max: 5 } : { min: 0, max: 1 },
-            items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null })),
+            items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null, matching: typeof it.matching === 'boolean' ? it.matching : null })),
             matrix, groups: records.map(({ p }) => languageGroup(p)), respondents: records.length,
           });
         };
@@ -286,6 +287,8 @@ export function analyseScale(scale, config = ANALYSIS_CONFIG) {
     alpha: boot ? boot.alpha : null,
     ci: boot && boot.lo !== null ? { lo: boot.lo, hi: boot.hi, level: boot.level, reps: boot.reps, used: boot.used } : null,
     items: scale.items.map((it, j) => ({ ...it, answered: answered(j), ...ia.items[j] })),
+    // S19 (D-74): proportion correct on matching-consistent and matching-inconsistent items (CT-T1).
+    matching: matchingSplit(scale.matrix, scale.items.map((it) => it.matching)),
     note: DESCRIPTIVE_NOTE,
   };
 }

@@ -171,6 +171,24 @@ test('bins follow the scale', () => {
   assert.equal(A.binsFor(null, [0.1, 0.5, 0.9, 0.7]).bins, 3); // Sturges: ceil(log2 4 + 1) = 3
 });
 
+test('item analysis (S19, D-74): CT-T1 matching-consistent and matching-inconsistent items, other scales none', async () => {
+  const ps = evaluationSet(cohort);
+  const scales = await A.buildScales(ps, fx.registry);
+  const t1 = scales.filter((s) => s.step === 'ct-t1');
+  assert.ok(t1.length >= 1);
+  for (const s of t1) {
+    const a = A.analyseScale(s);
+    const flags = s.items.map((it) => it.matching);
+    assert.deepEqual(flags.filter((f) => f === true).length, 2, 'two matching-consistent items per form');
+    // Recompute the consistent proportion from the matrix.
+    let n = 0; let right = 0;
+    for (const row of s.matrix) flags.forEach((f, j) => { if (f && (row[j] === 0 || row[j] === 1)) { n += 1; right += row[j]; } });
+    assert.equal(a.matching.consistent.responses, n);
+    assert.equal(a.matching.consistent.proportion, n ? right / n : null);
+  }
+  for (const s of scales.filter((x) => x.step !== 'ct-t1')) assert.equal(A.analyseScale(s).matching, null, s.label);
+});
+
 test('item analysis: keyed self-report matrices and task correctness, one row per participant per form', async () => {
   const ps = evaluationSet(cohort);
   const scales = await A.buildScales(ps, fx.registry);
@@ -246,7 +264,11 @@ test('response-quality summary counts flags of complete assessment questionnaire
 test('DIF screen: groups from the language question, not shown below the minimum group size', async () => {
   const ps = evaluationSet(cohort);
   const scales = await A.buildScales(ps, fx.registry);
-  const sr = scales.find((s) => s.skillId === 'critical' && s.step === 'self-report' && s.formId === 'A' && s.facet === null);
+  // Both arms' whole-skill rows together (the same items): the fixture's codes are not seeded, so
+  // one arm alone can lack a language group (a test made flaky by the S18 arm split; fixed in S19).
+  const arms = scales.filter((s) => s.skillId === 'critical' && s.step === 'self-report' && s.formId === 'A' && s.facet === null);
+  const sr = { ...arms[0], matrix: arms.flatMap((s) => s.matrix), groups: arms.flatMap((s) => s.groups) };
+  assert.ok(sr.groups.includes('yes') && sr.groups.includes('no'), 'the fixture has both language groups');
   const dif = A.difScreen(sr);
   assert.equal(dif.minN, A.ANALYSIS_CONFIG.difMinGroupN);
   assert.equal(dif.reported, false, 'the fixture is too small');

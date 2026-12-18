@@ -3,15 +3,18 @@
 // revision item the student then sees new evidence and may keep or change both.
 //
 // Responses: { phase: "initial" | "revised", choice: original option index, position: screen
-// position, confidence: 50 | 60 | 70 | 80 | 90 | 100 }. A revision item has an initial and a
+// position, confidence: 50 | 60 | 70 | 80 | 90 | 100 }; since S19 a revised response also has
+// evidenceId, the ID of the evidence shown (item.revision.id). A revision item has an initial and a
 // revised response; a reload between them resumes at the evidence screen. Option order comes from
 // ctx.rngFor(itemId). Assessment mode gives no feedback; practice mode shows the answer and the
 // facts after each item, and a summary of accuracy and confidence at the end.
 //
 // Scoring (docs/SCORING.md, Critical thinking, CT-T3): accuracy, mean confidence,
 // overconfidence (mean confidence minus accuracy) and the Brier score, from the initial answers;
-// and, from the revision items, the final accuracy and the mean change in the probability given
-// to the correct answer.
+// and, from the revision items (S19, D-73), the mean change in the probability given to the
+// correct answer for each kind of evidence (diagnostic, non-diagnostic, misleading), the final
+// accuracy on the diagnostic items, and appropriateNonRevision: how often the student moved less
+// after non-diagnostic or misleading evidence than after diagnostic evidence.
 
 import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { maker, firstOpen, choiceCard, setPressed, lockAll, mark, feedbackBox, nextButton, KEYS } from '../common/ui.js';
@@ -139,7 +142,7 @@ export function mount(el, ctx) {
       }
       submitted = true;
       const position = cards.find((c) => c.optionIndex === choice).position;
-      const response = { phase, choice, position, confidence };
+      const response = phase === 'revised' ? { phase, choice, position, confidence, evidenceId: item.revision.id } : { phase, choice, position, confidence };
       state.set(item.id, { ...s, [phase]: response });
       ctx.record({ itemId: item.id, response, shownAt });
       if (willReview) { show(); return; }
@@ -154,8 +157,13 @@ export function mount(el, ctx) {
         else if (c.optionIndex === choice) mark(c.b, 'incorrect', 'Not quite');
       }
       // Evaluation cohort (S16, D-69): the answer and the facts, but no advice on confidence.
+      // S19 (D-73): after a revision item, why the evidence was or was not relevant. Withheld in an
+      // evaluation cohort, since it names the kinds of evidence the task uses.
+      const evidenceNote = phase === 'revised' && item.revision.rationale && !ctx.withholdRules
+        ? `About the new information: ${item.revision.rationale}` : null;
       const box = feedbackBox(make, right, [
         `The answer is: ${item.options[item.key]}. ${item.facts}`,
+        evidenceNote,
         ctx.withholdRules ? null : right
           ? (confidence < 70 ? 'You were right but not very sure. With practice, you can learn when to trust your knowledge.' : null)
           : (confidence >= 80 ? `You were ${confidence}% sure of an answer that was wrong. When you are not certain, a lower rating is more accurate.` : null),
@@ -217,6 +225,49 @@ export function itemCorrect(item, response) {
   return validResponse(response) && (response.phase === 'initial' || response.phase === 'revised') ? response.choice === item.key : null;
 }
 
+/** The kind of a revision item's evidence; items written before S19 had diagnostic evidence only. */
+export const evidenceKind = (item) => (item.revision ? item.revision.kind || 'diagnostic' : null);
+export const EVIDENCE_KINDS = Object.freeze(['diagnostic', 'nonDiagnostic', 'misleading']);
+const TIE = 1e-9;
+
+/**
+ * Relative movement of the probability p given to one option: the change as a share of the room
+ * there was to move in that direction, from -1 (all the way away) to 1 (all the way towards).
+ * Without it, a student who starts nearer an option has less room to move towards it, and the
+ * comparison below would depend on where the first answer started.
+ */
+export function relativeMove(before, after) {
+  const d = after - before;
+  if (Math.abs(d) < TIE) return 0;
+  return d > 0 ? d / (1 - before) : d / before;
+}
+
+/**
+ * Appropriate non-revision (S19, D-73). For each pair of a non-diagnostic or misleading item i and
+ * a diagnostic item j, both with valid initial and revised answers, compare the relative movement
+ * (relativeMove) towards the evidence:
+ *   diagnostic j:     g = relative movement of the probability given to the correct answer
+ *   misleading i:     m = relative movement of the probability given to the option the evidence
+ *                         favours (the wrong one)
+ *   non-diagnostic i: m = absolute relative movement of the probability given to the correct
+ *                         answer (the evidence favours neither option, so any movement counts)
+ * An item where the first answer already gave 100% to the option the evidence favours (the correct
+ * answer for diagnostic evidence, the wrong one for misleading evidence) had no room to move towards
+ * it and is left out, since keeping it shows nothing.
+ * A pair scores 1 when m < g, 0.5 when they are equal and 0 when m > g; the index is the mean over
+ * all pairs (a probability of the Mann-Whitney kind). 0.5 means no difference between kinds of
+ * evidence: keeping every answer gives it, and so does moving all the way to whatever the evidence
+ * favours on diagnostic and misleading items. Null when there is no such pair.
+ * @param {number[]} moves  m for each non-diagnostic and misleading item
+ * @param {number[]} gains  g for each diagnostic item
+ */
+export function nonRevisionIndex(moves, gains) {
+  if (!moves.length || !gains.length) return null;
+  let total = 0;
+  for (const m of moves) for (const g of gains) total += Math.abs(m - g) < TIE ? 0.5 : m < g ? 1 : 0;
+  return total / (moves.length * gains.length);
+}
+
 /**
  * Calibration indices. Pure: depends only on the raw responses and the form's items.
  * Uses the latest valid response of each phase per item. Indices from the initial answers are
@@ -229,7 +280,10 @@ export function score(attempt, form) {
   // The probability a response gives to the correct answer.
   const pCorrect = (r, item) => (r.choice === item.key ? r.confidence / 100 : 1 - r.confidence / 100);
   let n = 0; let correct = 0; let conf = 0; let brier = 0;
-  let rn = 0; let rCorrect = 0; let gain = 0;
+  let dn = 0; let dCorrect = 0;
+  const change = { diagnostic: [], nonDiagnostic: [], misleading: [] };
+  const moves = [];
+  const gains = [];
   for (const item of form) {
     const s = state.get(item.id) || {};
     const first = validResponse(s.initial) ? s.initial : null;
@@ -239,15 +293,28 @@ export function score(attempt, form) {
       n += 1; correct += o; conf += c; brier += (c - o) ** 2;
     }
     if (item.revision && first && validResponse(s.revised)) {
-      rn += 1;
-      if (s.revised.choice === item.key) rCorrect += 1;
-      gain += pCorrect(s.revised, item) - pCorrect(first, item);
+      const kind = evidenceKind(item);
+      if (!change[kind]) continue;
+      const before = pCorrect(first, item);
+      const after = pCorrect(s.revised, item);
+      change[kind].push(after - before);
+      if (kind === 'diagnostic') {
+        dn += 1;
+        if (s.revised.choice === item.key) dCorrect += 1;
+        if (before < 1 - TIE) gains.push(relativeMove(before, after));
+      } else if (kind === 'misleading') {
+        // Misleading evidence favours the other option, whose probability is 1 - p.
+        if (1 - before < 1 - TIE) moves.push(relativeMove(1 - before, 1 - after));
+      } else {
+        moves.push(Math.abs(relativeMove(before, after)));
+      }
     }
   }
   const enough = n > 0 && n >= Math.ceil(form.length / 2);
   const accuracy = enough ? correct / n : null;
   const meanConfidence = enough ? conf / n : null;
   const b = enough ? brier / n : null;
+  const meanOf = (xs) => (xs.length ? xs.reduce((a, x) => a + x, 0) / xs.length : null);
   return {
     rawScore: correct,
     score: {
@@ -257,8 +324,13 @@ export function score(attempt, form) {
       overconfidence: enough ? meanConfidence - accuracy : null,
       brier: b,
       answered: n,
-      revisionAccuracy: rn ? rCorrect / rn : null,
-      revisionGain: rn ? gain / rn : null,
+      // Diagnostic evidence only (since S19; before S19 every revision item was diagnostic).
+      revisionAccuracy: dn ? dCorrect / dn : null,
+      revisionGain: meanOf(change.diagnostic),
+      // S19 (D-73): the same change for the other two kinds of evidence, and the contrast index.
+      revisionGainNonDiagnostic: meanOf(change.nonDiagnostic),
+      revisionGainMisleading: meanOf(change.misleading),
+      appropriateNonRevision: nonRevisionIndex(moves, gains),
     },
   };
 }

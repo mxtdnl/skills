@@ -118,7 +118,7 @@ export async function buildScales(data, registry, config) {
             skillId: skill.id, step, formId, facet, label: label + armLabel, responseScale: arm,
             binary: !isSelf,
             range: isSelf ? { min: 1, max: 5 } : { min: 0, max: 1 },
-            items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null })),
+            items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null, matching: typeof it.matching === 'boolean' ? it.matching : null })),
             matrix: full.map((row) => idx.map((j) => row[j])),
             groups: records.map(({ sitting }) => sitting.englishFirstLanguage),
             flagged: records.map(({ sitting }) => (isSelf ? flags.get(sitting.sittingId) === true : false)),

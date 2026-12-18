@@ -197,6 +197,8 @@ One skill's self-report questionnaire within a sitting.
 | `longestRun` | integer | Longest run of identical answers, in the order shown |
 | `longRun` | boolean | `longestRun` at or above the provisional threshold (6) |
 
+**CT-T3 revised responses (S19).** A CT-T3 revised response (`phase: "revised"`) also records `evidenceId`, the ID of the evidence shown (`revision.id` in the content, for example `CT-T3-A04-E2`). Reworded evidence takes a new ID, so a record says which wording the student saw. Revised responses recorded before S19 have no `evidenceId`; they were all answered on the `-E1` wording (`docs/ITEM-BANK.md`, Evidence retired in S19). No schema change: a response's shape is defined by its task, and scoring does not read `evidenceId`.
+
 A self-report may hold more than one response per item: every change of answer is recorded, in order, and the last one counts.
 
 **Retired items (S18).** A self-report answered before S18 holds responses to items that S18 retired (R-24). They stay in the record unchanged. The content keeps each retired item (`retired` pool, with `replacedBy`), so the record is rescored on the items it answered, and the export and the coach view know their status. Self-report means from before and after S18 are on different item sets (D-85).

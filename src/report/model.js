@@ -68,7 +68,8 @@ export function indicatorValue(ind, score, { withhold = false } = {}) {
   const chance = isNum(ind.chance) ? ind.chance : (ind.chanceKey && isNum(s[ind.chanceKey]) ? s[ind.chanceKey] : null);
   return {
     key: ind.key,
-    label: ind.label,
+    // S19: a label that names a scoring rule has a neutral one for an evaluation cohort.
+    label: withhold && typeof ind.gatedLabel === 'string' ? shown(ind.gatedLabel) : ind.label,
     kind: ind.kind,
     facet: ind.facet || null,
     summary: Boolean(ind.summary),

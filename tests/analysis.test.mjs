@@ -23,7 +23,8 @@ import { fisherInterval, residuals, partialCorrelation, pairCorrelation, meanCor
 import { loadExternal, EXTERNAL_COLUMNS } from '../analysis/lib/external.js';
 import { analyseValidity, unitValues } from '../analysis/lib/validity.js';
 import { SCORE_UNITS, EXTERNAL_MEASURES, predictedType, externalById } from '../analysis/lib/measures.js';
-import { markdown, rciCandidates, validityCsv, VALIDITY_COLUMNS, SYNTHETIC_BANNER } from '../analysis/lib/report.js';
+import { markdown, rciCandidates, validityCsv, VALIDITY_COLUMNS, SYNTHETIC_BANNER, calibrationCsv, CALIBRATION_COLUMNS } from '../analysis/lib/report.js';
+import { murphy } from '../analysis/lib/calibration.js';
 import { PILOT_CONFIG, mergeConfig, isSet } from '../analysis/config.js';
 import { runPilotAnalysis, parseArgs } from '../analysis/run.js';
 import { sd } from '../src/stats/descriptive.js';
@@ -321,6 +322,47 @@ test('the committed synthetic fixture is up to date (npm run synthetic)', async 
   assert.ok((await readdir(SYNTHETIC_DIR)).every((f) => f === 'README.md' || f.startsWith('synthetic-')), 'every data file is named synthetic-');
 });
 
+test('Murphy decomposition of the Brier score (S19, D-73), by hand', () => {
+  // Six answers: three at 60% (right, right, wrong), three at 90% (right, right, right).
+  // o = 5/6. Bins: 0.6 with accuracy 2/3, 0.9 with accuracy 1.
+  // calibration = [3 (0.6 - 2/3)^2 + 3 (0.9 - 1)^2] / 6 = [3 x 1/225 + 3 x 0.01] / 6 = (1/75 + 0.03) / 6
+  // resolution  = [3 (2/3 - 5/6)^2 + 3 (1 - 5/6)^2] / 6 = [3/36 + 3/36] / 6 = 1/36
+  // uncertainty = 5/6 x 1/6 = 5/36
+  // Brier       = [2 (0.4)^2 + (0.6)^2 + 3 (0.1)^2] / 6 = (0.32 + 0.36 + 0.03) / 6 = 0.71 / 6
+  const pairs = [{ c: 0.6, o: 1 }, { c: 0.6, o: 1 }, { c: 0.6, o: 0 }, { c: 0.9, o: 1 }, { c: 0.9, o: 1 }, { c: 0.9, o: 1 }];
+  const m = murphy(pairs);
+  const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-12, `${msg}: ${a} is not ${b}`);
+  near(m.calibration, (1 / 75 + 0.03) / 6, 'calibration');
+  near(m.resolution, 1 / 36, 'resolution');
+  near(m.uncertainty, 5 / 36, 'uncertainty');
+  near(m.brier, 0.71 / 6, 'brier');
+  near(m.brier, m.calibration - m.resolution + m.uncertainty, 'the identity holds');
+  assert.deepEqual(m.bins.map((b) => [b.confidence, b.n]), [[0.6, 3], [0.9, 3]]);
+  assert.equal(murphy([]), null);
+});
+
+test('pipeline (S19): CT-T1 matching split and CT-T3 calibration on the synthetic fixture', () => {
+  const ct1 = results.scales.filter((x) => x.step === 'ct-t1');
+  assert.ok(ct1.length === 2, 'one CT-T1 scale per form');
+  for (const x of ct1) {
+    assert.equal(x.matching.consistent.items, 2, 'two matching-consistent items per form');
+    assert.equal(x.matching.inconsistent.items, 6);
+    assert.ok(x.matching.consistent.responses > 0 && x.matching.inconsistent.responses > 0);
+  }
+  for (const x of results.scales.filter((y) => y.step !== 'ct-t1')) assert.equal(x.matching, null, `${x.label}: no matching split`);
+  assert.deepEqual(results.calibration.map((c) => c.formId), ['A', 'B']);
+  for (const c of results.calibration) {
+    assert.ok(c.murphy && c.murphy.n > 0, c.formId);
+    assert.ok(Math.abs(c.murphy.brier - (c.murphy.calibration - c.murphy.resolution + c.murphy.uncertainty)) < 1e-9, `${c.formId}: identity`);
+    for (const k of ['diagnostic', 'nonDiagnostic', 'misleading']) assert.ok(c.revision[k].n > 0, `${c.formId} ${k}`);
+  }
+  const csv = calibrationCsv(results).replace(/^\uFEFF/, '').split('\r\n')[0].split(',');
+  assert.deepEqual(csv, CALIBRATION_COLUMNS);
+  const md = markdown(results, PILOT_CONFIG);
+  assert.ok(md.includes('## CT-T1: matching-consistent and matching-inconsistent items (D-74)'));
+  assert.ok(md.includes('## CT-T3: Brier decomposition and revision by kind of evidence (D-73)'));
+});
+
 test('pipeline on the synthetic fixture: labelled synthetic, design recovered', () => {
   assert.equal(results.synthetic, true);
   const s = results.sample;
@@ -373,7 +415,7 @@ test('run.js writes every output file and refuses missing inputs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'pilot-'));
   const f = (k) => join(SYNTHETIC_DIR, `synthetic-${k}.csv`);
   const { files } = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), out: dir });
-  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json', 'validity.csv']);
+  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json', 'validity.csv', 'calibration.csv']);
   const noExternal = (await readFile(join(dir, 'validity.csv'), 'utf8')).split('\n').filter(Boolean);
   assert.ok(noExternal.length > 1 && noExternal.every((l, i) => i === 0 || !l.includes(',unit-ext,')), 'without external.csv only the pairs within the tool');
   const withExternal = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), external: f('external'), out: dir });

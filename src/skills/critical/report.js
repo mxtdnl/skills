@@ -40,7 +40,26 @@ export const report = {
           : `After the new evidence your answers moved ${points(v)} ${v > 0 ? 'towards' : 'away from'} what the evidence showed.`),
         gatedDescribe: (v) => `Your result here is ${v < 0 ? 'minus ' : ''}${points(v)}, where 0 means that your answers and sureness did not change after the new evidence.` },
       { key: 'revisionAccuracy', facet: 'CT3', kind: 'proportion', label: 'Answers right after the new evidence',
-        describe: (v) => `After seeing the new evidence, ${pct(v)} of those answers were right.` },
+        describe: (v) => `After seeing the new evidence, ${pct(v)} of those answers were right.`,
+        gatedDescribe: (v) => `After some of the new information, ${pct(v)} of those answers were right.` },
+      // S19 (D-73): change after the two other kinds of evidence, and the contrast index. The
+      // sentences name the kinds, so an evaluation cohort sees the gated sentences (D-87).
+      { key: 'revisionGainNonDiagnostic', facet: 'CT3', kind: 'signed', label: 'Change after information that did not bear on the answer',
+        gatedLabel: 'PLACEHOLDER: Change after new information, second kind',
+        describe: (v) => (Math.round(v * 100) === 0
+          ? 'When the new information did not bear on the answer, your answers and sureness stayed where they were, as they should.'
+          : `When the new information did not bear on the answer, your answers moved ${points(v)} ${v > 0 ? 'towards' : 'away from'} the right answer. Ideally they would not move.`),
+        gatedDescribe: (v) => `Your result here is ${v < 0 ? 'minus ' : ''}${points(v)}, where 0 means no change.` },
+      { key: 'revisionGainMisleading', facet: 'CT3', kind: 'signed', label: 'Change after information that pointed the wrong way',
+        gatedLabel: 'PLACEHOLDER: Change after new information, third kind',
+        describe: (v) => (Math.round(v * 100) === 0
+          ? 'When the new information pointed towards the wrong answer, your answers and sureness stayed where they were.'
+          : `When the new information pointed towards the wrong answer, your answers moved ${points(v)} ${v > 0 ? 'towards the right answer' : 'towards the wrong answer'}.`),
+        gatedDescribe: (v) => `Your result here is ${v < 0 ? 'minus ' : ''}${points(v)}, where 0 means no change.` },
+      { key: 'appropriateNonRevision', facet: 'CT3', kind: 'proportion', chance: 0.5, label: 'Telling relevant from irrelevant information',
+        gatedLabel: 'PLACEHOLDER: Comparison of changes after new information',
+        describe: (v) => `You changed your answers less after irrelevant or misleading information than after relevant information in ${pct(v)} of comparisons. 50% means no difference: keeping every answer, or moving the same amount every time, gives 50%.`,
+        gatedDescribe: (v) => `Your result here is ${pct(v)}. 50% is the middle of the scale.` },
     ],
   },
   'ct-t4': {

@@ -3,6 +3,7 @@
 // individual is described, and no output may be shown to a student.
 import { mean, sd, median, quantile } from '../../src/stats/descriptive.js';
 import { cronbachAlpha, itemAnalysis, bootstrapAlpha, completeCases } from '../../src/stats/reliability.js';
+import { matchingSplit } from '../../src/stats/matching.js';
 import { measureId } from '../../src/report/rci.js';
 import { SKILL_CATALOGUE, stepsFor } from '../../src/skills/registry.js';
 import { omegaTotal } from './omega.js';
@@ -15,6 +16,7 @@ import { applyRules } from './rules.js';
 import { analyseValidity } from './validity.js';
 import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts, practicePeople } from './data.js';
 import { practiceAdjustedChange, practiceByTask } from './practice.js';
+import { ctT3Analysis } from './calibration.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -61,6 +63,8 @@ export function analyseScale(scale, config) {
     alphaUnflagged: scale.binary ? null : cronbachAlpha(unflagged),
     nUnflagged: scale.binary ? null : completeCases(unflagged).length,
     dif: { n: dif.n, reported: dif.reported, reason: dif.reason },
+    // S19 (D-74): CT-T1 matching-consistent and matching-inconsistent items, null for other scales.
+    matching: matchingSplit(scale.matrix, scale.items.map((it) => it.matching)),
     difMinGroup: Number.isFinite(difMinGroup) ? difMinGroup : 0,
     items: scale.items.map((it, j) => ({
       ...it,
@@ -178,5 +182,7 @@ export async function analysePilot(data, registry, config, external = null) {
     durations: durations(data, registry, config),
     validity: analyseValidity(data, external, config),
     practice: practiceByTask(data, config),
+    // S19 (D-73): CT-T3 Brier decomposition and revision by evidence kind, group statistics only.
+    calibration: await ctT3Analysis(data, registry, config),
   };
 }
