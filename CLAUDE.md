@@ -43,6 +43,8 @@ legacy/
 audit/
   AUDIT-REPORT.md           Audit findings (IDs such as K-1, B-2 are cited throughout)
   BUILD-PLAN.md             Sessions S0 to S15 with prompts, gates and acceptance criteria
+  PSYCHOMETRIC-REVIEW.md    Adversarial psychometric review (2026-12-18)
+  UPDATE-PLAN.md            Sessions S16 to S23 acting on the review
   README.md                 Index of the audit and how to reproduce the evidence
   evidence/                 Scripts that reproduce every quantitative finding, and their recorded output
 docs/                       Specifications (see Files)
@@ -80,6 +82,7 @@ The target layout is in `audit/AUDIT-REPORT.md` section 4.
 - `audit/BUILD-PLAN.md` — The rebuild plan: decisions log, global rules, sessions S0 to S15, dependency map, human inputs required
 - `audit/README.md` — Index of the audit and commands to reproduce the evidence
 - `audit/PSYCHOMETRIC-REVIEW.md` — Adversarial psychometric review (2026-12-18): cross-cutting findings P-1 to P-9, every self-report item and task against validated instruments, comparator table, recommendations (D-69 to D-75, R-24, R-25)
+- `audit/UPDATE-PLAN.md` — Sessions S16 to S23 (2026-12-18): copy-and-paste prompts for Claude Code acting on the psychometric review, with the owner decision each session needs
 - `audit/evidence/harness.mjs` — Loads the prototype's script into a Node VM with a DOM stub; path argument optional, defaults to `legacy/skills-assessment-hult.html`
 - `audit/evidence/attacks.mjs` — Adversarial scoring inputs
 - `audit/evidence/cons.mjs` — Exhaustive check of the within-person consistency statistic over 3,125 response patterns
