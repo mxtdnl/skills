@@ -246,6 +246,7 @@ Not a build session: the owner reviewed `docs/OPEN-DECISIONS.md` and accepted Cl
 
 - Added `audit/PSYCHOMETRIC-REVIEW.md`: an adversarial review of every self-report item and task from an organisational-psychology standpoint, against validated instruments and paradigms, at the programme-evaluation standard. Findings only; no content, scoring or code changed, so `scoringVersion` is unchanged.
 - `docs/OPEN-DECISIONS.md`: new decisions D-69 to D-75 and review work R-24 and R-25.
+- Added `audit/UPDATE-PLAN.md`: sessions S16 to S23 with prompts for Claude Code, each tied to the review's findings and the decision it needs. Nothing built.
 
 ### S16. Evaluation-cohort feedback gating (2026-12-18)
 
