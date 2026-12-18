@@ -62,6 +62,7 @@ export function selfReport(over = {}) {
     sittingId: 'S-0123456789ABCDEF',
     skillId: '_example',
     responses: [{ itemId: 'EX-SR-A01', response: 4, rtMs: 900, shownAt: '2026-11-26T09:00:01.000Z' }],
+    responseScale: 'agreement',
     score: { EX1: 4 },
     scoringVersion: SCORING_VERSION,
     status: 'complete',

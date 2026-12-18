@@ -62,7 +62,7 @@ Each bin includes its lower edge and excludes its upper edge, except the last, w
 
 **Scales** (`buildScales()`), per skill and form (A and B separately, since their items differ):
 
-- each self-report facet, and the whole self-report (every non-retrospective item of the form);
+- each self-report facet, and the whole self-report (every non-retrospective item of the form), once for each response-scale arm with records (S18, D-72; labelled "agreement scale" or "frequency scale"), because answers on the two scales are not pooled. Item statistics use this build's items: answers to items retired in S18 (R-24) are not counted, so a self-report answered before S18 has missing values for the revised items. The Start and end and Distributions views use the stored scores, which pool the two arms; each student is on one arm in every sitting;
 - each task with an item-level key (`itemCorrect`): CT-T1 to CT-T4, CM-T1, CM-T2 and the developer stub. Tasks without one (idea and question lists, CU-T1, CO-T1 while its keys are placeholders, CO-T2, CM-T3) have no item analysis.
 
 **Rows.** One per student per form: their earliest complete assessment record of that step on that form (D-55).

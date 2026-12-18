@@ -18,7 +18,48 @@
 | 1.6.0-draft | [Item-level correctness and rescoring](#item-level-correctness-and-rescoring-scoringversion-160-draft) | Adds the item-level `correct` rule used in the responses export (S12) and the rescore utility. No stored score changes: every score computed under 1.5.0-draft is reproduced exactly. Draft, as before |
 | 1.7.0-draft | [Owner decisions of 17 December 2026](#owner-decisions-of-17-december-2026-scoringversion-170-draft) | Self-report forms show every item of sets A and B (D-1) with reworded retrospective items (D-57); creativity accepts a single listed word (D-18); CM-T3 has two passages per form and counts unchanged rewrites (D-27, D-29); headline indicators chosen for CU-T1 and CO-T2 (D-31, D-36, D-41). Draft, as before |
 
+| 1.8.0-draft | [Self-report revision](#self-report-revision-scoringversion-180-draft) | Revised self-report items with retired items kept for rescoring (R-24); a frequency scale for behaviour items on one arm of a piloted comparison (D-72). Formulas unchanged. Draft, as before |
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
+
+---
+
+## Self-report revision, scoringVersion 1.8.0-draft
+
+Session S18 (`audit/UPDATE-PLAN.md`), acting on `audit/PSYCHOMETRIC-REVIEW.md` P-6 to P-9 and section 2. Owner decisions: D-71 option (c), D-72 option (c), both on 2026-12-18 (`docs/OPEN-DECISIONS.md`, Resolved). The formulas of [Self-report](#self-report-scoringversion-100-draft) are unchanged; what changes is which items a record is scored on and which scale a statement is shown on.
+
+### Revised and retired items (R-24)
+
+24 of the 27 items flagged in R-24 were revised under new IDs; three were kept, with the reason recorded (`docs/ITEM-BANK.md`, S18 revision). A revision takes the place of the item it replaces in its set, with the same facet and keying, so every facet keeps its number of items and its balance of keying. The replaced item moves to the content module's `retired` pool (`retired: true`, `replacedBy`): it is never shown and its ID is never reused.
+
+**Scoring a record on the items it answered.** `itemsAnsweredOn(items, retired, responses)` (`src/skills/common/self-report-score.js`): for each form item that the record did not answer, a retired item that it replaced and that the record did answer is used in its place, with its own facet and keying. The rescore utility (`itemsOfRecord`, `src/report/rescore.js`) applies it to every self-report. So:
+
+- a self-report answered before S18 rescores to the values it already had (tested: `tests/self-report.test.mjs`, "a record answered before the revision");
+- a self-report answered after S18 is scored on the revised items;
+- the two are **different item sets**. Facet and skill means from before and after S18 are not the same measure, and a start sitting before S18 with an end sitting after it gives no like-for-like change (D-85). No pilot or programme data exist yet.
+
+### Response scales (D-72: pilot both)
+
+**Arms.** Each participant is assigned one arm, `agreement` or `frequency`, by `assignResponseScale(participantId)`: an integer draw of 0 or 1 from the seeded generator (`createRng(seedFromString(participantId + ':responseScale'))`). It depends only on the code, so the arm is the same on every device and in every sitting, start and end alike. It is independent of the form order: `firstForm` uses the parity of the FNV-1a hash of the code, and the parity of FNV-1a depends only on the parity of the bytes, so a second hash parity would have been tied to the first (tested by a chi-square test over 4,000 codes). The arm is recorded on every self-report record (`responseScale`, schema 8; `docs/DATA-SCHEMA.md`). `RESPONSE_SCALE_CONFIG.design` is `"both"`; setting it to one arm after the pilot (D-86) gives every new participant that arm.
+
+**Scale per item.** Every item has `scale`: `"frequency"` for a behaviour statement that reads correctly with Never to Always, `"agreement"` otherwise. `itemScale(item, arm)` is `"frequency"` only for a frequency item on the frequency arm. So on the agreement arm every statement is on the agreement scale, exactly as before S18 (the introduction is unchanged too); on the frequency arm the behaviour items are on the frequency scale and the rest (ten items with a frequency or preference word of their own, D-84, and every retrospective item) stay on the agreement scale.
+
+| Point | Agreement scale | Frequency scale |
+|---|---|---|
+| 1 | Strongly disagree | Never |
+| 2 | Disagree | Rarely |
+| 3 | Neither agree nor disagree | Sometimes |
+| 4 | Agree | Often |
+| 5 | Strongly agree | Always |
+
+**Scoring.** Both scales are scored 1 to 5, reversed (6 minus the answer) for a negatively keyed item, and the facet and skill means and the quality indicators are computed as before; the arm does not enter any formula (tested: the same answers give the same scores on both arms). A 4 on the frequency scale ("Often") and a 4 on the agreement scale ("Agree") are not known to mean the same, so scores from the two arms are not interchangeable until the pilot shows they are (`docs/VALIDATION-PLAN.md`, Response scales). The coach view's item statistics and the pilot analysis's reliability analyses are computed per arm.
+
+### Retrospective items (D-71: keep)
+
+Unchanged. Each retrospective item stays a global judgement ("At the start of the programme, I was good at ...") with no matching "now" item; CO-SR-R04, R05, R06 and CT-SR-R08 stay double-barrelled. As the review notes (P-7), a retrospective mean has a different stem, content and scale meaning from the facet means, so it cannot be compared with them as a then-test. Retrospective means are kept as the student's reflection and are never part of a skill score, as before. Retrospective items are always on the agreement scale.
+
+### Records from earlier versions
+
+Self-reports scored under 1.0.0-draft to 1.7.0-draft rescore unchanged, on the items they answered, and migrate to schema 8 with `responseScale: "agreement"`. Task scores are unchanged.
 
 ---
 

@@ -12,6 +12,7 @@
 
 import { SCORING_VERSION } from '../core/version.js';
 import { itemsFor, isProgrammeEnd } from '../skills/runner.js';
+import { itemsAnsweredOn } from '../skills/common/self-report-score.js';
 import { validateContent } from '../skills/registry.js';
 
 /** The fields a rescore may change. */
@@ -27,7 +28,8 @@ export function stepDef(skill, record) {
 }
 
 /**
- * The items a record was answered on: the sitting's pool, as runStep chose it.
+ * The items a record was answered on: the sitting's pool, as runStep chose it, with any retired
+ * self-report item that the record answered in place of its replacement (S18).
  * @param {object} def      step definition
  * @param {object} record   task attempt or self-report
  * @param {object} sitting
@@ -43,6 +45,8 @@ export async function itemsOfRecord(def, record, sitting, cache = new Map()) {
   const content = cache.get(def);
   const items = itemsFor(content, sitting.mode, sitting.formId);
   if (record.type === 'selfReport' && isProgrammeEnd(sitting) && Array.isArray(content.retrospective)) items.push(...content.retrospective);
+  // S18: a self-report answered before an item was revised is scored on the retired item it answered.
+  if (record.type === 'selfReport') return itemsAnsweredOn(items, content.retired, record.responses);
   return items;
 }
 

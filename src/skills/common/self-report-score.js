@@ -1,11 +1,22 @@
-// Self-report scoring shared by the five skills (scoringVersion 1.0.0-draft; docs/SCORING.md,
-// "Self-report"). Pure functions: the same record and items always give the same result, so any
-// stored self-report can be re-scored.
+// Self-report scoring shared by the five skills (scoringVersion 1.0.0-draft; response scales and
+// retired items since 1.8.0-draft, S18; docs/SCORING.md, "Self-report"). Pure functions: the same
+// record and items always give the same result, so any stored self-report can be re-scored.
+//
+// Response scales (S18, D-72, decided by the owner 2026-12-18: pilot both). Each participant is
+// assigned one arm, "agreement" or "frequency", by a seeded draw from their code
+// (assignResponseScale), so the arm is the same on every device and in every sitting, and the arm
+// is recorded on every self-report record (responseScale, schema 8). On the agreement arm every
+// item uses the agreement scale. On the frequency arm an item marked scale: "frequency" (a
+// behaviour statement) uses the frequency scale and the others keep the agreement scale. Both
+// scales have five labelled points scored 1 to 5, so the formulas below are unchanged; scores from
+// the two arms are not interchangeable until the pilot shows they are (docs/VALIDATION-PLAN.md).
 //
 // Scores are on the response scale, 1 to 5, never 0 to 100 (audit A-8). Negatively keyed items
 // are reversed (6 - response). There is no within-person "consistency" statistic (audit C-2) and
 // no faking item (audit A-9). Response-quality indicators are recorded for the coach view only;
 // they never change a score and are never shown to the student.
+
+import { createRng, seedFromString } from '../../core/rng.js';
 
 /** Points on the agreement scale, in order. Every point is labelled. */
 export const AGREEMENT_SCALE = Object.freeze([
@@ -15,6 +26,76 @@ export const AGREEMENT_SCALE = Object.freeze([
   'Agree',
   'Strongly agree',
 ]);
+
+/** Points on the frequency scale (S18, D-72), in order. Every point is labelled. */
+export const FREQUENCY_SCALE = Object.freeze([
+  'Never',
+  'Rarely',
+  'Sometimes',
+  'Often',
+  'Always',
+]);
+
+/** The two arms of the response-scale comparison (S18, D-72). */
+export const RESPONSE_SCALES = Object.freeze(['agreement', 'frequency']);
+
+/**
+ * How arms are assigned (D-72). "both": each participant is assigned an arm by assignResponseScale,
+ * for the pilot comparison. After the pilot the owner may fix one arm ("agreement" or "frequency")
+ * for everyone; existing records keep the arm they recorded.
+ */
+export const RESPONSE_SCALE_CONFIG = Object.freeze({ design: 'both' });
+
+/**
+ * The response-scale arm of a participant. With design "both": a draw from a generator seeded
+ * with the participant's code and a fixed label, so it is the same on every device and in every
+ * sitting, and independent of the form order (which uses the parity of a hash of the code alone:
+ * the parity of FNV-1a depends only on the parity of the bytes, so it cannot be reused here).
+ * @param {string} participantId
+ * @param {{ design?: 'both' | 'agreement' | 'frequency' }} [config]
+ * @returns {'agreement' | 'frequency'}
+ */
+export function assignResponseScale(participantId, config = RESPONSE_SCALE_CONFIG) {
+  if (config.design === 'agreement' || config.design === 'frequency') return config.design;
+  if (config.design !== 'both') throw new RangeError(`assignResponseScale: unknown design "${config.design}"`);
+  if (typeof participantId !== 'string' || !participantId) throw new TypeError('assignResponseScale: participantId is required');
+  return RESPONSE_SCALES[createRng(seedFromString(`${participantId}:responseScale`)).int(2)];
+}
+
+/**
+ * The scale an item is shown on for a participant's arm: the frequency scale only on the frequency
+ * arm and only for an item marked scale: "frequency"; otherwise the agreement scale.
+ * @param {{ scale?: string }} item
+ * @param {'agreement' | 'frequency'} responseScale
+ * @returns {'agreement' | 'frequency'}
+ */
+export function itemScale(item, responseScale) {
+  return responseScale === 'frequency' && item && item.scale === 'frequency' ? 'frequency' : 'agreement';
+}
+
+/** The labels of a scale, in order. */
+export const scaleLabels = (scale) => (scale === 'frequency' ? FREQUENCY_SCALE : AGREEMENT_SCALE);
+
+/**
+ * The items a stored self-report was answered on (S18). An item revised under a new ID replaces
+ * its predecessor in the form; a record made before the revision has answers to the retired item
+ * and none to its replacement. For each form item that the record did not answer, a retired item
+ * that it replaced (replacedBy) and that the record did answer is used in its place, with its own
+ * facet and keying. A record answered on the current items is scored on them unchanged.
+ * @param {object[]} items      the form's items (and retrospective items, if shown)
+ * @param {object[] | undefined} retired  the content's retired items
+ * @param {{ itemId: string }[]} responses
+ * @returns {object[]}
+ */
+export function itemsAnsweredOn(items, retired, responses) {
+  if (!Array.isArray(retired) || !retired.length) return items.slice();
+  const answered = new Set((responses || []).map((r) => r && r.itemId));
+  return items.map((it) => {
+    if (answered.has(it.id)) return it;
+    const old = retired.find((r) => r.replacedBy === it.id && answered.has(r.id));
+    return old || it;
+  });
+}
 
 /** Median time per item below which `fastResponding` is set (build plan S6). */
 export const FAST_MEDIAN_MS = 1000;

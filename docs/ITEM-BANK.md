@@ -32,11 +32,55 @@ Defined in S6 (`content/<skill>/self-report.js`):
 |---|---|
 | `facet` | Facet code from `docs/CONSTRUCTS.md` |
 | `keying` | `+`: agreeing means more of the facet. `-`: agreeing means less; reversed in scoring (`docs/SCORING.md`, Self-report) |
-| `text` | The statement, plain text, rated on the five-point agreement scale |
+| `scale` | S18 (D-72): `frequency` for a behaviour statement that reads correctly with Never to Always, `agreement` otherwise (see Response scale below) |
+| `text` | The statement, plain text, rated on a five-point scale with every point labelled |
 | `source` | `{ type: "new" }`, or `{ type: "ipip", code, scale, key, original }` for an IPIP item |
 | `retrospective` | `true` on retrospective items only |
+| `retired`, `replacedBy` | S18: on an item in the `retired` pool only. `retired: true` and the ID of the form item that replaced it. Never shown; kept so that records answered on it are rescored on it (`docs/SCORING.md`, Self-report revision). A retired ID is never reused |
 
 Writing rules applied (and checked where possible in `tests/self-report.test.mjs`): plain UK English for readers of English as a second language; one idea per statement; one sentence; no idioms; no double negatives (at most one negation per statement); about half the items on each form negatively keyed, with both keyings in every facet; no forced-choice items and no faking ("I have never...") items (audit A-8, A-9).
+
+### Response scale (S18, D-72)
+
+The owner chose to pilot both scales (D-72, option c). Each participant is on one arm, drawn from their code (`docs/SCORING.md`, Self-report revision). On the agreement arm every item uses the agreement scale (Strongly disagree to Strongly agree). On the frequency arm an item with `scale: "frequency"` uses the frequency scale (Never, Rarely, Sometimes, Often, Always) and the others keep the agreement scale.
+
+An item is marked `frequency` when it describes something the student does and reads correctly after each of the five frequency labels. It is marked `agreement` when it is a characteristic or a preference ("I am an original thinker", "I prefer to stick with things that I know"), a comparison ("I ask for facts more than for causes"), or when it carries a frequency word of its own that would clash with the labels ("rarely", "usually", "only when"). Ten behaviour items are on the agreement scale for that reason (D-84): CO-SR-B03, CU-SR-A03, CU-SR-A08, CU-SR-A10, CU-SR-B06, CU-SR-B07, CR-SR-A04, CR-SR-A05, CM-SR-A05, CM-SR-B03. Every retrospective item and every retired item is `agreement`. `tests/self-report.test.mjs` checks that no frequency item contains a frequency or preference word. The marks are the author's and are part of the review (R-29, R-28).
+
+### S18 revision (R-24)
+
+`audit/PSYCHOMETRIC-REVIEW.md` section 2 flagged 27 self-report items (R-24). Each was revised under a new ID or kept. Rules for the revisions: one behaviour per item; no conditional premise that some students cannot answer; no item asking the student to report a bias they cannot observe in themselves (an observable behaviour instead); low-pole items without "not", "rarely" or "without"; at most 20 words; plain English. A revision takes the place of the item it replaces in its set, with the same facet and keying; the replaced item moves to the `retired` pool. All revisions are `status: "draft"`. The owner approved the 24 revisions as drafts on 2026-12-18 (R-24, Resolved); Hult review of the revisions and of the three KEEP items is R-29.
+
+| Flagged | Review's issue | Outcome | New item |
+|---|---|---|---|
+| CO-SR-A07 | Double-barrelled (says so and gives a reason) | Revised: raising the disagreement only | CO-SR-A10 |
+| CO-SR-A08 | CO3 combines voice and accepting decisions | **KEEP**: one behaviour (voice), low pole without a negation word; the concern is the facet, which `docs/CONSTRUCTS.md` defines to include both; whether CO3 splits is for the pilot | |
+| CO-SR-B02 | Reads as decision process more than information sharing | **KEEP**: `docs/CONSTRUCTS.md` CO1 lists "accepts the first proposal before everyone has contributed" as developing behaviour (being heard is part of CO1); moving it would change the construct | |
+| CO-SR-B05 | Conditional premise | Revised: keeping the group up to date on one's part | CO-SR-B10 |
+| CO-SR-B06 | Valence differs between cultures; facet arguable; two behaviours, "without" | Revised: missing group meetings (following through, CO2). The redoing behaviour is no longer sampled (D-83) | CO-SR-B11 |
+| CO-SR-B07 | CO3 combines voice and accepting decisions | **KEEP**: CO3 is defined to include supporting a decision once made; the split is an empirical question for the pilot, and removing the item would narrow CO3 without sign-off | |
+| CU-SR-A05 | Long, embedded contrast, reversed | Revised: shorter comparison of facts and causes (agreement scale) | CU-SR-A10 |
+| CU-SR-A09 | Overlaps CT2 and actively open-minded thinking | Revised: seeking out differing opinions (willingness, CU3), not understanding or judging them (CT2) | CU-SR-A11 |
+| CU-SR-B03 | Valence ambiguous (also describes efficient work) | Revised: letting a question that occurs while studying go | CU-SR-B10 |
+| CU-SR-B08 | Ceiling in an international cohort; depends on the student's own moves | Revised: trying ways of working that are new (unfamiliar methods, CU3). No longer an IPIP item | CU-SR-B11 |
+| CU-SR-B09 | Overlaps CT2 (dismissing is a judgement) | Revised: avoiding discussions of views one disagrees with (willingness) | CU-SR-B12 |
+| CT-SR-A02 | Needs the distinction CT1 measures | Revised: accepting a conclusion because it seems likely | CT-SR-A09 |
+| CT-SR-A04 | Self-report of myside bias (bias blind spot) | Revised: accepting a claim because an important person made it | CT-SR-A10 |
+| CT-SR-A06 | Overconfidence cannot be self-observed | Revised: presenting guesses as facts | CT-SR-A11 |
+| CT-SR-B03 | Demanding ideal, likely over-endorsed | Revised: summarising an argument's main points before criticising it | CT-SR-B09 |
+| CT-SR-B04 | Self-report of myside bias | Revised: deciding on an argument before reading its reasons | CT-SR-B10 |
+| CR-SR-A02 | Fluency self-estimate needs a comparison | Revised: stopping after the first two or three ideas | CR-SR-A09 |
+| CR-SR-A06 | Needs knowledge of other people's ideas | Revised: reusing a solution seen before | CR-SR-A10 |
+| CR-SR-A08 | Context-dependent (working on given problems is expected) | Revised: starting on a solution as soon as given a task | CR-SR-A11 |
+| CR-SR-B01 | Fluency self-estimate needs a comparison | Revised: writing down every idea before judging any | CR-SR-B09 |
+| CR-SR-B02 | Fluency self-estimate needs a comparison | Revised: choosing the first workable idea | CR-SR-B10 |
+| CR-SR-B06 | Needs knowledge of other people's ideas | Revised: dropping an idea that seems unusual | CR-SR-B11 |
+| CR-SR-B07 | Abstract wording | Revised: writing down the exact question when a task is unclear | CR-SR-B12 |
+| CM-SR-A02 | Very specific habit: floor, and the item teaches it | Revised: rereading an important message for clarity before sending it | CM-SR-A10 |
+| CM-SR-A06 | Mixing registers often goes unnoticed | Revised: text-message short forms in formal emails | CM-SR-A11 |
+| CM-SR-B02 | Depends on feedback received; likely language DIF | Revised: several points in one long sentence | CM-SR-B10 |
+| CM-SR-B05 | Near-tautology, ceiling | Revised: finding out what the reader already knows before writing | CM-SR-B11 |
+
+Retrospective items are unchanged (D-71, option c, keep), including the double-barrelled CO-SR-R04, R05, R06 and CT-SR-R08.
 
 ## Critical thinking task item fields
 
@@ -169,136 +213,160 @@ For task items, review should also check that the key is the single defensible a
 - **Curiosity task items (S10a)** were written for this tool. The information-seeking paradigm (rating prior knowledge and curiosity, then choosing what to learn at a cost) follows Kang and others (2009) and the information-gap account (Loewenstein, 1994); no item is taken from their trivia sets or from any published test. No topic or text of the legacy Information Gap task is reused (audit A-3). **CU-T1 facts**: every answer was checked on 29 November 2026 against the sources in its `sources`, through web searches whose results quoted or summarised those sources; the sources themselves were not opened from the build environment. A person must open each source and confirm each answer before use (`docs/OPEN-DECISIONS.md` R-14). Figures the searches did not confirm were left out of the answers (for example, the exact percentages in the spotlight-effect and conformity studies). Several links are secondary pages (Wikipedia, university news, magazines) chosen because they can be opened freely; a reviewer may prefer the primary article. Bibliographic details marked in R-14 were not confirmed. CU-T2 situations are invented and contain no factual claims.
 - **Collaboration task items (S10b)** were written for this tool. No item is copied or adapted from a published or proprietary situational judgement test. The hidden-profile paradigm is from Stasser and Titus (1985); the case structure and construction checks were adapted from the owner's `hidden-profile-paradigm` repository, whose reference case (a sales hire) is not reused. Nothing of the legacy Public Goods Game is reused (audit A-5). All situations and facts are invented.
 - **Word list.** `content/creativity/wordlist.js` is generated (`tests/write-wordlist.mjs`) from SCOWL (Spell Checker Oriented Word Lists) by Kevin Atkinson, as packaged in the npm package `wordlist-english` 1.2.1 (MIT): sizes 10, 20 and 35 of the English, British and American lists, lower case a to z only. SCOWL permits use, copying, modification, distribution and sale provided its copyright and permission notice appear in all copies and in supporting documentation; the notice is in the file header and in full in `content/creativity/SCOWL-COPYRIGHT.txt` (R-11).
-- **Why few IPIP items.** IPIP scales measure broad traits (openness, intellect, VIA character strengths). Most of the facets here are specific behaviours (for example, CO2 coordination, CM3 explicit reasoning, CT4 base-rate reasoning) with no close IPIP match. IPIP items were used only where an item matches a facet definition directly; three did. Candidates considered and not used, because they match a facet only loosely, include VIA Originality/Creativity V5 ("Am able to come up with new and different ideas.") and V71 ("Like to think of new ways to do things."), and NEO O4 H2021 ("Am interested in many things.").
+- **Why few IPIP items.** IPIP scales measure broad traits (openness, intellect, VIA character strengths). Most of the facets here are specific behaviours (for example, CO2 coordination, CM3 explicit reasoning, CT4 base-rate reasoning) with no close IPIP match. IPIP items were used only where an item matches a facet definition directly; three did (one, CU-SR-B08, was retired in S18, R-24). Candidates considered and not used, because they match a facet only loosely, include VIA Originality/Creativity V5 ("Am able to come up with new and different ideas.") and V71 ("Like to think of new ways to do things."), and NEO O4 H2021 ("Am interested in many things.").
 
 ## Item table
 
 ### Self-report items (S6)
 
-Self-report items (S6). 86 set items (43 per set; since D-1 both forms show both sets) and 17 retrospective items in use, plus 17 retired retrospective items (D-57); 3 from the IPIP, the rest new. All items in use are draft.
+Self-report items (S6; revised in S18). 86 set items (43 per set; since D-1 both forms show both sets) and 17 retrospective items in use, plus 17 retired retrospective items (D-57) and 24 set items retired in S18 (R-24, kept in each content file's `retired` pool for rescoring); 2 items in use from the IPIP (a third, CU-SR-B08, was retired in S18), the rest new. All items in use are draft. The Scale column is the scale on the frequency arm (D-72); on the agreement arm every item uses the agreement scale.
 
-| ID | Measure | Facet | Pool | Key | Text | Source | Status |
-|---|---|---|---|---|---|---|---|
-| CO-SR-A01 | CO-SR | CO1 | A | + | In a group, I share information that the others may not have. | New (written for this tool) | draft |
-| CO-SR-A02 | CO-SR | CO1 | A | + | Before my group makes a decision, I ask the quieter members for their view. | New (written for this tool) | draft |
-| CO-SR-A03 | CO-SR | CO1 | A | - | In group discussions, I talk mainly about things that everyone already knows. | New (written for this tool) | draft |
-| CO-SR-A04 | CO-SR | CO2 | A | + | I help my group agree who will do each task. | New (written for this tool) | draft |
-| CO-SR-A05 | CO-SR | CO2 | A | - | I wait for other people to organise our group work. | New (written for this tool) | draft |
-| CO-SR-A06 | CO-SR | CO2 | A | - | I finish my part of group work after the deadline that the group agreed. | New (written for this tool) | draft |
-| CO-SR-A07 | CO-SR | CO3 | A | + | If I disagree with my group's plan, I say so and give my reason. | New (written for this tool) | draft |
-| CO-SR-A08 | CO-SR | CO3 | A | - | I keep my concerns about my group's plan to myself. | New (written for this tool) | draft |
-| CO-SR-A09 | CO-SR | CO3 | A | + | I give teammates specific feedback about their work. | New (written for this tool) | draft |
-| CO-SR-B01 | CO-SR | CO1 | B | + | When I know something useful for a group task, I tell the group without being asked. | New (written for this tool) | draft |
-| CO-SR-B02 | CO-SR | CO1 | B | - | I accept the first idea in a group discussion before everyone has spoken. | New (written for this tool) | draft |
-| CO-SR-B03 | CO-SR | CO1 | B | - | In group work, I rarely ask other members what they know. | New (written for this tool) | draft |
-| CO-SR-B04 | CO-SR | CO2 | B | + | I check our group's progress against the deadlines we agreed. | New (written for this tool) | draft |
-| CO-SR-B05 | CO-SR | CO2 | B | + | If I cannot finish my part on time, I warn the group early. | New (written for this tool) | draft |
-| CO-SR-B06 | CO-SR | CO2 | B | - | When a teammate's work is weak, I redo it myself without telling them. | New (written for this tool) | draft |
-| CO-SR-B07 | CO-SR | CO3 | B | - | After my group makes a decision, I keep arguing against it. | New (written for this tool) | draft |
-| CO-SR-B08 | CO-SR | CO3 | B | + | I raise concerns about my group's direction early in a project. | New (written for this tool) | draft |
-| CO-SR-B09 | CO-SR | CO3 | B | - | When a teammate's work has a problem, I say nothing to them about it. | New (written for this tool) | draft |
-| CO-SR-R01 | CO-SR | CO1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at sharing information with my group and asking for theirs. | New (written for this tool) | retired (D-57) |
-| CO-SR-R02 | CO-SR | CO2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at organising group work and doing my share on time. | New (written for this tool) | retired (D-57) |
-| CO-SR-R03 | CO-SR | CO3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at raising disagreements and giving feedback in a group. | New (written for this tool) | retired (D-57) |
-| CO-SR-R04 | CO-SR | CO1 | Retrospective | + | At the start of the programme, I was good at sharing information with my group and asking for theirs. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CO-SR-R05 | CO-SR | CO2 | Retrospective | + | At the start of the programme, I was good at organising group work and doing my share on time. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CO-SR-R06 | CO-SR | CO3 | Retrospective | + | At the start of the programme, I was good at raising disagreements and giving feedback in a group. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CU-SR-A01 | CU-SR | CU1 | A | + | When I notice a gap in what I know, I look for the answer. | New (written for this tool) | draft |
-| CU-SR-A02 | CU-SR | CU1 | A | + | When a fact surprises me, I look for the explanation. | New (written for this tool) | draft |
-| CU-SR-A03 | CU-SR | CU1 | A | - | I look for information only when a task requires it. | New (written for this tool) | draft |
-| CU-SR-A04 | CU-SR | CU2 | A | + | When I learn about a new situation, I ask why it happens. | New (written for this tool) | draft |
-| CU-SR-A05 | CU-SR | CU2 | A | - | Most of my questions are about facts, such as dates or names, rather than causes. | New (written for this tool) | draft |
-| CU-SR-A06 | CU-SR | CU2 | A | - | I accept explanations without asking further questions. | New (written for this tool) | draft |
-| CU-SR-A07 | CU-SR | CU3 | A | + | I choose to learn about subjects outside my field of study. | New (written for this tool) | draft |
-| CU-SR-A08 | CU-SR | CU3 | A | - | I prefer to stick with things that I know. | IPIP X30: IPIP scale for NEO-PI-R facet O4 Adventurousness (key: ipip.ori.org/newNEOFacetsKey.htm). Original: "Prefer to stick with things that I know." | draft |
-| CU-SR-A09 | CU-SR | CU3 | A | + | I try to understand views that are different from my own. | New (written for this tool) | draft |
-| CU-SR-B01 | CU-SR | CU1 | B | + | I use my free time to find out about things I know little about. | New (written for this tool) | draft |
-| CU-SR-B02 | CU-SR | CU1 | B | - | When something puzzles me, I move on without looking into it. | New (written for this tool) | draft |
-| CU-SR-B03 | CU-SR | CU1 | B | - | I stop looking for information as soon as I have enough for the task. | New (written for this tool) | draft |
-| CU-SR-B04 | CU-SR | CU2 | B | + | I ask "what if" questions about new ideas. | New (written for this tool) | draft |
-| CU-SR-B05 | CU-SR | CU2 | B | + | I ask questions that could change how I understand a topic. | New (written for this tool) | draft |
-| CU-SR-B06 | CU-SR | CU2 | B | - | I rarely ask how or why something happens. | New (written for this tool) | draft |
-| CU-SR-B07 | CU-SR | CU3 | B | - | I prefer to stay with subjects that I already know well. | New (written for this tool) | draft |
-| CU-SR-B08 | CU-SR | CU3 | B | + | I love to hear about other countries and cultures. | IPIP V330: IPIP scale for VIA-IS Curiosity [Cur] (key: ipip.ori.org/newVIAKey.htm). Original: "Love to hear about other countries and cultures." | draft |
-| CU-SR-B09 | CU-SR | CU3 | B | - | When I hear an unfamiliar view, I dismiss it quickly. | New (written for this tool) | draft |
-| CU-SR-R01 | CU-SR | CU1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at finding out about things I did not know. | New (written for this tool) | retired (D-57) |
-| CU-SR-R02 | CU-SR | CU2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at asking why and how questions. | New (written for this tool) | retired (D-57) |
-| CU-SR-R03 | CU-SR | CU3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at exploring unfamiliar subjects and views. | New (written for this tool) | retired (D-57) |
-| CU-SR-R04 | CU-SR | CU1 | Retrospective | + | At the start of the programme, I was good at finding out about things I did not know. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CU-SR-R05 | CU-SR | CU2 | Retrospective | + | At the start of the programme, I was good at asking why and how questions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CU-SR-R06 | CU-SR | CU3 | Retrospective | + | At the start of the programme, I was good at exploring unfamiliar subjects and views. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CT-SR-A01 | CT-SR | CT1 | A | + | I look for cases that could prove a rule wrong. | New (written for this tool) | draft |
-| CT-SR-A02 | CT-SR | CT1 | A | - | I treat a conclusion as proven when it seems likely. | New (written for this tool) | draft |
-| CT-SR-A03 | CT-SR | CT2 | A | + | I look for unstated assumptions in an argument. | New (written for this tool) | draft |
-| CT-SR-A04 | CT-SR | CT2 | A | - | I accept an argument if its conclusion matches my own view. | New (written for this tool) | draft |
-| CT-SR-A05 | CT-SR | CT3 | A | + | I change my mind when I see better evidence. | New (written for this tool) | draft |
-| CT-SR-A06 | CT-SR | CT3 | A | - | I am more confident in my answers than the evidence supports. | New (written for this tool) | draft |
-| CT-SR-A07 | CT-SR | CT4 | A | + | Before I judge a single case, I ask how common that kind of case is. | New (written for this tool) | draft |
-| CT-SR-A08 | CT-SR | CT4 | A | - | I draw general conclusions from one or two striking examples. | New (written for this tool) | draft |
-| CT-SR-B01 | CT-SR | CT1 | B | + | I check whether a conclusion follows necessarily from the facts given. | New (written for this tool) | draft |
-| CT-SR-B02 | CT-SR | CT1 | B | - | To test a rule, I look only for examples that fit it. | New (written for this tool) | draft |
-| CT-SR-B03 | CT-SR | CT2 | B | + | Before I criticise a view, I state it in a way its supporters would accept. | New (written for this tool) | draft |
-| CT-SR-B04 | CT-SR | CT2 | B | - | I am more critical of arguments I disagree with than of arguments I agree with. | New (written for this tool) | draft |
-| CT-SR-B05 | CT-SR | CT3 | B | + | When new evidence arrives, I revise my conclusions. | New (written for this tool) | draft |
-| CT-SR-B06 | CT-SR | CT3 | B | - | I defend my view even when new evidence goes against it. | New (written for this tool) | draft |
-| CT-SR-B07 | CT-SR | CT4 | B | + | I am careful with results that come from a small group of people. | New (written for this tool) | draft |
-| CT-SR-B08 | CT-SR | CT4 | B | - | I trust a survey result without asking how many people took part. | New (written for this tool) | draft |
-| CT-SR-R01 | CT-SR | CT1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at working out what follows logically from information. | New (written for this tool) | retired (D-57) |
-| CT-SR-R02 | CT-SR | CT2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at judging the strength of an argument. | New (written for this tool) | retired (D-57) |
-| CT-SR-R03 | CT-SR | CT3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at matching my confidence to the evidence. | New (written for this tool) | retired (D-57) |
-| CT-SR-R04 | CT-SR | CT4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at reasoning with numbers, samples and chance. | New (written for this tool) | retired (D-57) |
-| CT-SR-R05 | CT-SR | CT1 | Retrospective | + | At the start of the programme, I was good at working out what follows logically from information. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CT-SR-R06 | CT-SR | CT2 | Retrospective | + | At the start of the programme, I was good at judging the strength of an argument. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CT-SR-R07 | CT-SR | CT3 | Retrospective | + | At the start of the programme, I was good at matching my confidence to the evidence. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CT-SR-R08 | CT-SR | CT4 | Retrospective | + | At the start of the programme, I was good at reasoning with numbers, samples and chance. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CR-SR-A01 | CR-SR | CR1 | A | + | When I look for ideas, I keep going after the obvious ones. | New (written for this tool) | draft |
-| CR-SR-A02 | CR-SR | CR1 | A | - | I run out of ideas quickly. | New (written for this tool) | draft |
-| CR-SR-A03 | CR-SR | CR2 | A | + | I come up with very different kinds of solution to the same problem. | New (written for this tool) | draft |
-| CR-SR-A04 | CR-SR | CR2 | A | - | My ideas for a problem are usually variations of one idea. | New (written for this tool) | draft |
-| CR-SR-A05 | CR-SR | CR3 | A | + | I am an original thinker. | IPIP V226: IPIP scale for VIA-IS Originality/Creativity [Ori] (key: ipip.ori.org/newVIAKey.htm). Original: "Am an original thinker." | draft |
-| CR-SR-A06 | CR-SR | CR3 | A | - | My ideas are usually the same as most people's first ideas. | New (written for this tool) | draft |
-| CR-SR-A07 | CR-SR | CR4 | A | + | I notice problems that other people overlook. | New (written for this tool) | draft |
-| CR-SR-A08 | CR-SR | CR4 | A | - | I work only on the problems that I am given. | New (written for this tool) | draft |
-| CR-SR-B01 | CR-SR | CR1 | B | + | I can produce many ideas in a short time. | New (written for this tool) | draft |
-| CR-SR-B02 | CR-SR | CR1 | B | - | After my first few ideas, I find it hard to think of more. | New (written for this tool) | draft |
-| CR-SR-B03 | CR-SR | CR2 | B | + | When I am stuck, I look at the problem from a different angle. | New (written for this tool) | draft |
-| CR-SR-B04 | CR-SR | CR2 | B | - | I stay with one way of seeing a problem. | New (written for this tool) | draft |
-| CR-SR-B05 | CR-SR | CR3 | B | + | I combine ideas from unrelated areas. | New (written for this tool) | draft |
-| CR-SR-B06 | CR-SR | CR3 | B | - | I find it hard to think of ideas that are new to other people. | New (written for this tool) | draft |
-| CR-SR-B07 | CR-SR | CR4 | B | + | I turn a vague situation into a specific problem that I can work on. | New (written for this tool) | draft |
-| CR-SR-B08 | CR-SR | CR4 | B | - | I wait for someone else to say what the problem is. | New (written for this tool) | draft |
-| CR-SR-R01 | CR-SR | CR1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing many ideas. | New (written for this tool) | retired (D-57) |
-| CR-SR-R02 | CR-SR | CR2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing different kinds of idea. | New (written for this tool) | retired (D-57) |
-| CR-SR-R03 | CR-SR | CR3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at producing ideas that few other people think of. | New (written for this tool) | retired (D-57) |
-| CR-SR-R04 | CR-SR | CR4 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at spotting problems that nobody has stated. | New (written for this tool) | retired (D-57) |
-| CR-SR-R05 | CR-SR | CR1 | Retrospective | + | At the start of the programme, I was good at producing many ideas. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CR-SR-R06 | CR-SR | CR2 | Retrospective | + | At the start of the programme, I was good at producing different kinds of idea. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CR-SR-R07 | CR-SR | CR3 | Retrospective | + | At the start of the programme, I was good at producing ideas that few other people think of. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CR-SR-R08 | CR-SR | CR4 | Retrospective | + | At the start of the programme, I was good at spotting problems that nobody has stated. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CM-SR-A01 | CM-SR | CM1 | A | + | In my emails, I state the main point in the first sentence. | New (written for this tool) | draft |
-| CM-SR-A02 | CM-SR | CM1 | A | + | I check that each "it" or "they" in my writing refers to only one thing. | New (written for this tool) | draft |
-| CM-SR-A03 | CM-SR | CM1 | A | - | In my writing, the main point comes after a lot of background. | New (written for this tool) | draft |
-| CM-SR-A04 | CM-SR | CM2 | A | + | I use plain words when I write for someone outside my subject. | New (written for this tool) | draft |
-| CM-SR-A05 | CM-SR | CM2 | A | - | I write in the same way for every reader. | New (written for this tool) | draft |
-| CM-SR-A06 | CM-SR | CM2 | A | - | I mix formal and casual language in the same message. | New (written for this tool) | draft |
-| CM-SR-A07 | CM-SR | CM3 | A | + | When I give a conclusion in writing, I explain why it follows from the facts. | New (written for this tool) | draft |
-| CM-SR-A08 | CM-SR | CM3 | A | - | I list facts in my writing without showing how they connect. | New (written for this tool) | draft |
-| CM-SR-A09 | CM-SR | CM3 | A | + | I use linking words, such as "because" and "however", that match my logic. | New (written for this tool) | draft |
-| CM-SR-B01 | CM-SR | CM1 | B | + | I organise my writing so that the reader can find the main point quickly. | New (written for this tool) | draft |
-| CM-SR-B02 | CM-SR | CM1 | B | - | People often misunderstand what I mean in my written messages. | New (written for this tool) | draft |
-| CM-SR-B03 | CM-SR | CM1 | B | - | Some of my sentences can be read in two different ways. | New (written for this tool) | draft |
-| CM-SR-B04 | CM-SR | CM2 | B | + | I change the level of detail in my writing to suit the reader. | New (written for this tool) | draft |
-| CM-SR-B05 | CM-SR | CM2 | B | + | I use a formal tone when I write to a formal reader. | New (written for this tool) | draft |
-| CM-SR-B06 | CM-SR | CM2 | B | - | I use specialist terms even when my reader is not a specialist. | New (written for this tool) | draft |
-| CM-SR-B07 | CM-SR | CM3 | B | - | I give conclusions in my writing without giving reasons. | New (written for this tool) | draft |
-| CM-SR-B08 | CM-SR | CM3 | B | + | In my writing, I show the steps from the facts to my conclusion. | New (written for this tool) | draft |
-| CM-SR-B09 | CM-SR | CM3 | B | - | I leave the reader to work out why my conclusion follows. | New (written for this tool) | draft |
-| CM-SR-R01 | CM-SR | CM1 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at making the main point of my writing clear. | New (written for this tool) | retired (D-57) |
-| CM-SR-R02 | CM-SR | CM2 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at adapting my writing to the reader. | New (written for this tool) | retired (D-57) |
-| CM-SR-R03 | CM-SR | CM3 | Retrospective | + | Looking back, at the start of the programme I would have rated myself as good at explaining the reasons behind my conclusions in writing. | New (written for this tool) | retired (D-57) |
-| CM-SR-R04 | CM-SR | CM1 | Retrospective | + | At the start of the programme, I was good at making the main point of my writing clear. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CM-SR-R05 | CM-SR | CM2 | Retrospective | + | At the start of the programme, I was good at adapting my writing to the reader. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
-| CM-SR-R06 | CM-SR | CM3 | Retrospective | + | At the start of the programme, I was good at explaining in writing the reasons behind my conclusions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| ID | Measure | Facet | Pool | Key | Scale | Text | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| CO-SR-A01 | CO-SR | CO1 | A | + | frequency | In a group, I share information that the others may not have. | New (written for this tool) | draft |
+| CO-SR-A02 | CO-SR | CO1 | A | + | frequency | Before my group makes a decision, I ask the quieter members for their view. | New (written for this tool) | draft |
+| CO-SR-A03 | CO-SR | CO1 | A | - | frequency | In group discussions, I talk mainly about things that everyone already knows. | New (written for this tool) | draft |
+| CO-SR-A04 | CO-SR | CO2 | A | + | frequency | I help my group agree who will do each task. | New (written for this tool) | draft |
+| CO-SR-A05 | CO-SR | CO2 | A | - | frequency | I wait for other people to organise our group work. | New (written for this tool) | draft |
+| CO-SR-A06 | CO-SR | CO2 | A | - | frequency | I finish my part of group work after the deadline that the group agreed. | New (written for this tool) | draft |
+| CO-SR-A10 | CO-SR | CO3 | A | + | frequency | I say openly when I disagree with my group's plan. | New (written for this tool; revises CO-SR-A07, S18) | draft |
+| CO-SR-A08 | CO-SR | CO3 | A | - | frequency | I keep my concerns about my group's plan to myself. | New (written for this tool) | draft (kept in S18, see KEEP notes) |
+| CO-SR-A09 | CO-SR | CO3 | A | + | frequency | I give teammates specific feedback about their work. | New (written for this tool) | draft |
+| CO-SR-B01 | CO-SR | CO1 | B | + | frequency | When I know something useful for a group task, I tell the group without being asked. | New (written for this tool) | draft |
+| CO-SR-B02 | CO-SR | CO1 | B | - | frequency | I accept the first idea in a group discussion before everyone has spoken. | New (written for this tool) | draft (kept in S18, see KEEP notes) |
+| CO-SR-B03 | CO-SR | CO1 | B | - | agreement | In group work, I rarely ask other members what they know. | New (written for this tool) | draft |
+| CO-SR-B04 | CO-SR | CO2 | B | + | frequency | I check our group's progress against the deadlines we agreed. | New (written for this tool) | draft |
+| CO-SR-B10 | CO-SR | CO2 | B | + | frequency | I keep my group up to date on the progress of my part of the work. | New (written for this tool; revises CO-SR-B05, S18) | draft |
+| CO-SR-B11 | CO-SR | CO2 | B | - | frequency | I miss meetings that my group has arranged. | New (written for this tool; revises CO-SR-B06, S18) | draft |
+| CO-SR-B07 | CO-SR | CO3 | B | - | frequency | After my group makes a decision, I keep arguing against it. | New (written for this tool) | draft (kept in S18, see KEEP notes) |
+| CO-SR-B08 | CO-SR | CO3 | B | + | frequency | I raise concerns about my group's direction early in a project. | New (written for this tool) | draft |
+| CO-SR-B09 | CO-SR | CO3 | B | - | frequency | When a teammate's work has a problem, I say nothing to them about it. | New (written for this tool) | draft |
+| CO-SR-A07 | CO-SR | CO3 | A | + | agreement | If I disagree with my group's plan, I say so and give my reason. | New (written for this tool) | retired (S18; replaced by CO-SR-A10) |
+| CO-SR-B05 | CO-SR | CO2 | B | + | agreement | If I cannot finish my part on time, I warn the group early. | New (written for this tool) | retired (S18; replaced by CO-SR-B10) |
+| CO-SR-B06 | CO-SR | CO2 | B | - | agreement | When a teammate's work is weak, I redo it myself without telling them. | New (written for this tool) | retired (S18; replaced by CO-SR-B11) |
+| CO-SR-R01 | CO-SR | CO1 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at sharing information with my group and asking for theirs. | New (written for this tool) | retired (D-57) |
+| CO-SR-R02 | CO-SR | CO2 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at organising group work and doing my share on time. | New (written for this tool) | retired (D-57) |
+| CO-SR-R03 | CO-SR | CO3 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at raising disagreements and giving feedback in a group. | New (written for this tool) | retired (D-57) |
+| CO-SR-R04 | CO-SR | CO1 | Retrospective | + | agreement | At the start of the programme, I was good at sharing information with my group and asking for theirs. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CO-SR-R05 | CO-SR | CO2 | Retrospective | + | agreement | At the start of the programme, I was good at organising group work and doing my share on time. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CO-SR-R06 | CO-SR | CO3 | Retrospective | + | agreement | At the start of the programme, I was good at raising disagreements and giving feedback in a group. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CU-SR-A01 | CU-SR | CU1 | A | + | frequency | When I notice a gap in what I know, I look for the answer. | New (written for this tool) | draft |
+| CU-SR-A02 | CU-SR | CU1 | A | + | frequency | When a fact surprises me, I look for the explanation. | New (written for this tool) | draft |
+| CU-SR-A03 | CU-SR | CU1 | A | - | agreement | I look for information only when a task requires it. | New (written for this tool) | draft |
+| CU-SR-A04 | CU-SR | CU2 | A | + | frequency | When I learn about a new situation, I ask why it happens. | New (written for this tool) | draft |
+| CU-SR-A10 | CU-SR | CU2 | A | - | agreement | When I ask about a new topic, I ask for facts more than for causes. | New (written for this tool; revises CU-SR-A05, S18) | draft |
+| CU-SR-A06 | CU-SR | CU2 | A | - | frequency | I accept explanations without asking further questions. | New (written for this tool) | draft |
+| CU-SR-A07 | CU-SR | CU3 | A | + | frequency | I choose to learn about subjects outside my field of study. | New (written for this tool) | draft |
+| CU-SR-A08 | CU-SR | CU3 | A | - | agreement | I prefer to stick with things that I know. | IPIP X30: IPIP scale for NEO-PI-R facet O4 Adventurousness (key: ipip.ori.org/newNEOFacetsKey.htm). Original: "Prefer to stick with things that I know." | draft |
+| CU-SR-A11 | CU-SR | CU3 | A | + | frequency | I look for opinions that differ from my own. | New (written for this tool; revises CU-SR-A09, S18) | draft |
+| CU-SR-B01 | CU-SR | CU1 | B | + | frequency | I use my free time to find out about things I know little about. | New (written for this tool) | draft |
+| CU-SR-B02 | CU-SR | CU1 | B | - | frequency | When something puzzles me, I move on without looking into it. | New (written for this tool) | draft |
+| CU-SR-B10 | CU-SR | CU1 | B | - | frequency | When a question occurs to me while I study, I let it go. | New (written for this tool; revises CU-SR-B03, S18) | draft |
+| CU-SR-B04 | CU-SR | CU2 | B | + | frequency | I ask "what if" questions about new ideas. | New (written for this tool) | draft |
+| CU-SR-B05 | CU-SR | CU2 | B | + | frequency | I ask questions that could change how I understand a topic. | New (written for this tool) | draft |
+| CU-SR-B06 | CU-SR | CU2 | B | - | agreement | I rarely ask how or why something happens. | New (written for this tool) | draft |
+| CU-SR-B07 | CU-SR | CU3 | B | - | agreement | I prefer to stay with subjects that I already know well. | New (written for this tool) | draft |
+| CU-SR-B11 | CU-SR | CU3 | B | + | frequency | I try out ways of working that are new to me. | New (written for this tool; revises CU-SR-B08, S18) | draft |
+| CU-SR-B12 | CU-SR | CU3 | B | - | frequency | I avoid discussions about views that I disagree with. | New (written for this tool; revises CU-SR-B09, S18) | draft |
+| CU-SR-A05 | CU-SR | CU2 | A | - | agreement | Most of my questions are about facts, such as dates or names, rather than causes. | New (written for this tool) | retired (S18; replaced by CU-SR-A10) |
+| CU-SR-A09 | CU-SR | CU3 | A | + | agreement | I try to understand views that are different from my own. | New (written for this tool) | retired (S18; replaced by CU-SR-A11) |
+| CU-SR-B03 | CU-SR | CU1 | B | - | agreement | I stop looking for information as soon as I have enough for the task. | New (written for this tool) | retired (S18; replaced by CU-SR-B10) |
+| CU-SR-B08 | CU-SR | CU3 | B | + | agreement | I love to hear about other countries and cultures. | IPIP V330: IPIP scale for VIA-IS Curiosity [Cur] (key: ipip.ori.org/newVIAKey.htm). Original: "Love to hear about other countries and cultures." | retired (S18; replaced by CU-SR-B11) |
+| CU-SR-B09 | CU-SR | CU3 | B | - | agreement | When I hear an unfamiliar view, I dismiss it quickly. | New (written for this tool) | retired (S18; replaced by CU-SR-B12) |
+| CU-SR-R01 | CU-SR | CU1 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at finding out about things I did not know. | New (written for this tool) | retired (D-57) |
+| CU-SR-R02 | CU-SR | CU2 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at asking why and how questions. | New (written for this tool) | retired (D-57) |
+| CU-SR-R03 | CU-SR | CU3 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at exploring unfamiliar subjects and views. | New (written for this tool) | retired (D-57) |
+| CU-SR-R04 | CU-SR | CU1 | Retrospective | + | agreement | At the start of the programme, I was good at finding out about things I did not know. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CU-SR-R05 | CU-SR | CU2 | Retrospective | + | agreement | At the start of the programme, I was good at asking why and how questions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CU-SR-R06 | CU-SR | CU3 | Retrospective | + | agreement | At the start of the programme, I was good at exploring unfamiliar subjects and views. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-A01 | CT-SR | CT1 | A | + | frequency | I look for cases that could prove a rule wrong. | New (written for this tool) | draft |
+| CT-SR-A09 | CT-SR | CT1 | A | - | frequency | I accept a conclusion because it seems likely to be true. | New (written for this tool; revises CT-SR-A02, S18) | draft |
+| CT-SR-A03 | CT-SR | CT2 | A | + | frequency | I look for unstated assumptions in an argument. | New (written for this tool) | draft |
+| CT-SR-A10 | CT-SR | CT2 | A | - | frequency | I accept a claim because an important person made it. | New (written for this tool; revises CT-SR-A04, S18) | draft |
+| CT-SR-A05 | CT-SR | CT3 | A | + | frequency | I change my mind when I see better evidence. | New (written for this tool) | draft |
+| CT-SR-A11 | CT-SR | CT3 | A | - | frequency | I present my guesses as facts. | New (written for this tool; revises CT-SR-A06, S18) | draft |
+| CT-SR-A07 | CT-SR | CT4 | A | + | frequency | Before I judge a single case, I ask how common that kind of case is. | New (written for this tool) | draft |
+| CT-SR-A08 | CT-SR | CT4 | A | - | frequency | I draw general conclusions from one or two striking examples. | New (written for this tool) | draft |
+| CT-SR-B01 | CT-SR | CT1 | B | + | frequency | I check whether a conclusion follows necessarily from the facts given. | New (written for this tool) | draft |
+| CT-SR-B02 | CT-SR | CT1 | B | - | frequency | To test a rule, I look only for examples that fit it. | New (written for this tool) | draft |
+| CT-SR-B09 | CT-SR | CT2 | B | + | frequency | Before I criticise an argument, I summarise its main points. | New (written for this tool; revises CT-SR-B03, S18) | draft |
+| CT-SR-B10 | CT-SR | CT2 | B | - | frequency | I decide whether I agree with an argument before I read its reasons. | New (written for this tool; revises CT-SR-B04, S18) | draft |
+| CT-SR-B05 | CT-SR | CT3 | B | + | frequency | When new evidence arrives, I revise my conclusions. | New (written for this tool) | draft |
+| CT-SR-B06 | CT-SR | CT3 | B | - | frequency | I defend my view even when new evidence goes against it. | New (written for this tool) | draft |
+| CT-SR-B07 | CT-SR | CT4 | B | + | frequency | I am careful with results that come from a small group of people. | New (written for this tool) | draft |
+| CT-SR-B08 | CT-SR | CT4 | B | - | frequency | I trust a survey result without asking how many people took part. | New (written for this tool) | draft |
+| CT-SR-A02 | CT-SR | CT1 | A | - | agreement | I treat a conclusion as proven when it seems likely. | New (written for this tool) | retired (S18; replaced by CT-SR-A09) |
+| CT-SR-A04 | CT-SR | CT2 | A | - | agreement | I accept an argument if its conclusion matches my own view. | New (written for this tool) | retired (S18; replaced by CT-SR-A10) |
+| CT-SR-A06 | CT-SR | CT3 | A | - | agreement | I am more confident in my answers than the evidence supports. | New (written for this tool) | retired (S18; replaced by CT-SR-A11) |
+| CT-SR-B03 | CT-SR | CT2 | B | + | agreement | Before I criticise a view, I state it in a way its supporters would accept. | New (written for this tool) | retired (S18; replaced by CT-SR-B09) |
+| CT-SR-B04 | CT-SR | CT2 | B | - | agreement | I am more critical of arguments I disagree with than of arguments I agree with. | New (written for this tool) | retired (S18; replaced by CT-SR-B10) |
+| CT-SR-R01 | CT-SR | CT1 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at working out what follows logically from information. | New (written for this tool) | retired (D-57) |
+| CT-SR-R02 | CT-SR | CT2 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at judging the strength of an argument. | New (written for this tool) | retired (D-57) |
+| CT-SR-R03 | CT-SR | CT3 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at matching my confidence to the evidence. | New (written for this tool) | retired (D-57) |
+| CT-SR-R04 | CT-SR | CT4 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at reasoning with numbers, samples and chance. | New (written for this tool) | retired (D-57) |
+| CT-SR-R05 | CT-SR | CT1 | Retrospective | + | agreement | At the start of the programme, I was good at working out what follows logically from information. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R06 | CT-SR | CT2 | Retrospective | + | agreement | At the start of the programme, I was good at judging the strength of an argument. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R07 | CT-SR | CT3 | Retrospective | + | agreement | At the start of the programme, I was good at matching my confidence to the evidence. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CT-SR-R08 | CT-SR | CT4 | Retrospective | + | agreement | At the start of the programme, I was good at reasoning with numbers, samples and chance. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-A01 | CR-SR | CR1 | A | + | frequency | When I look for ideas, I keep going after the obvious ones. | New (written for this tool) | draft |
+| CR-SR-A09 | CR-SR | CR1 | A | - | frequency | When I brainstorm, I stop after my first two or three ideas. | New (written for this tool; revises CR-SR-A02, S18) | draft |
+| CR-SR-A03 | CR-SR | CR2 | A | + | frequency | I come up with very different kinds of solution to the same problem. | New (written for this tool) | draft |
+| CR-SR-A04 | CR-SR | CR2 | A | - | agreement | My ideas for a problem are usually variations of one idea. | New (written for this tool) | draft |
+| CR-SR-A05 | CR-SR | CR3 | A | + | agreement | I am an original thinker. | IPIP V226: IPIP scale for VIA-IS Originality/Creativity [Ori] (key: ipip.ori.org/newVIAKey.htm). Original: "Am an original thinker." | draft |
+| CR-SR-A10 | CR-SR | CR3 | A | - | frequency | For a new problem, I reuse a solution that I have seen before. | New (written for this tool; revises CR-SR-A06, S18) | draft |
+| CR-SR-A07 | CR-SR | CR4 | A | + | frequency | I notice problems that other people overlook. | New (written for this tool) | draft |
+| CR-SR-A11 | CR-SR | CR4 | A | - | frequency | I start on a solution as soon as someone gives me a task. | New (written for this tool; revises CR-SR-A08, S18) | draft |
+| CR-SR-B09 | CR-SR | CR1 | B | + | frequency | When I brainstorm, I write down every idea before I judge any of them. | New (written for this tool; revises CR-SR-B01, S18) | draft |
+| CR-SR-B10 | CR-SR | CR1 | B | - | frequency | I choose the first workable idea that I think of. | New (written for this tool; revises CR-SR-B02, S18) | draft |
+| CR-SR-B03 | CR-SR | CR2 | B | + | frequency | When I am stuck, I look at the problem from a different angle. | New (written for this tool) | draft |
+| CR-SR-B04 | CR-SR | CR2 | B | - | frequency | I stay with one way of seeing a problem. | New (written for this tool) | draft |
+| CR-SR-B05 | CR-SR | CR3 | B | + | frequency | I combine ideas from unrelated areas. | New (written for this tool) | draft |
+| CR-SR-B11 | CR-SR | CR3 | B | - | frequency | When an idea of mine seems unusual, I drop it. | New (written for this tool; revises CR-SR-B06, S18) | draft |
+| CR-SR-B12 | CR-SR | CR4 | B | + | frequency | When a task is unclear, I write down the exact question that I need to answer. | New (written for this tool; revises CR-SR-B07, S18) | draft |
+| CR-SR-B08 | CR-SR | CR4 | B | - | frequency | I wait for someone else to say what the problem is. | New (written for this tool) | draft |
+| CR-SR-A02 | CR-SR | CR1 | A | - | agreement | I run out of ideas quickly. | New (written for this tool) | retired (S18; replaced by CR-SR-A09) |
+| CR-SR-A06 | CR-SR | CR3 | A | - | agreement | My ideas are usually the same as most people's first ideas. | New (written for this tool) | retired (S18; replaced by CR-SR-A10) |
+| CR-SR-A08 | CR-SR | CR4 | A | - | agreement | I work only on the problems that I am given. | New (written for this tool) | retired (S18; replaced by CR-SR-A11) |
+| CR-SR-B01 | CR-SR | CR1 | B | + | agreement | I can produce many ideas in a short time. | New (written for this tool) | retired (S18; replaced by CR-SR-B09) |
+| CR-SR-B02 | CR-SR | CR1 | B | - | agreement | After my first few ideas, I find it hard to think of more. | New (written for this tool) | retired (S18; replaced by CR-SR-B10) |
+| CR-SR-B06 | CR-SR | CR3 | B | - | agreement | I find it hard to think of ideas that are new to other people. | New (written for this tool) | retired (S18; replaced by CR-SR-B11) |
+| CR-SR-B07 | CR-SR | CR4 | B | + | agreement | I turn a vague situation into a specific problem that I can work on. | New (written for this tool) | retired (S18; replaced by CR-SR-B12) |
+| CR-SR-R01 | CR-SR | CR1 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at producing many ideas. | New (written for this tool) | retired (D-57) |
+| CR-SR-R02 | CR-SR | CR2 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at producing different kinds of idea. | New (written for this tool) | retired (D-57) |
+| CR-SR-R03 | CR-SR | CR3 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at producing ideas that few other people think of. | New (written for this tool) | retired (D-57) |
+| CR-SR-R04 | CR-SR | CR4 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at spotting problems that nobody has stated. | New (written for this tool) | retired (D-57) |
+| CR-SR-R05 | CR-SR | CR1 | Retrospective | + | agreement | At the start of the programme, I was good at producing many ideas. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R06 | CR-SR | CR2 | Retrospective | + | agreement | At the start of the programme, I was good at producing different kinds of idea. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R07 | CR-SR | CR3 | Retrospective | + | agreement | At the start of the programme, I was good at producing ideas that few other people think of. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CR-SR-R08 | CR-SR | CR4 | Retrospective | + | agreement | At the start of the programme, I was good at spotting problems that nobody has stated. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CM-SR-A01 | CM-SR | CM1 | A | + | frequency | In my emails, I state the main point in the first sentence. | New (written for this tool) | draft |
+| CM-SR-A10 | CM-SR | CM1 | A | + | frequency | Before I send an important message, I reread it to check that it is clear. | New (written for this tool; revises CM-SR-A02, S18) | draft |
+| CM-SR-A03 | CM-SR | CM1 | A | - | frequency | In my writing, the main point comes after a lot of background. | New (written for this tool) | draft |
+| CM-SR-A04 | CM-SR | CM2 | A | + | frequency | I use plain words when I write for someone outside my subject. | New (written for this tool) | draft |
+| CM-SR-A05 | CM-SR | CM2 | A | - | agreement | I write in the same way for every reader. | New (written for this tool) | draft |
+| CM-SR-A11 | CM-SR | CM2 | A | - | frequency | I use short forms from text messages, such as "u" or "thx", in formal emails. | New (written for this tool; revises CM-SR-A06, S18) | draft |
+| CM-SR-A07 | CM-SR | CM3 | A | + | frequency | When I give a conclusion in writing, I explain why it follows from the facts. | New (written for this tool) | draft |
+| CM-SR-A08 | CM-SR | CM3 | A | - | frequency | I list facts in my writing without showing how they connect. | New (written for this tool) | draft |
+| CM-SR-A09 | CM-SR | CM3 | A | + | frequency | I use linking words, such as "because" and "however", that match my logic. | New (written for this tool) | draft |
+| CM-SR-B01 | CM-SR | CM1 | B | + | frequency | I organise my writing so that the reader can find the main point quickly. | New (written for this tool) | draft |
+| CM-SR-B10 | CM-SR | CM1 | B | - | frequency | I put several points into one long sentence. | New (written for this tool; revises CM-SR-B02, S18) | draft |
+| CM-SR-B03 | CM-SR | CM1 | B | - | agreement | Some of my sentences can be read in two different ways. | New (written for this tool) | draft |
+| CM-SR-B04 | CM-SR | CM2 | B | + | frequency | I change the level of detail in my writing to suit the reader. | New (written for this tool) | draft |
+| CM-SR-B11 | CM-SR | CM2 | B | + | frequency | Before I write, I find out what my reader already knows about the topic. | New (written for this tool; revises CM-SR-B05, S18) | draft |
+| CM-SR-B06 | CM-SR | CM2 | B | - | frequency | I use specialist terms even when my reader is not a specialist. | New (written for this tool) | draft |
+| CM-SR-B07 | CM-SR | CM3 | B | - | frequency | I give conclusions in my writing without giving reasons. | New (written for this tool) | draft |
+| CM-SR-B08 | CM-SR | CM3 | B | + | frequency | In my writing, I show the steps from the facts to my conclusion. | New (written for this tool) | draft |
+| CM-SR-B09 | CM-SR | CM3 | B | - | frequency | I leave the reader to work out why my conclusion follows. | New (written for this tool) | draft |
+| CM-SR-A02 | CM-SR | CM1 | A | + | agreement | I check that each "it" or "they" in my writing refers to only one thing. | New (written for this tool) | retired (S18; replaced by CM-SR-A10) |
+| CM-SR-A06 | CM-SR | CM2 | A | - | agreement | I mix formal and casual language in the same message. | New (written for this tool) | retired (S18; replaced by CM-SR-A11) |
+| CM-SR-B02 | CM-SR | CM1 | B | - | agreement | People often misunderstand what I mean in my written messages. | New (written for this tool) | retired (S18; replaced by CM-SR-B10) |
+| CM-SR-B05 | CM-SR | CM2 | B | + | agreement | I use a formal tone when I write to a formal reader. | New (written for this tool) | retired (S18; replaced by CM-SR-B11) |
+| CM-SR-R01 | CM-SR | CM1 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at making the main point of my writing clear. | New (written for this tool) | retired (D-57) |
+| CM-SR-R02 | CM-SR | CM2 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at adapting my writing to the reader. | New (written for this tool) | retired (D-57) |
+| CM-SR-R03 | CM-SR | CM3 | Retrospective | + | agreement | Looking back, at the start of the programme I would have rated myself as good at explaining the reasons behind my conclusions in writing. | New (written for this tool) | retired (D-57) |
+| CM-SR-R04 | CM-SR | CM1 | Retrospective | + | agreement | At the start of the programme, I was good at making the main point of my writing clear. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CM-SR-R05 | CM-SR | CM2 | Retrospective | + | agreement | At the start of the programme, I was good at adapting my writing to the reader. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
+| CM-SR-R06 | CM-SR | CM3 | Retrospective | + | agreement | At the start of the programme, I was good at explaining in writing the reasons behind my conclusions. | New (written for this tool; reworded from the retired item for the same facet, D-57) | draft |
 
 ### Critical thinking task items (S7)
 

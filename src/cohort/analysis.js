@@ -8,7 +8,7 @@
 import { SKILL_CATALOGUE, SELF_REPORT_STEP } from '../skills/registry.js';
 import { itemsFor } from '../skills/runner.js';
 import { scoreRows, responseRows, sittingRows, RESPONSE_COLUMNS, SCORE_COLUMNS, SITTING_COLUMNS } from '../report/export.js';
-import { latestResponses, keyed } from '../skills/common/self-report-score.js';
+import { latestResponses, keyed, RESPONSE_SCALES } from '../skills/common/self-report-score.js';
 import { toCsv } from '../report/csv.js';
 import { finite, mean, sd, median, histogram } from '../stats/descriptive.js';
 import { itemAnalysis, bootstrapAlpha } from '../stats/reliability.js';
@@ -212,7 +212,9 @@ const languageGroup = (p) => (p.participant && p.participant.consent.languageBac
 
 /**
  * Every scale that item statistics can be computed for, with its score matrix: per form, each
- * self-report facet and the whole self-report, and each task with an item-level key. One row per
+ * self-report facet and the whole self-report (per response-scale arm, S18), and each task with
+ * an item-level key. Item statistics use this build's items; answers to retired items (S18) are
+ * not counted. One row per
  * participant per form: their earliest complete assessment record of that step on that form.
  * @returns {Promise<object[]>} { skillId, step, formId, facet, label, range, items, matrix, groups, respondents }
  */
@@ -228,12 +230,18 @@ export async function buildScales(participants, registry) {
         const items = itemsFor(content, 'assessment', formId).filter((it) => !it.retrospective);
         if (!items.length) continue;
         // The earliest complete record of this step on this form, per participant.
-        const records = [];
+        const all = [];
         for (const p of participants) {
           const sittings = new Map(p.records.sitting.filter((s) => s.mode === 'assessment' && s.formId === formId && s.skillId === skill.id).map((s) => [s.id, s]));
           const mine = p.records[type].filter((r) => isComplete(r) && sittings.has(r.sittingId) && (type === 'selfReport' || r.taskId === step));
-          if (mine.length) records.push({ p, record: mine[0] });
+          if (mine.length) all.push({ p, record: mine[0] });
         }
+        // Self-reports (S18, D-72): one set of scales per response-scale arm that has records, since
+        // item statistics from the two scales are not pooled. Tasks have no arm.
+        const arms = type === 'selfReport' ? RESPONSE_SCALES.filter((a) => all.some(({ record }) => armOf(record) === a)) : [null];
+        for (const arm of arms) {
+        const records = arm ? all.filter(({ record }) => armOf(record) === arm) : all;
+        const armLabel = arm ? `, ${arm} scale` : '';
         const add = (facet, list, label) => {
           const isSelf = type === 'selfReport';
           const matrix = records.map(({ record }) => {
@@ -241,7 +249,7 @@ export async function buildScales(participants, registry) {
             return list.map((it) => (isSelf ? selfReportItemValue(it, record, latest) : taskItemValue(def, it, record)));
           });
           scales.push({
-            skillId: skill.id, skillLabel: skill.label, step, formId, facet, label,
+            skillId: skill.id, skillLabel: skill.label, step, formId, facet, label: label + armLabel, responseScale: arm,
             range: isSelf ? { min: 1, max: 5 } : { min: 0, max: 1 },
             items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null })),
             matrix, groups: records.map(({ p }) => languageGroup(p)), respondents: records.length,
@@ -257,11 +265,15 @@ export async function buildScales(participants, registry) {
         } else {
           add(def.facets && def.facets.length === 1 ? def.facets[0] : null, items, `${def.label} (${step.toUpperCase()})`);
         }
+        }
       }
     }
   }
   return scales;
 }
+
+/** A self-report's response-scale arm; records before schema 8 were all on the agreement scale. */
+const armOf = (record) => (record.responseScale === 'frequency' ? 'frequency' : 'agreement');
 
 /** Item statistics and alpha with its bootstrap interval for one scale. */
 export function analyseScale(scale, config = ANALYSIS_CONFIG) {

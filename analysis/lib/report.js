@@ -24,29 +24,46 @@ function mdTable(head, rows) {
 // ------------------------------------------------------------------ CSV tables
 
 export function scalesCsv(results) {
-  const cols = ['skillId', 'step', 'formId', 'facet', 'binary', 'respondents', 'n', 'alpha', 'alphaLo', 'alphaHi', 'bootstrapUsed', 'omega', 'omegaHeywood', 'flaggedRecords', 'alphaUnflagged', 'nUnflagged', 'difFocalN', 'difReferenceN', 'difReported'];
+  const cols = ['skillId', 'step', 'formId', 'responseScale', 'facet', 'binary', 'respondents', 'n', 'alpha', 'alphaLo', 'alphaHi', 'bootstrapUsed', 'omega', 'omegaHeywood',
+    // S18 (P-9): the method-factor model for negatively keyed items (lib/method.js).
+    'mfUsable', 'mfOmegaTotal', 'mfOmegaHierarchical', 'mfMethodShare', 'mfSrmrOne', 'mfSrmrMethod', 'mfNegative', 'mfPositive',
+    'scoreMean', 'scoreSd', 'flaggedRecords', 'alphaUnflagged', 'nUnflagged', 'difFocalN', 'difReferenceN', 'difReported'];
   return toCsv(cols, results.scales.map((s) => {
     const [focalN, refN] = Object.values(s.dif.n);
     return {
-      skillId: s.skillId, step: s.step, formId: s.formId, facet: s.facet, binary: s.binary, respondents: s.respondents, n: s.n,
+      skillId: s.skillId, step: s.step, formId: s.formId, responseScale: s.responseScale, facet: s.facet, binary: s.binary, respondents: s.respondents, n: s.n,
       alpha: s.alpha, alphaLo: s.alphaCi && s.alphaCi.lo, alphaHi: s.alphaCi && s.alphaCi.hi, bootstrapUsed: s.alphaCi && s.alphaCi.used,
       omega: s.omega && s.omega.value, omegaHeywood: s.omega && s.omega.heywood,
+      ...methodCells(s.methodFactor),
+      scoreMean: s.scoreMean, scoreSd: s.scoreSd,
       flaggedRecords: s.flaggedRecords, alphaUnflagged: s.alphaUnflagged, nUnflagged: s.nUnflagged,
       difFocalN: focalN, difReferenceN: refN, difReported: s.dif.reported,
     };
   }));
 }
 
+/** The method-factor cells of a scale: blank when the model was not fitted; values blank when not usable. */
+function methodCells(mf) {
+  if (!mf) return { mfUsable: null, mfOmegaTotal: null, mfOmegaHierarchical: null, mfMethodShare: null, mfSrmrOne: null, mfSrmrMethod: null, mfNegative: null, mfPositive: null };
+  const v = (x) => (mf.usable ? x : null);
+  return {
+    mfUsable: mf.usable, mfOmegaTotal: v(mf.omegaTotal), mfOmegaHierarchical: v(mf.omegaHierarchical), mfMethodShare: v(mf.methodShare),
+    mfSrmrOne: v(mf.srmrOne), mfSrmrMethod: v(mf.srmrMethod), mfNegative: mf.nNegative, mfPositive: mf.nPositive,
+  };
+}
+
 export function itemsCsv(results) {
-  const cols = ['skillId', 'step', 'formId', 'facet', 'itemId', 'itemStatus', 'keying', 'answered', 'mean', 'difficulty', 'itemRest', 'alphaIfDeleted', 'modalShare', 'loading',
+  const cols = ['skillId', 'step', 'formId', 'responseScale', 'facet', 'itemId', 'itemStatus', 'keying', 'answered', 'mean', 'difficulty', 'itemRest', 'alphaIfDeleted', 'modalShare', 'loading',
+    'generalLoading', 'methodLoading',
     'difMethod', 'difStrata', 'alphaMH', 'deltaMH', 'chi2MH', 'pMH', 'smd', 'smdSd', 'focalMatched', ...RULES.map((r) => r.id)];
   const rows = [];
   for (const s of results.scales) {
     for (const it of s.items) {
       const d = it.dif || {};
       const row = {
-        skillId: s.skillId, step: s.step, formId: s.formId, facet: s.facet, itemId: it.id, itemStatus: it.status, keying: it.keying,
+        skillId: s.skillId, step: s.step, formId: s.formId, responseScale: s.responseScale, facet: s.facet, itemId: it.id, itemStatus: it.status, keying: it.keying,
         answered: it.answered, mean: it.mean, difficulty: it.difficulty, itemRest: it.itemRest, alphaIfDeleted: it.alphaIfDeleted, modalShare: it.modalShare, loading: it.loading,
+        generalLoading: s.methodFactor && s.methodFactor.usable ? it.generalLoading : null, methodLoading: s.methodFactor && s.methodFactor.usable ? it.methodLoading : null,
         difMethod: d.method, difStrata: d.strata, alphaMH: d.alphaMH, deltaMH: d.deltaMH, chi2MH: d.chi2MH, pMH: d.p, smd: d.smd, smdSd: d.smdSd, focalMatched: d.focalMatched,
       };
       for (const r of RULES) {
@@ -191,6 +208,24 @@ export function markdown(results, config, { generatedAt } = {}) {
   L.push(mdTable(['Scale', 'Form', 'n', 'Alpha', '95% interval', 'Omega', 'Alpha unflagged (n)'],
     results.scales.map((x) => [x.label, x.formId, `${x.n} of ${x.respondents}`, f3(x.alpha), x.alphaCi ? `${f3(x.alphaCi.lo)} to ${f3(x.alphaCi.hi)}` : '', x.omega ? f3(x.omega.value) : '',
       x.binary ? '' : `${f3(x.alphaUnflagged)} (${cell(x.nUnflagged)})`])));
+
+  L.push('## Self-report scales: wording (method) factor', '');
+  L.push('Beside the one-factor omega, a model with a general factor and a method factor that only the negatively keyed items load on (lib/method.js; audit/PSYCHOMETRIC-REVIEW.md P-9), fitted by unweighted least squares on each self-report scale with at least three items of each keying. Omega hierarchical is the share of total-score variance due to the general factor, the method share the part due to the wording factor; SRMR is the root mean square residual correlation of each model. A method share well above zero, with a much smaller SRMR than the one-factor model, is a sign of a wording factor. A screen, not a test: confirm with a confirmatory bifactor model before reporting. Blank when the model did not converge or had a Heywood case; not fitted for facets with fewer than three items of a keying.', '');
+  const mfRows = results.scales.filter((x) => !x.binary);
+  L.push(mdTable(['Scale', 'Form', 'n', 'Omega (one factor)', 'Omega total (method model)', 'Omega hierarchical', 'Method share', 'SRMR one factor', 'SRMR method model'],
+    mfRows.map((x) => {
+      const m = x.methodFactor;
+      if (!m) return [x.label, x.formId, `${x.n} of ${x.respondents}`, x.omega ? f3(x.omega.value) : '', 'not fitted', '', '', '', ''];
+      const v = (y) => (m.usable ? f3(y) : '');
+      return [x.label, x.formId, `${m.n} of ${x.respondents}`, x.omega ? f3(x.omega.value) : '', m.usable ? f3(m.omegaTotal) : 'not usable', v(m.omegaHierarchical), v(m.methodShare), v(m.srmrOne), v(m.srmrMethod)];
+    })));
+
+  L.push('## Self-report response scales (D-72)', '');
+  L.push('Each participant answered the self-reports on one arm, the agreement scale or the frequency scale for behaviour items (assigned from their code; docs/SCORING.md, Self-report). Whole-skill scales by arm, first or second pilot window, form as shown. Descriptive only: the comparison of arms is set out in docs/VALIDATION-PLAN.md; scores from the two arms are not pooled in any reliability analysis, but the measure-level analyses below (equating, retest, validity) pool them, so read them with this table.', '');
+  const armRows = results.scales.filter((x) => x.responseScale && x.facet === null);
+  L.push(mdTable(['Skill', 'Form', 'Arm', 'n', 'Mean (SD) of item means', 'Alpha', 'Omega (one factor)', 'Omega hierarchical'],
+    armRows.map((x) => [x.skillId, x.formId, x.responseScale, `${x.n} of ${x.respondents}`, x.scoreMean === null ? '' : `${f3(x.scoreMean)} (${f3(x.scoreSd)})`, f3(x.alpha),
+      x.omega ? f3(x.omega.value) : '', x.methodFactor && x.methodFactor.usable ? f3(x.methodFactor.omegaHierarchical) : ''])));
 
   L.push('## Item decision rules', '');
   const decisions = results.scales.flatMap((x) => x.decisions.map((d) => ({ ...d, scale: x })));

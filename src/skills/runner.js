@@ -16,12 +16,16 @@
 // but the student away from the device is. It is recorded for the pilot (estimated durations,
 // docs/DATA-SCHEMA.md) and never scored. An in-progress record saved before schema 5 has no
 // `activeMs`; resuming it does not start one, so no record carries a partial total.
+//
+// Response scale (S18, schema 8, D-72). A new self-report records the participant's arm
+// (`responseScale`, assignResponseScale); the component reads it from ctx.responseScale.
 
 import { createRng, seedFromString } from '../core/rng.js';
 import { createTimer } from '../core/timing.js';
 import { newAttemptId, newSelfReportId } from '../core/ids.js';
 import { SCHEMA_VERSION, SCORING_VERSION } from '../core/version.js';
 import { validateContent } from './registry.js';
+import { assignResponseScale } from './common/self-report-score.js';
 
 /**
  * Items for a sitting. Practice sittings get the practice pool; assessment sittings get form A
@@ -129,7 +133,7 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
         skillId: skill.id,
         ...(isTask ? { taskId: step.id } : {}),
         [listKey]: [],
-        ...(isTask ? { rawScore: null } : {}),
+        ...(isTask ? { rawScore: null } : { responseScale: assignResponseScale(sitting.participantId) }),
         score: null,
         scoringVersion: SCORING_VERSION,
         status: 'in-progress',
@@ -193,6 +197,11 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
         kind: step.kind,
         mode: sitting.mode,
         formId: sitting.formId,
+        /**
+         * Self-reports only (S18, D-72): the participant's response-scale arm, as recorded on the
+         * record, so a resumed self-report keeps the scale it started with.
+         */
+        ...(isTask ? {} : { responseScale: record.responseScale === 'frequency' ? 'frequency' : 'agreement' }),
         /** True in an end-of-programme sitting (retrospective items are then among ctx.items). */
         programmeEnd: isProgrammeEnd(sitting),
         /**

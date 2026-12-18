@@ -689,3 +689,70 @@ test('docs name every external measure and the analysis README documents externa
   for (const c of EXTERNAL_COLUMNS) assert.ok(plan.includes(`\`${c}\``) && readme.includes(`\`${c}\``), `${c} documented`);
   assert.ok(readme.includes('validity.csv') && plan.includes('validity.csv'));
 });
+
+// ------------------------------------------------------------------ S18: method factor and response-scale arms
+
+test('method factor: a covariance matrix made exactly by the model gives back its loadings and omegas', async () => {
+  const { methodFactor } = await import('../analysis/lib/method.js');
+  // Six items; the last three negatively keyed. General loadings g, method loadings m (zero for
+  // the "+" items), unique variance 0.4 each:
+  //   sum g = 0.8 + 0.7 + 0.6 + 0.5 + 0.7 + 0.6 = 3.9, (sum g)^2 = 15.21
+  //   sum m = 0.5 + 0.4 + 0.3 = 1.2, (sum m)^2 = 1.44; sum psi = 2.4; total = 19.05
+  //   omega total = 16.65 / 19.05 = 0.874016; omega hierarchical = 15.21 / 19.05 = 0.798425
+  //   method share = 1.44 / 19.05 = 0.075591
+  const g = [0.8, 0.7, 0.6, 0.5, 0.7, 0.6];
+  const m = [0, 0, 0, 0.5, 0.4, 0.3];
+  const keying = ['+', '+', '+', '-', '-', '-'];
+  const S = g.map((_, i) => g.map((_, j) => g[i] * g[j] + m[i] * m[j] + (i === j ? 0.4 : 0)));
+  const r = methodFactor(S, keying);
+  assert.ok(r.converged && !r.heywood);
+  r.general.forEach((x, i) => close(x, g[i], 1e-6, `g${i}`));
+  r.method.forEach((x, i) => close(x, m[i], 1e-6, `m${i}`));
+  close(r.omegaTotal, 16.65 / 19.05, 1e-6);
+  close(r.omegaHierarchical, 15.21 / 19.05, 1e-6);
+  close(r.methodShare, 1.44 / 19.05, 1e-6);
+  close(r.srmrMethod, 0, 1e-6, 'the model reproduces the matrix');
+  assert.ok(r.srmrOne > 0.02, 'the one-factor model leaves the wording covariance unexplained');
+  // With no method effect, the method share is nil and omega hierarchical equals one-factor omega:
+  // (3.9)^2 / (15.21 + 2.4) = 0.863714.
+  const S0 = g.map((_, i) => g.map((_, j) => g[i] * g[j] + (i === j ? 0.4 : 0)));
+  const r0 = methodFactor(S0, keying);
+  assert.ok(r0.methodShare < 1e-3, `method share ${r0.methodShare}`);
+  close(r0.omegaHierarchical, 15.21 / 17.61, 1e-3);
+  close(omegaFromCovariance(S0).omega, 15.21 / 17.61, 1e-6);
+  // Fewer than three items of a keying: not fitted.
+  assert.equal(methodFactor(S, ['+', '+', '+', '+', '-', '-']), null);
+  assert.equal(methodFactor(S, ['-', '-', '-', '-', '-', '+']), null);
+});
+
+test('response-scale arms: self-report scales are split by arm, tasks are not', () => {
+  const sr = results.scales.filter((s) => s.step === 'self-report');
+  assert.ok(sr.length > 0 && sr.every((s) => s.responseScale === 'agreement' || s.responseScale === 'frequency'));
+  assert.ok(sr.some((s) => s.responseScale === 'frequency') && sr.some((s) => s.responseScale === 'agreement'), 'both arms in the synthetic cohort');
+  assert.ok(results.scales.filter((s) => s.step !== 'self-report').every((s) => s.responseScale === null));
+  for (const s of sr) assert.match(s.label, new RegExp(`, ${s.responseScale} scale$`));
+  // Each participant is on one arm: the two arms of a scale together hold each respondent once.
+  const per = new Map();
+  for (const s of sr.filter((x) => x.facet === null)) per.set(`${s.skillId}|${s.formId}`, (per.get(`${s.skillId}|${s.formId}`) || 0) + s.respondents);
+  const comm = results.scales.filter((s) => s.skillId === 'communication' && s.step === 'cm-t1');
+  for (const f of ['A', 'B']) {
+    const t = comm.find((s) => s.formId === f);
+    if (t) assert.equal(per.get(`communication|${f}`), t.respondents, `form ${f}: arms add up to the respondents`);
+  }
+});
+
+test('synthetic fixture: the planted wording factor is found on the communication self-report only', () => {
+  const whole = results.scales.filter((s) => s.step === 'self-report' && s.facet === null && s.methodFactor && s.methodFactor.usable);
+  const planted = whole.filter((s) => s.skillId === PLANTED.methodSkill);
+  const other = whole.filter((s) => s.skillId !== PLANTED.methodSkill);
+  assert.ok(planted.length >= 2 && other.length >= 4);
+  const minPlanted = Math.min(...planted.map((s) => s.methodFactor.methodShare));
+  const maxOther = Math.max(...other.map((s) => s.methodFactor.methodShare));
+  assert.ok(minPlanted > 2 * maxOther, `method share ${minPlanted.toFixed(3)} planted vs ${maxOther.toFixed(3)} elsewhere`);
+  for (const s of planted) assert.ok(s.methodFactor.srmrMethod < s.methodFactor.srmrOne, 'the method model fits better where planted');
+  // Positively keyed items have no method loading.
+  for (const s of planted) for (const it of s.items) if (it.keying === '+') assert.equal(it.methodLoading, 0);
+  const md = markdown(results, TEST_CONFIG);
+  assert.match(md, /## Self-report scales: wording \(method\) factor/);
+  assert.match(md, /## Self-report response scales \(D-72\)/);
+});

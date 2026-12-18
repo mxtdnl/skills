@@ -5,6 +5,7 @@
 // sittings.csv).
 import { SKILL_CATALOGUE, SELF_REPORT_STEP } from '../../src/skills/registry.js';
 import { itemsFor } from '../../src/skills/runner.js';
+import { RESPONSE_SCALES } from '../../src/skills/common/self-report-score.js';
 import { exposureOf } from './practice.js';
 
 /** Scales that are not skill measures: never equated, paired or given a reliability. */
@@ -72,8 +73,8 @@ function qualityFlags(scoreRows) {
 }
 
 /**
- * Every scale with an item matrix: per skill and form, each self-report facet, the whole
- * self-report, and each task with an item-level key. One row per participant per form: their
+ * Every scale with an item matrix: per skill and form, each self-report facet and the whole
+ * self-report (once per response-scale arm, S18), and each task with an item-level key. One row per participant per form: their
  * earliest sitting of the skill on that form in the first or second pilot window (the retest is a
  * repeat and is not counted twice).
  */
@@ -82,6 +83,8 @@ export async function buildScales(data, registry, config) {
   const sittings = [...data.sittings.values()].filter((s) => s.window === first || s.window === second).sort(byStart);
   const responsesBy = groupBy(data.responses, (r) => `${r.sittingId}|${r.taskId}`);
   const flags = qualityFlags(data.scores);
+  const armMap = armsBySitting(data.scores);
+  const armOf = (sittingId) => armMap.get(sittingId) || 'agreement';
   const scales = [];
   for (const c of SKILL_CATALOGUE) {
     const skill = registry.get(c.id);
@@ -95,19 +98,24 @@ export async function buildScales(data, registry, config) {
         const items = itemsFor(content, 'assessment', formId).filter((it) => !it.retrospective);
         if (!items.length) continue;
         const seen = new Set();
-        const records = [];
+        const all = [];
         for (const s of sittings) {
           if (s.skillId !== skill.id || s.formId !== formId || seen.has(s.participantId)) continue;
           const rows = responsesBy.get(`${s.sittingId}|${step}`);
           if (!rows) continue;
           seen.add(s.participantId);
-          records.push({ sitting: s, rows });
+          all.push({ sitting: s, rows });
         }
+        // Self-reports (S18, D-72): one set of scales per response-scale arm, never pooled.
+        const arms = isSelf ? RESPONSE_SCALES.filter((a) => all.some(({ sitting }) => armOf(sitting.sittingId) === a)) : [null];
+        for (const arm of arms) {
+        const records = arm ? all.filter(({ sitting }) => armOf(sitting.sittingId) === arm) : all;
+        const armLabel = arm ? `, ${arm} scale` : '';
         const add = (facet, list, label) => {
           const idx = list.map((it) => items.indexOf(it));
           const full = records.map(({ rows }) => itemValues(items, rows, isSelf));
           scales.push({
-            skillId: skill.id, step, formId, facet, label,
+            skillId: skill.id, step, formId, facet, label: label + armLabel, responseScale: arm,
             binary: !isSelf,
             range: isSelf ? { min: 1, max: 5 } : { min: 0, max: 1 },
             items: list.map((it) => ({ id: it.id, status: it.status, keying: isSelf ? (it.keying === '-' ? '-' : '+') : null })),
@@ -124,10 +132,25 @@ export async function buildScales(data, registry, config) {
         } else {
           add(def.facets && def.facets.length === 1 ? def.facets[0] : null, items, `${skill.label}, ${def.label} (${step.toUpperCase()})`);
         }
+        }
       }
     }
   }
   return scales;
+}
+
+/**
+ * The response-scale arm of each self-report, by sitting ID, from scores.csv (scaleArm, S18).
+ * A sitting with no arm recorded (files from before S18) counts as "agreement", the only scale
+ * then in use.
+ */
+export function armsBySitting(scores) {
+  const arms = new Map();
+  for (const r of scores) {
+    if (!r.measure || !r.measure.startsWith(`${SELF_REPORT_STEP}.`)) continue;
+    if (r.scaleArm === 'frequency' || r.scaleArm === 'agreement') arms.set(r.sittingId, r.scaleArm);
+  }
+  return arms;
 }
 
 /** The scores.csv measure that a scale's mean corresponds to, where there is one (self-report). */
