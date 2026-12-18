@@ -241,3 +241,9 @@ Not a build session: the owner reviewed `docs/OPEN-DECISIONS.md` and accepted Cl
 - **Tests.** New and updated unit tests for each change; the fairness scan counts an item once when both forms list it; the synthetic generator draws task answers from their own random stream, so that the number of self-report items does not change them.
 - **Regenerated.** `docs/data-schema.json`, `docs/FAIRNESS-REVIEW.md` (334 flagged sentences), `docs/TIMING.md`, the synthetic fixture.
 - **Drift noted, not changed.** In the timing run CT-T3 is modelled at 4.3 min against `estMinutes` 4, and CM-T2 at 7.2 against 7 (D-58).
+
+### Psychometric review (2026-12-18)
+
+- Added `audit/PSYCHOMETRIC-REVIEW.md`: an adversarial review of every self-report item and task from an organisational-psychology standpoint, against validated instruments and paradigms, at the programme-evaluation standard. Findings only; no content, scoring or code changed, so `scoringVersion` is unchanged.
+- `docs/OPEN-DECISIONS.md`: new decisions D-69 to D-75 and review work R-24 and R-25.
+- Added `audit/UPDATE-PLAN.md`: sessions S16 to S23 with prompts for Claude Code, each tied to the review's findings and the decision it needs. Nothing built.
