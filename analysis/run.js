@@ -1,12 +1,13 @@
 // Pilot analysis command (S15). Development tool, run in Node 18 or later from the repository root:
 //
-//   node analysis/run.js --responses <responses.csv> --scores <scores.csv> --sittings <sittings.csv> [--out <dir>] [--config <file.json>]
+//   node analysis/run.js --responses <responses.csv> --scores <scores.csv> --sittings <sittings.csv> [--external <external.csv>] [--out <dir>] [--config <file.json>]
 //   npm run analysis -- --responses ... (the same)
 //   npm run analysis:synthetic           runs on the synthetic fixture into analysis/output/synthetic/
 //
-// Input: the three cohort files from cohort.html (Export the cohort). Output in --out (default
+// Input: the three cohort files from cohort.html (Export the cohort), and optionally external.csv
+// (S17: scores on measures given outside the tool; lib/external.js). Output in --out (default
 // analysis/output/, git-ignored): report.md, scales.csv, items.csv, measures.csv, durations.csv,
-// practice.csv (S16) and rci-candidates.json. See analysis/README.md and docs/VALIDATION-PLAN.md.
+// practice.csv (S16), rci-candidates.json and validity.csv. See analysis/README.md and docs/VALIDATION-PLAN.md.
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadDictionary } from '../src/skills/creativity/text.js';
@@ -14,7 +15,8 @@ import { loadSkills, SKILL_MODULES } from '../src/skills/registry.js';
 import { PILOT_CONFIG, mergeConfig } from './config.js';
 import { readPilotFiles } from './lib/read.js';
 import { analysePilot } from './lib/analyse.js';
-import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, practiceCsv, rciCandidates, SYNTHETIC_BANNER } from './lib/report.js';
+import { loadExternal } from './lib/external.js';
+import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, practiceCsv, rciCandidates, validityCsv, SYNTHETIC_BANNER } from './lib/report.js';
 
 export function parseArgs(argv) {
   const args = {};
@@ -28,14 +30,14 @@ export function parseArgs(argv) {
 }
 
 /** Run every analysis and write the output files; returns the results and the file list. */
-export async function runPilotAnalysis({ responses, scores, sittings, out = 'analysis/output', config: configPath = null, now = () => new Date() }) {
+export async function runPilotAnalysis({ responses, scores, sittings, external = null, out = 'analysis/output', config: configPath = null, now = () => new Date() }) {
   if (!responses || !scores || !sittings) throw new RangeError('Give --responses, --scores and --sittings (the three cohort files from cohort.html).');
   const override = configPath ? JSON.parse(await readFile(configPath, 'utf8')) : null;
   const config = mergeConfig(PILOT_CONFIG, override);
   await loadDictionary();
   const registry = await loadSkills(SKILL_MODULES);
   const data = await readPilotFiles({ responses, scores, sittings }, config);
-  const results = await analysePilot(data, registry, config);
+  const results = await analysePilot(data, registry, config, external ? loadExternal(await readFile(external, 'utf8'), data) : null);
   await mkdir(out, { recursive: true });
   const files = {
     'report.md': markdown(results, config, { generatedAt: now().toISOString() }),
@@ -45,6 +47,7 @@ export async function runPilotAnalysis({ responses, scores, sittings, out = 'ana
     'durations.csv': durationsCsv(results),
     'practice.csv': practiceCsv(results),
     'rci-candidates.json': `${JSON.stringify(rciCandidates(results), null, 2)}\n`,
+    'validity.csv': validityCsv(results),
   };
   for (const [name, text] of Object.entries(files)) await writeFile(join(out, name), text);
   return { results, files: Object.keys(files).map((f) => join(out, f)) };

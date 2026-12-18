@@ -1,6 +1,6 @@
 # Pilot analysis scripts
 
-Scripts that run the pilot analyses of `docs/VALIDATION-PLAN.md` (Analyses) on the merged cohort CSV files. Session 15. Development tools: they run in Node 18 or later, need no installation, reuse the tool's own statistics (`src/stats/`), CSV parser (`src/report/csv.js`), item content and RCI formula (`src/report/rci.js`), and make no network calls. They are never loaded by the student tool or the coach view.
+Scripts that run the pilot analyses of `docs/VALIDATION-PLAN.md` (Analyses and Validity) on the merged cohort CSV files. Session 15; the validity strand is Session 17. Development tools: they run in Node 18 or later, need no installation, reuse the tool's own statistics (`src/stats/`), CSV parser (`src/report/csv.js`), item content and RCI formula (`src/report/rci.js`), and make no network calls. They are never loaded by the student tool or the coach view.
 
 **Status.** Tested on hand-worked examples and on synthetic data only (`tests/analysis.test.mjs`). Every cut-off and minimum sample size is a `PLACEHOLDER:` until Hult confirms it in `docs/VALIDATION-PLAN.md` (D-51, D-62); until then the scripts compute and report every statistic but apply no decision rule. An independent check in R or SPSS is outstanding (R-20). Written in Node; R is an option if the owner prefers (D-66).
 
@@ -16,13 +16,26 @@ The three files from `cohort.html`, Export the cohort, after importing every pil
 
 Formats: `docs/DATA-SCHEMA.md`, CSV export. Only rows with `evaluationConsent` true, from assessment sittings in a programme window, are used; practice and self-directed sittings are left out and counted. Item keying and form membership are read from this build's content files, so run the scripts with the build the pilot used (`appVersion` in `sittings.csv`).
 
+### external.csv (optional, S17)
+
+Scores on measures given outside the tool, for the validity strand (`docs/VALIDATION-PLAN.md`, Validity). **No item of any external instrument is in the tool or the repository**; Hult gives the measures under each instrument's own terms (R-25). One row per participant per measure per administration:
+
+| Column | Content |
+|---|---|
+| `participantId` | the pseudonymous code from the student's export, as in `sittings.csv` |
+| `measureId` | one of the identifiers in `lib/measures.js` (`aot`, `nfc-short`, `ec-interest`, `ec-deprivation`, `ibs`, `admc-overconfidence`, `peer-rating`, `coach-writing`, five `ipip-*`, `social-desirability`, `english-reading`, `berlin-numeracy`) |
+| `score` | a number; higher is more of the construct |
+| `date` | `YYYY-MM-DD` or a full ISO 8601 time |
+
+Rows for students outside the pilot sample, unknown measures, non-numeric scores and unreadable dates are left out and counted; the earliest of repeated rows is kept. The file is written like the other CSV files (header row, RFC 4180 quoting). Without `--external` the analysis computes only the correlations within the tool.
+
 ## Running
 
 ```sh
-node analysis/run.js --responses responses.csv --scores scores.csv --sittings sittings.csv --out analysis/output/pilot
+node analysis/run.js --responses responses.csv --scores scores.csv --sittings sittings.csv --external external.csv --out analysis/output/pilot
 ```
 
-Options: `--out` (default `analysis/output/`, git-ignored: never commit real data or output) and `--config settings.json`, a JSON file with the same shape as `PILOT_CONFIG` in `config.js`, merged over it, for example `{ "programmeCodes": ["PILOT"], "minN": { "dif": 50 } }` (the number is an illustration of the format, not a proposal). Set values only once they are recorded in `docs/VALIDATION-PLAN.md`.
+Options: `--external` (the file above), `--out` (default `analysis/output/`, git-ignored: never commit real data or output) and `--config settings.json`, a JSON file with the same shape as `PILOT_CONFIG` in `config.js`, merged over it, for example `{ "programmeCodes": ["PILOT"], "minN": { "dif": 50 } }` (the number is an illustration of the format, not a proposal). Set values only once they are recorded in `docs/VALIDATION-PLAN.md`.
 
 On the synthetic fixture:
 
@@ -34,12 +47,13 @@ npm run analysis:synthetic
 
 | File | Contents |
 |---|---|
-| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, practice exposure by task and the change with practice as a covariate (S16), active time per step |
+| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, practice exposure by task and the change with practice as a covariate (S16), validity (external measures supplied, multitrait-multimethod summary per skill, matrix of the scores within the tool, scores against the external measures, each score's correlation with the reading and reasoning covariates), active time per step |
 | `scales.csv` | Per skill, step, form and facet: n, alpha with bootstrap interval, omega, alpha without flagged self-reports, DIF group sizes |
 | `items.csv` | Per item: difficulty, item-rest correlation, alpha if deleted, modal share, loading, MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
 | `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check; since S16 the change from window 1 to window 2 with practice as a covariate (`practiceN` to `practiceNote`: n, participants with practice, raw mean change, adjusted change b0 and practice slope b2 with t intervals; `docs/VALIDATION-PLAN.md` analysis 9) |
 | `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes`, and for timed steps the number of attempts and of attempts the student extended (`timedAttempts`, `extendedAttempts`; D-21) |
 | `practice.csv` | S16 (D-69): per practice task, at windows 1 and 2, participants with a practice record and without one, mean and median attempts, share with any practice, median active minutes; and attempts between the windows, with the number of participants whose count fell (browser data lost) |
+| `validity.csv` | One row per pair of scores, and per score and external measure: skills and methods, block of the multitrait-multimethod matrix (`same skill, different method`, `different skill, same method` and so on), predicted relation (`convergent`, `criterion`, `discriminant`, `covariate`), n, r with its Fisher interval, the covariates controlled, n and r of the partial correlation with its interval, status (`consistent`, `inconsistent`, `descriptive`, or `not applied` with the reason) |
 | `rci-candidates.json` | Candidate RCI parameters in the shape of `RCI_CONFIG.parameters`, marked "not applied" (D-44) |
 
 No output describes an individual student. The RCI check counts retest pairs beyond the criterion and names no one.
@@ -48,8 +62,8 @@ No output describes an individual student. The RCI check counts retest pairs bey
 
 | File | Contents |
 |---|---|
-| `run.js` | Command line: reads the files, runs every analysis, writes the output |
-| `config.js` | `PILOT_CONFIG`: windows, retest interval, groups, intervals, bootstrap, minimum n and rule cut-offs (placeholders) |
+| `run.js` | Command line: reads the files (and `--external`), runs every analysis, writes the output |
+| `config.js` | `PILOT_CONFIG`: windows, retest interval, groups, intervals, bootstrap, minimum n and rule cut-offs (placeholders), validity covariates and cut-offs (S17) |
 | `lib/read.js` | Parsing and filtering of the three CSV files |
 | `lib/data.js` | Item matrices per scale, score tables per measure, equating and retest pairs, active times |
 | `lib/analyse.js` | Runs every analysis |
@@ -61,6 +75,10 @@ No output describes an individual student. The RCI check counts retest pairs bey
 | `lib/practice.js` | Practice exposure by task, ordinary least squares, and the change with practice as a covariate (S16) |
 | `lib/distributions.js` | Incomplete gamma, normal and chi-square distributions |
 | `lib/rules.js` | Item decision rules IR-1 to IR-7 |
+| `lib/external.js` | Reading and filtering of `external.csv` (S17) |
+| `lib/measures.js` | The score units, the external measures and the predicted relation of each pair (S17) |
+| `lib/correlate.js` | Pearson and partial correlation with Fisher z intervals, alignment of participants (S17) |
+| `lib/validity.js` | Matrix, convergent and discriminant blocks, Campbell and Fiske summary, covariate table (S17) |
 | `lib/report.js` | Markdown summary, CSV tables, candidate RCI parameters |
 | `fixtures/synthetic/` | SYNTHETIC test data (see its README); `npm run synthetic` regenerates it with `tests/write-synthetic-pilot.mjs` |
 

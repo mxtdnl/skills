@@ -11,6 +11,7 @@ import { counterbalancedEquating } from './equating.js';
 import { testRetest } from './retest.js';
 import { measurementError, rciCheck } from './sem.js';
 import { applyRules } from './rules.js';
+import { analyseValidity } from './validity.js';
 import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts, practicePeople } from './data.js';
 import { practiceAdjustedChange, practiceByTask } from './practice.js';
 
@@ -151,7 +152,8 @@ export function durations(data, registry, config) {
 }
 
 /** Every analysis. */
-export async function analysePilot(data, registry, config) {
+/** `external` is the result of loadExternal (lib/external.js) or null when there is no external.csv. */
+export async function analysePilot(data, registry, config, external = null) {
   const scales = await buildScales(data, registry, config);
   const scaleResults = scales.map((s) => analyseScale(s, config));
   return {
@@ -161,6 +163,7 @@ export async function analysePilot(data, registry, config) {
     scales: scaleResults,
     measures: analyseMeasures(data, scaleResults, config),
     durations: durations(data, registry, config),
+    validity: analyseValidity(data, external, config),
     practice: practiceByTask(data, config),
   };
 }

@@ -19,7 +19,11 @@ import { applyRules, RULES } from '../analysis/lib/rules.js';
 import { loadPilot, cellValue } from '../analysis/lib/read.js';
 import { itemValues, extendedAttempts } from '../analysis/lib/data.js';
 import { analysePilot } from '../analysis/lib/analyse.js';
-import { markdown, rciCandidates, SYNTHETIC_BANNER } from '../analysis/lib/report.js';
+import { fisherInterval, residuals, partialCorrelation, pairCorrelation, meanCorrelation, align } from '../analysis/lib/correlate.js';
+import { loadExternal, EXTERNAL_COLUMNS } from '../analysis/lib/external.js';
+import { analyseValidity, unitValues } from '../analysis/lib/validity.js';
+import { SCORE_UNITS, EXTERNAL_MEASURES, predictedType, externalById } from '../analysis/lib/measures.js';
+import { markdown, rciCandidates, validityCsv, VALIDITY_COLUMNS, SYNTHETIC_BANNER } from '../analysis/lib/report.js';
 import { PILOT_CONFIG, mergeConfig, isSet } from '../analysis/config.js';
 import { runPilotAnalysis, parseArgs } from '../analysis/run.js';
 import { sd } from '../src/stats/descriptive.js';
@@ -208,7 +212,8 @@ test('SEM, criterion change and the RCI check: worked by hand', () => {
 // ------------------------------------------------------------------ rules and configuration
 
 test('every cut-off and minimum is a placeholder by default, and rules are then not applied', () => {
-  for (const v of [...Object.values(PILOT_CONFIG.minN), ...Object.values(PILOT_CONFIG.rules)]) {
+  const { covariates, ...cutoffs } = PILOT_CONFIG.validity;
+  for (const v of [...Object.values(PILOT_CONFIG.minN), ...Object.values(PILOT_CONFIG.rules), ...Object.values(cutoffs)]) {
     assert.equal(isSet(v), false);
     assert.match(v, /^PLACEHOLDER: /);
   }
@@ -250,6 +255,7 @@ test('docs/VALIDATION-PLAN.md lists every rule and every cut-off key', async () 
   for (const r of RULES) assert.ok(plan.includes(r.id), `${r.id} in the plan`);
   for (const k of Object.keys(PILOT_CONFIG.rules)) assert.ok(plan.includes(`\`${k}\``), `${k} in the plan`);
   for (const k of Object.keys(PILOT_CONFIG.minN)) assert.ok(plan.includes(`\`minN.${k}\``), `minN.${k} in the plan`);
+  for (const k of Object.keys(PILOT_CONFIG.validity).filter((x) => x !== 'covariates')) assert.ok(plan.includes(`\`validity.${k}\``), `validity.${k} in the plan`);
 });
 
 // ------------------------------------------------------------------ reading and item values
@@ -302,11 +308,11 @@ const TEST_CONFIG = mergeConfig(PILOT_CONFIG, { minN: { dif: 10 }, bootstrapReps
 before(async () => {
   synth = await syntheticPilot();
   const data = loadPilot(synth.csv, TEST_CONFIG);
-  results = await analysePilot(data, synth.registry, TEST_CONFIG);
+  results = await analysePilot(data, synth.registry, TEST_CONFIG, loadExternal(synth.csv.external, data));
 });
 
 test('the committed synthetic fixture is up to date (npm run synthetic)', async () => {
-  for (const kind of ['responses', 'scores', 'sittings']) {
+  for (const kind of ['responses', 'scores', 'sittings', 'external']) {
     const disk = await readFile(join(SYNTHETIC_DIR, `synthetic-${kind}.csv`), 'utf8');
     assert.ok(disk === synth.csv[kind], `synthetic-${kind}.csv differs: run npm run synthetic`);
   }
@@ -367,7 +373,13 @@ test('run.js writes every output file and refuses missing inputs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'pilot-'));
   const f = (k) => join(SYNTHETIC_DIR, `synthetic-${k}.csv`);
   const { files } = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), out: dir });
-  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json']);
+  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json', 'validity.csv']);
+  const noExternal = (await readFile(join(dir, 'validity.csv'), 'utf8')).split('\n').filter(Boolean);
+  assert.ok(noExternal.length > 1 && noExternal.every((l, i) => i === 0 || !l.includes(',unit-ext,')), 'without external.csv only the pairs within the tool');
+  const withExternal = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), external: f('external'), out: dir });
+  assert.ok(withExternal.results.validity.provided);
+  assert.ok((await readFile(join(dir, 'validity.csv'), 'utf8')).includes(',unit-ext,'));
+  assert.ok((await readFile(join(dir, 'report.md'), 'utf8')).includes('### Score units against the external measures'));
   assert.ok((await readFile(join(dir, 'report.md'), 'utf8')).startsWith('# Pilot analysis\n\n> **SYNTHETIC DATA.'));
   await assert.rejects(runPilotAnalysis({ responses: f('responses'), out: dir }), /--responses, --scores and --sittings/);
   assert.deepEqual(parseArgs(['--out', 'x', '--scores', 'y']), { out: 'x', scores: 'y' });
@@ -454,4 +466,226 @@ test('synthetic fixture: practice exposure by task is reported, and the planted 
   const md = markdown(results, TEST_CONFIG, {});
   assert.match(md, /## Practice exposure by task/);
   assert.match(md, /with practice as a covariate/);
+});
+
+// ------------------------------------------------------------------ validity strand (S17)
+
+test('Fisher interval: worked by hand', () => {
+  // r = 0.5, n = 28: atanh(0.5) = 0.549306; se = 1 / sqrt(25) = 0.2; half = 1.959964 x 0.2 = 0.391993.
+  // Interval: tanh(0.157313) = 0.156040 to tanh(0.941299) = 0.735.
+  const c = fisherInterval(0.5, 28);
+  close(c.lo, Math.tanh(0.549306 - 0.391993), 1e-5);
+  close(c.hi, Math.tanh(0.549306 + 0.391993), 1e-5);
+  close(c.lo, 0.15604, 1e-4);
+  // One control uses n - 4: n = 29 gives the same interval as n = 28 with no control.
+  close(fisherInterval(0.5, 29, { controls: 1 }).lo, c.lo, 1e-12);
+  assert.deepEqual(fisherInterval(0.5, 5, { controls: 2 }), { lo: null, hi: null }, 'n - 3 - k below 1');
+  assert.deepEqual(fisherInterval(1, 30), { lo: null, hi: null });
+  assert.deepEqual(fisherInterval(null, 30), { lo: null, hi: null });
+});
+
+test('partial correlation: one control worked by hand, two controls against the recursion', () => {
+  // x = 1 3 2 5 4, y = 2 1 4 3 5, z = 1 2 3 4 5, all with mean 3.
+  // Sxx = Syy = Szz = 10; Sxy = 3, Sxz = 8, Syz = 8, so r_xy = 0.3, r_xz = r_yz = 0.8.
+  // r_xy.z = (0.3 - 0.8 x 0.8) / sqrt((1 - 0.64)(1 - 0.64)) = -0.34 / 0.36 = -17/18.
+  const x = [1, 3, 2, 5, 4];
+  const y = [2, 1, 4, 3, 5];
+  const z = [1, 2, 3, 4, 5];
+  close(partialCorrelation(x, y, z.map((v) => [v])), -17 / 18, 1e-12);
+  assert.ok(Math.abs(partialCorrelation(x, y, []) - 0.3) < 1e-12, 'no controls is the plain r');
+  // Residuals of x on z: slope Sxz / Szz = 0.8, so residuals x - 3 - 0.8 (z - 3) = 0.6, 0.6 -> check the first.
+  close(residuals(x, z.map((v) => [v]))[0], 1 - 3 - 0.8 * (1 - 3), 1e-12);
+  // Two controls: r_xy.z1z2 = (r_xy.z1 - r_xz2.z1 r_yz2.z1) / sqrt((1 - r_xz2.z1^2)(1 - r_yz2.z1^2)).
+  const w = [3, 1, 4, 1, 5];
+  const rec = (a, b, c) => partialCorrelation(a, b, c.map((v) => [v]));
+  const rxy = rec(x, y, z);
+  const rxw = rec(x, w, z);
+  const ryw = rec(y, w, z);
+  const expected = (rxy - rxw * ryw) / Math.sqrt((1 - rxw ** 2) * (1 - ryw ** 2));
+  close(partialCorrelation(x, y, z.map((v, i) => [v, w[i]])), expected, 1e-10);
+  assert.equal(partialCorrelation(x, y, z.map((v) => [v, 2 * v])), null, 'collinear controls: no answer, not a wrong one');
+});
+
+test('pair correlation aligns participants, uses listwise cases, and averages through Fisher z', () => {
+  const m = (o) => new Map(Object.entries(o));
+  const a = align(m({ p: 1, q: 2, r: 3 }), m({ q: 5, r: 6, s: 7 }));
+  assert.deepEqual(a.ids, ['q', 'r']);
+  const x = m({ a: 1, b: 3, c: 2, d: 5, e: 4, f: 9 });
+  const y = m({ a: 2, b: 1, c: 4, d: 3, e: 5 });
+  const z = m({ a: 1, b: 2, c: 3, d: 4, e: 5, f: 6 });
+  const r = pairCorrelation(x, y, [z]);
+  assert.equal(r.n, 5, 'f has no y');
+  close(r.r, 0.3, 1e-12);
+  close(r.partial.r, -17 / 18, 1e-12);
+  assert.equal(r.partial.controls, 1);
+  // n 5 with one control leaves 1 degree of freedom: half-width 1.959964, so lo = tanh(atanh(-17/18) - 1.959964).
+  close(r.partial.lo, Math.tanh(Math.atanh(-17 / 18) - 1.959964), 1e-5);
+  assert.equal(pairCorrelation(x, y, [z, z]).partial.r, null, 'identical controls are collinear');
+  assert.equal(pairCorrelation(m({ a: 1, b: 2, c: 4, d: 3 }), m({ a: 2, b: 1, c: 3, d: 5 }), [m({ a: 1, b: 2, c: 3, d: 4 })]).partial.lo, null, 'n - 3 - k below 1');
+  close(meanCorrelation([0.5, 0.5]), 0.5, 1e-12);
+  close(meanCorrelation([0.6, null, 1]), 0.6, 1e-12, 'a correlation of 1 and a null are left out');
+  assert.equal(meanCorrelation([]), null);
+});
+
+test('external.csv: columns, exclusions, earliest date kept', () => {
+  assert.deepEqual(EXTERNAL_COLUMNS, ['participantId', 'measureId', 'score', 'date']);
+  const data = { sittings: new Map([['S1', { participantId: 'P-A' }], ['S2', { participantId: 'P-B' }]]) };
+  const text = toCsv(EXTERNAL_COLUMNS, [
+    { participantId: 'P-A', measureId: 'aot', score: 3.5, date: '2027-02-02' },
+    { participantId: 'P-A', measureId: 'aot', score: 4, date: '2027-02-01' }, // earlier: kept
+    { participantId: 'P-B', measureId: 'aot', score: 2, date: '2027-02-01T10:00:00Z' },
+    { participantId: 'P-C', measureId: 'aot', score: 2, date: '2027-02-01' }, // not in the sample
+    { participantId: 'P-A', measureId: 'made-up', score: 2, date: '2027-02-01' },
+    { participantId: 'P-A', measureId: 'ibs', score: 'high', date: '2027-02-01' },
+    { participantId: 'P-A', measureId: 'ibs', score: '', date: '2027-02-01' },
+    { participantId: 'P-A', measureId: 'ibs', score: 3, date: 'yesterday' },
+  ]);
+  const e = loadExternal(text, data);
+  assert.deepEqual(e.excluded, { unknownMeasure: 1, badScore: 2, badDate: 1, notInSample: 1, repeated: 1 });
+  assert.equal(e.values.get('aot').get('P-A'), 4);
+  assert.equal(e.values.get('aot').get('P-B'), 2);
+  assert.equal(e.values.has('ibs'), false);
+  assert.deepEqual(e.dates, { min: '2027-02-01', max: '2027-02-01' });
+  assert.throws(() => loadExternal('participantId,score\nP-A,1\n', data), /missing column\(s\) measureId, date/);
+  assert.equal(loadExternal(toCsv(EXTERNAL_COLUMNS, []), data).rows, 0);
+});
+
+test('measures: every external identifier is unique, every anchor names a score unit, placeholders are marked', () => {
+  const ids = EXTERNAL_MEASURES.map((m) => m.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(SCORE_UNITS.map((u) => u.id)).size, SCORE_UNITS.length);
+  for (const m of EXTERNAL_MEASURES) {
+    for (const a of m.anchors) assert.ok(SCORE_UNITS.some((u) => u.skillId === a.skillId && u.method === a.method && (!a.steps || a.steps.includes(u.step))), `${m.id} anchor`);
+    if (/^PLACEHOLDER/.test(m.instrument)) assert.ok(['english-reading', 'social-desirability', 'coach-writing'].includes(m.id), `${m.id}: a placeholder instrument is expected only where Hult chooses`);
+  }
+  for (const id of Object.values(PILOT_CONFIG.validity.covariates)) assert.equal(externalById(id).defaultType, 'covariate');
+  const unit = (id) => SCORE_UNITS.find((u) => u.id === id);
+  assert.equal(predictedType(unit('critical:self-report'), externalById('aot')), 'convergent');
+  assert.equal(predictedType(unit('curiosity:self-report'), externalById('aot')), 'discriminant');
+  assert.equal(predictedType(unit('curiosity:cu-t1'), externalById('ec-interest')), 'convergent');
+  assert.equal(predictedType(unit('curiosity:cu-t2'), externalById('ec-interest')), 'discriminant', 'CU-T2 is a fluency count, not interest curiosity');
+  assert.equal(predictedType(unit('communication:cm-t1'), externalById('coach-writing')), 'criterion');
+  assert.equal(predictedType(unit('critical:ct-t1'), externalById('english-reading')), 'covariate');
+  assert.ok(!SCORE_UNITS.some((u) => /composite|total/i.test(u.label)), 'no composite across tasks (global rule)');
+});
+
+// A hand-built cohort: six participants on form A. Self-report 1 to 6, CT-T2 2 1 4 3 6 5, aot equal
+// to the self-report. r(self-report, CT-T2) = 14.5 / 17.5: dx = -2.5 -1.5 -0.5 0.5 1.5 2.5,
+// dy = -1.5 -2.5 0.5 -0.5 2.5 1.5, sum of dx dy = 3.75 + 3.75 - 0.25 - 0.25 + 3.75 + 3.75 = 14.5, Sxx = 17.5.
+function handData() {
+  const people = ['P-1', 'P-2', 'P-3', 'P-4', 'P-5', 'P-6'];
+  const sittings = new Map(people.map((p, i) => [`S${i}`, { sittingId: `S${i}`, participantId: p, window: 1, formId: 'A', startedAt: `2027-01-0${i + 1}T09:00:00Z`, skillId: 'critical' }]));
+  const sr = [1, 2, 3, 4, 5, 6];
+  const t2 = [2, 1, 4, 3, 6, 5];
+  const scores = people.flatMap((p, i) => [
+    { sittingId: `S${i}`, participantId: p, skillId: 'critical', measure: 'self-report.skill', scale: 'mean 1-5', value: sr[i] },
+    { sittingId: `S${i}`, participantId: p, skillId: 'critical', measure: 'ct-t2.CT2', scale: 'proportion', value: t2[i] },
+  ]);
+  return { data: { sittings, scores }, people, sr };
+}
+
+test('validity: a hand-built cohort gives the hand-worked correlation, and no verdict while cut-offs are placeholders', () => {
+  const { data, people, sr } = handData();
+  const aot = new Map(people.map((p, i) => [p, sr[i]]));
+  const v = analyseValidity(data, { values: new Map([['aot', aot]]), excluded: {}, rows: 6, dates: {} }, PILOT_CONFIG);
+  const pair = v.pairs.find((p) => p.a === 'critical:self-report' && p.b === 'critical:ct-t2');
+  close(pair.r, 14.5 / 17.5, 1e-12);
+  assert.equal(pair.block, 'same skill, different method');
+  assert.equal(pair.predicted, 'convergent');
+  assert.equal(pair.status, 'not applied');
+  const own = v.pairs.find((p) => p.kind === 'unit-ext' && p.a === 'critical:self-report');
+  assert.equal(own.predicted, 'convergent');
+  close(own.r, 1, 1e-9);
+  assert.equal(own.lo, null, 'no interval at r = 1');
+  assert.equal(v.pairs.find((p) => p.a === 'critical:ct-t2' && p.b === 'aot').predicted, 'discriminant', 'CT-T2 is not an anchor of aot');
+  // Units with no data have no pairs with a correlation.
+  assert.ok(v.pairs.filter((p) => p.skillA === 'curiosity').every((p) => p.r === null && p.n === 0));
+  // Test-only cut-offs (not proposals): the verdicts follow the prediction.
+  const cfg = mergeConfig(PILOT_CONFIG, { minN: { validity: 5 }, validity: { convergentMin: 0.5, discriminantMax: 0.3, covariateMax: 0.5 } });
+  const w = analyseValidity(data, { values: new Map([['aot', aot]]), excluded: {}, rows: 6, dates: {} }, cfg);
+  assert.equal(w.pairs.find((p) => p.a === 'critical:self-report' && p.b === 'critical:ct-t2').status, 'consistent');
+  assert.equal(w.pairs.find((p) => p.a === 'critical:ct-t2' && p.b === 'aot').status, 'inconsistent', 'r about 0.83 is not near zero');
+  const strict = analyseValidity(data, { values: new Map([['aot', aot]]), excluded: {}, rows: 6, dates: {} }, mergeConfig(cfg, { minN: { validity: 7 } }));
+  assert.match(strict.pairs.find((p) => p.a === 'critical:ct-t2' && p.b === 'aot').reason, /below minN/);
+  // Without external.csv: no external pairs, and the report says so.
+  const none = analyseValidity(data, null, PILOT_CONFIG);
+  assert.equal(none.provided, false);
+  assert.ok(none.pairs.every((p) => p.kind === 'unit-unit'));
+});
+
+test('validity: scores are standardised within form, so a form difference is not a correlation', () => {
+  const { data } = handData();
+  // Move the last three participants to form B and add 100 to their scores: r must not change.
+  for (const s of ['S3', 'S4', 'S5']) data.sittings.get(s).formId = 'B';
+  const before = unitValues(data, PILOT_CONFIG);
+  assert.equal(before.get('critical:ct-t2').size, 6);
+  for (const r of data.scores) if (['S3', 'S4', 'S5'].includes(r.sittingId)) r.value += 100;
+  const after = unitValues(data, PILOT_CONFIG);
+  for (const [k, x] of before.get('critical:ct-t2')) close(after.get('critical:ct-t2').get(k), x, 1e-9);
+  // A form with fewer than three people drops out: five on form A and one on form B leaves five.
+  for (const k of ['S0', 'S1', 'S2', 'S3', 'S4']) data.sittings.get(k).formId = 'A';
+  assert.equal(unitValues(data, PILOT_CONFIG).get('critical:ct-t2').size, 5);
+  // A form with no spread drops out too (also float noise).
+  for (const r of data.scores) if (r.measure === 'ct-t2.CT2' && ['S0', 'S1', 'S2', 'S3', 'S4'].includes(r.sittingId)) r.value = 0.1 + 1e-14 * Number(r.sittingId.slice(1));
+  assert.equal(unitValues(data, PILOT_CONFIG).get('critical:ct-t2').size, 0);
+});
+
+test('validity on the synthetic fixture: the planted reading-loaded task is recovered', () => {
+  const v = results.validity;
+  assert.ok(v.provided);
+  // Participants who did not agree to evaluation have external rows that are left out.
+  assert.ok(v.external.excluded.notInSample > 0);
+  assert.equal(v.external.excluded.unknownMeasure, 0);
+  const n = results.sample.participants;
+  assert.ok(v.external.measures.every((m) => m.n <= n && m.n > 0.9 * n));
+  const row = (id) => v.covariateTable.find((r) => r.unit === id);
+  const t4 = row(`critical:${PLANTED.readingTask}`);
+  const t2 = row(`critical:${PLANTED.difTask}`);
+  assert.ok(t4.reading.r > 0.6, `CT-T4 loads on reading: ${t4.reading.r}`);
+  assert.ok(t4.reading.lo > 0.4, 'and the interval is well above zero');
+  assert.equal(t4.readingExceedsOwn, true);
+  assert.ok(Math.abs(t2.reading.r) < 0.5, `CT-T2 does not: ${t2.reading.r}`);
+  assert.equal(t2.readingExceedsOwn, false);
+  assert.ok(t4.reading.r - t2.reading.r > 0.3);
+  // The self-report scores of the skills are not reading-loaded to the same degree.
+  for (const r of v.covariateTable.filter((x) => x.method === 'self-report')) assert.ok(r.reading.r < t4.reading.r, r.unit);
+  // Controlling for reading lowers the task's correlation with a critical-thinking anchor less for CT-T2 than the reading-loaded CT-T4's link to the self-report.
+  const sr4 = v.pairs.find((p) => p.a === 'critical:self-report' && p.b === `critical:${PLANTED.readingTask}`);
+  assert.ok(sr4.partial.r < sr4.r, 'the self-report link of the reading-loaded task falls when reading and numeracy are controlled');
+  // Multitrait-multimethod: same skill across methods exceeds other skills across methods, and the
+  // discriminant anchors (personality, social desirability) sit near zero.
+  for (const s of v.skillSummary.filter((x) => x.convergent.pairs > 0)) {
+    assert.ok(s.convergent.mean > s.differentSkillDifferentMethod.meanAbs, `${s.skillId}: convergent above other skills across methods`);
+    assert.ok(s.exceedsHeterotrait.compared > 0);
+  }
+  const disc = v.pairs.filter((p) => p.kind === 'unit-ext' && /^(ipip-|social-)/.test(p.b) && p.n > 0).map((p) => Math.abs(p.r));
+  assert.ok(disc.length > 20);
+  assert.ok(disc.reduce((a, b) => a + b, 0) / disc.length < 0.2, 'mean |r| with personality and social desirability is small');
+  // Tasks with scripted answers have no spread: no correlation, not a zero.
+  const cu = v.pairs.filter((p) => p.a === 'curiosity:cu-t1' || p.b === 'curiosity:cu-t1');
+  assert.ok(cu.length > 0 && cu.every((p) => p.r === null && p.n === 0));
+  // Default settings give no verdict.
+  assert.ok(v.pairs.every((p) => ['descriptive', 'not applied'].includes(p.status)));
+  assert.ok(v.covariateTable.every((r) => r.status === 'not applied'));
+});
+
+test('validity.csv and the report section', () => {
+  const csv = validityCsv(results);
+  const [head, ...lines] = csv.replace(/^\uFEFF/, '').split('\r\n').filter(Boolean);
+  assert.deepEqual(head.split(','), VALIDITY_COLUMNS);
+  assert.equal(lines.length, results.validity.pairs.length);
+  assert.ok(lines.some((l) => l.includes(',unit-ext,')));
+  const md = markdown(results, TEST_CONFIG, { generatedAt: 'now' });
+  for (const h of ['## Validity: convergent, discriminant and criterion evidence', '### Multitrait-multimethod summary per skill', '### Score units: correlations within the tool', '### Score units against the external measures', '### Correlation of each score with the reading and reasoning covariates']) assert.ok(md.includes(h), h);
+  assert.ok(!/improv|declin/i.test(md));
+  const bare = markdown({ ...results, validity: { ...results.validity, provided: false, external: null, pairs: results.validity.pairs.filter((p) => p.kind === 'unit-unit') } }, TEST_CONFIG, {});
+  assert.ok(bare.includes('No external.csv was given'));
+});
+
+test('docs name every external measure and the analysis README documents external.csv', async () => {
+  const plan = await readFile('docs/VALIDATION-PLAN.md', 'utf8');
+  const readme = await readFile('analysis/README.md', 'utf8');
+  for (const m of EXTERNAL_MEASURES) assert.ok(plan.includes(`\`${m.id}\``), `${m.id} in the plan`);
+  for (const c of EXTERNAL_COLUMNS) assert.ok(plan.includes(`\`${c}\``) && readme.includes(`\`${c}\``), `${c} documented`);
+  assert.ok(readme.includes('validity.csv') && plan.includes('validity.csv'));
 });

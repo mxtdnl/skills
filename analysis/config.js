@@ -30,6 +30,7 @@ export const PILOT_CONFIG = Object.freeze({
     dif: PLACEHOLDER('minimum n per language group for DIF'),
     equating: PLACEHOLDER('minimum n per form order for equating'),
     retest: PLACEHOLDER('minimum n of retest pairs'),
+    validity: PLACEHOLDER('minimum n of complete cases for a validity correlation'),
   }),
   /** Cut-offs of the item decision rules (docs/VALIDATION-PLAN.md, Item decision rules; D-62). */
   rules: Object.freeze({
@@ -41,6 +42,17 @@ export const PILOT_CONFIG = Object.freeze({
     mhDeltaMax: PLACEHOLDER('largest acceptable absolute MH delta'),
     mhPMax: PLACEHOLDER('significance level for the MH test'),
     smdSdMax: PLACEHOLDER('largest acceptable absolute SMD in item SDs'),
+  }),
+  /**
+   * Validity strand (S17; docs/VALIDATION-PLAN.md, Validity). `covariates` names the external
+   * measures used as the reading and reasoning covariates (D-75); the cut-offs are placeholders
+   * and, until they are numbers, no correlation is judged against its prediction.
+   */
+  validity: Object.freeze({
+    covariates: Object.freeze({ reading: 'english-reading', reasoning: 'berlin-numeracy' }),
+    convergentMin: PLACEHOLDER('smallest correlation counted as consistent with a convergent or criterion prediction'),
+    discriminantMax: PLACEHOLDER('largest absolute correlation counted as consistent with a discriminant prediction'),
+    covariateMax: PLACEHOLDER('absolute correlation of a task with reading or reasoning that marks the task for review'),
   }),
 });
 
