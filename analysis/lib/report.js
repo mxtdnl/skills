@@ -5,6 +5,7 @@ import { toCsv } from '../../src/report/csv.js';
 import { SCORING_VERSION, APP_VERSION } from '../../src/core/version.js';
 import { isSet } from '../config.js';
 import { RULES } from './rules.js';
+import { SCORE_UNITS, EXTERNAL_MEASURES, RELATION_TEXT } from './measures.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
 const f3 = (x) => (ok(x) ? x.toFixed(3) : '');
@@ -91,6 +92,19 @@ export function measuresCsv(results) {
 export function durationsCsv(results) {
   return toCsv(['skillId', 'step', 'n', 'medianMinutes', 'q1Minutes', 'q3Minutes', 'p90Minutes', 'estMinutes', 'timedAttempts', 'extendedAttempts'],
     results.durations.map((d) => ({ skillId: d.skillId, step: d.step, n: d.n, medianMinutes: d.median, q1Minutes: d.q1, q3Minutes: d.q3, p90Minutes: d.p90, estMinutes: d.estMinutes, timedAttempts: d.timed, extendedAttempts: d.extended })));
+}
+
+export const VALIDITY_COLUMNS = ['unitA', 'unitB', 'kind', 'skillA', 'methodA', 'skillB', 'methodB', 'block', 'predicted', 'n', 'r', 'rLo', 'rHi', 'controlledFor', 'nPartial', 'partialR', 'partialLo', 'partialHi', 'status', 'reason'];
+
+/** One row per pair of units (the multitrait-multimethod matrix in long form, with the external measures). */
+export function validityCsv(results) {
+  const v = results.validity;
+  return toCsv(VALIDITY_COLUMNS, (v ? v.pairs : []).map((p) => ({
+    unitA: p.a, unitB: p.b, kind: p.kind, skillA: p.skillA, methodA: p.methodA, skillB: p.skillB, methodB: p.methodB, block: p.block, predicted: p.predicted,
+    n: p.n, r: p.r, rLo: p.lo, rHi: p.hi, controlledFor: p.controlledFor.join(' '),
+    nPartial: p.partial && p.partial.n, partialR: p.partial && p.partial.r, partialLo: p.partial && p.partial.lo, partialHi: p.partial && p.partial.hi,
+    status: p.status, reason: p.reason,
+  })));
 }
 
 /**
@@ -197,9 +211,66 @@ export function markdown(results, config, { generatedAt } = {}) {
         m.rciCheck ? `${m.rciCheck.above + m.rciCheck.below} of ${m.rciCheck.n}` : ''];
     })));
 
+  L.push(...validityMarkdown(results, config));
+
   L.push('## Active time per step (first sitting)', '');
   L.push('Minutes with the step on screen and the page visible, idle time included (D-59). Compare with estMinutes before the invitation states a duration (D-58). Extended: timed attempts where the student added time; they are scored like the others (D-21), so check whether the results change without them.', '');
   L.push(mdTable(['Skill', 'Step', 'n', 'Median', 'Q1 to Q3', '90th percentile', 'estMinutes', 'Extended'],
     results.durations.map((d) => [d.skillId, d.step, d.n, f1(d.median), `${f1(d.q1)} to ${f1(d.q3)}`, f1(d.p90), cell(d.estMinutes), d.timed ? `${d.extended} of ${d.timed}` : ''])));
   return L.join('\n');
+}
+
+// ------------------------------------------------------------------ validity (S17)
+
+const f2 = (x) => (ok(x) ? x.toFixed(2) : '');
+const withCi = (r, lo, hi) => (ok(r) ? `${f2(r)}${ok(lo) ? ` (${f2(lo)} to ${f2(hi)})` : ''}` : '');
+const unitLabel = (id) => { const u = SCORE_UNITS.find((x) => x.id === id); return u ? `${u.skillId} ${u.label}` : id; };
+
+export function validityMarkdown(results, config) {
+  const v = results.validity;
+  const L = [];
+  L.push('## Validity: convergent, discriminant and criterion evidence', '');
+  if (!v) return [...L, '_Not run._', ''];
+  L.push('Observed correlations of first-window scores, standardised within form, with a Fisher z interval; "partial" controls for the reading and reasoning covariates (D-75). Correlations are not corrected for unreliability. A verdict appears only when the minimum n and the cut-offs are set in config (placeholders until Hult records them in docs/VALIDATION-PLAN.md); the predicted pattern was written there before data.', '');
+  if (!v.provided) {
+    L.push('No external.csv was given: only the self-report by task blocks of the matrix are computed. The external anchors, the covariates and the discriminant checks need external.csv (analysis/README.md).', '');
+  } else {
+    const x = v.external;
+    L.push(`external.csv: ${x.rows} rows; left out: ${Object.entries(x.excluded).map(([k, n]) => `${k} ${n}`).join(', ')}. Dates ${x.dates.min || 'none'} to ${x.dates.max || 'none'}.`, '');
+    L.push(mdTable(['External measure', 'Participants'], x.measures.map((m) => [`${m.id} (${m.label})`, m.n])));
+    const missing = EXTERNAL_MEASURES.filter((m) => !x.measures.some((y) => y.id === m.id)).map((m) => m.id);
+    if (missing.length) L.push(`Not supplied: ${missing.join(', ')}.`, '');
+    const absent = Object.entries(v.covariates).filter(([k, id]) => k !== 'available' && !v.covariates.available.includes(id)).map(([k, id]) => `${k} (${id})`);
+    if (absent.length) L.push(`Covariate missing, so partial correlations do not control for it: ${absent.join(', ')}.`, '');
+  }
+
+  L.push('### Multitrait-multimethod summary per skill', '');
+  L.push('Convergent: the same skill across methods (self-report with task) and the external anchors predicted convergent or criterion. "Other skills, other method" and "other skills, same method" are the heterotrait blocks. "Exceeds" counts convergent correlations larger in size than every heterotrait correlation in their row and column (Campbell & Fiske, 1959).', '');
+  L.push(mdTable(['Skill', 'Units with data', 'Convergent: pairs, mean r', 'Other skills, other method: pairs, mean |r|', 'Other skills, same method: pairs, mean |r|', 'Exceeds heterotrait values'],
+    v.skillSummary.map((s) => [s.skillId, s.unitCount, `${s.convergent.pairs}, ${f2(s.convergent.mean)}`, `${s.differentSkillDifferentMethod.pairs}, ${f2(s.differentSkillDifferentMethod.meanAbs)}`, `${s.differentSkillSameMethod.pairs}, ${f2(s.differentSkillSameMethod.meanAbs)}`, `${s.exceedsHeterotrait.exceeded} of ${s.exceedsHeterotrait.compared}`])));
+
+  L.push('### Score units: correlations within the tool', '');
+  const units = v.units.filter((u) => u.n > 0);
+  L.push(`Lower triangle, r to two decimals; units with no spread are left out (${v.units.length - units.length}). Self-report is the whole-skill mean; tasks are the headline score of each task. Blocks are in validity.csv.`, '');
+  const cell = (a, b) => { const p = v.pairs.find((q) => q.kind === 'unit-unit' && ((q.a === a && q.b === b) || (q.a === b && q.b === a))); return p ? f2(p.r) : ''; };
+  L.push(mdTable(['', ...units.map((_, i) => String(i + 1))], units.map((a, i) => [`${i + 1} ${unitLabel(a.id)}`, ...units.map((b, j) => (j < i ? cell(a.id, b.id) : ''))])));
+
+  if (v.provided) {
+    L.push('### Score units against the external measures', '');
+    L.push(`Every convergent and criterion pair, and each score's three largest discriminant correlations by size; the rest are in validity.csv. Predicted relation: ${Object.entries(RELATION_TEXT).map(([k, t]) => `${k}: ${t}`).join('; ')}.`, '');
+    // Every convergent and criterion pair, and for each score its three largest discriminant correlations (all pairs are in validity.csv).
+    const withData = v.pairs.filter((p) => p.kind === 'unit-ext' && p.n > 0 && p.predicted !== 'covariate');
+    const rows = [...withData.filter((p) => p.predicted !== 'discriminant'),
+      ...v.units.flatMap((u) => withData.filter((p) => p.a === u.id && p.predicted === 'discriminant' && ok(p.r)).sort((a, b) => Math.abs(b.r) - Math.abs(a.r)).slice(0, 3))];
+    rows.sort((a, b) => v.units.findIndex((u) => u.id === a.a) - v.units.findIndex((u) => u.id === b.a) || (a.predicted === 'discriminant') - (b.predicted === 'discriminant'));
+    L.push(mdTable(['Score', 'External measure', 'Predicted', 'n', 'r (95%)', 'Partial r (95%)', 'Status'],
+      rows.map((p) => [unitLabel(p.a), p.b, p.predicted, p.n, withCi(p.r, p.lo, p.hi), p.partial ? withCi(p.partial.r, p.partial.lo, p.partial.hi) : '', p.status === 'not applied' ? `not applied (${p.reason})` : p.status])));
+  }
+
+  L.push('### Correlation of each score with the reading and reasoning covariates', '');
+  L.push('"Own-skill mean r" is the mean of the unit\'s convergent and criterion correlations (self-report with task, and external anchors). A score whose correlation with reading is larger in size than its own-skill mean may be measuring English reading as much as the skill; read it with the confidence intervals. The correlations here are plain; the partial correlations are in validity.csv.', '');
+  const covRows = v.covariateTable.filter((r) => r.n > 0);
+  L.push(mdTable(['Score', 'Method', 'n', `With reading (${v.covariates.reading})`, `With reasoning (${v.covariates.reasoning})`, 'Own-skill mean r', 'Reading larger than own', 'Status'],
+    covRows.map((r) => [unitLabel(r.unit), r.method, r.n, r.reading ? `${withCi(r.reading.r, r.reading.lo, r.reading.hi)} n ${r.reading.n}` : '', r.reasoning ? `${withCi(r.reasoning.r, r.reasoning.lo, r.reasoning.hi)} n ${r.reasoning.n}` : '', f2(r.ownMean), r.readingExceedsOwn === null ? '' : (r.readingExceedsOwn ? 'yes' : 'no'), r.status])));
+  return L;
 }

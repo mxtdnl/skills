@@ -6,7 +6,7 @@
 
 Until this document records pilot-based thresholds, the tool must not tell any student that they have improved or declined (global rule in `CLAUDE.md`).
 
-Open questions raised here are in `docs/OPEN-DECISIONS.md`: D-9 (sample sizes), D-51 (minimum n), D-62 (rule cut-offs), D-63 (allocation and windows), D-64 (sittings.csv), D-66 (Node or R), D-67 (methods), D-68 (programme evaluation design), D-6 (data protection and ethics), D-7 and D-52 (language groups), D-44 (RCI parameters).
+Open questions raised here are in `docs/OPEN-DECISIONS.md`: D-9 (sample sizes), D-51 (minimum n), D-62 (rule cut-offs), D-63 (allocation and windows), D-64 (sittings.csv), D-66 (Node or R), D-67 (methods), D-68 (programme evaluation design), D-6 (data protection and ethics), D-7 and D-52 (language groups), D-44 (RCI parameters). Settled for the validity strand on 2026-12-18: D-70 (external validity evidence) and D-75 (reading and reasoning covariates); see Validity.
 
 ## Pilot aims
 
@@ -21,6 +21,8 @@ The pilot is a study of the measures, not of the students. Its aims, in the orde
 7. **Measurement error and change thresholds.** The standard error of measurement and the Reliable Change Index parameters per measure, so that the owner can decide whether any change message may be shown (audit D-3; `src/report/rci.js`).
 8. **Practicalities.** Real durations per step (`activeMs`) to replace the modelled `estMinutes` (D-58), completion and drop-out per step, response-quality flag rates (D-10), and the number of timed attempts extended by the student (D-21).
 9. **Task-specific questions** already raised: creativity norms to replace the provisional frequency bands (R-10); the CU-T2 rule set against human coding of the questions (D-34); whether CU-T1 gap targeting is reliable at all with 16 questions and 6 tokens; whether CO-T2 scores vary enough from one case per form (D-36); the SJT's reliability and form equivalence once keyed (D-4, D-38, R-16). See R-6.
+
+10. **Validity (S17; D-70, D-75).** Whether each score measures its skill and not general reasoning, English reading, personality or socially desirable answering: convergent, discriminant and criterion correlations with measures given outside the tool, the multitrait-multimethod pattern across the five skills, and every task's correlation with reading and reasoning (Validity, below).
 
 The pilot does not test whether the programme develops the skills. That is the programme evaluation, below, and it needs measures that have passed the pilot.
 
@@ -90,10 +92,10 @@ Before the pilot sample is invited, and before items are frozen for it.
 Run with:
 
 ```sh
-node analysis/run.js --responses <responses.csv> --scores <scores.csv> --sittings <sittings.csv> --out <folder> [--config <settings.json>]
+node analysis/run.js --responses <responses.csv> --scores <scores.csv> --sittings <sittings.csv> [--external <external.csv>] --out <folder> [--config <settings.json>]
 ```
 
-The settings file holds the confirmed cut-offs and minimum n values (same shape as `PILOT_CONFIG` in `analysis/config.js`); without it every rule is reported as not applied. Output: `report.md` (summary), `scales.csv`, `items.csv`, `measures.csv`, `durations.csv` and `rci-candidates.json`. Details: `analysis/README.md`. The scripts are in Node and reuse `src/stats/` and the tool's own CSV parser and RCI formula, so that the pilot computes what the tool would show; the owner may prefer R (D-66).
+The settings file holds the confirmed cut-offs and minimum n values (same shape as `PILOT_CONFIG` in `analysis/config.js`); without it every rule is reported as not applied. Output: `report.md` (summary), `scales.csv`, `items.csv`, `measures.csv`, `durations.csv`, `rci-candidates.json` and `validity.csv` (S17; see Validity). Details: `analysis/README.md`. The scripts are in Node and reuse `src/stats/` and the tool's own CSV parser and RCI formula, so that the pilot computes what the tool would show; the owner may prefer R (D-66).
 
 **Data rules** (as in the coach view, D-55, unless stated). Rows with `evaluationConsent` true; assessment sittings in a programme window of the pilot code; practice and self-directed sittings never. Item statistics: one row per student per form, their earliest sitting on that form in window 1 or 2 (the retest is not counted twice); listwise deletion; self-report items reversed for negative keying; CT-T3 initial answers only. Scores: the values in `scores.csv`, booleans as 0 and 1, excluding response-quality indicators, flags, active time and retrospective means.
 
@@ -111,6 +113,85 @@ The settings file holds the confirmed cut-offs and minimum n values (same shape 
 **Limits of the scripts.** The omega is an approximation for screening: principal-axis loadings are not maximum-likelihood loadings, and no model fit is tested. Any omega that is reported, and the factor structure of each self-report (one factor per facet or one per skill), should be checked with a confirmatory factor analysis in dedicated software (for example R with lavaan) (D-67). Equipercentile equating, item response theory models, the creativity norms (R-10), human coding of CU-T2 questions (D-34), rater agreement for any coach scoring (D-30) and the SJT keying (D-4) are not scripted here. The scripts have been checked only against hand-worked examples and synthetic data (`tests/analysis.test.mjs`); before real results are reported, R-20 asks for an independent check in R or SPSS.
 
 **Synthetic data.** `analysis/fixtures/synthetic/` holds invented data made by `tests/write-synthetic-pilot.mjs`, labelled SYNTHETIC in every file name, in every sitting code (`SYNTH-<window>`) and in a banner the scripts print. They exist to test the scripts and are never evidence.
+
+## Validity
+
+**Why.** Reliable scores that measure the wrong thing would pass every rule IR-1 to IR-10 (`audit/PSYCHOMETRIC-REVIEW.md`, P-2). Every task also needs English reading and verbal reasoning, and DIF cannot detect a whole task that measures English for everyone (P-5). The pilot therefore correlates every score with measures of the same construct, of other constructs and of outcomes, and with reading and reasoning. This section is the plan; the code is `analysis/lib/validity.js`, `analysis/lib/correlate.js` and `analysis/lib/measures.js`. The prediction below was written before any data, as preregistration text, and is not to be edited after the pilot data are seen: changes are dated and added beside it.
+
+**Owner decisions (2026-12-18).** D-70: the pilot has a validity strand. D-75: the pilot collects a brief English reading measure and a reasoning or numeracy measure as covariates. The owner approved them by replying to this session, without naming instruments; this plan takes the approved set to be the one the review recommends under P-2 (the measures in the table below, with peer ratings and coach-rated writing only where Hult can supply them). The owner may add or remove a measure by editing the table and the matching entry in `analysis/lib/measures.js`, before data are collected. Both are recorded in `docs/OPEN-DECISIONS.md` (Resolved).
+
+**No item of any external instrument is in this repository or the tool** (`R-25`: licences and access terms are unchecked). The external measures are given outside the tool, by Hult, under each instrument's own terms. Until R-25 records that an instrument may be used, it is not given. The identifiers in the table are labels the analysis reads, not endorsements.
+
+### external.csv
+
+One row per participant per measure per administration. The scripts read it with `--external` (optional: without it only the correlations within the tool are computed). Columns, in this order:
+
+| Column | Content |
+|---|---|
+| `participantId` | the pseudonymous code from the student's export (`P-XXXX-XXXXC`), the same as in `sittings.csv`; the pilot team matches the external score to the code under Hult's data process (`PLACEHOLDER: how the code is collected with the external measure`) |
+| `measureId` | one of the identifiers below |
+| `score` | a number, higher is more of the construct (for `admc-overconfidence`, higher is less overconfident); the instrument's own total or mean, as its authors score it |
+| `date` | date of administration, `YYYY-MM-DD` or a full ISO 8601 time |
+
+Rows for students not in the pilot sample (no consent b, no programme sitting) are left out and counted; unknown measure identifiers, non-numeric scores and unreadable dates are left out and counted; if a student has several rows for one measure the earliest is kept and the rest counted. The external measures are given once, within `PLACEHOLDER: number of days` of the first sitting (window 1), so that they describe the same students at the same time. Nothing in the file is shown to a student, and only cohort-level results are reported (Data protection, step 6).
+
+### External measures
+
+The evidence type is the role the measure plays for the scores it anchors; every other score is predicted discriminant for it (a different construct), except for the two covariates. Instruments are the review's suggestions (section 4) and are to be confirmed under R-25. Every sample size and cut-off is a `PLACEHOLDER:`.
+
+| `measureId` | Measure (review suggestion) | Construct | Evidence | Anchors (predicted convergent or criterion) | Access |
+|---|---|---|---|---|---|
+| `aot` | Actively Open-minded Thinking scale | weighing evidence against one's own view | convergent | critical thinking self-report | published items; R-25 |
+| `nfc-short` | Need for Cognition, short form | enjoyment of effortful thinking | convergent | critical thinking and curiosity self-reports | R-25 |
+| `ec-interest` | Epistemic Curiosity, interest type | interest-based curiosity | convergent | curiosity self-report; CU-T1 | published items; R-25 |
+| `ec-deprivation` | Epistemic Curiosity, deprivation type | curiosity from a knowledge gap | convergent | curiosity self-report; CU-T1 | published items; R-25 |
+| `ibs` | Runco Ideational Behavior Scale | self-reported ideation | convergent | creativity self-report | published items; R-25 |
+| `admc-overconfidence` | A-DMC, resistance to overconfidence | calibration of confidence | convergent | CT-T3 | research use; R-25 |
+| `peer-rating` | CATME-style peer ratings, where Hult can supply them | observed contribution to real group work | criterion | collaboration self-report; CO-T1, CO-T2 | `PLACEHOLDER: platform terms and who rates` |
+| `coach-writing` | Coach-rated writing | clarity of written communication | criterion | communication self-report; CM-T1, CM-T2 | `PLACEHOLDER: rubric, raters and agreement check (D-30)` |
+| `ipip-extraversion`, `ipip-agreeableness`, `ipip-conscientiousness`, `ipip-emotional-stability`, `ipip-intellect` | IPIP Big Five markers | personality | discriminant, for every score | none | public domain (R-25 to confirm) |
+| `social-desirability` | a short social desirability measure | socially desirable responding | discriminant, for every score | none | `PLACEHOLDER: instrument with checked terms` |
+| `english-reading` | a brief English reading or vocabulary measure | English reading | covariate (D-75) | none | `PLACEHOLDER: instrument with checked terms` |
+| `berlin-numeracy` | Berlin Numeracy Test | statistical numeracy, as the reasoning covariate (D-75) | covariate | none | free for research; R-25 |
+
+`ipip-intellect` overlaps with curiosity and creativity by construction: it is predicted weaker than the convergent anchors, not zero. `berlin-numeracy` is part of what CT-T4 is meant to measure, so a correlation with CT-T4 is expected and is not a failure; for every other score it is a reasoning covariate. A covariate is reported for every score and never judged as an anchor.
+
+### Scores correlated
+
+Per skill, the whole self-report mean (`self-report.skill`) and the headline score of each task: CO-T1 agreement (disabled while its keys are placeholders, so absent), CO-T2 hidden facts pooled, CU-T1 gap advantage, CU-T2 questions counted, CT-T1 to CT-T4 (CT-T3 as 1 minus the Brier score), CR-T1 and CR-T2 fluency and originality (never combined), CM-T1 and CM-T2 points. CM-T3 has no automated score. No composite across tasks or facets is made. Scores are taken at the student's first pilot sitting and standardised within the form taken, so that a form difference is not a correlation. A score with no spread (for example CO-T1 while it is disabled) has no correlation, which is reported as missing, never as zero.
+
+### Predicted pattern (written before data)
+
+1. **Convergent.** Each score is positively correlated with each external measure listed against it as an anchor: critical thinking self-report with `aot` and `nfc-short`; curiosity self-report with `ec-interest`, `ec-deprivation` and `nfc-short`; creativity self-report with `ibs`; CU-T1 with `ec-interest` and `ec-deprivation`; CT-T3 with `admc-overconfidence`. The prediction is a positive r whose interval excludes zero, and a size of at least `validity.convergentMin`.
+2. **Criterion.** Collaboration self-report, CO-T1 and CO-T2 are positively correlated with `peer-rating`; communication self-report, CM-T1 and CM-T2 with `coach-writing`. Predicted positive and smaller than the convergent correlations of the self-reports, as outcome ratings carry rater and context variance.
+3. **Discriminant.** For every score, the absolute correlation with each IPIP marker and with `social-desirability` is at most `validity.discriminantMax` (`ipip-intellect` excepted for curiosity and creativity, below), and smaller than the same score's convergent or criterion correlations. Self-reports are predicted to correlate more with `social-desirability` than the tasks of the same skill do; this is read from `validity.csv`, not judged by the script.
+4. **Multitrait-multimethod (Campbell & Fiske, 1959).** For each skill, the mean correlation of its self-report with its tasks and with its convergent anchors exceeds its mean absolute correlation with the other skills' scores obtained by a different method, and is larger in size than the heterotrait correlations in its row and column; the correlations of different skills within one method (shared method variance) are expected to be positive and are reported separately. Before reading the other skills as discriminant, note that the skills are not independent traits: correlations between skills of about 0.3 are expected and are not a failure; a correlation as large as the convergent ones is.
+5. **Reading and reasoning.** Every score's correlation with `english-reading` and `berlin-numeracy` is reported with its interval. Tasks with reading-heavy material (CT-T1 to CT-T3, CM-T1, CM-T2, CU-T1, CO-T1, CO-T2) are expected to correlate positively with reading. The prediction for validity is that each score's correlation with reading is smaller in size than its mean convergent and criterion correlation, and that the partial correlations (controlling for the covariates) stay close to the plain ones. A score whose absolute correlation with reading or with reasoning reaches `validity.covariateMax` is marked for review by a Hult reviewer; it is not dropped by the script.
+6. **One fluency construct (P-5).** The correlation between CR-T1 or CR-T2 fluency and CU-T2 questions counted is read against each one's correlation with its own skill's self-report. If the first is larger, the plan treats the two counts as one fluency measure until shown otherwise (the pair is in `validity.csv`).
+
+### Decision settings
+
+All are `PLACEHOLDER:` until Hult records numbers here (`analysis/config.js`). Until then the analysis computes and reports every correlation and gives no verdict ("not applied").
+
+| Setting | Meaning | Value |
+|---|---|---|
+| `minN.validity` | complete cases needed for a correlation to be judged against its prediction | `PLACEHOLDER` |
+| `validity.convergentMin` | smallest r counted as consistent with a convergent or criterion prediction | `PLACEHOLDER` |
+| `validity.discriminantMax` | largest absolute r counted as consistent with a discriminant prediction | `PLACEHOLDER` |
+| `validity.covariateMax` | absolute correlation with reading or reasoning that marks a score for review | `PLACEHOLDER` |
+| Sample size for the validity strand | the external measures need their own n; correlations from small samples are imprecise and their intervals wide | `PLACEHOLDER: N per measure, to be set by Hult` |
+| Peer-rating and coach-rating design | who rates, how many raters per student, agreement between raters | `PLACEHOLDER` |
+
+### What the analysis does
+
+- Pearson r between every pair of score units and between every score and every external measure that was supplied, with a Fisher z interval (n - 3).
+- Partial r controlling for the two covariates by regression residuals, with the Fisher interval on n - 3 - k; when one of the pair is a covariate the other covariate is controlled; cases lacking any variable used are left out (listwise); a collinear control gives no value.
+- A multitrait-multimethod summary per skill (Campbell & Fiske, 1959), and a table of every score's correlations with the two covariates beside its own-skill mean r.
+- `validity.csv`: one row per pair, with its block (same skill or not, same method or not), the predicted relation, n, r, the partial r, its intervals, and the status.
+
+**Limits.** Observed correlations are not corrected for unreliability, so a low correlation can come from a low reliability as well as from low validity (the pilot's alpha and retest figures are in the same report). Many correlations are computed; the predictions above are fixed in advance so that they are read as tests of stated expectations, and no unplanned pair is to be reported as a finding without saying so. No factor-analytic model of the multitrait-multimethod matrix, incremental validity regression or prediction of later outcomes (grades, placements) is scripted; if Hult wants them, `PLACEHOLDER: outcome measures and timing`. The analysis scripts have been tested on hand-worked values and on synthetic data only (`tests/analysis.test.mjs`); the independent check in R or SPSS (R-20) applies here too.
+
+**What the tool displays.** Nothing changes in the tool: every facet stays marked "Provisional" until the pilot supports its removal (What the tool displays), and the results views make no claim from validity evidence that does not yet exist.
 
 ## Item decision rules
 
@@ -193,6 +274,7 @@ Rules fixed before any data exists. Each must be reviewed against the pilot and 
 | Cohort view: minimum n for item statistics | not set: every item analysis is marked "Descriptive, requires n >= PLACEHOLDER" (D-51) | `ANALYSIS_CONFIG.itemAnalysisMinN`, `src/cohort/analysis.js` |
 | Cohort view: language-background screen | at least 10 students in each group (PROVISIONAL, D-52); unmatched difficulty differences | `ANALYSIS_CONFIG.difMinGroupN`, same file |
 | Pilot analysis: settings (S15) | every minimum n and every rule cut-off `PLACEHOLDER` (D-51, D-62); windows 1, 2, 3; retest 14 to 28 days; 95% intervals; bootstrap 1,000 resamples, seed 1; RCI criterion 1.96 | `PILOT_CONFIG`, `analysis/config.js` |
+| Pilot analysis: validity settings (S17) | `minN.validity` and the cut-offs `validity.convergentMin`, `validity.discriminantMax` and `validity.covariateMax` are `PLACEHOLDER`; covariates `english-reading` and `berlin-numeracy`; scores standardised within form; Fisher z intervals; partial r by regression residuals (D-70, D-75) | `PILOT_CONFIG.validity`, `analysis/config.js`; `analysis/lib/validity.js` |
 | Pilot analysis: methods (S15) | omega from a one-factor principal-axis model; DIF matched on the scale total including the studied item; equal weight to the two form orders; SEM from the first-sitting SD (D-67, D-44) | `analysis/lib/` |
 | Cohort view: analysis rules | one row per student per form, listwise deletion, CT-T3 initial answers, window 1 against window 2, 95% t interval, percentile bootstrap of 1,000 resamples with seed 1 (D-55) | `src/cohort/analysis.js`; `docs/COHORT.md` |
 
@@ -244,6 +326,7 @@ The outcome of each step is recorded here and in `docs/CONSENT.md`, with the dat
 
 ## References
 
+- Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. *Psychological Bulletin, 56*(2), 81–105.
 - Dorans, N. J., & Kulick, E. (1986). Demonstrating the utility of the standardization approach to assessing unexpected differential item performance on the Scholastic Aptitude Test. *Journal of Educational Measurement, 23*(4), 355–368.
 - Holland, P. W., & Thayer, D. T. (1988). Differential item performance and the Mantel-Haenszel procedure. In H. Wainer & H. I. Braun (Eds.), *Test validity* (pp. 129–145). Erlbaum.
 - Howard, G. S. (1980). Response-shift bias: A problem in evaluating interventions with pre/post self-reports. *Evaluation Review, 4*(1), 93–106.

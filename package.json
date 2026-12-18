@@ -13,7 +13,7 @@
     "e2e": "node --test tests/e2e/*.e2e.mjs",
     "synthetic": "node tests/write-synthetic-pilot.mjs",
     "analysis": "node analysis/run.js",
-    "analysis:synthetic": "node analysis/run.js --responses analysis/fixtures/synthetic/synthetic-responses.csv --scores analysis/fixtures/synthetic/synthetic-scores.csv --sittings analysis/fixtures/synthetic/synthetic-sittings.csv --out analysis/output/synthetic"
+    "analysis:synthetic": "node analysis/run.js --responses analysis/fixtures/synthetic/synthetic-responses.csv --scores analysis/fixtures/synthetic/synthetic-scores.csv --sittings analysis/fixtures/synthetic/synthetic-sittings.csv --external analysis/fixtures/synthetic/synthetic-external.csv --out analysis/output/synthetic"
   },
   "devDependencies": {
     "axe-core": "4.14.1"

@@ -21,10 +21,27 @@
 //     20 students per language group the DIF statistics are unstable; the planted item is found
 //     with this seed, and the fixture is deterministic, but a larger effect is not reliably found
 //     with a sample this small either. That is a property of small samples, not of the method.
+// Validity strand (S17): every participant also has a general level g and one specific level per
+// skill; the level of a skill is 0.6 g + 0.8 (specific), so the skills correlate about 0.36, as skills
+// do. A reading level (0.3 of the critical level plus an independent part) is drawn for every
+// participant. CT-T4 is planted to load mainly on reading, not on the skill (its logit uses
+// 0.3 x critical level + 0.95 x reading), while CT-T2 loads on the skill only. The synthetic
+// external.csv gives each participant scores on every external measure of analysis/lib/measures.js,
+// each made from the levels it should and should not follow:
+//   convergent anchors (aot, nfc-short, ec-*, ibs, admc-overconfidence): 0.8 x skill level + noise
+//   criterion anchors (peer-rating, coach-writing): 0.6 x skill level + noise
+//   discriminant (IPIP markers, social-desirability): noise with a little g (0.15 x g)
+//   covariates: english-reading (the reading level, as 50 + 10 z) and berlin-numeracy (0 to 4, from
+//   0.4 x critical level + noise)
+// Participants who did not agree to evaluation have rows too, which the analysis must leave out.
+// Tasks other than CT-T2 and CT-T4 keep scripted answers, so their scores have no spread and the
+// analysis must report them as not computable, not as zero.
 // Language: every fifth participant did not answer; the others alternate "no" and "yes". Three
 // participants have not agreed to programme evaluation and are left out by the coach view's export.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { MemoryAdapter } from '../src/core/store.js';
+import { toCsv } from '../src/report/csv.js';
+import { EXTERNAL_COLUMNS } from '../analysis/lib/external.js';
 import { SKILL_CATALOGUE, stepsFor } from '../src/skills/registry.js';
 import { newProgrammeSittings } from '../src/app/progress.js';
 import { newParticipantId, newRecordId } from '../src/core/ids.js';
@@ -37,7 +54,7 @@ import { cohortResponsesCsv, cohortScoresCsv, cohortSittingsCsv } from '../src/c
 import { runScripted, registry as loadRegistry } from './export-fixture.mjs';
 
 export const SYNTHETIC_DIR = 'analysis/fixtures/synthetic';
-export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5 });
+export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5, readingTask: 'ct-t4', readingWeight: 0.95, skillWeight: 0.3 });
 const DAY = 86400000;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -69,6 +86,14 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
   // change them (the self-reports grew from 8 or 9 items to 16 or 18 with D-1).
   const taskRng = createRng(seed + 1);
   const taskUniform = () => (taskRng.int(2 ** 30) + 0.5) / 2 ** 30;
+  // CT-T4 and the external scores have their own streams too (S17), so adding them does not move
+  // anything else.
+  const t4Rng = createRng(seed + 2);
+  const t4Uniform = () => (t4Rng.int(2 ** 30) + 0.5) / 2 ** 30;
+  const extRng = createRng(seed + 3);
+  const extUniform = () => (extRng.int(2 ** 30) + 0.5) / 2 ** 30;
+  const extNormal = () => Math.sqrt(-2 * Math.log(extUniform())) * Math.cos(2 * Math.PI * extUniform());
+  const external = [];
   const order = SKILL_CATALOGUE.map((s) => s.id);
   const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
   // The planted DIF item: the form A item of CT-T2 of middling difficulty (b nearest 0), so that
@@ -108,9 +133,15 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
     const fixed = (a, b) => a.startedAt.localeCompare(b.startedAt) || a.skillId.localeCompare(b.skillId) || String(a.taskId || '').localeCompare(String(b.taskId || ''));
     const all = { sitting: (await store.list('sitting')).sort(fixed), taskAttempt: (await store.list('taskAttempt')).sort(fixed), selfReport: (await store.list('selfReport')).sort(fixed) };
     const windowOf = new Map(all.sitting.map((s) => [s.id, s.programme.window]));
-    const theta = normal();
-    const thetaRetest = theta + 0.3 * normal();
-    const level = (rec) => (windowOf.get(rec.sittingId) === 3 ? thetaRetest : theta);
+    const skillOfSitting = new Map(all.sitting.map((s) => [s.id, s.skillId]));
+    const general = normal();
+    const theta = {};
+    const thetaRetest = {};
+    for (const id of order) {
+      theta[id] = 0.6 * general + 0.8 * normal();
+      thetaRetest[id] = theta[id] + 0.3 * normal();
+    }
+    const level = (rec) => (windowOf.get(rec.sittingId) === 3 ? thetaRetest : theta)[skillOfSitting.get(rec.sittingId)];
     for (const rec of all.selfReport) {
       for (const x of rec.responses) {
         const it = items.get(x.itemId);
@@ -119,17 +150,38 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
         x.response = it.keying === '-' ? 6 - v : v;
       }
     }
+    // Reading level: 0.3 of the critical level plus an independent part, variance about 1.
+    const reading = PLANTED.skillWeight * theta.critical + Math.sqrt(1 - PLANTED.skillWeight ** 2) * extNormal();
     for (const rec of all.taskAttempt.filter((a) => a.taskId === 'ct-t2' || a.taskId === 'ct-t4')) {
+      const planted = rec.taskId === PLANTED.readingTask;
+      const uni = planted ? t4Uniform : taskUniform;
+      const rn = planted ? t4Rng : taskRng;
       for (const x of rec.itemResponses) {
         const it = items.get(x.itemId);
         if (!it) continue;
         let b = itemB(it.id);
         if (it.formId === 'B') b += PLANTED.formBShift;
         if (it.id === difItem && language === 'no') b += PLANTED.difShift;
-        const right = taskUniform() < 1 / (1 + Math.exp(-(1.2 * level(rec) - b)));
-        x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + taskRng.int(3)) % 4 };
+        const ability = planted ? PLANTED.skillWeight * level(rec) + PLANTED.readingWeight * reading : level(rec);
+        const right = uni() < 1 / (1 + Math.exp(-(1.2 * ability - b)));
+        x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + rn.int(3)) % 4 };
       }
     }
+    // External measures, given outside the tool, a day or two after the first sitting.
+    const when = new Date(plan[0][1] + 2 * DAY).toISOString().slice(0, 10);
+    const ext = (measureId, score) => external.push({ participantId: id, measureId, score: Math.round(score * 1000) / 1000, date: when });
+    ext('aot', 3 + 0.8 * theta.critical + 0.7 * extNormal());
+    ext('nfc-short', 3 + 0.5 * theta.critical + 0.5 * theta.curiosity + 0.6 * extNormal());
+    ext('ec-interest', 3 + 0.8 * theta.curiosity + 0.7 * extNormal());
+    ext('ec-deprivation', 3 + 0.7 * theta.curiosity + 0.8 * extNormal());
+    ext('ibs', 3 + 0.8 * theta.creativity + 0.7 * extNormal());
+    ext('admc-overconfidence', 3 + 0.6 * theta.critical + 0.8 * extNormal());
+    ext('peer-rating', 4 + 0.6 * theta.collaboration + 0.8 * extNormal());
+    ext('coach-writing', 60 + 8 * (0.6 * theta.communication + 0.8 * extNormal()));
+    for (const m of ['extraversion', 'agreeableness', 'conscientiousness', 'emotional-stability', 'intellect']) ext(`ipip-${m}`, 3 + 0.15 * general + 0.7 * extNormal());
+    ext('social-desirability', 10 + 3 * (0.15 * general + extNormal()));
+    ext('english-reading', 50 + 10 * reading);
+    ext('berlin-numeracy', clamp(Math.round(2 + 0.4 * theta.critical + 0.9 * extNormal()), 0, 4));
     const { records } = await rescoreRecords(all, reg, { onlyOutdated: false });
     // The runner gives sittings and records random IDs; replace them with seeded ones, in a fixed
     // order, so that the fixture is the same on every run.
@@ -155,6 +207,7 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
     registry: reg,
     difItem,
     csv: {
+      external: toCsv(EXTERNAL_COLUMNS, external),
       responses: await cohortResponsesCsv(ps, reg),
       scores: cohortScoresCsv(ps, reg),
       sittings: cohortSittingsCsv(ps),
@@ -167,5 +220,5 @@ if (isMain) {
   const { csv, difItem } = await syntheticPilot();
   await mkdir(SYNTHETIC_DIR, { recursive: true });
   for (const [kind, text] of Object.entries(csv)) await writeFile(`${SYNTHETIC_DIR}/synthetic-${kind}.csv`, text);
-  console.log(`Wrote ${SYNTHETIC_DIR}/synthetic-{responses,scores,sittings}.csv (SYNTHETIC; planted DIF item ${difItem}).`);
+  console.log(`Wrote ${SYNTHETIC_DIR}/synthetic-{responses,scores,sittings,external}.csv (SYNTHETIC; planted DIF item ${difItem}).`);
 }
