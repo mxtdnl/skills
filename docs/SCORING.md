@@ -19,7 +19,73 @@
 | 1.7.0-draft | [Owner decisions of 17 December 2026](#owner-decisions-of-17-december-2026-scoringversion-170-draft) | Self-report forms show every item of sets A and B (D-1) with reworded retrospective items (D-57); creativity accepts a single listed word (D-18); CM-T3 has two passages per form and counts unchanged rewrites (D-27, D-29); headline indicators chosen for CU-T1 and CO-T2 (D-31, D-36, D-41). Draft, as before |
 
 | 1.8.0-draft | [Self-report revision](#self-report-revision-scoringversion-180-draft) | Revised self-report items with retired items kept for rescoring (R-24); a frequency scale for behaviour items on one arm of a piloted comparison (D-72). Formulas unchanged. Draft, as before |
+| 1.9.0-draft | [Critical thinking task revision](#critical-thinking-task-revision-scoringversion-190-draft) | CT-T3 evidence of three kinds (D-73): `revisionGain` and `revisionAccuracy` on diagnostic evidence only, the change after non-diagnostic and misleading evidence reported separately, and `appropriateNonRevision`; CT-T1 items flagged `matching` (D-74), not scored. Draft, as before |
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
+
+---
+
+## Critical thinking task revision, scoringVersion 1.9.0-draft
+
+Session S19 (`audit/UPDATE-PLAN.md`), acting on `audit/PSYCHOMETRIC-REVIEW.md` section 3.3. Owner decisions on 2026-12-18: D-73, add non-diagnostic and misleading evidence with appropriate non-revision scored; D-74, report matching-consistent items separately and decide from pilot data (`docs/OPEN-DECISIONS.md`, Resolved). Accuracy, mean confidence, overconfidence, the Brier score and `CT3` are unchanged. No composite is made.
+
+### CT-T3 evidence kinds
+
+Each form has seven revision items (three before S19), with the same ten items: three **diagnostic** (relevant, points to the key, but only through an inference: it never states the answer), two **non-diagnostic** (true, but no bearing on the answer) and two **misleading** (true, but points towards the wrong answer, while the item's facts still decide for the key). The kinds are parallel across forms by item kind and difficulty (`docs/ITEM-BANK.md`). Each piece of evidence has an ID (`revision.id`), recorded with the revised answer (`evidenceId`); the four reworded pieces (CT-T3-A02, A04, B03, B04) take new IDs. The student is never told the kind.
+
+### Indices
+
+With `p` the probability a response gives to the correct answer (`c` if the chosen answer is correct, else `1 - c`), over the revision items with valid initial and revised responses:
+
+```
+revisionGain               = mean(p after - p before), diagnostic items           (meaning unchanged: every
+revisionAccuracy           = proportion of diagnostic items revised to the key     earlier revision item was diagnostic)
+revisionGainNonDiagnostic  = mean(p after - p before), non-diagnostic items       0 is the appropriate value
+revisionGainMisleading     = mean(p after - p before), misleading items           negative: moved towards the wrong answer
+appropriateNonRevision     = see below
+```
+
+Each is null when there is no item of its kind with both answers.
+
+**Appropriate non-revision.** Keeping every answer is the right response to non-diagnostic and misleading evidence, so a non-revision index computed on those items alone would be maximised by never revising. The index therefore compares the movement on each non-diagnostic or misleading item with the movement on each diagnostic item:
+
+```
+relativeMove(before, after) = (after - before) / (1 - before)   if after > before   share of the room to move
+                            = (after - before) / before         if after < before
+                            = 0                                 if equal
+g_j = relativeMove(p_j before, p_j after)                        diagnostic item j, towards the key
+m_i = relativeMove(1 - p_i before, 1 - p_i after)                misleading item i, towards the option it favours
+m_i = |relativeMove(p_i before, p_i after)|                      non-diagnostic item i, any movement
+appropriateNonRevision = mean over all pairs (i, j) of [1 if m_i < g_j, 0.5 if equal, 0 if m_i > g_j]
+```
+
+It is the probability that the student moved less towards the evidence after an irrelevant or misleading piece than after a relevant one (a Mann-Whitney comparison of the two sets). Ties are one half, with a tolerance of 1e-9. An item where the first answer already gave 100% to the option the evidence favours (the key for diagnostic evidence, the wrong answer for misleading evidence) had no room to move and is left out. The movement is relative so that the comparison does not depend on where the first answer started: without it, a student who starts on the wrong answer has more room on a diagnostic item than on a misleading one, and moving all the way every time would score 1.
+
+Properties (`tests/critical.test.mjs`):
+
+- moving towards the key after diagnostic evidence and keeping after the rest gives 1;
+- keeping every answer gives 0.5, and gains nothing on `revisionGain`;
+- moving all the way to whatever the evidence favours never gives 1 (tested over confidences 50 to 100 and right, wrong and mixed first answers). Over 1,000 random sets of first answers it averages about 0.77 when the student keeps after non-diagnostic evidence (the right response there, which earns the non-diagnostic half of the pairs), 0.72 when they switch and 0.55 when they raise their confidence to 100%; the misleading pairs alone average 0.5;
+- random revising averages about 0.37, below 0.5, because any movement after non-diagnostic evidence counts against.
+
+With two non-diagnostic, two misleading and three diagnostic items there are at most 12 pairs, so the index is coarse for one student; like the other revision indices, it is mainly a group measure until the pilot reports its reliability. Its form and the choice of a contrast index are an owner decision (D-87).
+
+### Pilot analysis only
+
+The Murphy (1973) decomposition of the Brier score of the initial answers, pooled over the group per form (calibration, resolution, uncertainty), and the mean change after each kind of evidence, are computed in `analysis/lib/calibration.js` (`docs/VALIDATION-PLAN.md`, analysis 13). They are not scores and are never shown per student.
+
+### CT-T1 matching (D-74)
+
+Each CT-T1 item has `matching`: true when the key is exactly the cards named in the rule (the pattern "if P then not Q", one item per kind per form). It enters no score: `CT1`, `abstract` and `deontic` are unchanged. The coach view and the pilot analysis report the proportion correct on matching-consistent and matching-inconsistent items (`src/stats/matching.js`).
+
+### Feedback and results
+
+- Practice: after a revision item, the feedback adds "About the new information:" and the item's `rationale`, which says why the evidence was or was not relevant. In an evaluation cohort (S16) this is withheld, since it names the kinds of evidence.
+- Results: three new indicators, `revisionGainNonDiagnostic`, `revisionGainMisleading` and `appropriateNonRevision` (marker at 0.5). Their labels and sentences name the kinds of evidence, so in an evaluation cohort they show a neutral label (`gatedLabel`, new in S19 and used by the results, profile, printed report and progress views) and a neutral sentence; the neutral labels are `PLACEHOLDER:` for Hult review (R-26, D-88). The CT-T3 measure note and CT-DEV-08 keep their `discloses` mark with an updated reason.
+- `estMinutes` for CT-T3 is 6 (was 4): the modelled assessment time is 5.1 minutes (`docs/TIMING.md`).
+
+### Records from earlier versions
+
+A CT-T3 record answered before S19 rescores to the same values on every field it had: its three revision items are diagnostic in S19 too, so `revisionGain` and `revisionAccuracy` are unchanged, and the new fields are null (tested). Its revised answers were given to the earlier wording of the evidence for CT-T3-A02 and A04 (or B03 and B04 on form B), kept in `docs/ITEM-BANK.md`. A step resumed across the update asks for the new revision steps of the items that gained evidence. No data have been collected with students.
 
 ---
 
@@ -74,7 +140,7 @@ Decided by the owner on 2026-12-18 (D-69, options a and b; `audit/PSYCHOMETRIC-R
 | Task | Withheld | Shown instead | Reason |
 |---|---|---|---|
 | CT-T1 | The Turn and Leave marks on each card, the card-by-card reasons, the item's explanation, and "the cards to turn are the ones that could show the rule being broken" | Correct or Not quite, and `WITHHELD.ctT1` | The falsification principle keys every item; the task is known to be trainable once it is explained (P-1) |
-| CT-T3 | The advice on confidence after each item ("a lower rating is more accurate") and the end summary of accuracy against confidence | The answer and its facts after each item, and `WITHHELD.ctT3` at the end | Students learn to lower their confidence; `overconfidence` falls whether or not calibration improves (P-1) |
+| CT-T3 | The advice on confidence after each item ("a lower rating is more accurate"), the note on the new information after a revision item (S19), and the end summary of accuracy against confidence | The answer and its facts after each item, and `WITHHELD.ctT3` at the end | Students learn to lower their confidence; `overconfidence` falls whether or not calibration improves (P-1) |
 | CR-T1, CR-T2 | The kind given to each line, the kinds used, the kinds not tried with their hints, the "Few give this" tags, and the count of kinds | Each line and whether it counted (with the reason when not), the number of different ideas, and `WITHHELD.practice` | Flexibility counts the taxonomy's kinds and originality counts rarity; listing them coaches on the metric (P-1) |
 | CU-T2 | The kind of each question ("Asks why, how or what if" or "Asks for a fact"), the counts by kind, and the explanation of the two kinds | Each line and whether it counted, the number of questions, and `WITHHELD.practice` | `explanatoryProportion` is decided by the opening words; the labels teach the rule (P-1) |
 | CO-T2 | The best option, the facts only the student held (shared or not), the teammates' facts (came out or not), and the explanation of hidden profiles | The team's decision (as in assessment) and `WITHHELD.coT2` | Shows that teammates hold facts that come out only when asked, the strategy that scores `pooling` (P-1, D-37) |
@@ -84,8 +150,8 @@ Kept in practice: CU-T1's summary of the student's own choices (it states no rul
 **Results, profile and printed report (`skillResults(..., { withhold: true })`, `src/report/model.js`).**
 
 - **Rule notes** (`report.ruleNotes`): the CO-T2 note on how the scripted teammates worked (D-37) and the CU-T1 note on how a gap is defined (D-33) give way to `WITHHELD.note`. Other notes (counts of lines not counted, unlocks made) stay.
-- **Indicator sentences** (`gatedDescribe`): CO-T2 `elicitedProportion` and `targetedQuestions`, CU-T1 `gapTargeting`, CR-T1 and CR-T2 `flexibility`, `originality` and `uncommon`, CT-T1 `CT1`, and CT-T3 `revisionGain` use a sentence that gives the value without the rule. Labels are unchanged (D-76).
-- **Measure notes** marked `discloses`, with their neutral wording: CO-T2 (names the two behaviours that earn pooling), CU-T1 (says unlocks are compared with the student's own ratings), CU-T2 (says the kind of question is decided by marker words), CT-T1 (states the principle that keys every item), CT-T3 (says moving towards the evidence is scored; the evidence always points to the answer, D-73), CR-T1 and CR-T2 (state that kinds and rarity are counted).
+- **Indicator sentences** (`gatedDescribe`): CO-T2 `elicitedProportion` and `targetedQuestions`, CU-T1 `gapTargeting`, CR-T1 and CR-T2 `flexibility`, `originality` and `uncommon`, CT-T1 `CT1`, and CT-T3 `revisionGain` use a sentence that gives the value without the rule. Labels are unchanged (D-76), except the three CT-T3 indicators added in S19, which have a neutral `gatedLabel` (D-88); since S19 CT-T3 `revisionAccuracy`, `revisionGainNonDiagnostic`, `revisionGainMisleading` and `appropriateNonRevision` also have a neutral sentence.
+- **Measure notes** marked `discloses`, with their neutral wording: CO-T2 (names the two behaviours that earn pooling), CU-T1 (says unlocks are compared with the student's own ratings), CU-T2 (says the kind of question is decided by marker words), CT-T1 (states the principle that keys every item), CT-T3 (since S19: says the task uses relevant, irrelevant and misleading information and how each is scored), CR-T1 and CR-T2 (state that kinds and rarity are counted).
 - **Development suggestions** marked `discloses` are left out, and a facet with any left out shows `WITHHELD.suggestions`. The audit of every suggestion:
 
 | Suggestion | Decision | Reason |
@@ -101,7 +167,7 @@ Kept in practice: CU-T1's summary of the student's own choices (it states no rul
 | CT-DEV-02 | Withheld | Recasting an abstract rule as an everyday permission is a known route to solving the abstract items |
 | CT-DEV-04 to CT-DEV-06 | Kept | Argument evaluation in general; CT-T2 is keyed item by item, not by a learnable rule |
 | CT-DEV-07 | Withheld | Comparing sureness with accuracy lowers `overconfidence` whether or not calibration improves |
-| CT-DEV-08 | Withheld | Moving towards new evidence scores `revisionGain`, because the evidence on every revision item is true (D-73) |
+| CT-DEV-08 | Withheld | Names the strategy of weighing evidence before moving, which CT-T3 scores with `revisionGain` and `appropriateNonRevision` (reason updated in S19) |
 | CT-DEV-09 | Kept | No task rule |
 | CT-DEV-10 to CT-DEV-12 | Kept (borderline, D-77) | Base rates, natural frequencies and sample size are the statistical reasoning CT-T4 measures; learning them is the intended effect, but each solves a class of items |
 | CR-DEV-01 | Kept (borderline, D-77) | Listing without judging is the divergent-thinking practice the construct describes; it may raise fluency |
@@ -478,7 +544,7 @@ CT2      = rawScore / items on the form
 
 ### CT-T3 Calibration and revision, facet CT3
 
-Ten two-choice items per form (seven comparisons and three estimations), each answered with a confidence rating: 50% (a guess), 60, 70, 80, 90 or 100% (certain). On three items per form the student then sees new evidence and may keep or change both the answer and the confidence. The evidence is true, from the same sources as the answer, and points to the correct answer.
+Ten two-choice items per form (seven comparisons and three estimations), each answered with a confidence rating: 50% (a guess), 60, 70, 80, 90 or 100% (certain). On three items per form the student then sees new evidence and may keep or change both the answer and the confidence. The evidence is true, from the same sources as the answer, and points to the correct answer. **Since 1.9.0-draft** there are seven revision items per form with three kinds of evidence, and the revision indices are defined by kind: see [Critical thinking task revision](#critical-thinking-task-revision-scoringversion-190-draft).
 
 - Responses: `{ phase, choice, position, confidence }` with `phase` `"initial"` or `"revised"` and `confidence` one of 50, 60, 70, 80, 90, 100. A response with any other confidence, or a choice other than 0 or 1, is invalid and ignored.
 - Let `c` be the confidence as a proportion (0.5 to 1) and `o` be 1 if the chosen answer is correct, else 0. Over the items with a valid initial response (`n`):

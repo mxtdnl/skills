@@ -218,10 +218,21 @@ function itemsSection() {
     table(`Item statistics: ${scale.label}, form ${scale.formId}`,
       ['Item', ...(scale.step === 'self-report' ? ['Keying'] : []), 'Answered', 'Mean', 'Difficulty', 'Item-rest r', 'Review status'],
       analysis.items.map((it) => [it.id, ...(scale.step === 'self-report' ? [it.keying] : []), String(it.answered), fmt(it.mean), fmt(it.difficulty), fmt(it.itemRest), it.status])),
+    ...(analysis.matching ? [matchingBlock(scale, analysis.matching)] : []),
   ));
   return section('items', skill.label, 'Item analysis', 5,
     h('p', { text: `Difficulty is the item mean as a proportion of its range: the proportion correct for task items scored right or wrong, and (mean - 1) / 4 for self-report statements, with negatively keyed statements reversed. Item-rest r is the correlation of the item with the sum of the other items. Alpha and the item statistics use complete cases only; the interval is a percentile bootstrap of ${A.ANALYSIS_CONFIG.bootstrapReps} resamples with a fixed seed. One row per student per form: their earliest complete assessment.` }),
     cards.length ? h('div', { class: 'stack' }, ...cards) : h('p', { text: 'No assessment results for this skill. Tasks without an item-level key (idea and question lists, CU-T1, CO-T1 while its keys are placeholders, CO-T2, CM-T3) have no item analysis.' }));
+}
+
+// S19 (D-74): CT-T1 items whose key is the cards named in the rule, against the others.
+function matchingBlock(scale, m) {
+  const row = (name, p) => [name, String(p.items), String(p.responses), fmt(p.proportion)];
+  return h('div', { class: 'matching-split' },
+    h('p', { class: 'small', text: 'Matching-consistent items are those whose answer is the cards named in the rule, which choosing the named cards (matching bias) gets right without reasoning. The difference is consistent minus inconsistent. Proportions are over all answered responses in each set.' }),
+    table(`Matching-consistent and matching-inconsistent items: ${scale.label}, form ${scale.formId}`,
+      ['Items', 'Number of items', 'Responses', 'Proportion correct'],
+      [row('Matching-consistent', m.consistent), row('Matching-inconsistent', m.inconsistent), ['Difference', '', '', signed(m.difference)]]));
 }
 
 function changeSection() {

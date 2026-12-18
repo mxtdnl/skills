@@ -19,6 +19,11 @@
 //                visible side could be part of a case that breaks the rule;
 //                tests/critical.test.mjs derives it from negation and cards and checks it
 //   explanation  one or two sentences, shown with the worked explanation in practice mode
+//   matching     true when the key is exactly the cards named in the rule (the cards showing P
+//                and Q, whatever the negations): the answer a matching-bias heuristic gives
+//                (Evans & Lynch, 1973). Only the "if P then not Q" pattern has this, so one item
+//                per kind per form. Reported separately in the coach view and the pilot analysis
+//                (S19, D-74); it does not enter any score
 //
 // Forms A and B are parallel: four abstract and four deontic items each, with the same four
 // negation patterns per kind. Card order on screen is shuffled per item (ctx.rngFor).
@@ -33,6 +38,11 @@ const item = (id, kind, [antecedent, consequent], setting, rule, cards, key, exp
   cards: cards.map(([face, shows]) => ({ face, shows })),
   key,
   explanation,
+  // S19 (D-74): the cards named in the rule are the key.
+  matching: (() => {
+    const named = cards.map(([, shows], i) => (shows === 'P' || shows === 'Q' ? i : -1)).filter((i) => i >= 0);
+    return named.length === key.length && named.every((i) => key.includes(i));
+  })(),
 });
 
 const SHAPE_COLOUR = 'Each card has a shape on one side and a colour on the other side.';

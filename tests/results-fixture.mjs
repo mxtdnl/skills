@@ -32,7 +32,7 @@ const SCORES = {
       tasks: {
         'ct-t1': { rawScore: 5, score: { CT1: 0.625, abstract: 0.5, deontic: 0.75 } },
         'ct-t2': { rawScore: 4, score: { CT2: 0.5 } },
-        'ct-t3': { rawScore: 6, score: { CT3: 0.79, accuracy: 0.6, meanConfidence: 0.78, overconfidence: 0.18, brier: 0.21, answered: 10, revisionAccuracy: 2 / 3, revisionGain: 0.1 } },
+        'ct-t3': { rawScore: 6, score: { CT3: 0.79, accuracy: 0.6, meanConfidence: 0.78, overconfidence: 0.18, brier: 0.21, answered: 10, revisionAccuracy: 2 / 3, revisionGain: 0.1, revisionGainNonDiagnostic: -0.05, revisionGainMisleading: -0.1, appropriateNonRevision: 0.75 } },
         'ct-t4': { rawScore: 3, score: { CT4: 0.5 } },
       },
     },

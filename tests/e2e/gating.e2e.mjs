@@ -32,6 +32,8 @@ after(async () => {
 const RULE_TEXT = [
   /when you asked them/i, /ask each person what they know/i, /counts as one of your gaps/i, /start with "why" or "what if"/i,
   /"if" part/i, /"then" part/i, /kinds the task looks for/i, /rarely given/i, /marker word/i, /towards what the evidence showed/i,
+  // S19 (D-73): the kinds of evidence in CT-T3.
+  /did not bear on the answer/i, /pointed towards the wrong answer/i, /irrelevant or misleading information/i, /About the new information/i, /irrelevant or misleading\./i,
   /a particular teammate about a particular option/i, /little known to you and interesting to you/i,
   /Kinds you have not tried/i, /Kinds of idea you used/i, /Few give this/i, /Two kinds of question/i, /Asks why, how or what if/i, /Asks for a fact/i,
   /could break the rule/i, /could show the rule being broken/i, /Facts only your teammates knew/i, /asking each person what they know/i, /more sure than your answers justified/i,
@@ -122,6 +124,8 @@ test('after the E sitting is complete: the rule notes, suggestions and practice 
   const all = checker.screens.map((s) => s.text).join('\n');
   assert.match(all, /meets the "if" part of the rule/i, 'CT-T1 worked explanation');
   assert.match(all, /How sure you were, and how often you were right/i, 'CT-T3 summary');
+  assert.match(all, /About the new information/i, 'CT-T3 note on the evidence (S19)');
+  assert.match(joined, /in \d+% of comparisons/i, 'CT-T3 appropriateNonRevision sentence (S19)');
   assert.match(all, /Two kinds of question/i, 'CU-T2 explanation');
   assert.deepEqual([...failures, ...checker.failures], [], 'axe-core: no violation on any screen');
 });

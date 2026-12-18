@@ -29,7 +29,7 @@ export default skillManifest('critical', {
       mount: argument.mount, score: argument.score, itemCorrect: argument.itemCorrect,
     },
     {
-      id: 'ct-t3', label: 'How sure are you?', type: 'calibration', estMinutes: 4, facets: ['CT3'],
+      id: 'ct-t3', label: 'How sure are you?', type: 'calibration', estMinutes: 6, facets: ['CT3'],
       loadContent: () => import('../../../content/critical/ct-t3.js'),
       mount: calibration.mount, score: calibration.score, itemCorrect: calibration.itemCorrect,
     },

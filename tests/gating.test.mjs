@@ -31,13 +31,15 @@ const WITHHELD_MEASURES = ['co-t2', 'cu-t1', 'cu-t2', 'ct-t1', 'ct-t3', 'cr-t1',
 const RULE_TEXT = [
   /when you asked them/i, /ask each person what they know/i, /counts as one of your gaps/i, /start with "why" or "what if"/i,
   /"if" part holds/i, /kinds the task looks for/i, /rarely given/i, /marker word/i, /towards what the evidence showed/i,
+  // S19 (D-73): the kinds of evidence in CT-T3.
+  /did not bear on the answer/i, /pointed towards the wrong answer/i, /irrelevant or misleading information/i, /About the new information/i, /irrelevant or misleading\./i,
   /a particular teammate about a particular option/i, /little known to you and interesting to you/i,
 ];
 
 function texts(model) {
   const out = [];
   if (model.resultsNote) out.push(model.resultsNote.text);
-  for (const t of model.tasks) out.push(...t.indicators.map((i) => i.sentence), ...t.notes, t.note || '');
+  for (const t of model.tasks) out.push(...t.indicators.map((i) => i.sentence), ...t.indicators.map((i) => i.label), ...t.notes, t.note || '');
   for (const m of Object.values(model.measures)) out.push(m.captures, m.misses);
   for (const f of model.facets) out.push(...f.suggestions.map((s) => s.text));
   return out;
@@ -102,6 +104,22 @@ test('CO-T2: the teammates rule note is replaced by the neutral note; CO-DEV-01 
   assert.equal(model.withheld, true);
   assert.equal(model.measures['co-t2'].gated, true);
   assert.doesNotMatch(model.measures['co-t2'].captures, /^PLACEHOLDER/);
+});
+
+test('CT-T3 (S19): the labels that name the kinds of evidence give way to neutral labels in an evaluation cohort', async () => {
+  const skill = skills.find((x) => x.id === 'critical');
+  const sitting = completedAssessments(startOnly, skill).at(-1);
+  const content = await loadResultsContent(skill);
+  const t3 = (m) => m.tasks.find((t) => t.id === 'ct-t3').indicators;
+  const open = t3(skillResults(skill, startOnly, sitting, content));
+  const gated = t3(skillResults(skill, startOnly, sitting, content, { withhold: true }));
+  const def = skill.tasks.find((t) => t.id === 'ct-t3').report.indicators;
+  for (const key of ['revisionGainNonDiagnostic', 'revisionGainMisleading', 'appropriateNonRevision']) {
+    const d = def.find((i) => i.key === key);
+    assert.match(d.gatedLabel, /^PLACEHOLDER: /, key);
+    assert.equal(gated.find((i) => i.key === key).label, shown(d.gatedLabel), key);
+    assert.equal(open.find((i) => i.key === key).label, d.label, key);
+  }
 });
 
 test('every neutral string is marked PLACEHOLDER for Hult review and shown without the prefix', async () => {

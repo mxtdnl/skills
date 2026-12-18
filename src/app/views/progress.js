@@ -10,11 +10,13 @@ import { toHash } from '../../core/router.js';
 import { stepsFor, SELF_REPORT_STEP } from '../../skills/registry.js';
 import { progressSkills, completedAssessments, skillResults, finishedAt, describeSitting } from '../../report/model.js';
 import { RCI_CONFIG, changeShown, changeFor, measureId } from '../../report/rci.js';
+import { withholdRules } from '../progress.js';
+import { shown } from '../../../content/common/withheld.js';
 
 export const CHANGE_BANNER = 'Change cannot yet be interpreted for individuals';
 
 /** The rows of the comparison table: every self-report facet, then every task indicator. */
-function measureRows(skill, models) {
+function measureRows(skill, models, withhold = false) {
   const rows = [];
   if (skill.selfReport) {
     for (const f of [...skill.facets.map((x) => x.code), 'skill']) {
@@ -28,7 +30,9 @@ function measureRows(skill, models) {
   }
   for (const step of stepsFor(skill, 'assessment').filter((s) => s.kind === 'task')) {
     for (const ind of (step.def.report || { indicators: [] }).indicators) {
-      rows.push({ id: measureId(skill.id, step.id, ind.key), label: `${step.label}: ${ind.label}`, values: models.map((m) => {
+      // S19: a label that names a scoring rule gives way to its neutral one in an evaluation cohort.
+      const label = withhold && typeof ind.gatedLabel === 'string' ? shown(ind.gatedLabel) : ind.label;
+      rows.push({ id: measureId(skill.id, step.id, ind.key), label: `${step.label}: ${label}`, values: models.map((m) => {
         const t = m.tasks.find((x) => x.id === step.id);
         const i = t && t.indicators.find((x) => x.key === ind.key);
         return i && i.value !== null ? { value: i.value, display: i.display } : null;
@@ -70,7 +74,7 @@ export async function progressView(app) {
   for (const skill of skills) {
     const sittings = completedAssessments(app.data, skill);
     const models = sittings.map((s) => skillResults(skill, app.data, s));
-    const rows = measureRows(skill, models);
+    const rows = measureRows(skill, models, withholdRules(app.data, app.getSkill));
     sections.push(h('section', { class: 'card card-rail progress-skill', dataset: { skill: skill.id }, attrs: { 'aria-labelledby': `progress-${skill.id}` } },
       h('h2', { class: 'card-title', id: `progress-${skill.id}`, text: skill.label }),
       h('div', { class: 'table-wrap' },

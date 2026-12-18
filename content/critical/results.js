@@ -21,10 +21,10 @@ export const measures = {
   },
   'ct-t3': {
     status: 'draft',
-    captures: 'How well your sureness matched how often you were right, and whether you moved towards new evidence when it was shown.',
-    discloses: 'Says that moving towards the evidence shown is scored; the evidence on every revision item points to the answer (D-73), so the strategy scores without judgement.',
+    captures: 'How well your sureness matched how often you were right. Also, whether you changed your answers after relevant new information, and kept them after information that was irrelevant or misleading.',
+    discloses: 'Says that the task uses relevant, irrelevant and misleading information and how each is scored (S19, D-73), which tells a student to keep answers unless information is relevant.',
     neutral: { captures: 'PLACEHOLDER: How sure you were, how often you were right, and what you did when you saw new evidence.' },
-    misses: 'Calibration on topics you know well, or in decisions that matter to you. Ten questions give a very imprecise estimate; the index also mixes knowledge with calibration.',
+    misses: 'Calibration on topics you know well, or in decisions that matter to you. Ten questions give a very imprecise estimate; the index also mixes knowledge with calibration. Each kind of new information appears on only two or three questions.',
   },
   'ct-t4': {
     status: 'draft',
@@ -41,7 +41,7 @@ export const suggestions = [
   { id: 'CT-DEV-05', facet: 'CT2', status: 'draft', practice: 'ct-t2', text: 'Summarise a view you disagree with so fairly that someone who holds it would accept your summary. Then write the most serious objection to your own view.' },
   { id: 'CT-DEV-06', facet: 'CT2', status: 'draft', practice: null, text: 'When a source makes a claim, ask how the evidence was gathered and who was left out of it.' },
   { id: 'CT-DEV-07', discloses: 'Teaches comparing sureness with accuracy, which lowers CT-T3 overconfidence whether or not calibration improves, P-1.', facet: 'CT3', status: 'draft', practice: 'ct-t3', text: 'For a week, write down how sure you are (as a percentage) before you check an answer or a fact. Afterwards, compare your sureness with how often you were right.' },
-  { id: 'CT-DEV-08', discloses: 'Teaches moving towards new evidence, which scores CT-T3 revisionGain because the evidence on every revision item is true (D-73).', facet: 'CT3', status: 'draft', practice: 'ct-t3', text: 'When you meet new evidence, decide first how much it should change your view, then check whether your view actually moved.' },
+  { id: 'CT-DEV-08', discloses: 'Teaches weighing new evidence before moving, the judgement CT-T3 scores with revisionGain and appropriateNonRevision (S19, D-73); kept withheld as it names the strategy.', facet: 'CT3', status: 'draft', practice: 'ct-t3', text: 'When you meet new evidence, decide first how much it should change your view, then check whether your view actually moved.' },
   { id: 'CT-DEV-09', facet: 'CT3', status: 'draft', practice: null, text: 'Ask a classmate to point out one thing you are very sure of. Look for the best evidence against it.' },
   { id: 'CT-DEV-10', facet: 'CT4', status: 'draft', practice: 'ct-t4', text: 'When you hear that a test or a sign "detects" something, ask first how common that thing is in the group being tested.' },
   { id: 'CT-DEV-11', facet: 'CT4', status: 'draft', practice: 'ct-t4', text: 'Rewrite percentages as counts out of 100 or 1,000 people. Many probability problems become easier to see this way.' },

@@ -158,6 +158,8 @@ function validateReport(t, p, at) {
     if (typeof ind.label !== 'string' || !ind.label.trim()) at(q, 'label is required');
     if (!INDICATOR_KINDS.includes(ind.kind)) at(q, `kind must be one of ${INDICATOR_KINDS.join(', ')}`);
     if (typeof ind.describe !== 'function') at(q, 'describe(value, score) is required');
+    // S19: an optional neutral label for an evaluation cohort, marked PLACEHOLDER: for Hult review.
+    if (ind.gatedLabel !== undefined && (typeof ind.gatedLabel !== 'string' || !ind.gatedLabel.startsWith('PLACEHOLDER: '))) at(q, 'gatedLabel must be a string marked PLACEHOLDER:');
     if (ind.facet !== undefined && ind.facet !== null && !(Array.isArray(t.facets) && t.facets.includes(ind.facet))) at(q, `facet ${ind.facet} is not one of the task's facets`);
     if (ind.kind === 'ratio' && typeof ind.of !== 'string') at(q, 'a ratio needs `of`, the score field it is out of');
     if (ind.kind === 'mean' && !(typeof ind.min === 'number' && typeof ind.max === 'number' && ind.max > ind.min)) at(q, 'a mean needs numeric min and max');
