@@ -17,6 +17,8 @@ import { taskCard, selfReportCard, sideBySide, sittingMeta } from '../../report/
 import { buildPrintReport, printReport } from '../../report/print.js';
 import { REFLECTION_PROMPTS, LIMITATIONS } from '../../../content/common/results.js';
 import { startPractice, practiceOpen } from '../practice.js';
+import { withholdRules } from '../progress.js';
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 
 export async function resultsView(app, { skillId }) {
   const skill = app.getSkill(skillId);
@@ -41,7 +43,7 @@ export async function resultsView(app, { skillId }) {
 
   const sitting = done.at(-1);
   const content = await loadResultsContent(skill);
-  const model = skillResults(skill, app.data, sitting, content);
+  const model = skillResults(skill, app.data, sitting, content, { withhold: withholdRules(app.data, app.getSkill) });
   const labels = Object.fromEntries(skill.facets.map((f) => [f.code, f.label]));
   const practiceSteps = new Set(stepsFor(skill, 'practice').map((s) => s.id));
   const canPractise = practiceOpen(app);
@@ -52,7 +54,8 @@ export async function resultsView(app, { skillId }) {
     canPractise ? null : h('div', { class: 'notice' }, h('p', { text: 'Practice opens again once your programme sitting is finished.' })),
     h('div', { class: 'development-grid' }, ...model.facets.map((f) => h('article', { class: 'card card-top development-facet', dataset: { facet: f.code } },
       h('h3', { class: 'card-title', text: f.label }),
-      h('ul', { class: 'suggestion-list' }, ...f.suggestions.map((s) => {
+      f.withheld ? h('p', { class: 'small quiet suggestion-withheld', text: shown(WITHHELD.suggestions) }) : null,
+      f.suggestions.length === 0 ? null : h('ul', { class: 'suggestion-list' }, ...f.suggestions.map((s) => {
         const task = s.practice && practiceSteps.has(s.practice) ? skill.tasks.find((t) => t.id === s.practice) : null;
         return h('li', { class: 'suggestion', dataset: { id: s.id } },
           h('span', { class: 'pip', attrs: { 'aria-hidden': 'true' } }),
@@ -92,6 +95,7 @@ export async function resultsView(app, { skillId }) {
         h('p', { class: 'notice-title', text: 'Provisional results' }),
         h('p', { text: 'Every result here comes from few questions, and the questions are drafts. No reliability figures or norms exist yet, so results are for reflection and discussion with your coach. They do not show change between sittings, and they do not compare you with anyone.' }),
       ),
+      model.withheld ? h('div', { class: 'notice results-withheld' }, h('p', { text: shown(WITHHELD.notice) })) : null,
       model.resultsNote ? h('div', { class: 'notice results-note' }, h('p', { class: 'notice-title', text: model.resultsNote.title }), h('p', { text: model.resultsNote.text })) : null,
       others,
       h('section', { class: 'results-section', attrs: { 'aria-labelledby': 'tasks-title' } },

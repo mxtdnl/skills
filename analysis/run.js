@@ -7,7 +7,7 @@
 // Input: the three cohort files from cohort.html (Export the cohort), and optionally external.csv
 // (S17: scores on measures given outside the tool; lib/external.js). Output in --out (default
 // analysis/output/, git-ignored): report.md, scales.csv, items.csv, measures.csv, durations.csv,
-// rci-candidates.json and validity.csv. See analysis/README.md and docs/VALIDATION-PLAN.md.
+// practice.csv (S16), rci-candidates.json and validity.csv. See analysis/README.md and docs/VALIDATION-PLAN.md.
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadDictionary } from '../src/skills/creativity/text.js';
@@ -16,7 +16,7 @@ import { PILOT_CONFIG, mergeConfig } from './config.js';
 import { readPilotFiles } from './lib/read.js';
 import { analysePilot } from './lib/analyse.js';
 import { loadExternal } from './lib/external.js';
-import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, rciCandidates, validityCsv, SYNTHETIC_BANNER } from './lib/report.js';
+import { markdown, scalesCsv, itemsCsv, measuresCsv, durationsCsv, practiceCsv, rciCandidates, validityCsv, SYNTHETIC_BANNER } from './lib/report.js';
 
 export function parseArgs(argv) {
   const args = {};
@@ -45,6 +45,7 @@ export async function runPilotAnalysis({ responses, scores, sittings, external =
     'items.csv': itemsCsv(results),
     'measures.csv': measuresCsv(results),
     'durations.csv': durationsCsv(results),
+    'practice.csv': practiceCsv(results),
     'rci-candidates.json': `${JSON.stringify(rciCandidates(results), null, 2)}\n`,
     'validity.csv': validityCsv(results),
   };

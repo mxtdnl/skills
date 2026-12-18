@@ -13,6 +13,7 @@
 // and, from the revision items, the final accuracy and the mean change in the probability given
 // to the correct answer.
 
+import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { maker, firstOpen, choiceCard, setPressed, lockAll, mark, feedbackBox, nextButton, KEYS } from '../common/ui.js';
 
 export const CONFIDENCE = Object.freeze([50, 60, 70, 80, 90, 100]);
@@ -152,9 +153,10 @@ export function mount(el, ctx) {
         if (c.optionIndex === item.key) mark(c.b, 'correct', c.optionIndex === choice ? 'Correct' : 'Answer');
         else if (c.optionIndex === choice) mark(c.b, 'incorrect', 'Not quite');
       }
+      // Evaluation cohort (S16, D-69): the answer and the facts, but no advice on confidence.
       const box = feedbackBox(make, right, [
         `The answer is: ${item.options[item.key]}. ${item.facts}`,
-        right
+        ctx.withholdRules ? null : right
           ? (confidence < 70 ? 'You were right but not very sure. With practice, you can learn when to trust your knowledge.' : null)
           : (confidence >= 80 ? `You were ${confidence}% sure of an answer that was wrong. When you are not certain, a lower rating is more accurate.` : null),
       ]);
@@ -171,6 +173,16 @@ export function mount(el, ctx) {
 
   // Practice only: how accuracy and confidence compare over the items just answered.
   function summary() {
+    if (ctx.withholdRules) {
+      // Evaluation cohort (S16, D-69): no comparison of accuracy with confidence.
+      const box = make('div', 'card card-top task-summary');
+      box.append(make('h2', null, 'Practice finished'), make('p', null, shown(WITHHELD.ctT3)),
+        make('p', 'small quiet', 'This is practice: it is not stored as a result.'));
+      const done = nextButton(make, true, () => ctx.complete());
+      root.replaceChildren(box, done);
+      done.focus();
+      return;
+    }
     const result = score({ itemResponses: [...state.entries()].flatMap(([itemId, s]) => ['initial', 'revised'].filter((p) => s[p]).map((p) => ({ itemId, response: s[p] }))) }, items).score;
     const box = make('div', 'card card-top task-summary');
     box.append(make('h2', null, 'How sure you were, and how often you were right'));

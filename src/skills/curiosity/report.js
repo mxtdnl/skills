@@ -11,7 +11,8 @@ export const report = {
       { key: 'gapTargeting', facet: 'CU1', kind: 'proportion', chanceKey: 'gapBaseRate', chanceLabel: 'Choosing at random would give about',
         label: 'Answers unlocked on your own gaps',
         missing: 'You did not unlock any answers.',
-        describe: (v, s) => `Of the answers you unlocked, ${pct(v)} were for questions you rated as little known to you and interesting to you${typeof s.gapBaseRate === 'number' ? `. Unlocking at random would give about ${pct(s.gapBaseRate)}, because that share of your questions had this rating` : ''}.` },
+        describe: (v, s) => `Of the answers you unlocked, ${pct(v)} were for questions you rated as little known to you and interesting to you${typeof s.gapBaseRate === 'number' ? `. Unlocking at random would give about ${pct(s.gapBaseRate)}, because that share of your questions had this rating` : ''}.`,
+        gatedDescribe: (v, s) => `${pct(v)} of the answers you unlocked counted towards this result${typeof s.gapBaseRate === 'number' ? `. Unlocking at random would give about ${pct(s.gapBaseRate)}` : ''}.` },
       { key: 'gapAdvantage', facet: 'CU1', kind: 'signed', summary: true, label: 'Difference from unlocking at random',
         missing: 'Not shown: no answer was unlocked, or your ratings made every question, or none, a gap.',
         describe: (v) => (Math.round(v * 100) === 0
@@ -22,10 +23,11 @@ export const report = {
       { key: 'meanKnowledge', facet: 'CU1', kind: 'mean', min: 1, max: 5, label: 'Average knowledge rating',
         describe: (v) => `You rated what you already knew ${dec1(v)} on average, from 1 (nothing) to 5 (I know the answer).` },
     ],
+    notes: (s) => (typeof s.unlocks === 'number' ? [`You unlocked ${plural(s.unlocks, 'answer')}${s.tokensUnused ? ` and kept ${plural(s.tokensUnused, 'token')}` : ''}.`] : []),
     // The rule is explained only here, after an assessment, never in practice or in the task, so
-    // that it cannot shape the ratings given before unlocking (D-33, decided 2026-12-17).
-    notes: (s) => [
-      ...(typeof s.unlocks === 'number' ? [`You unlocked ${plural(s.unlocks, 'answer')}${s.tokensUnused ? ` and kept ${plural(s.tokensUnused, 'token')}` : ''}.`] : []),
+    // that it cannot shape the ratings given before unlocking (D-33, decided 2026-12-17); in an
+    // evaluation cohort, only after the end sitting (S16, D-69).
+    ruleNotes: () => [
       `How this was worked out: a question counts as one of your gaps when you rated what you knew at 1 to ${GAP_MAX_KNOWLEDGE} and your curiosity at ${GAP_MIN_CURIOSITY} to 5. The results compare the answers you unlocked with these gaps.`,
     ],
   },

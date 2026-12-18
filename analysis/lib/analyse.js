@@ -12,7 +12,8 @@ import { testRetest } from './retest.js';
 import { measurementError, rciCheck } from './sem.js';
 import { applyRules } from './rules.js';
 import { analyseValidity } from './validity.js';
-import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts } from './data.js';
+import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts, practicePeople } from './data.js';
+import { practiceAdjustedChange, practiceByTask } from './practice.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -102,6 +103,8 @@ export function analyseMeasures(data, scaleResults, config) {
       reliability: { retest: rRetest, alphaMean, alphaForms: alphas.length },
       sem: { retest: semRetest, alpha: semAlpha },
       rciCheck: semRetest ? rciCheck(pairs, { sd: ref.sd, reliability: rRetest, criterion: config.rciCriterion }) : null,
+      // S16 (D-69): change from the first to the second window with practice as a covariate.
+      practice: practiceAdjustedChange(practicePeople(entry, config), { level: config.level }),
     });
   }
   return out.sort((a, b) => SKILL_CATALOGUE.findIndex((c) => c.id === a.skillId) - SKILL_CATALOGUE.findIndex((c) => c.id === b.skillId) || a.measure.localeCompare(b.measure));
@@ -161,5 +164,6 @@ export async function analysePilot(data, registry, config, external = null) {
     measures: analyseMeasures(data, scaleResults, config),
     durations: durations(data, registry, config),
     validity: analyseValidity(data, external, config),
+    practice: practiceByTask(data, config),
   };
 }

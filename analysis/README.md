@@ -47,11 +47,12 @@ npm run analysis:synthetic
 
 | File | Contents |
 |---|---|
-| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, validity (external measures supplied, multitrait-multimethod summary per skill, matrix of the scores within the tool, scores against the external measures, each score's correlation with the reading and reasoning covariates), active time per step |
+| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, practice exposure by task and the change with practice as a covariate (S16), validity (external measures supplied, multitrait-multimethod summary per skill, matrix of the scores within the tool, scores against the external measures, each score's correlation with the reading and reasoning covariates), active time per step |
 | `scales.csv` | Per skill, step, form and facet: n, alpha with bootstrap interval, omega, alpha without flagged self-reports, DIF group sizes |
 | `items.csv` | Per item: difficulty, item-rest correlation, alpha if deleted, modal share, loading, MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
-| `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check |
+| `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check; since S16 the change from window 1 to window 2 with practice as a covariate (`practiceN` to `practiceNote`: n, participants with practice, raw mean change, adjusted change b0 and practice slope b2 with t intervals; `docs/VALIDATION-PLAN.md` analysis 9) |
 | `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes`, and for timed steps the number of attempts and of attempts the student extended (`timedAttempts`, `extendedAttempts`; D-21) |
+| `practice.csv` | S16 (D-69): per practice task, at windows 1 and 2, participants with a practice record and without one, mean and median attempts, share with any practice, median active minutes; and attempts between the windows, with the number of participants whose count fell (browser data lost) |
 | `validity.csv` | One row per pair of scores, and per score and external measure: skills and methods, block of the multitrait-multimethod matrix (`same skill, different method`, `different skill, same method` and so on), predicted relation (`convergent`, `criterion`, `discriminant`, `covariate`), n, r with its Fisher interval, the covariates controlled, n and r of the partial correlation with its interval, status (`consistent`, `inconsistent`, `descriptive`, or `not applied` with the reason) |
 | `rci-candidates.json` | Candidate RCI parameters in the shape of `RCI_CONFIG.parameters`, marked "not applied" (D-44) |
 
@@ -71,6 +72,7 @@ No output describes an individual student. The RCI check counts retest pairs bey
 | `lib/equating.js` | Counterbalanced mean and linear equating with bootstrap intervals |
 | `lib/retest.js` | Pearson r with Fisher interval, ICC(A,1) and ICC(C,1) |
 | `lib/sem.js` | SEM, change at the RCI criterion, RCI check |
+| `lib/practice.js` | Practice exposure by task, ordinary least squares, and the change with practice as a covariate (S16) |
 | `lib/distributions.js` | Incomplete gamma, normal and chi-square distributions |
 | `lib/rules.js` | Item decision rules IR-1 to IR-7 |
 | `lib/external.js` | Reading and filtering of `external.csv` (S17) |

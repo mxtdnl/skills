@@ -144,5 +144,38 @@ test('the real 5 -> 6 migration (D-2) records programme.end, true at an even win
   assert.equal(byId.get('S-BBBBBBBBBBBBBBBB').programme.code, 'SEP26-2', 'the code is not changed');
   for (const s of withProgramme.records.sitting.filter((x) => !x.programme)) assert.deepEqual({ ...byId.get(s.id), schemaVersion: 5 }, s);
   assert.equal(withProgramme.records.sitting.at(-1).programme.end, undefined, 'the input is not mutated');
-  assert.ok(bundle.records.sitting.every((s) => validate('sitting', s).errors.length === 0));
+  for (const s of migrate(bundle).bundle.records.sitting) assert.deepEqual(validate('sitting', s).errors, [], 'valid once brought to the current version');
+});
+
+test('the real 6 -> 7 migration (S16, D-69) gives programme sittings practiceExposure null and changes nothing else', () => {
+  const v6 = migrate(realV1(), { target: 6 }).bundle;
+  const assessment = v6.records.sitting.find((s) => s.mode === 'assessment');
+  const prog = { ...assessment, id: 'S-AAAAAAAAAAAAAAAA', windowId: 'programme:SEP26-1', programme: { code: 'SEP26-1', window: 1, end: false, skillOrder: [assessment.skillId], position: 0 } };
+  const input = { ...v6, records: { ...v6.records, sitting: [...v6.records.sitting, prog] } };
+  const { bundle, applied } = migrate(input, { target: 7 });
+  assert.deepEqual(applied, ['6->7: practiceExposure on programme sittings, null (not recorded) for existing ones']);
+  const byId = new Map(bundle.records.sitting.map((s) => [s.id, s]));
+  assert.equal(byId.get('S-AAAAAAAAAAAAAAAA').practiceExposure, null, 'not recorded, which is not zero practice');
+  for (const s of input.records.sitting.filter((x) => !x.programme)) {
+    assert.deepEqual({ ...byId.get(s.id), schemaVersion: 6 }, s, 'non-programme sittings are unchanged');
+    assert.equal('practiceExposure' in byId.get(s.id), false);
+  }
+  for (const type of ['taskAttempt', 'selfReport']) {
+    assert.deepEqual(bundle.records[type].map((r) => ({ ...r, schemaVersion: 6 })), input.records[type], `${type} records are unchanged`);
+  }
+  assert.equal(input.records.sitting.at(-1).practiceExposure, undefined, 'the input is not mutated');
+  for (const s of bundle.records.sitting) assert.deepEqual(validate('sitting', s).errors, []);
+});
+
+test('practiceExposure is valid only on programme sittings, with completed never above attempts', () => {
+  const v7 = migrate(realV1()).bundle;
+  const assessment = v7.records.sitting.find((s) => s.mode === 'assessment');
+  const exposure = { recordedAt: assessment.startedAt, tasks: [{ taskId: 'pick', attempts: 2, completed: 1, activeMs: 61000 }] };
+  assert.ok(validate('sitting', { ...assessment, practiceExposure: exposure }).errors.some((e) => e.path === '$.practiceExposure'), 'refused on a self-directed sitting');
+  const prog = { ...assessment, windowId: 'programme:SEP26-1', programme: { code: 'SEP26-1', window: 1, end: false, skillOrder: [assessment.skillId], position: 0 } };
+  assert.deepEqual(validate('sitting', { ...prog, practiceExposure: exposure }).errors, []);
+  assert.deepEqual(validate('sitting', { ...prog, practiceExposure: null }).errors, []);
+  assert.deepEqual(validate('sitting', { ...prog, practiceExposure: { ...exposure, tasks: [{ taskId: 'pick', attempts: 0, completed: 0, activeMs: null }] } }).errors, []);
+  assert.ok(validate('sitting', { ...prog, practiceExposure: { ...exposure, tasks: [{ taskId: 'pick', attempts: 1, completed: 2, activeMs: 0 }] } }).errors.some((e) => /completed/.test(e.path)));
+  assert.ok(validate('sitting', { ...prog, practiceExposure: { ...exposure, tasks: [{ taskId: 'pick', attempts: -1, completed: 0, activeMs: 0 }] } }).errors.length > 0);
 });

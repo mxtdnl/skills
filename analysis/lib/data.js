@@ -5,6 +5,7 @@
 // sittings.csv).
 import { SKILL_CATALOGUE, SELF_REPORT_STEP } from '../../src/skills/registry.js';
 import { itemsFor } from '../../src/skills/runner.js';
+import { exposureOf } from './practice.js';
 
 /** Scales that are not skill measures: never equated, paired or given a reliability. */
 export const NOT_MEASURES = new Set(['indicator', 'flag', 'ms']);
@@ -152,7 +153,7 @@ export function measureTable(data) {
     const people = out.get(key).people;
     if (!people.has(r.participantId)) people.set(r.participantId, {});
     const p = people.get(r.participantId);
-    if (!p[s.window]) p[s.window] = { value: numeric(r.value), formId: s.formId, startedAt: s.startedAt };
+    if (!p[s.window]) p[s.window] = { value: numeric(r.value), formId: s.formId, startedAt: s.startedAt, practice: s.practice || null };
   }
   return out;
 }
@@ -169,6 +170,30 @@ export function equatingPeople(entry, config) {
     if (!a || !b || a.formId === b.formId) continue;
     const byForm = { [a.formId]: a.value, [b.formId]: b.value };
     people.push({ order: a.formId === 'A' ? 'AB' : 'BA', A: byForm.A, B: byForm.B });
+  }
+  return people;
+}
+
+/**
+ * Practice-covariate input of one measure (S16, analysis/lib/practice.js): each participant with
+ * both windows on different forms and a practice record at both, with the change (second minus
+ * first) and the practice attempts between the windows on the measure's task, or on every task of
+ * the skill for a self-report measure. Participants whose attempt count fell (browser data lost)
+ * are left out.
+ */
+export function practicePeople(entry, config) {
+  const { first, second } = config.windows;
+  const step = entry.measure.slice(0, entry.measure.indexOf('.'));
+  const taskId = step === SELF_REPORT_STEP ? null : step;
+  const people = [];
+  for (const p of entry.people.values()) {
+    const a = p[first];
+    const b = p[second];
+    if (!a || !b || a.formId === b.formId || !ok(a.value) || !ok(b.value)) continue;
+    const before = exposureOf(a.practice, taskId);
+    const after = exposureOf(b.practice, taskId);
+    if (!before || !after || after.attempts < before.attempts) continue;
+    people.push({ order: a.formId === 'A' ? 'AB' : 'BA', change: b.value - a.value, practice: after.attempts - before.attempts });
   }
   return people;
 }

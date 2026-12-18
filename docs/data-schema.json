@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "skills5c-data-schema-v6",
+  "$id": "skills5c-data-schema-v7",
   "title": "5C Skills Assessment data model",
-  "description": "Records stored under skills5c:v6:* and in JSON exports. Generated from src/core/schema.js; do not edit by hand. Cross-field rules are listed in docs/DATA-SCHEMA.md.",
+  "description": "Records stored under skills5c:v7:* and in JSON exports. Generated from src/core/schema.js; do not edit by hand. Cross-field rules are listed in docs/DATA-SCHEMA.md.",
   "$defs": {
     "participant": {
       "description": "One student, identified only by a random pseudonymous code.",
@@ -207,6 +207,59 @@
             "null"
           ],
           "format": "date-time"
+        },
+        "practiceExposure": {
+          "description": "Programme sittings only: practice task attempts in this browser started before the sitting, per task of the skill, as a snapshot taken when the sitting was created. Null when not recorded (programme sittings migrated from schema 6). Recorded for the pilot (D-69); never scored. Added in schema version 7.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "recordedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "tasks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "taskId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_][a-z0-9_-]*$"
+                  },
+                  "attempts": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "activeMs": {
+                    "description": "Total active time of the counted attempts; null when any of them has none (from before schema 5).",
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "taskId",
+                  "attempts",
+                  "completed",
+                  "activeMs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "recordedAt",
+            "tasks"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -659,7 +712,7 @@
         },
         "schemaVersion": {
           "type": "integer",
-          "const": 6
+          "const": 7
         },
         "appVersion": {
           "type": "string",

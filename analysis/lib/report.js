@@ -63,7 +63,9 @@ export function measuresCsv(results) {
   const cols = ['skillId', 'measure', 'scale', 'rciId', 'refN', 'refMean', 'refSd', 'refSdA', 'refSdB',
     'equatingN', 'orderAB', 'orderBA', 'meanA', 'meanB', 'formDifference', 'formDifferenceLo', 'formDifferenceHi', 'linearSlope', 'linearIntercept', 'orderEffectA', 'orderEffectB', 'differentialOrder', 'differentialOrderLo', 'differentialOrderHi',
     'retestPairs', 'retestExcludedForm', 'retestExcludedInterval', 'retestDaysMin', 'retestDaysMax', 'retestR', 'retestRLo', 'retestRHi', 'iccAgreement', 'iccConsistency', 'retestMeanChange', 'retestChangeLo', 'retestChangeHi',
-    'alphaMean', 'semRetest', 'sdiffRetest', 'criterionChangeRetest', 'semAlpha', 'criterionChangeAlpha', 'rciCheckN', 'rciAbove', 'rciBelow'];
+    'alphaMean', 'semRetest', 'sdiffRetest', 'criterionChangeRetest', 'semAlpha', 'criterionChangeAlpha', 'rciCheckN', 'rciAbove', 'rciBelow',
+    // S16 (D-69): change from the first to the second window with practice as a covariate.
+    'practiceN', 'practiceAny', 'practiceMean', 'rawMeanChange', 'adjustedChange', 'adjustedChangeLo', 'adjustedChangeHi', 'practiceSlope', 'practiceSlopeLo', 'practiceSlopeHi', 'practiceNote'];
   return toCsv(cols, results.measures.map((m) => {
     const e = m.equating.result;
     const t = m.retest.result;
@@ -85,8 +87,31 @@ export function measuresCsv(results) {
       semRetest: m.sem.retest && m.sem.retest.sem, sdiffRetest: m.sem.retest && m.sem.retest.sdiff, criterionChangeRetest: m.sem.retest && m.sem.retest.criterionChange,
       semAlpha: m.sem.alpha && m.sem.alpha.sem, criterionChangeAlpha: m.sem.alpha && m.sem.alpha.criterionChange,
       rciCheckN: m.rciCheck && m.rciCheck.n, rciAbove: m.rciCheck && m.rciCheck.above, rciBelow: m.rciCheck && m.rciCheck.below,
+      ...practiceCells(m.practice),
     };
   }));
+}
+
+function practiceCells(p) {
+  const model = p && p.model;
+  return {
+    practiceN: p ? p.n : null, practiceAny: p ? p.anyPractice : null, practiceMean: p ? p.meanPractice : null, rawMeanChange: p ? p.rawMeanChange : null,
+    adjustedChange: model && model.intercept.estimate, adjustedChangeLo: model && model.intercept.ci.lo, adjustedChangeHi: model && model.intercept.ci.hi,
+    practiceSlope: model && model.practice && model.practice.estimate, practiceSlopeLo: model && model.practice && model.practice.ci.lo, practiceSlopeHi: model && model.practice && model.practice.ci.hi,
+    practiceNote: p ? p.reason : null,
+  };
+}
+
+/** practice.csv (S16): practice exposure by task at the first and second windows and between them. */
+export function practiceCsv(results) {
+  const cols = ['skillId', 'taskId', 'firstN', 'firstNotRecorded', 'firstMeanAttempts', 'firstMedianAttempts', 'firstAnyShare', 'firstMedianMinutes',
+    'secondN', 'secondNotRecorded', 'secondMeanAttempts', 'secondMedianAttempts', 'secondAnyShare', 'secondMedianMinutes', 'betweenN', 'betweenMeanAttempts', 'betweenAnyShare', 'betweenLost'];
+  return toCsv(cols, results.practice.map((t) => ({
+    skillId: t.skillId, taskId: t.taskId,
+    firstN: t.first.n, firstNotRecorded: t.first.notRecorded, firstMeanAttempts: t.first.meanAttempts, firstMedianAttempts: t.first.medianAttempts, firstAnyShare: t.first.anyShare, firstMedianMinutes: t.first.medianMinutes,
+    secondN: t.second.n, secondNotRecorded: t.second.notRecorded, secondMeanAttempts: t.second.meanAttempts, secondMedianAttempts: t.second.medianAttempts, secondAnyShare: t.second.anyShare, secondMedianMinutes: t.second.medianMinutes,
+    betweenN: t.between.n, betweenMeanAttempts: t.between.meanAttempts, betweenAnyShare: t.between.anyShare, betweenLost: t.between.lost,
+  })));
 }
 
 export function durationsCsv(results) {
@@ -210,6 +235,20 @@ export function markdown(results, config, { generatedAt } = {}) {
         f3(t.icc && t.icc.agreement), f3(t.change.meanChange), f3(m.reference.sd), f3(m.sem.retest && m.sem.retest.sem), f3(m.sem.retest && m.sem.retest.criterionChange),
         m.rciCheck ? `${m.rciCheck.above + m.rciCheck.below} of ${m.rciCheck.n}` : ''];
     })));
+
+  L.push('## Practice exposure by task', '');
+  L.push(`Practice task attempts made in the student's browser before each programme sitting, recorded when the sitting was created (sittings.csv, D-69). "Between" is the attempts made between window ${config.windows.first} and window ${config.windows.second}. "Not recorded": sittings from before schema 7. "Lost": the count fell between the windows (browser data cleared); those participants are left out of the practice covariate.`, '');
+  const share = (x) => (ok(x) ? `${Math.round(x * 100)}%` : '');
+  L.push(mdTable(['Skill', 'Task', `Window ${config.windows.first}: n (not recorded)`, 'Mean attempts', 'Any practice', 'Median minutes', `Window ${config.windows.second}: n (not recorded)`, 'Mean attempts', 'Between: n', 'Mean attempts', 'Any practice', 'Lost'],
+    results.practice.map((t) => [t.skillId, t.taskId, `${t.first.n} (${t.first.notRecorded})`, f1(t.first.meanAttempts), share(t.first.anyShare), f1(t.first.medianMinutes),
+      `${t.second.n} (${t.second.notRecorded})`, f1(t.second.meanAttempts), t.between.n, f1(t.between.meanAttempts), share(t.between.anyShare), t.between.lost])));
+
+  L.push(`## Change from window ${config.windows.first} to window ${config.windows.second}, with practice as a covariate`, '');
+  L.push(`Ordinary least squares: change = b0 + b1 x order + b2 x practice, with order +0.5 for B then A and -0.5 for A then B, and practice the attempts between the windows on the measure's task (every task of the skill for a self-report measure). b0 is the mean change at zero practice with both form orders weighted equally; it still contains the form difference when the orders are unbalanced, and any testing effect. b2 is an association, not the effect of practice: students choose how much to practise. Intervals: t distribution, ${config.level} level. For a programme start-to-end comparison, run with windows.second set to the end window.`, '');
+  const ci = (t) => (t ? `${f3(t.estimate)} (${f3(t.ci.lo)} to ${f3(t.ci.hi)})` : '');
+  L.push(mdTable(['Measure', 'n', 'With practice', 'Raw mean change', 'Adjusted change b0 (95%)', 'Per practice attempt b2 (95%)', 'Note'],
+    results.measures.filter((m) => m.practice && m.practice.n).map((m) => [`${m.skillId} ${m.measure}`, m.practice.n, m.practice.anyPractice, f3(m.practice.rawMeanChange),
+      m.practice.model ? ci(m.practice.model.intercept) : '', m.practice.model ? ci(m.practice.model.practice) : '', m.practice.reason || ''])));
 
   L.push(...validityMarkdown(results, config));
 
