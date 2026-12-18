@@ -181,6 +181,17 @@ export function validateResultsContent(content, m) {
     if (!x) { errs.push(`measures.${id}: missing`); continue; }
     for (const k of ['captures', 'misses']) if (typeof x[k] !== 'string' || !x[k].trim()) errs.push(`measures.${id}.${k}: required`);
     if (x.status !== 'draft' && x.status !== 'reviewed') errs.push(`measures.${id}: status must be "draft" or "reviewed"`);
+    // S16 (D-69): a note that discloses a scoring rule names why, and gives neutral wording for
+    // every field it replaces in an evaluation cohort, marked PLACEHOLDER for Hult review.
+    if (x.discloses !== undefined) {
+      if (typeof x.discloses !== 'string' || !x.discloses.trim()) errs.push(`measures.${id}.discloses: must be a reason`);
+      const neutral = x.neutral && typeof x.neutral === 'object' ? x.neutral : null;
+      if (!neutral || !Object.keys(neutral).length) errs.push(`measures.${id}.neutral: required with discloses`);
+      for (const [k, v] of Object.entries(neutral || {})) {
+        if (k !== 'captures' && k !== 'misses') errs.push(`measures.${id}.neutral.${k}: only captures and misses`);
+        if (typeof v !== 'string' || !v.startsWith('PLACEHOLDER: ')) errs.push(`measures.${id}.neutral.${k}: must be PLACEHOLDER wording`);
+      }
+    } else if (x.neutral !== undefined) errs.push(`measures.${id}.neutral: only with discloses`);
   }
   for (const id of Object.keys(measures)) if (!steps.includes(id)) errs.push(`measures.${id}: not a step of ${m.id}`);
   const list = Array.isArray(content.suggestions) ? content.suggestions : (errs.push('suggestions: must be an array'), []);
@@ -194,6 +205,7 @@ export function validateResultsContent(content, m) {
     if (typeof s.text !== 'string' || !s.text.trim()) errs.push(`${s.id}: text is required`);
     if (!m.facets.some((f) => f.code === s.facet)) errs.push(`${s.id}: facet ${s.facet} is not declared by ${m.id}`);
     if (s.practice !== null && !taskIds.has(s.practice)) errs.push(`${s.id}: practice must be null or a task of ${m.id}`);
+    if (s.discloses !== undefined && (typeof s.discloses !== 'string' || !s.discloses.trim())) errs.push(`${s.id}: discloses must be a reason`);
   }
   for (const f of m.facets) {
     const n = list.filter((s) => s && s.facet === f.code).length;

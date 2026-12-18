@@ -34,7 +34,9 @@ const SKIP_KEYS = new Set(['id', 'status', 'type', 'facet', 'facets', 'key', 're
   'practiceTask', 'category', 'categories', 'kinds', 'examples', 'words', 'accent',
   // Reviewer metadata and scoring tables, not shown: CT-T3 source records, CR-T2 frequency tables
   // and their match patterns. Citations (CU-T1 sources) are shown but are titles, not our prose.
-  'source', 'method', 'norms', 'match', 'sources', 'objectWords']);
+  'source', 'method', 'norms', 'match', 'sources', 'objectWords',
+  // S16: why a results text is withheld in an evaluation cohort; reviewer metadata, not shown.
+  'discloses']);
 
 export const LONG_SENTENCE = 20;
 

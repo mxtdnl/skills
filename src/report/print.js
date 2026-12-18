@@ -5,6 +5,7 @@
 // Contents: the Hult logo, the participant code (never a name; none is collected), the date, and
 // for each skill the sitting mode and form; then one page per skill; then a limitations page.
 
+import { WITHHELD, shown } from '../../content/common/withheld.js';
 import { h, formatDate } from '../app/dom.js';
 import { taskCard, selfReportCard, sideBySide, sittingMeta, markerLegend } from './render.js';
 
@@ -57,10 +58,11 @@ export function buildPrintReport({ participantId, printedAt, entries, prompts, l
       sideBySide(model.facets, prompts, { headingLevel: 'h3', landmark: false }),
       markerLegend(),
       h('h3', { class: 'print-section', text: 'Ideas to work on' }),
-      h('ul', { class: 'print-suggestions' }, ...model.facets.flatMap((f) => f.suggestions.map((s) => h('li', {},
+      model.withheld ? h('p', { class: 'small', text: shown(WITHHELD.notice) }) : null,
+      h('ul', { class: 'print-suggestions' }, ...model.facets.flatMap((f) => [...f.suggestions.map((s) => h('li', {},
         h('strong', { text: `${f.label}. ` }), s.text,
         s.practice ? h('span', { class: 'quiet', text: ` (Practice: ${(skill.tasks.find((t) => t.id === s.practice) || {}).label || s.practice})` }) : null,
-      )))),
+      )), ...(f.withheld ? [h('li', {}, h('strong', { text: `${f.label}. ` }), shown(WITHHELD.suggestions))] : [])])),
       h('p', { class: 'micro quiet', text: 'Suggestions are drafts, still to be reviewed by Hult staff.' }),
     );
   });

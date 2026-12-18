@@ -127,6 +127,26 @@ function v5to6(b) {
 }
 
 /**
+ * Version 6 to 7 (S16, D-69): a programme sitting records `practiceExposure`, the practice task
+ * attempts made before it. Version 6 programme sittings get `practiceExposure: null`: not
+ * recorded, which is not the same as no practice. It is not reconstructed from the stored
+ * practice records, because a migrated bundle cannot tell which practice tasks the skill had at
+ * the time, and a reconstruction would be mistaken for a snapshot. Other sittings are unchanged.
+ * @param {Bundle} b
+ * @returns {Bundle}
+ */
+function v6to7(b) {
+  const r = b.records || {};
+  const records = { ...r };
+  if (r.sitting) {
+    records.sitting = r.sitting.map((s) => (s && s.programme && typeof s.programme === 'object' && s.practiceExposure === undefined
+      ? { ...s, practiceExposure: null }
+      : s));
+  }
+  return { ...b, schemaVersion: 7, records };
+}
+
+/**
  * The real migration chain.
  * @type {Migration[]}
  */
@@ -136,6 +156,7 @@ export const MIGRATIONS = [
   { from: 3, to: 4, describe: 'optional coachScorable on task attempts; no change to existing records', migrate: v3to4 },
   { from: 4, to: 5, describe: 'optional activeMs on task attempts and self-reports; no change to existing records', migrate: v4to5 },
   { from: 5, to: 6, describe: 'programme.end on programme sittings, true at an even window as before', migrate: v5to6 },
+  { from: 6, to: 7, describe: 'practiceExposure on programme sittings, null (not recorded) for existing ones', migrate: v6to7 },
 ];
 
 /**

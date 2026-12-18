@@ -101,11 +101,13 @@ export function assignForm({ participantId, programmeWindow = null, previousForm
  * @param {number} [args.multiplier=1]  accommodation multiplier for timed tasks
  * @param {() => number} [args.now]
  * @param {(error: Error) => void} [args.onSaveError]  called if an autosave fails
+ * @param {boolean} [args.withholdRules=false]  the student is in an evaluation cohort (S16, D-69):
+ *   practice feedback that discloses a scoring rule is replaced by neutral wording
  * @returns {{ done: Promise<object | null>, cancel: () => Promise<void>, flush: () => Promise<void> }}
  *   done resolves with the completed record, or null if cancelled (the in-progress record stays
  *   saved, so the step can be resumed)
  */
-export function runStep({ skill, step, sitting, store, el, existing = null, multiplier = 1, now = () => Date.now(), onSaveError = () => {} }) {
+export function runStep({ skill, step, sitting, store, el, existing = null, multiplier = 1, now = () => Date.now(), onSaveError = () => {}, withholdRules = false }) {
   const isTask = step.kind === 'task';
   const type = isTask ? 'taskAttempt' : 'selfReport';
   const listKey = isTask ? 'itemResponses' : 'responses';
@@ -193,6 +195,11 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
         formId: sitting.formId,
         /** True in an end-of-programme sitting (retrospective items are then among ctx.items). */
         programmeEnd: isProgrammeEnd(sitting),
+        /**
+         * True in practice while the student is in an evaluation cohort (S16, D-69): feedback that
+         * discloses a scoring rule gives way to the neutral wording of content/common/withheld.js.
+         */
+        withholdRules: sitting.mode === 'practice' && Boolean(withholdRules),
         items,
         rng,
         /** A generator for one item, the same on every mount, so a resumed step shows the same order. */

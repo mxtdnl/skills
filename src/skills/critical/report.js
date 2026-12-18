@@ -8,7 +8,8 @@ export const report = {
   'ct-t1': {
     indicators: [
       { key: 'CT1', facet: 'CT1', kind: 'proportion', summary: true, label: 'Problems solved exactly',
-        describe: (v) => `You chose exactly the cards that test the rule on ${pct(v)} of the problems. A problem counts only when every card choice is right.` },
+        describe: (v) => `You chose exactly the cards that test the rule on ${pct(v)} of the problems. A problem counts only when every card choice is right.`,
+        gatedDescribe: (v) => `You solved ${pct(v)} of the problems. A problem counts only when every card choice is right.` },
       { key: 'abstract', facet: 'CT1', kind: 'proportion', label: 'Abstract rules',
         describe: (v) => `On the abstract rules (letters, numbers and shapes) you solved ${pct(v)}. These are usually found harder than rules about what people may do.` },
       { key: 'deontic', facet: 'CT1', kind: 'proportion', label: 'Rules about what people may do',
@@ -36,7 +37,8 @@ export const report = {
       { key: 'revisionGain', facet: 'CT3', kind: 'signed', label: 'Movement towards the new evidence',
         describe: (v) => (Math.round(v * 100) === 0
           ? 'After the new evidence your answers and sureness stayed about where they were.'
-          : `After the new evidence your answers moved ${points(v)} ${v > 0 ? 'towards' : 'away from'} what the evidence showed.`) },
+          : `After the new evidence your answers moved ${points(v)} ${v > 0 ? 'towards' : 'away from'} what the evidence showed.`),
+        gatedDescribe: (v) => `Your result here is ${v < 0 ? 'minus ' : ''}${points(v)}, where 0 means that your answers and sureness did not change after the new evidence.` },
       { key: 'revisionAccuracy', facet: 'CT3', kind: 'proportion', label: 'Answers right after the new evidence',
         describe: (v) => `After seeing the new evidence, ${pct(v)} of those answers were right.` },
     ],

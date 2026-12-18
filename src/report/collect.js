@@ -15,13 +15,13 @@ export async function loadResultsContent(skill) {
  * canonical order; never sorted by any score).
  * @returns {Promise<{ skill: object, sitting: object, model: object }[]>}
  */
-export async function latestResults(data, skills) {
+export async function latestResults(data, skills, { withhold = false } = {}) {
   const out = [];
   for (const skill of skills) {
     const done = completedAssessments(data, skill);
     if (!done.length) continue;
     const sitting = done.at(-1);
-    out.push({ skill, sitting, model: skillResults(skill, data, sitting, await loadResultsContent(skill)) });
+    out.push({ skill, sitting, model: skillResults(skill, data, sitting, await loadResultsContent(skill), { withhold }) });
   }
   return out;
 }

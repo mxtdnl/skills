@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 6, `appVersion` 0.15.0, `scoringVersion` 1.7.0-draft.
+Current values: `schemaVersion` 7, `appVersion` 0.16.0, `scoringVersion` 1.7.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -88,6 +88,7 @@ One occasion on which a participant works through the steps of one skill (its se
 | `scoringVersion` | semver | yes | |
 | `startedAt` | date-time | yes | |
 | `completedAt` | date-time or null | yes | Null until the sitting is complete |
+| `practiceExposure` | object or null | no | Programme sittings only. Practice done before the sitting; see [Practice exposure](#practice-exposure-schema-7). Null on a programme sitting migrated from schema 6 (not recorded). Added in schema version 7 (S16, D-69) |
 
 `programme`:
 
@@ -224,6 +225,7 @@ These rules are enforced by `validate()` but cannot be expressed in `docs/data-s
 6. A sitting with `programme` has `windowId` `"programme:<code>"`, `programme.window` equal to the last digit of the code, and `programme.skillOrder[programme.position]` equal to `skillId`. A sitting without `programme` has `windowId` `"self"` or null.
 7. On task attempts and self-reports: `status` `"complete"` needs `completedAt`; `"in-progress"` needs `completedAt`, `score` (and `rawScore`) null, and no `quality` or `retrospective`; `timerSnapshot` only while in progress; `updatedAt` and `completedAt` not before `startedAt`.
 8. `consent.toolUse` is `true`.
+9. `sitting.practiceExposure` is present only on a sitting with `programme` (S16), and in each of its tasks `completed` is not more than `attempts`.
 
 ## Identifiers
 
@@ -254,6 +256,32 @@ Properties: `persistent` (false when data is held only in memory) and `notice` (
 
 **MemoryAdapter.** For tests. Same interface, nothing persists, no notice.
 
+### Evaluation cohort (S16)
+
+Decided by the owner on 2026-12-18 (D-69, options a and b). A student is **in an evaluation cohort** when they have an assessment programme sitting whose code does not end in E (a start sitting, complete or not), and no end battery (a code ending in E, `programme.end` true) has been completed that was started after their latest start sitting (`evaluationCohort` and `withholdRules`, `src/app/progress.js`). A battery is complete when every sitting of the code is complete, by `completedAt` or by its steps. Consequences:
+
+- An end battery in progress does not end the cohort; everything is shown again once it is complete.
+- A second window without E (pilot window 2) does not end the cohort.
+- A new start sitting after a completed end battery starts a new cohort.
+- Consent plays no part: every student in a programme is treated alike, so a cohort is not split by an answer that can change later (D-76). Self-directed sittings never put a student in a cohort.
+
+While a student is in a cohort, the tool withholds every explanation that discloses a scoring rule and shows neutral wording instead (`docs/SCORING.md`, Feedback withheld in an evaluation cohort). Practice stays open. Nothing is stored about the gating itself: it is worked out from the sittings each time.
+
+### Practice exposure (schema 7)
+
+`practiceExposure` on a programme sitting records the practice done in this browser before it, so that practice can be modelled in the start-to-end comparison (D-69 b). It is a snapshot taken when the battery is created (`practiceExposure`, `src/app/progress.js`): practice after that never changes it.
+
+| Field | Type | Notes |
+|---|---|---|
+| `recordedAt` | date-time | The sitting's `startedAt`. Practice task attempts started before it are counted |
+| `tasks` | array | One entry per task of the skill that has a practice step, in the skill's task order, zero attempts included |
+| `tasks[].taskId` | slug | |
+| `tasks[].attempts` | integer, 0 or more | Practice task attempts of that task, in progress or complete |
+| `tasks[].completed` | integer, 0 to `attempts` | Of those, the complete ones |
+| `tasks[].activeMs` | number or null | Total active time of the counted attempts (`activeMs`, S14). Null when any of them has none (attempts saved before schema 5) |
+
+Limits: only practice in the same browser is counted, and clearing the browser's data or using another device loses it (the counts then fall between sittings; the pilot analysis counts and excludes those cases). Sittings not in a programme carry no `practiceExposure` (`validate()` refuses one), and practice sittings never do.
+
 ## Migrations
 
 `src/core/migrate.js`. Data moves between schema versions as a bundle `{ schemaVersion, records: { <type>: [...] } }`, the shape `exportAll()` produces. Each migration advances exactly one version, never mutates its input and never drops raw responses. `migrate(bundle)` applies the chain up to the current version; it refuses data from a newer build and reports a gap in the chain.
@@ -273,6 +301,7 @@ To add a version, follow the steps at the top of `src/core/migrate.js`.
 | 3 | 4 | Adds `coachScorable` (optional, set only on completion) to task attempts. No existing record changes: no version 3 record holds a communication task | S9 |
 | 4 | 5 | Adds `activeMs` (optional) to task attempts and self-reports. No existing record changes: version 4 records are not given an `activeMs`, because their active time is unknown | S14 |
 | 5 | 6 | Adds `programme.end` to programme sittings, set to true at an even window, the rule until version 5, so a migrated sitting keeps its meaning. Adds `unchangedRewrites` (optional, set only on completion) to task attempts; migrated CM-T3 attempts are not given one and can be rescored | Owner decisions 2026-12-17 |
+| 6 | 7 | Adds `practiceExposure` to programme sittings: null (not recorded) on every existing programme sitting. It is not reconstructed from stored practice records, because a migrated bundle cannot tell which practice tasks the skill had at the time and a reconstruction would be mistaken for a snapshot. Other records are unchanged | S16 |
 
 ## Export formats
 
@@ -371,6 +400,10 @@ Written by the coach view only (`cohort.html`, Export the cohort; D-64), for the
 | `appVersion`, `scoringVersion` | Of the sitting |
 | `englishFirstLanguage` | `yes`, `no` or `prefer-not-to-say`, only when the participant agreed to the language question (`consent.languageBackground`); otherwise empty. The same value on every row of a participant |
 | `evaluationConsent` | As in the other files |
+| `practiceRecorded` | `true` on a programme sitting with `practiceExposure`, `false` on one without (migrated from schema 6); empty outside a programme sitting. Added in S16 |
+| `practiceAttempts`, `practiceCompleted` | Totals over the skill's practice tasks before the sitting; empty unless `practiceRecorded` is `true` |
+| `practiceActiveMs` | Total active time of those attempts in milliseconds; empty when any task's is unknown |
+| `practiceByTask` | Every practice task of the skill as `taskId:attempts:completed:activeMs`, separated by `;`, with `activeMs` empty when unknown, for example `ct-t1:2:2:310000;ct-t2:0:0:0`. Parsed by `parsePracticeByTask` (`src/report/export.js`) |
 
 ## Import
 

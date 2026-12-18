@@ -6,6 +6,7 @@
 import { h, geo, accentOf, formatDate } from '../dom.js';
 import { toHash } from '../../core/router.js';
 import { latestResults } from '../../report/collect.js';
+import { withholdRules } from '../progress.js';
 import { summaryIndicators, progressSkills } from '../../report/model.js';
 import { indicatorRow, selfReportIndicator, markerLegend } from '../../report/render.js';
 import { buildPrintReport, printReport } from '../../report/print.js';
@@ -13,7 +14,7 @@ import { REFLECTION_PROMPTS, LIMITATIONS } from '../../../content/common/results
 
 export async function profileView(app) {
   const skills = app.available();
-  const results = await latestResults(app.data, skills);
+  const results = await latestResults(app.data, skills, { withhold: withholdRules(app.data, app.getSkill) });
   const bySkill = new Map(results.map((r) => [r.skill.id, r]));
 
   const rows = skills.map((skill) => {

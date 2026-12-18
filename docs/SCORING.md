@@ -22,6 +22,59 @@ The rebuilt measures add their own sections from Session 6 onwards, newest first
 
 ---
 
+## Feedback withheld in an evaluation cohort (S16; no scoringVersion change)
+
+Decided by the owner on 2026-12-18 (D-69, options a and b; `audit/PSYCHOMETRIC-REVIEW.md` P-1). Between a programme start sitting and the completion of an end sitting (a code ending in E), a student is in an **evaluation cohort** (`evaluationCohort`, `src/app/progress.js`; the rule is in `docs/DATA-SCHEMA.md`, Evaluation cohort). While that holds, every explanation that discloses a scoring rule is withheld and neutral wording is shown in its place. **No score, value or scoring function changes**, so `scoringVersion` stays 1.7.0-draft. Practice stays open, and everything is shown again once the end battery is complete. The neutral wording is in `content/common/withheld.js` and in the `neutral` fields of the results content, every string marked `PLACEHOLDER:` for Hult review (R-26); the prefix is removed for display.
+
+**Test for withholding.** A text is withheld when it states a strategy that, applied mechanically, raises a scored value without the skill changing, or names the principle that keys a whole class of items in a scored task. A text that teaches the construct the items measure, where learning it is the intended effect of the programme, is kept (borderline cases: D-77).
+
+**Practice feedback (task components, `ctx.withholdRules`).**
+
+| Task | Withheld | Shown instead | Reason |
+|---|---|---|---|
+| CT-T1 | The Turn and Leave marks on each card, the card-by-card reasons, the item's explanation, and "the cards to turn are the ones that could show the rule being broken" | Correct or Not quite, and `WITHHELD.ctT1` | The falsification principle keys every item; the task is known to be trainable once it is explained (P-1) |
+| CT-T3 | The advice on confidence after each item ("a lower rating is more accurate") and the end summary of accuracy against confidence | The answer and its facts after each item, and `WITHHELD.ctT3` at the end | Students learn to lower their confidence; `overconfidence` falls whether or not calibration improves (P-1) |
+| CR-T1, CR-T2 | The kind given to each line, the kinds used, the kinds not tried with their hints, the "Few give this" tags, and the count of kinds | Each line and whether it counted (with the reason when not), the number of different ideas, and `WITHHELD.practice` | Flexibility counts the taxonomy's kinds and originality counts rarity; listing them coaches on the metric (P-1) |
+| CU-T2 | The kind of each question ("Asks why, how or what if" or "Asks for a fact"), the counts by kind, and the explanation of the two kinds | Each line and whether it counted, the number of questions, and `WITHHELD.practice` | `explanatoryProportion` is decided by the opening words; the labels teach the rule (P-1) |
+| CO-T2 | The best option, the facts only the student held (shared or not), the teammates' facts (came out or not), and the explanation of hidden profiles | The team's decision (as in assessment) and `WITHHELD.coT2` | Shows that teammates hold facts that come out only when asked, the strategy that scores `pooling` (P-1, D-37) |
+
+Kept in practice: CU-T1's summary of the student's own choices (it states no rule; the gap rule was already only in the results, D-33), CT-T2 and CT-T4 rationales, CM-T1 and CM-T2 rationales, the CM-T3 example rewrite, and the CO-T1 points to consider (no key is shown, and CO-T1 is not scored). These explain why an answer is right in terms of the construct, item by item.
+
+**Results, profile and printed report (`skillResults(..., { withhold: true })`, `src/report/model.js`).**
+
+- **Rule notes** (`report.ruleNotes`): the CO-T2 note on how the scripted teammates worked (D-37) and the CU-T1 note on how a gap is defined (D-33) give way to `WITHHELD.note`. Other notes (counts of lines not counted, unlocks made) stay.
+- **Indicator sentences** (`gatedDescribe`): CO-T2 `elicitedProportion` and `targetedQuestions`, CU-T1 `gapTargeting`, CR-T1 and CR-T2 `flexibility`, `originality` and `uncommon`, CT-T1 `CT1`, and CT-T3 `revisionGain` use a sentence that gives the value without the rule. Labels are unchanged (D-76).
+- **Measure notes** marked `discloses`, with their neutral wording: CO-T2 (names the two behaviours that earn pooling), CU-T1 (says unlocks are compared with the student's own ratings), CU-T2 (says the kind of question is decided by marker words), CT-T1 (states the principle that keys every item), CT-T3 (says moving towards the evidence is scored; the evidence always points to the answer, D-73), CR-T1 and CR-T2 (state that kinds and rarity are counted).
+- **Development suggestions** marked `discloses` are left out, and a facet with any left out shows `WITHHELD.suggestions`. The audit of every suggestion:
+
+| Suggestion | Decision | Reason |
+|---|---|---|
+| CO-DEV-01 | Withheld | States the CO-T2 strategy (ask each teammate what only they know) that scores `pooling` and `elicitedProportion` |
+| CO-DEV-02 | Withheld | States the CO-T2 strategy (share the facts only you hold) that scores `sharedOwnProportion` and `pooling` |
+| CO-DEV-03 to CO-DEV-07 | Kept | Linked to CO-T1, which is unscored and shows no key, or to no task |
+| CU-DEV-01 to CU-DEV-03 | Kept | General information-seeking habits; none states the gap rule |
+| CU-DEV-04 | Withheld | Teaches the CU-T2 first-word rule (start with why or what if) |
+| CU-DEV-05 | Withheld | Teaches rewording factual questions as why questions, which the rule scores as explanatory |
+| CU-DEV-06 to CU-DEV-08 | Kept | No CU-T2 rule; CU3 has no task |
+| CT-DEV-01, CT-DEV-03 | Withheld | State the falsification principle that keys every CT-T1 item (CT-DEV-03 has no practice link but the same rule) |
+| CT-DEV-02 | Withheld | Recasting an abstract rule as an everyday permission is a known route to solving the abstract items |
+| CT-DEV-04 to CT-DEV-06 | Kept | Argument evaluation in general; CT-T2 is keyed item by item, not by a learnable rule |
+| CT-DEV-07 | Withheld | Comparing sureness with accuracy lowers `overconfidence` whether or not calibration improves |
+| CT-DEV-08 | Withheld | Moving towards new evidence scores `revisionGain`, because the evidence on every revision item is true (D-73) |
+| CT-DEV-09 | Kept | No task rule |
+| CT-DEV-10 to CT-DEV-12 | Kept (borderline, D-77) | Base rates, natural frequencies and sample size are the statistical reasoning CT-T4 measures; learning them is the intended effect, but each solves a class of items |
+| CR-DEV-01 | Kept (borderline, D-77) | Listing without judging is the divergent-thinking practice the construct describes; it may raise fluency |
+| CR-DEV-02, CR-DEV-06, CR-DEV-09 | Kept | No practice link and no scoring rule |
+| CR-DEV-03 | Withheld | Lists angles that match CR-T1 categories, coaching on the flexibility count |
+| CR-DEV-04 | Withheld | Filling empty groups is how the flexibility count rises |
+| CR-DEV-05 | Withheld | Looking for ideas others are unlikely to give is how originality is scored |
+| CR-DEV-07, CR-DEV-08 | Kept | Problem finding in general; the CR-T2 kinds are topics, not stakeholders |
+| CM-DEV-01 to CM-DEV-07 | Kept (CM-DEV-02 borderline, D-77) | Writing advice; CM-T1 and CM-T2 are keyed item by item, and CM-T3 is not scored. CM-DEV-02 names ambiguous reference, one of the CM-T2 problem kinds, which the task already lists as an option |
+
+The results page and the printed report show `WITHHELD.notice` when anything is withheld. Tests: `tests/gating.test.mjs` (the model and content), `tests/progress.test.mjs` (the cohort rule), `tests/e2e/gating.e2e.mjs` (a student between sittings sees no rule-disclosing text anywhere, and sees it again after an E sitting; axe on every screen).
+
+---
+
 ## Owner decisions of 17 December 2026, scoringVersion 1.7.0-draft
 
 The owner settled a group of open decisions on 2026-12-17 (`docs/OPEN-DECISIONS.md`, Resolved; decisions log in `audit/BUILD-PLAN.md`). The scoring changes are listed here. The sections below are updated where a rule changed, and a rule that did not change is not repeated. **Scores under 1.7.0-draft are not comparable with 1.6.0-draft scores for the self-reports, CR-T1, CR-T2 and CM-T3.** No data have been collected with students, so no stored record is affected in practice. Rescoring a 1.6.0-draft record gives the new rules (`src/report/rescore.js`).
@@ -122,7 +175,7 @@ This replaces the legacy Public Goods Game (scoringVersion 0.1.0, below). **Noth
 `rawScore` is `decisionCorrect`. The headline is `pooling` (D-36, decided 2026-12-17): the profile shows it as the summary, and the results page lists it first. The score object has no separate `CO1` field.
 
 - **Adversarial checks** (`tests/collaboration.test.mjs`). Sharing every fact at once and then proposing, without asking, always ends in the wrong decision (the common facts plus the student's own favour a wrong option), with no targeted questions and a lower `pooling` than sharing and asking every teammate about every option, which always ends in the right decision. Proposing at random without other actions is only ever accepted for a wrong option (0 correct in 2,000 simulated attempts per case). Choosing every action at random (share, ask or propose equally often) gives fewer correct decisions than picking one of the three options at random (below 1/3 per case). Random behaviour with few proposals and many questions does reach the best option more often, because random questions still bring facts out; it shows in `questions` being much larger than `targetedQuestions`.
-- **Practice** ends with the best option on all the facts, the student's own unshared facts marked "You shared this" or "Not shared", the teammates' unshared facts marked "Came out" or "Never came out", and a short explanation of hidden profiles. Since 1.7.0-draft it does not say that the teammates tell what only they knew when asked (D-37): that is the scored behaviour, so it is explained in a results note after an assessment instead. No feedback in assessment mode.
+- **Practice** ends with the best option on all the facts, the student's own unshared facts marked "You shared this" or "Not shared", the teammates' unshared facts marked "Came out" or "Never came out", and a short explanation of hidden profiles. Since 1.7.0-draft it does not say that the teammates tell what only they knew when asked (D-37): that is the scored behaviour, so it is explained in a results note after an assessment instead. In an evaluation cohort (S16) practice shows only the team's decision and neutral wording, and the results note is withheld until the end sitting is complete ([Feedback withheld in an evaluation cohort](#feedback-withheld-in-an-evaluation-cohort-s16-no-scoringversion-change)). No feedback in assessment mode.
 
 ### Records from earlier versions
 
@@ -178,7 +231,7 @@ A scorable question is **explanatory** (asks for a cause, reason, mechanism, con
 
 - **Scores** (`score`): `questions` (scorable questions), `explanatory`, `factual`, `explanatoryProportion` = explanatory / questions, null below **3** questions (PROVISIONAL), `entered` (lines written), and the count of each unscorable status (`nonWords`, `repetitive`, `notQuestion`, `tooShort`, `duplicates`). `rawScore` is `questions`. Count and proportion are reported separately and never combined.
 - **What the rules cannot do.** They read words, not meaning: "How do I get to the cafe?" is counted as explanatory, and a causal question without any marker word ("Do prices matter to students?") as factual. `docs/CONSTRUCTS.md` planned the rule set "plus manual review"; no review step exists yet (D-34). Every rule is applied in the same way to every student, and every line's status and rule are recomputable from the stored text.
-- **Practice** lists every line with its kind ("Asks why, how or what if" or "Asks for a fact") or the reason it was not counted, and explains the two kinds with examples. No feedback in assessment mode.
+- **Practice** lists every line with its kind ("Asks why, how or what if" or "Asks for a fact") or the reason it was not counted, and explains the two kinds with examples. No feedback in assessment mode. In an evaluation cohort (S16) the kinds and their explanation are withheld: practice lists the lines and whether each counted.
 
 ### Records from earlier versions
 
@@ -326,7 +379,7 @@ In particular originality is never combined with fluency. There is no single cre
 
 ### Practice feedback
 
-After the time (or Finish), practice shows every line with the kind it was placed in, or why it did not count; the kinds used; up to three kinds not used, with the category's hint, chosen in a seeded random order; and, for lines matching a `rare` table entry, a "Few give this" tag. Unlisted lines are not tagged as rare. Practice is not stored as a result and its items never appear in a form.
+After the time (or Finish), practice shows every line with the kind it was placed in, or why it did not count; the kinds used; up to three kinds not used, with the category's hint, chosen in a seeded random order; and, for lines matching a `rare` table entry, a "Few give this" tag. Unlisted lines are not tagged as rare. Practice is not stored as a result and its items never appear in a form. In an evaluation cohort (S16) practice shows only each line, whether it counted (with the reason when not) and the number of different ideas: the kinds, the kinds not tried and the rare tags are withheld until the end sitting is complete.
 
 ### Language-model scoring (disabled)
 
@@ -349,7 +402,7 @@ The scope follows the owner's decision of 26 November 2026 (four tasks, a revisi
 - **Pure and re-scorable.** Each `score(attempt, form)` uses only the attempt's `itemResponses` and the items of the form taken; responses to other item IDs are ignored. The latest response to an item counts (CT-T3: the latest of each phase).
 - **Option and card order** is shuffled per item with `ctx.rngFor(itemId)` (seeded from the sitting seed, skill, task and item), so a resumed item keeps its order and any fixed screen position scores at chance. Responses store original indices, never screen positions alone.
 - **No time limit** on any task; response times are stored (`rtMs`) but never enter a score.
-- **No feedback in assessment mode.** Practice mode shows the key and a worked explanation after each item; it never changes a score, and practice items are never in a form.
+- **No feedback in assessment mode.** Practice mode shows the key and a worked explanation after each item; it never changes a score, and practice items are never in a form. For CT-T1 in an evaluation cohort (S16), practice says only whether the answer was right: the card marks, reasons and explanation are withheld until the end sitting is complete.
 - **Proportions** are on 0 to 1, stored unrounded.
 - **No composite.** The four task scores and the self-report are not combined into one critical thinking score. How results are shown per facet, with a confidence flag, is for S11 (`docs/CONSTRUCTS.md`, Decisions across all skills).
 
@@ -413,7 +466,7 @@ Following the evidence raises `revisionGain`; ignoring it gives 0; moving away f
 
 Always answering at 100% gives `overconfidence = brier = 1 - accuracy`: worse than the 0.25 of answering everything at 50% unless accuracy is above 75%. Always choosing the first option on screen gives accuracy 0.5 on average. Ten items give a very imprecise estimate of an individual's calibration; these indices are mainly meaningful for groups until the pilot reports their reliability.
 
-Practice mode ends with a short summary of accuracy and mean confidence, worded as a description, not a judgement. Practice is not stored as a result.
+Practice mode ends with a short summary of accuracy and mean confidence, worded as a description, not a judgement. Practice is not stored as a result. In an evaluation cohort (S16) the advice on confidence and the summary are withheld; the answer and its facts are still shown after each item.
 
 ### CT-T4 Statistical and base-rate reasoning, facet CT4
 

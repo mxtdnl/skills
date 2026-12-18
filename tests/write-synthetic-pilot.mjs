@@ -21,6 +21,11 @@
 //     20 students per language group the DIF statistics are unstable; the planted item is found
 //     with this seed, and the fixture is deterministic, but a larger effect is not reliably found
 //     with a sample this small either. That is a property of small samples, not of the method.
+// Practice exposure (S16, D-69): each programme sitting's practiceExposure is set from a separate
+// seeded stream, not from practice records: 0 to 2 attempts per practice task before window 1, and
+// 0 to 3 more before window 2 or 3, each attempt 2.5 active minutes. A practice effect is planted
+// on CT-T4 at window 2: the item difficulty falls by PLANTED.practiceShift per attempt made between
+// the windows, so the practice covariate can be checked to find it.
 // Language: every fifth participant did not answer; the others alternate "no" and "yes". Three
 // participants have not agreed to programme evaluation and are left out by the coach view's export.
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -37,7 +42,7 @@ import { cohortResponsesCsv, cohortScoresCsv, cohortSittingsCsv } from '../src/c
 import { runScripted, registry as loadRegistry } from './export-fixture.mjs';
 
 export const SYNTHETIC_DIR = 'analysis/fixtures/synthetic';
-export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5 });
+export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5, practiceTask: 'ct-t4', practiceShift: 1.0 });
 const DAY = 86400000;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -69,6 +74,9 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
   // change them (the self-reports grew from 8 or 9 items to 16 or 18 with D-1).
   const taskRng = createRng(seed + 1);
   const taskUniform = () => (taskRng.int(2 ** 30) + 0.5) / 2 ** 30;
+  // Practice exposure has its own stream too (S16).
+  const practiceRng = createRng(seed + 2);
+  const practiceTasks = Object.fromEntries(SKILL_CATALOGUE.map((c) => [c.id, stepsFor(reg.get(c.id), 'practice').filter((s) => s.kind === 'task').map((s) => s.id)]));
   const order = SKILL_CATALOGUE.map((s) => s.id);
   const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
   // The planted DIF item: the form A item of CT-T2 of middling difficulty (b nearest 0), so that
@@ -94,10 +102,17 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
     const store = new MemoryAdapter();
     await store.save('participant', p);
     const clock = { t: 0 };
+    const practiceBefore = {};
+    const practiceBetween = {};
+    for (const c of order) for (const taskId of practiceTasks[c]) { practiceBefore[taskId] = practiceRng.int(3); practiceBetween[taskId] = practiceRng.int(4); }
     for (const [window, t] of plan) {
       clock.t = t;
       for (const s of newProgrammeSittings({ participant: p, code: `SYNTH-${window}`, window, skillOrder: order, now: () => clock.t })) {
         s.seed = 9000 + k * 10 + window;
+        s.practiceExposure = { recordedAt: s.startedAt, tasks: practiceTasks[s.skillId].map((taskId) => {
+          const attempts = practiceBefore[taskId] + (window === 1 ? 0 : practiceBetween[taskId]);
+          return { taskId, attempts, completed: attempts, activeMs: attempts * 150000 };
+        }) };
         await store.save('sitting', s);
         const skill = reg.get(s.skillId);
         for (const step of stepsFor(skill, s.mode)) await runScripted({ skill, step, sitting: s, store, clock });
@@ -126,6 +141,7 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
         let b = itemB(it.id);
         if (it.formId === 'B') b += PLANTED.formBShift;
         if (it.id === difItem && language === 'no') b += PLANTED.difShift;
+        if (rec.taskId === PLANTED.practiceTask && windowOf.get(rec.sittingId) === 2) b -= PLANTED.practiceShift * practiceBetween[rec.taskId];
         const right = taskUniform() < 1 / (1 + Math.exp(-(1.2 * level(rec) - b)));
         x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + taskRng.int(3)) % 4 };
       }
