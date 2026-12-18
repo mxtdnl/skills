@@ -85,7 +85,7 @@ export function resultsRecords() {
       const done = at(day, position * 10 + 2);
       selfReports.push({
         type: 'selfReport', schemaVersion: SCHEMA_VERSION, id: id('R'), sittingId: s.id, skillId,
-        responses: [], score: v.sr, scoringVersion: SCORING_VERSION, status: 'complete',
+        responses: [], responseScale: 'agreement', score: v.sr, scoringVersion: SCORING_VERSION, status: 'complete',
         startedAt: at(day, position * 10), updatedAt: done, completedAt: done,
       });
       Object.entries(v.tasks).forEach(([taskId, t], i) => {

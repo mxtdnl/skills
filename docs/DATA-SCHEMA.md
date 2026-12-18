@@ -16,7 +16,7 @@ Three versions are recorded, all defined in `src/core/version.js`:
 | `appVersion` | semver string | The release of the tool. Matches `package.json` | Every release |
 | `scoringVersion` | semver string | The scoring rules in force | Any change to any scoring function. Documented in `docs/SCORING.md` |
 
-Current values: `schemaVersion` 7, `appVersion` 0.16.0, `scoringVersion` 1.7.0-draft.
+Current values: `schemaVersion` 8, `appVersion` 0.17.0, `scoringVersion` 1.8.0-draft.
 
 Every record carries `schemaVersion`. A sitting carries all three plus `formId` and `seed`. Task attempts and self-reports carry `scoringVersion` and every raw response with its timing, so any score can be recomputed under a later scoring version (audit D-6). Results with different `scoringVersion` values are never compared without re-scoring.
 
@@ -176,6 +176,7 @@ One skill's self-report questionnaire within a sitting.
 | `sittingId` | record ID, prefix `S` | yes | |
 | `skillId` | slug | yes | |
 | `responses` | array of item responses | yes | Same shape as a task's item responses |
+| `responseScale` | `"agreement"` or `"frequency"` | yes | The participant's response-scale arm (D-72, S18): on `"agreement"` every statement used the agreement scale; on `"frequency"` statements marked `scale: "frequency"` in the content used Never to Always and the others the agreement scale. Drawn from the participant's code, so the same in every sitting (`docs/SCORING.md`, Self-report revision). Set when the record is created and kept on resume. Added in schema version 8; earlier self-reports migrate to `"agreement"` |
 | `score` | number, null, or object | yes | As for TaskAttempt. From scoringVersion 1.0.0-draft: one mean per facet code plus `skill`, on the 1 to 5 scale (`docs/SCORING.md`, Self-report) |
 | `retrospective` | object | no | End-of-programme sittings only: one retrospective ("then") mean per facet code, 1 to 5, or null. Never part of `score`. Added in schema version 3 |
 | `quality` | object | no | Response-quality indicators, for the coach view only; never shown to the student and never used in a score. See below. Added in schema version 3 |
@@ -197,6 +198,8 @@ One skill's self-report questionnaire within a sitting.
 | `longRun` | boolean | `longestRun` at or above the provisional threshold (6) |
 
 A self-report may hold more than one response per item: every change of answer is recorded, in order, and the last one counts.
+
+**Retired items (S18).** A self-report answered before S18 holds responses to items that S18 retired (R-24). They stay in the record unchanged. The content keeps each retired item (`retired` pool, with `replacedBy`), so the record is rescored on the items it answered, and the export and the coach view know their status. Self-report means from before and after S18 are on different item sets (D-85).
 
 ### Active time (`activeMs`)
 
@@ -302,6 +305,7 @@ To add a version, follow the steps at the top of `src/core/migrate.js`.
 | 4 | 5 | Adds `activeMs` (optional) to task attempts and self-reports. No existing record changes: version 4 records are not given an `activeMs`, because their active time is unknown | S14 |
 | 5 | 6 | Adds `programme.end` to programme sittings, set to true at an even window, the rule until version 5, so a migrated sitting keeps its meaning. Adds `unchangedRewrites` (optional, set only on completion) to task attempts; migrated CM-T3 attempts are not given one and can be rescored | Owner decisions 2026-12-17 |
 | 6 | 7 | Adds `practiceExposure` to programme sittings: null (not recorded) on every existing programme sitting. It is not reconstructed from stored practice records, because a migrated bundle cannot tell which practice tasks the skill had at the time and a reconstruction would be mistaken for a snapshot. Other records are unchanged | S16 |
+| 7 | 8 | Adds `responseScale` (required) to self-reports: `"agreement"` on every existing self-report, complete or in progress, which is the only scale shown before version 8. Other records are unchanged | S18 |
 
 ## Export formats
 
@@ -373,6 +377,7 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | `scoringVersion` | Of the task attempt or self-report |
 | `appVersion` | Of the sitting |
 | `evaluationConsent` | See above |
+| `responseScale` | Self-report rows only (S18, D-72): the scale the statement was shown on, `agreement` or `frequency` (the participant's arm and the item's `scale`); empty for tasks |
 
 **scores.csv**: one row per stored score value.
 
@@ -385,6 +390,7 @@ Both files end with an `evaluationConsent` column (`true` or `false`, the same v
 | `scale` | `raw` (rawScore; defined per task in `docs/SCORING.md`); the indicator kind from the task's results definition: `proportion` (0 to 1), `count`, `ratio of <field>`, `mean <min>-<max>`, `signed` (difference of proportions), `binary`; `mean 1-5` for self-report means; `indicator` for response-quality indicators; `flag` for `coachScorable`; `indicator` also for `unchangedRewrites`; `ms` for `activeMs` and `extendedMs` (milliseconds, not a score); empty where the results definition does not describe the field |
 | `scoringVersion` | Of the record |
 | `evaluationConsent` | See above |
+| `scaleArm` | Self-report rows only (S18, D-72): the participant's response-scale arm, `agreement` or `frequency`; empty for tasks. Self-report scores from the two arms are not pooled in reliability analyses |
 
 ### sittings.csv (S15)
 

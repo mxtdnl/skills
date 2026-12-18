@@ -163,6 +163,7 @@ Renders the task into `el` and returns an optional cleanup function. It builds D
 | `items` | The item array for this mode and form, chosen by the runner |
 | `rng` | Seeded generator for this task in this sitting (`src/core/rng.js`). Use it for every random choice |
 | `withholdRules` | True in practice while the student is in an evaluation cohort (S16, D-69; `evaluationCohort` in `src/app/progress.js`). Practice feedback that discloses a scoring rule then gives way to the neutral wording of `content/common/withheld.js` (`docs/SCORING.md`, Feedback withheld in an evaluation cohort). Always false in assessment mode |
+| `responseScale` | Self-reports only (S18, D-72): the participant's arm, `"agreement"` or `"frequency"`, as recorded on the self-report record (`assignResponseScale` in `src/skills/common/self-report-score.js`). The component shows each statement on `itemScale(item, responseScale)` |
 | `programmeEnd` | True in an end-of-programme sitting (S6; `isProgrammeEnd` in `src/skills/runner.js`): a programme sitting whose code ends in E (`programme.end`, schema 6). The self-report's retrospective items are then at the end of `items` |
 | `now()` | Clock in epoch milliseconds. Use it for `shownAt` |
 | `createTimer(limitMs, options)` | A timer with the participant's accommodation multiplier already applied (`src/core/timing.js`). Pass `null` for untimed |

@@ -11,8 +11,10 @@ The three files from `cohort.html`, Export the cohort, after importing every pil
 | File | Rows | Used for |
 |---|---|---|
 | `responses.csv` | one per recorded item response | item matrices (self-report answers, task `correct`) |
-| `scores.csv` | one per stored score value | equating, test-retest, SEM, RCI, active time, response-quality flags |
+| `scores.csv` | one per stored score value | equating, test-retest, SEM, RCI, active time, response-quality flags; `scaleArm`, the self-report response-scale arm (S18) |
 | `sittings.csv` | one per sitting | programme window, form, start time, language background (S15; D-64) |
+
+Files written before S18 lack the `responseScale` and `scaleArm` columns and are refused; import the students' JSON files into the coach view of this build and export the cohort again.
 
 Formats: `docs/DATA-SCHEMA.md`, CSV export. Only rows with `evaluationConsent` true, from assessment sittings in a programme window, are used; practice and self-directed sittings are left out and counted. Item keying and form membership are read from this build's content files, so run the scripts with the build the pilot used (`appVersion` in `sittings.csv`).
 
@@ -47,9 +49,9 @@ npm run analysis:synthetic
 
 | File | Contents |
 |---|---|
-| `report.md` | Summary: settings, sample, alpha and omega per scale, decision-rule status, DIF, equating, test-retest with SEM and the RCI check, practice exposure by task and the change with practice as a covariate (S16), validity (external measures supplied, multitrait-multimethod summary per skill, matrix of the scores within the tool, scores against the external measures, each score's correlation with the reading and reasoning covariates), active time per step |
-| `scales.csv` | Per skill, step, form and facet: n, alpha with bootstrap interval, omega, alpha without flagged self-reports, DIF group sizes |
-| `items.csv` | Per item: difficulty, item-rest correlation, alpha if deleted, modal share, loading, MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
+| `report.md` | Summary: settings, sample, alpha and omega per scale, the wording (method) factor per self-report scale and the self-report response-scale arms (S18), decision-rule status, DIF, equating, test-retest with SEM and the RCI check, practice exposure by task and the change with practice as a covariate (S16), validity (external measures supplied, multitrait-multimethod summary per skill, matrix of the scores within the tool, scores against the external measures, each score's correlation with the reading and reasoning covariates), active time per step |
+| `scales.csv` | Per skill, step, form, response-scale arm (`responseScale`, self-reports only, S18) and facet: n, alpha with bootstrap interval, omega, the method-factor model (`mfUsable`, `mfOmegaTotal`, `mfOmegaHierarchical`, `mfMethodShare`, `mfSrmrOne`, `mfSrmrMethod`, `mfNegative`, `mfPositive`; S18, `lib/method.js`), mean and SD of item means, alpha without flagged self-reports, DIF group sizes |
+| `items.csv` | Per item (and arm, `responseScale`): difficulty, item-rest correlation, alpha if deleted, modal share, loading, general and method loadings of the method-factor model (S18), MH or SMD statistics, and the status of rules IR-1 to IR-7 (`review`, `pass` or `not applied`) |
 | `measures.csv` | Per score measure: first-sitting mean and SD, equating (form difference with interval, linear constants, order effects), retest (pairs, exclusions, r with interval, ICCs, mean change), SEM, change at the RCI criterion, RCI check; since S16 the change from window 1 to window 2 with practice as a covariate (`practiceN` to `practiceNote`: n, participants with practice, raw mean change, adjusted change b0 and practice slope b2 with t intervals; `docs/VALIDATION-PLAN.md` analysis 9) |
 | `durations.csv` | Active time per step at the first sitting (median, quartiles, 90th percentile) against `estMinutes`, and for timed steps the number of attempts and of attempts the student extended (`timedAttempts`, `extendedAttempts`; D-21) |
 | `practice.csv` | S16 (D-69): per practice task, at windows 1 and 2, participants with a practice record and without one, mean and median attempts, share with any practice, median active minutes; and attempts between the windows, with the number of participants whose count fell (browser data lost) |
@@ -68,6 +70,7 @@ No output describes an individual student. The RCI check counts retest pairs bey
 | `lib/data.js` | Item matrices per scale, score tables per measure, equating and retest pairs, active times |
 | `lib/analyse.js` | Runs every analysis |
 | `lib/omega.js` | One-factor principal-axis model and omega total |
+| `lib/method.js` | S18: general factor plus a method factor for negatively keyed items (unweighted least squares), omega total and hierarchical, method share, SRMR of both models |
 | `lib/dif.js` | Mantel-Haenszel and standardised mean difference, matched on the scale total |
 | `lib/equating.js` | Counterbalanced mean and linear equating with bootstrap intervals |
 | `lib/retest.js` | Pearson r with Fisher interval, ICC(A,1) and ICC(C,1) |

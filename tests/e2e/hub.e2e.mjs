@@ -19,6 +19,8 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { firstForm } from '../../src/skills/runner.js';
 import { SCORING_VERSION } from '../../src/core/version.js';
+import { assignResponseScale, scaleLabels } from '../../src/skills/common/self-report-score.js';
+import { axeScan } from './support.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -555,8 +557,16 @@ test('a real skill\'s self-report: one facet per screen, every point labelled, r
   // Four facets, so four screens of four statements each (sets A and B, D-1)
   await page.locator('.progress-count', { hasText: 'Part 1 of 4' }).waitFor();
   assert.equal(await page.locator('.likert').count(), 4);
-  assert.deepEqual(await page.locator('.likert').first().locator('.likert-label').allTextContents(),
-    ['Strongly disagree', 'Disagree', 'Neither agree nor disagree', 'Agree', 'Strongly agree']);
+  // S18 (D-72): the participant's arm is drawn from their code. Every statement shows the labels of
+  // the scale it is on; on the agreement arm every statement is on the agreement scale.
+  const arm = assignResponseScale((await records(page)).participant[0].id);
+  for (const fs of await page.locator('.likert').all()) {
+    const shown = await fs.getAttribute('data-scale');
+    if (arm === 'agreement') assert.equal(shown, 'agreement');
+    assert.deepEqual(await fs.locator('.likert-label').allTextContents(), [...scaleLabels(shown)]);
+  }
+  // CR-SR-A01 is a behaviour item: on the frequency arm it is on the frequency scale.
+  assert.equal(await page.locator('.likert[data-item="CR-SR-A01"]').getAttribute('data-scale'), arm);
 
   // Next with an unanswered statement: a plain prompt, and nothing moves on
   await page.locator('.likert').first().locator('.likert-option').nth(3).click();
@@ -593,8 +603,49 @@ test('a real skill\'s self-report: one facet per screen, every point labelled, r
   assert.equal(sr.status, 'complete');
   assert.equal(sr.scoringVersion, SCORING_VERSION);
   assert.equal(sr.retrospective, undefined, 'no retrospective items outside an end-of-programme sitting');
+  assert.equal(sr.responseScale, arm, 'the arm is recorded on the self-report');
   assert.equal(typeof sr.quality.straightLining, 'boolean');
   for (const k of ['CR1', 'CR2', 'CR3', 'CR4', 'skill']) assert.ok(sr.score[k] >= 1 && sr.score[k] <= 5, k);
+});
+
+test('the frequency arm (S18, D-72): behaviour statements on Never to Always, the others on the agreement scale, axe passes', async (t) => {
+  // P-07EN-W3AHC is a valid code on the frequency arm (assignResponseScale).
+  const code = 'P-07EN-W3AHC';
+  assert.equal(assignResponseScale(code), 'frequency');
+  const page = await openApp(t);
+  await page.getByRole('link', { name: 'I already have a code' }).click();
+  await page.locator('#returning-code').fill(code);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.locator('#consent-tool').check();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Skip this question' }).click();
+  await page.locator('#code-saved').check();
+  await page.getByRole('link', { name: 'Go to your skills' }).click();
+  await page.locator('a.skill-tile[data-skill-id="curiosity"]').click();
+  await page.getByRole('button', { name: 'Start assessment' }).click();
+  await page.locator('dialog').getByRole('button', { name: 'Start assessment' }).click();
+  await page.locator('.progress-count', { hasText: 'Part 1 of 3' }).waitFor();
+  // CU1 mixes the two scales: CU-SR-A03 and CU-SR-B06 carry a frequency word of their own (D-84).
+  const content = await import('../../content/curiosity/self-report.js');
+  const shownItems = content.formA.filter((it) => it.facet === 'CU1');
+  for (const it of shownItems) {
+    const fs = page.locator(`.likert[data-item="${it.id}"]`);
+    assert.equal(await fs.getAttribute('data-scale'), it.scale, it.id);
+    assert.deepEqual(await fs.locator('.likert-label').allTextContents(), [...scaleLabels(it.scale)], it.id);
+  }
+  assert.ok(shownItems.some((it) => it.scale === 'agreement') && shownItems.some((it) => it.scale === 'frequency'));
+  assert.match(await page.locator('.task-self-report .lede').textContent(), /Some statements ask how often you do something/);
+  assert.deepEqual((await axeScan(page, 'self-report, frequency arm')).failing, []);
+  for (let part = 1; part <= 3; part++) {
+    await page.locator('.progress-count', { hasText: `Part ${part} of 3` }).waitFor();
+    for (const fs of await page.locator('.likert').all()) await fs.locator('.likert-option').nth(2).click();
+    await page.getByRole('button', { name: part === 3 ? 'Finish' : 'Next' }).click();
+  }
+  await page.locator('.task-seek, .step-complete, .seek-rate').first().waitFor();
+  const sr = (await records(page)).selfReport.find((x) => x.skillId === 'curiosity');
+  assert.equal(sr.status, 'complete');
+  assert.equal(sr.responseScale, 'frequency');
+  for (const k of ['CU1', 'CU2', 'CU3', 'skill']) assert.equal(sr.score[k], 3, k);
 });
 
 test('critical thinking: practice explains the logic; calibration evidence survives a reload; assessment keeps card order and gives no feedback', async (t) => {

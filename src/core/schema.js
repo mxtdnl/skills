@@ -130,6 +130,7 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {string} sittingId
  * @property {string} skillId
  * @property {ItemResponse[]} responses
+ * @property {'agreement' | 'frequency'} responseScale  the participant's response-scale arm (schema 8, S18, D-72)
  * @property {number | Object<string, number | null> | null} score
  * @property {Object<string, number | null>} [retrospective]  end-of-programme "then" ratings per facet (schema 3)
  * @property {SelfReportQuality} [quality]     response-quality indicators, coach view only (schema 3)
@@ -344,6 +345,11 @@ export const RECORDS = {
       sittingId: ID('S'),
       skillId: SLUG,
       responses: { type: 'array', items: ITEM_RESPONSE },
+      responseScale: {
+        type: 'string',
+        enum: ['agreement', 'frequency'],
+        description: 'The participant\'s response-scale arm: on "agreement" every item used the agreement scale; on "frequency" behaviour items (scale "frequency" in the content) used the frequency scale (Never to Always) and the others the agreement scale. Added in schema version 8 (D-72); earlier records are "agreement".',
+      },
       score: SCORE,
       retrospective: {
         type: 'object',

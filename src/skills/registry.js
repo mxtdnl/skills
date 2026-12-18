@@ -214,13 +214,18 @@ export function validateResultsContent(content, m) {
   return errs;
 }
 
+/** Response scales an item may name (S18, D-72; src/skills/common/self-report-score.js). */
+export const ITEM_SCALES = Object.freeze(['agreement', 'frequency']);
+
 /**
  * Check a content module: { formA, formB, practice }, each an array of items with a unique id
  * and status 'draft' or 'reviewed'. Practice and assessment pools never share an item (global
  * rule); forms A and B never share an item either (parallel forms, audit D-2), unless the module
  * exports `sameForms: true`, in which case the two forms must list exactly the same items in the
  * same order (the self-reports, D-1). A self-report may also export `retrospective`
- * (end-of-programme items, S6), whose ids are checked the same way.
+ * (end-of-programme items, S6), whose ids are checked the same way, and `retired` (items
+ * replaced in a revision, S18), each with retired: true and the formA item that replaced it. An
+ * item's optional `scale` is one of ITEM_SCALES (S18, D-72).
  * @param {any} content
  * @returns {string[]}
  */
@@ -234,7 +239,8 @@ export function validateContent(content) {
     const ids = (list) => (Array.isArray(list) ? list.map((it) => it && it.id).join('|') : null);
     if (ids(content.formA) !== ids(content.formB)) errs.push('formB: must list the same items as formA, in the same order (sameForms)');
   }
-  const pools = [...(same ? ['formA'] : ['formA', 'formB']), 'practice', ...(content.retrospective !== undefined ? ['retrospective'] : [])];
+  const pools = [...(same ? ['formA'] : ['formA', 'formB']), 'practice', ...(content.retrospective !== undefined ? ['retrospective'] : []),
+    ...(content.retired !== undefined ? ['retired'] : [])];
   if (same && !Array.isArray(content.formB)) errs.push('formB: must be an array');
   for (const pool of pools) {
     const list = content[pool];
@@ -245,7 +251,21 @@ export function validateContent(content) {
       if (item.status !== 'draft' && item.status !== 'reviewed') errs.push(`${p} ${item.id}: status must be "draft" or "reviewed"`);
       if (seen.has(item.id)) errs.push(`${p} ${item.id}: id also used in ${seen.get(item.id)}`);
       else seen.set(item.id, pool);
+      if (item.scale !== undefined && !ITEM_SCALES.includes(item.scale)) errs.push(`${p} ${item.id}: scale must be one of ${ITEM_SCALES.join(', ')}`);
+      if (pool === 'retired' && (item.retired !== true || typeof item.replacedBy !== 'string')) errs.push(`${p} ${item.id}: a retired item needs retired: true and replacedBy`);
+      if (pool !== 'retired' && item.retired !== undefined) errs.push(`${p} ${item.id}: retired items belong in the retired pool`);
     });
+  }
+  // A retired item names the live item that replaced it (S18): one replacement each, in formA.
+  if (Array.isArray(content.retired) && Array.isArray(content.formA)) {
+    const live = new Set(content.formA.map((it) => it && it.id));
+    const used = new Set();
+    for (const it of content.retired) {
+      if (!it || typeof it.replacedBy !== 'string') continue;
+      if (!live.has(it.replacedBy)) errs.push(`retired ${it.id}: replacedBy ${it.replacedBy} is not an item of formA`);
+      if (used.has(it.replacedBy)) errs.push(`retired ${it.id}: ${it.replacedBy} already replaces another retired item`);
+      used.add(it.replacedBy);
+    }
   }
   return errs;
 }

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import * as fx from './fixtures.mjs';
 import assert from 'node:assert/strict';
 import { migrate, MIGRATIONS } from '../src/core/migrate.js';
 import { SCHEMA_VERSION } from '../src/core/version.js';
@@ -164,7 +165,34 @@ test('the real 6 -> 7 migration (S16, D-69) gives programme sittings practiceExp
     assert.deepEqual(bundle.records[type].map((r) => ({ ...r, schemaVersion: 6 })), input.records[type], `${type} records are unchanged`);
   }
   assert.equal(input.records.sitting.at(-1).practiceExposure, undefined, 'the input is not mutated');
-  for (const s of bundle.records.sitting) assert.deepEqual(validate('sitting', s).errors, []);
+  // Sittings have the same shape in schema 8 (S18 changed self-reports only).
+  for (const s of bundle.records.sitting) assert.deepEqual(validate('sitting', { ...s, schemaVersion: 8 }).errors, []);
+});
+
+test('the real 7 -> 8 migration (S18, D-72) gives every self-report responseScale "agreement" and changes nothing else', () => {
+  const base = migrate(realV1(), { target: 7 }).bundle;
+  // The version 1 fixture has no self-report: add schema 7 ones (complete and in progress).
+  const { responseScale: drop, ...sr } = fx.selfReport({ schemaVersion: 7, sittingId: base.records.sitting[0].id });
+  const v7 = { ...base, records: { ...base.records, selfReport: [sr] } };
+  const inProgress = { ...sr, id: 'R-AAAAAAAAAAAAAAAA', status: 'in-progress', score: null, completedAt: null };
+  const input = { ...v7, records: { ...v7.records, selfReport: [...v7.records.selfReport, inProgress] } };
+  const { bundle, applied } = migrate(input, { target: 8 });
+  assert.deepEqual(applied, ['7->8: responseScale on self-reports, "agreement" for existing ones']);
+  assert.equal(bundle.records.selfReport.length, input.records.selfReport.length);
+  for (const [i, r] of bundle.records.selfReport.entries()) {
+    assert.equal(r.responseScale, 'agreement', 'every earlier self-report was shown on the agreement scale');
+    const { responseScale, ...rest } = r;
+    assert.deepEqual({ ...rest, schemaVersion: 7 }, input.records.selfReport[i], 'nothing else changes');
+    assert.deepEqual(validate('selfReport', r).errors, []);
+  }
+  for (const type of ['sitting', 'taskAttempt', 'participant']) {
+    assert.deepEqual((bundle.records[type] || []).map((r) => ({ ...r, schemaVersion: 7 })), input.records[type] || [], `${type} records are unchanged`);
+  }
+  assert.equal('responseScale' in input.records.selfReport[0], false, 'the input is not mutated');
+  // A version 8 self-report must carry a known arm.
+  assert.ok(validate('selfReport', { ...bundle.records.selfReport[0], responseScale: 'likert' }).errors.some((e) => e.path === '$.responseScale'));
+  const { responseScale, ...none } = bundle.records.selfReport[0];
+  assert.ok(validate('selfReport', none).errors.some((e) => e.path === '$.responseScale'));
 });
 
 test('practiceExposure is valid only on programme sittings, with completed never above attempts', () => {

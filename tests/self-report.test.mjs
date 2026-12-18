@@ -128,7 +128,7 @@ test('no forced-choice or faking items exist', () => {
     for (const it of [...content[s.id].setA, ...content[s.id].setB, ...content[s.id].retrospective]) {
       assert.ok(!('options' in it) && !('scores' in it), `${it.id}: no forced-choice fields`);
       assert.doesNotMatch(it.text, /^I have never\b/i, `${it.id}: no lie-scale item`);
-      assert.deepEqual(Object.keys(it).filter((k) => !['id', 'status', 'facet', 'keying', 'text', 'source', 'retrospective'].includes(k)), [], it.id);
+      assert.deepEqual(Object.keys(it).filter((k) => !['id', 'status', 'facet', 'keying', 'scale', 'text', 'source', 'retrospective'].includes(k)), [], it.id);
     }
   }
 });
@@ -303,7 +303,7 @@ test('missing items are handled explicitly: a facet needs at least half its item
   const ctAll = answers(ct, (it) => (it.keying === '+' ? 4 : 2));
   const half = scoreSelfReport({ responses: ctAll.filter((r) => r.itemId !== 'CT-SR-A01') }, ct, facetsOf('critical'));
   assert.equal(half.score.CT1, 4);
-  const none = scoreSelfReport({ responses: ctAll.filter((r) => !['CT-SR-A01', 'CT-SR-A02'].includes(r.itemId)) }, ct, facetsOf('critical'));
+  const none = scoreSelfReport({ responses: ctAll.filter((r) => !['CT-SR-A01', 'CT-SR-A09'].includes(r.itemId)) }, ct, facetsOf('critical'));
   assert.equal(none.score.CT1, null);
   assert.equal(none.score.skill, null);
 });
@@ -390,4 +390,181 @@ test('a completed self-report stores score, quality and the current scoringVersi
 test('quality and retrospective may not be stored on an in-progress self-report', () => {
   const r = fx.selfReport({ status: 'in-progress', score: null, completedAt: null, quality: { items: 1, answered: 0, missing: 1, straightLining: false, medianItemMs: null, fastResponding: false, longestRun: 0, longRun: false } });
   assert.ok(validate('selfReport', r).errors.some((e) => e.path === '$.quality'));
+});
+
+// ---------------------------------------------------------------------------- S18: revision (R-24)
+
+// The items the psychometric review flagged (docs/OPEN-DECISIONS.md R-24), and the three kept.
+const R24 = [
+  'CO-SR-A07', 'CO-SR-A08', 'CO-SR-B02', 'CO-SR-B05', 'CO-SR-B06', 'CO-SR-B07',
+  'CU-SR-A05', 'CU-SR-A09', 'CU-SR-B03', 'CU-SR-B08', 'CU-SR-B09',
+  'CT-SR-A02', 'CT-SR-A04', 'CT-SR-A06', 'CT-SR-B03', 'CT-SR-B04',
+  'CR-SR-A02', 'CR-SR-A06', 'CR-SR-A08', 'CR-SR-B01', 'CR-SR-B02', 'CR-SR-B06', 'CR-SR-B07',
+  'CM-SR-A02', 'CM-SR-A06', 'CM-SR-B02', 'CM-SR-B05',
+];
+const KEPT = ['CO-SR-A08', 'CO-SR-B02', 'CO-SR-B07'];
+const allRetired = () => SKILL_CATALOGUE.flatMap((s) => content[s.id].retired);
+const sourceOf = await Promise.all(SKILL_CATALOGUE.map(async (s) => {
+  const { readFile } = await import('node:fs/promises');
+  return readFile(new URL(`../content/${s.id}/self-report.js`, import.meta.url), 'utf8');
+}));
+
+test('every R-24 item is either retired with a replacement or kept with a KEEP note (S18)', () => {
+  const retired = new Map(allRetired().map((it) => [it.id, it]));
+  const live = new Map(SKILL_CATALOGUE.flatMap((s) => content[s.id].formA).map((it) => [it.id, it]));
+  for (const id of R24) {
+    if (KEPT.includes(id)) {
+      assert.ok(live.has(id), `${id}: kept, so still on the form`);
+      assert.ok(!retired.has(id), id);
+      const src = sourceOf.find((t) => t.includes(`'${id}'`));
+      const before = src.slice(0, src.indexOf(`item('${id}'`));
+      assert.match(before.slice(before.lastIndexOf('item(')), /KEEP \(S18, R-24\): /, `${id}: a KEEP note with the reason`);
+      continue;
+    }
+    assert.ok(retired.has(id), `${id}: retired`);
+    assert.ok(!live.has(id), `${id}: no longer shown`);
+    const old = retired.get(id);
+    const next = live.get(old.replacedBy);
+    assert.ok(next, `${id}: its replacement ${old.replacedBy} is on the form`);
+    assert.equal(next.status, 'draft', `${next.id}: a revision is draft`);
+    assert.equal(next.keying, old.keying, `${next.id}: keeps the keying, so each facet stays balanced`);
+    assert.equal(next.facet, old.facet, `${next.id}: keeps the facet`);
+    assert.equal(next.id.slice(0, 7), id.slice(0, 7), `${next.id}: stays in the same set`);
+  }
+  assert.deepEqual([...retired.keys()].sort(), R24.filter((id) => !KEPT.includes(id)).sort(), 'nothing else is retired');
+});
+
+test('a retired ID is never reused and the replacement takes the old item\'s place (S18)', () => {
+  for (const s of SKILL_CATALOGUE) {
+    const c = content[s.id];
+    const live = new Set([...c.formA, ...c.retrospective].map((it) => it.id));
+    for (const it of c.retired) {
+      assert.equal(it.retired, true);
+      assert.equal(it.scale, 'agreement', `${it.id}: retired items were only ever shown on the agreement scale`);
+      assert.ok(!live.has(it.id), `${it.id}: retired IDs are not live`);
+      const n = (id) => Number(id.slice(-2));
+      const set = it.id[6] === 'A' ? c.setA : c.setB;
+      assert.ok(n(it.replacedBy) > Math.max(...set.filter((x) => !c.retired.some((r) => r.replacedBy === x.id)).map((x) => n(x.id))), `${it.replacedBy}: a new number, after every original item of the set`);
+    }
+  }
+  // validateContent refuses a retired item without a replacement, or one that reuses a live ID.
+  const c = content.critical;
+  assert.ok(validateContent({ ...c, retired: [{ ...c.retired[0], replacedBy: 'CT-SR-Z99' }] }).some((e) => /replacedBy CT-SR-Z99/.test(e)));
+  assert.ok(validateContent({ ...c, retired: [{ ...c.retired[0], id: 'CT-SR-A01' }] }).some((e) => /also used/.test(e)));
+  assert.ok(validateContent({ ...c, retired: [{ ...c.retired[0], retired: undefined }] }).some((e) => /retired: true/.test(e)));
+  assert.ok(validateContent({ ...c, formA: [{ ...c.formA[0], scale: 'likert' }, ...c.formA.slice(1)], formB: [{ ...c.formA[0], scale: 'likert' }, ...c.formA.slice(1)] }).some((e) => /scale must be/.test(e)));
+});
+
+test('revised items follow the S18 writing rules', () => {
+  const revised = new Set(allRetired().map((it) => it.replacedBy));
+  for (const s of SKILL_CATALOGUE) {
+    for (const it of content[s.id].formA.filter((x) => revised.has(x.id))) {
+      const words = it.text.split(/\s+/).length;
+      assert.ok(words <= 20, `${it.id}: ${words} words`);
+      assert.doesNotMatch(it.text, /^If\b/, `${it.id}: no conditional premise`);
+      // "Two or three" ideas and an example list ("u" or "thx") join no second behaviour.
+      assert.doesNotMatch(it.text.replace(/two or three|"u" or "thx"/g, ''), /\b(and|or)\b/, `${it.id}: one behaviour (no "and" or "or")`);
+      if (it.keying === '-') assert.doesNotMatch(it.text, /\b(not|rarely|without|never)\b/i, `${it.id}: low pole without a negation word`);
+      assert.doesNotMatch(it.text, /\b(bias|overconfident|more confident than)\b/i, `${it.id}: no report of an unobservable bias`);
+      assert.equal(it.source.type, 'new');
+    }
+  }
+});
+
+// ---------------------------------------------------------------------------- S18: response scale (D-72)
+
+test('the frequency scale has five labelled points from Never to Always', async () => {
+  const { FREQUENCY_SCALE, scaleLabels } = await import('../src/skills/common/self-report-score.js');
+  assert.deepEqual([...FREQUENCY_SCALE], ['Never', 'Rarely', 'Sometimes', 'Often', 'Always']);
+  assert.equal(scaleLabels('frequency'), FREQUENCY_SCALE);
+  assert.equal(scaleLabels('agreement'), AGREEMENT_SCALE);
+});
+
+test('every item names a scale; frequency items read as behaviours with no frequency word of their own', () => {
+  for (const s of SKILL_CATALOGUE) {
+    const c = content[s.id];
+    for (const it of [...c.formA, ...c.retrospective, ...c.retired]) assert.ok(['agreement', 'frequency'].includes(it.scale), `${it.id}: scale`);
+    for (const it of c.retrospective) assert.equal(it.scale, 'agreement', `${it.id}: a judgement of skill, not a behaviour`);
+    for (const it of c.formA.filter((x) => x.scale === 'frequency')) {
+      assert.doesNotMatch(it.text, /\b(rarely|usually|often|always|never|sometimes|mostly|prefer|am an?)\b/i, `${it.id}: would clash with the frequency labels`);
+    }
+  }
+});
+
+test('the arm is assigned per participant, stable, about half each way and independent of the form order', async () => {
+  const { assignResponseScale } = await import('../src/skills/common/self-report-score.js');
+  const { firstForm } = await import('../src/skills/runner.js');
+  const { newParticipantId } = await import('../src/core/ids.js');
+  const { createRng } = await import('../src/core/rng.js');
+  const rng = createRng(18);
+  const random = (b) => { for (let i = 0; i < b.length; i += 1) b[i] = rng.int(256); };
+  const n = 4000;
+  const cells = { 'A|agreement': 0, 'A|frequency': 0, 'B|agreement': 0, 'B|frequency': 0 };
+  for (let i = 0; i < n; i += 1) {
+    const id = newParticipantId(random);
+    const arm = assignResponseScale(id);
+    assert.equal(assignResponseScale(id), arm, 'the same code always gets the same arm');
+    cells[`${firstForm(id)}|${arm}`] += 1;
+  }
+  // Chi-square test of independence on the 2 x 2 table (1 df; 10.83 is the 0.001 critical value).
+  const row = (f) => cells[`${f}|agreement`] + cells[`${f}|frequency`];
+  const col = (a) => cells[`A|${a}`] + cells[`B|${a}`];
+  let chi = 0;
+  for (const f of ['A', 'B']) for (const a of ['agreement', 'frequency']) { const e = (row(f) * col(a)) / n; chi += (cells[`${f}|${a}`] - e) ** 2 / e; }
+  assert.ok(chi < 10.83, `arm independent of form order (chi-square ${chi.toFixed(2)})`);
+  assert.ok(Math.abs(col('frequency') / n - 0.5) < 0.03, `about half on each arm (${col('frequency')} of ${n})`);
+  assert.equal(assignResponseScale('P-ANY', { design: 'agreement' }), 'agreement', 'a fixed design overrides the draw');
+  assert.equal(assignResponseScale('P-ANY', { design: 'frequency' }), 'frequency');
+  assert.throws(() => assignResponseScale('P-ANY', { design: 'random' }), RangeError);
+});
+
+test('itemScale: frequency only for a frequency item on the frequency arm', async () => {
+  const { itemScale } = await import('../src/skills/common/self-report-score.js');
+  assert.equal(itemScale({ scale: 'frequency' }, 'frequency'), 'frequency');
+  assert.equal(itemScale({ scale: 'agreement' }, 'frequency'), 'agreement');
+  assert.equal(itemScale({ scale: 'frequency' }, 'agreement'), 'agreement');
+  assert.equal(itemScale({}, 'frequency'), 'agreement');
+});
+
+test('a new self-report records the participant\'s arm, and validates', async () => {
+  const { assignResponseScale } = await import('../src/skills/common/self-report-score.js');
+  const sitting = fx.sitting({ skillId: 'critical' });
+  const { record } = await runSelfReport('critical', sitting, () => 3);
+  assert.equal(record.responseScale, assignResponseScale(sitting.participantId));
+  assert.deepEqual(validate('selfReport', record).errors, []);
+});
+
+test('scores are the same on both arms for the same answers: the formula does not depend on the scale', () => {
+  const items = content.communication.formA;
+  const codes = facetsOf('communication');
+  const r = answers(items, (it) => (it.keying === '+' ? 4 : 2));
+  assert.deepEqual(scoreSelfReport({ responses: r, responseScale: 'frequency' }, items, codes), scoreSelfReport({ responses: r, responseScale: 'agreement' }, items, codes));
+});
+
+// ---------------------------------------------------------------------------- S18: rescoring old records
+
+test('a record answered before the revision is rescored on the retired items it answered, as before', async () => {
+  const { itemsAnsweredOn } = await import('../src/skills/common/self-report-score.js');
+  const { rescoreRecord } = await import('../src/report/rescore.js');
+  const c = content.creativity;
+  const codes = facetsOf('creativity');
+  // The form as it stood before S18: each replacement swapped back to the item it replaced.
+  const oldForm = c.formA.map((it) => c.retired.find((r) => r.replacedBy === it.id) || it);
+  const value = (it) => (Number(it.id.slice(-2)) % 5) + 1;
+  const responses = answers(oldForm, value);
+  const before = scoreSelfReport({ responses }, oldForm, codes);
+
+  const used = itemsAnsweredOn(c.formA, c.retired, responses);
+  assert.deepEqual(used.map((it) => it.id), oldForm.map((it) => it.id), 'the retired items stand in for their replacements');
+  assert.deepEqual(itemsAnsweredOn(c.formA, c.retired, answers(c.formA, 3)).map((it) => it.id), c.formA.map((it) => it.id), 'a new record uses the current items');
+
+  const reg = await loadSkills(SKILL_MODULES);
+  const sitting = fx.sitting({ skillId: 'creativity', formId: 'A' });
+  const record = fx.selfReport({ skillId: 'creativity', sittingId: sitting.id, responses, score: before.score, quality: before.quality, scoringVersion: '1.7.0-draft' });
+  const res = await rescoreRecord(record, { sitting, skill: reg.get('creativity') });
+  assert.deepEqual(res.record.score, before.score, 'the same scores as under the old items');
+  assert.equal(res.changed, false);
+  // Without the retired items the old record would lose seven answers.
+  const lost = scoreSelfReport({ responses }, c.formA, codes);
+  assert.equal(lost.quality.missing, c.retired.length);
 });

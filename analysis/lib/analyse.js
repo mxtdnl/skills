@@ -6,6 +6,7 @@ import { cronbachAlpha, itemAnalysis, bootstrapAlpha, completeCases } from '../.
 import { measureId } from '../../src/report/rci.js';
 import { SKILL_CATALOGUE, stepsFor } from '../../src/skills/registry.js';
 import { omegaTotal } from './omega.js';
+import { methodFactorOmega } from './method.js';
 import { matchedDif } from './dif.js';
 import { counterbalancedEquating } from './equating.js';
 import { testRetest } from './retest.js';
@@ -37,15 +38,25 @@ export function analyseScale(scale, config) {
   const ia = itemAnalysis(scale.matrix, scale.range);
   const boot = bootstrapAlpha(scale.matrix, { reps: config.bootstrapReps, level: config.level, seed: config.seed });
   const om = omegaTotal(scale.matrix);
+  // S18 (P-9): the method-factor model, for self-report scales with both keyings.
+  const mf = scale.binary ? null : methodFactorOmega(scale.matrix, scale.items.map((it) => it.keying));
   const unflagged = scale.matrix.filter((_, i) => !scale.flagged[i]);
   const dif = matchedDif(scale.matrix, scale.groups, { ...config.groups, binary: scale.binary, minN: config.minN.dif });
   const difMinGroup = Math.min(...Object.values(dif.n));
   const out = {
-    skillId: scale.skillId, step: scale.step, formId: scale.formId, facet: scale.facet, label: scale.label,
+    skillId: scale.skillId, step: scale.step, formId: scale.formId, facet: scale.facet, label: scale.label, responseScale: scale.responseScale || null,
     binary: scale.binary, respondents: scale.respondents, n: ia.n,
     alpha: boot ? boot.alpha : null,
     alphaCi: boot && boot.lo !== null ? { lo: boot.lo, hi: boot.hi, used: boot.used, reps: boot.reps, level: boot.level } : null,
     omega: om ? { value: om.heywood || !om.converged ? null : om.omega, raw: om.omega, heywood: om.heywood, converged: om.converged, n: om.n } : null,
+    methodFactor: mf ? {
+      usable: mf.converged && !mf.heywood, n: mf.n, nNegative: mf.nNegative, nPositive: mf.nPositive,
+      omegaTotal: mf.omegaTotal, omegaHierarchical: mf.omegaHierarchical, methodShare: mf.methodShare,
+      srmrOne: mf.srmrOne, srmrMethod: mf.srmrMethod, heywood: mf.heywood, converged: mf.converged,
+    } : null,
+    // Mean and SD of the respondents' mean item value (complete cases), for the arm comparison (S18).
+    scoreMean: rows.length ? mean(rows.map((r) => mean(r))) : null,
+    scoreSd: rows.length > 1 ? sd(rows.map((r) => mean(r))) : null,
     flaggedRecords: scale.flagged.filter(Boolean).length,
     alphaUnflagged: scale.binary ? null : cronbachAlpha(unflagged),
     nUnflagged: scale.binary ? null : completeCases(unflagged).length,
@@ -58,6 +69,8 @@ export function analyseScale(scale, config) {
       alphaIfDeleted: alphaIfDeleted(rows, j),
       modalShare: scale.binary ? null : modalShare(scale.matrix.map((r) => r[j])),
       loading: om ? om.loadings[j] : null,
+      generalLoading: mf ? mf.general[j] : null,
+      methodLoading: mf ? mf.method[j] : null,
       dif: dif.reported ? dif.items[j] : null,
     })),
   };

@@ -15,11 +15,16 @@ import { validateJson } from '../core/json-schema.js';
 import { SELF_REPORT_STEP } from '../skills/registry.js';
 import { stepDef } from './rescore.js';
 import { toCsv } from './csv.js';
+import { itemScale } from '../skills/common/self-report-score.js';
 
 export const RESPONSE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'seed', 'skillId', 'taskId', 'itemId', 'itemStatus',
-  'response', 'correct', 'rtMs', 'shownAt', 'scoringVersion', 'appVersion', 'evaluationConsent']);
+  'response', 'correct', 'rtMs', 'shownAt', 'scoringVersion', 'appVersion', 'evaluationConsent',
+  // S18 (D-72): the scale the item was shown on, self-report rows only.
+  'responseScale']);
 export const SCORE_COLUMNS = Object.freeze(['participantId', 'sittingId', 'mode', 'formId', 'skillId', 'measure', 'facet', 'value', 'scale',
-  'scoringVersion', 'evaluationConsent']);
+  'scoringVersion', 'evaluationConsent',
+  // S18 (D-72): the participant's response-scale arm, self-report rows only.
+  'scaleArm']);
 export const SITTING_COLUMNS = Object.freeze(['participantId', 'sittingId', 'skillId', 'mode', 'windowId', 'programmeCode', 'window', 'formId', 'seed',
   'startedAt', 'completedAt', 'appVersion', 'scoringVersion', 'englishFirstLanguage', 'evaluationConsent',
   // S16 (D-69): practice before a programme sitting; docs/DATA-SCHEMA.md, sittings.csv.
@@ -149,7 +154,7 @@ export function exportFilename(participantId, date, kind = 'json') {
 /** Every item of a content module by ID, from every pool, for item status. */
 function itemIndex(content) {
   const map = new Map();
-  for (const pool of ['formA', 'formB', 'practice', 'retrospective']) for (const it of content[pool] || []) map.set(it.id, it);
+  for (const pool of ['formA', 'formB', 'practice', 'retrospective', 'retired']) for (const it of content[pool] || []) map.set(it.id, it);
   return map;
 }
 
@@ -209,6 +214,7 @@ export async function responseRows(bundle, registry) {
         scoringVersion: r.scoringVersion,
         appVersion: s.appVersion,
         evaluationConsent: bundle.evaluationConsent,
+        responseScale: r.type === 'selfReport' ? itemScale(item, r.responseScale) : null,
       });
     }
   }
@@ -239,6 +245,7 @@ export function scoreRows(bundle, registry) {
       participantId: bundle.participantId, sittingId: s.id, mode: s.mode, formId: s.formId, skillId: r.skillId,
       measure, facet: facet || null, value: value === undefined ? null : value, scale: scale || null,
       scoringVersion: r.scoringVersion, evaluationConsent: bundle.evaluationConsent,
+      scaleArm: r.type === 'selfReport' ? r.responseScale : null,
     });
     if (r.type === 'selfReport') {
       const step = SELF_REPORT_STEP;

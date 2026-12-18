@@ -39,6 +39,11 @@
 //   covariates: english-reading (the reading level, as 50 + 10 z) and berlin-numeracy (0 to 4, from
 //   0.4 x critical level + noise)
 // Participants who did not agree to evaluation have rows too, which the analysis must leave out.
+// Wording factor (S18): every participant has a wording level w ~ N(0, 1), from its own stream,
+// added (PLANTED.methodWeight x w) to the facet value of every negatively keyed self-report item of
+// PLANTED.methodSkill before rounding, so the method-factor model (analysis/lib/method.js) can be
+// checked to find it there and not elsewhere. Response-scale arms (D-72) come from the participant
+// codes through the real runner; no difference between arms is planted.
 // Tasks other than CT-T2 and CT-T4 keep scripted answers, so their scores have no spread and the
 // analysis must report them as not computable, not as zero.
 // Language: every fifth participant did not answer; the others alternate "no" and "yes". Three
@@ -59,7 +64,8 @@ import { cohortResponsesCsv, cohortScoresCsv, cohortSittingsCsv } from '../src/c
 import { runScripted, registry as loadRegistry } from './export-fixture.mjs';
 
 export const SYNTHETIC_DIR = 'analysis/fixtures/synthetic';
-export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5, practiceTask: 'ct-t4', practiceShift: 1.0, readingTask: 'ct-t4', readingWeight: 0.95, skillWeight: 0.3 });
+export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5, practiceTask: 'ct-t4', practiceShift: 1.0, readingTask: 'ct-t4', readingWeight: 0.95, skillWeight: 0.3,
+  methodSkill: 'communication', methodWeight: 1.0 });
 const DAY = 86400000;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -101,6 +107,10 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
   const extRng = createRng(seed + 5);
   const extUniform = () => (extRng.int(2 ** 30) + 0.5) / 2 ** 30;
   const extNormal = () => Math.sqrt(-2 * Math.log(extUniform())) * Math.cos(2 * Math.PI * extUniform());
+  // The planted wording factor has its own stream too (S18).
+  const methodRng = createRng(seed + 6);
+  const methodUniform = () => (methodRng.int(2 ** 30) + 0.5) / 2 ** 30;
+  const methodNormal = () => Math.sqrt(-2 * Math.log(methodUniform())) * Math.cos(2 * Math.PI * methodUniform());
   const external = [];
   const order = SKILL_CATALOGUE.map((s) => s.id);
   const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
@@ -157,11 +167,15 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
       thetaRetest[id] = theta[id] + 0.3 * normal();
     }
     const level = (rec) => (windowOf.get(rec.sittingId) === 3 ? thetaRetest : theta)[skillOfSitting.get(rec.sittingId)];
+    // Wording factor (S18): one level per participant from its own stream, added to the negatively
+    // keyed items of PLANTED.methodSkill only.
+    const wording = methodNormal();
     for (const rec of all.selfReport) {
       for (const x of rec.responses) {
         const it = items.get(x.itemId);
         if (!it || !Number.isInteger(x.response)) continue;
-        const v = clamp(Math.round(3 + 1.1 * level(rec) + 0.8 * normal()), 1, 5);
+        const method = it.keying === '-' && rec.skillId === PLANTED.methodSkill ? PLANTED.methodWeight * wording : 0;
+        const v = clamp(Math.round(3 + 1.1 * level(rec) + method + 0.8 * normal()), 1, 5);
         x.response = it.keying === '-' ? 6 - v : v;
       }
     }

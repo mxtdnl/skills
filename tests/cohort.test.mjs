@@ -174,16 +174,25 @@ test('bins follow the scale', () => {
 test('item analysis: keyed self-report matrices and task correctness, one row per participant per form', async () => {
   const ps = evaluationSet(cohort);
   const scales = await A.buildScales(ps, fx.registry);
-  const sr = scales.find((s) => s.skillId === 'critical' && s.step === 'self-report' && s.formId === 'A' && s.facet === 'CT1');
+  // Self-report scales come one per response-scale arm (S18, D-72); the fixture has both arms.
+  const srs = scales.filter((s) => s.skillId === 'critical' && s.step === 'self-report' && s.formId === 'A' && s.facet === 'CT1');
+  assert.deepEqual(srs.map((s) => s.responseScale), ['agreement', 'frequency']);
+  assert.match(srs[1].label, /, frequency scale$/);
   const takingA = ps.filter((p) => p.records.sitting.some((s) => s.skillId === 'critical' && s.formId === 'A'));
-  assert.equal(sr.respondents, takingA.length);
+  assert.equal(srs[0].respondents + srs[1].respondents, takingA.length, 'every respondent in exactly one arm');
+  const sr = srs.find((s) => s.respondents > 0);
+  const armOf = (p) => p.records.selfReport.find((r) => r.skillId === 'critical' && p.records.sitting.some((s) => s.id === r.sittingId && s.formId === 'A')).responseScale;
+  const inArm = takingA.filter((p) => armOf(p) === sr.responseScale);
+  assert.equal(sr.respondents, inArm.length);
   assert.deepEqual(sr.items.map((i) => i.keying), ['+', '-', '+', '-'], 'set A then set B (D-1)');
   // The matrix is the keyed latest answer: check one cell against the raw response.
-  const p0 = takingA[0];
-  const sitting = p0.records.sitting.find((s) => s.skillId === 'critical' && s.formId === 'A');
-  const rec = p0.records.selfReport.find((r) => r.sittingId === sitting.id);
+  const q0 = inArm[0];
+  const qs = q0.records.sitting.find((s) => s.skillId === 'critical' && s.formId === 'A');
+  const rec = q0.records.selfReport.find((r) => r.sittingId === qs.id);
   const last = rec.responses.filter((x) => x.itemId === sr.items[1].id).at(-1).response;
   assert.equal(sr.matrix[0][1], 6 - last, 'negatively keyed item reversed');
+  const p0 = takingA[0];
+  const sitting = p0.records.sitting.find((s) => s.skillId === 'critical' && s.formId === 'A');
   const a = A.analyseScale(sr);
   assert.equal(a.alpha, cronbachAlpha(sr.matrix));
   assert.equal(a.note, A.DESCRIPTIVE_NOTE);

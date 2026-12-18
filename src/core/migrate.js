@@ -147,6 +147,23 @@ function v6to7(b) {
 }
 
 /**
+ * Version 7 to 8 (S18, D-72): every self-report records its response-scale arm, `responseScale`.
+ * Every self-report before version 8 was shown on the agreement scale alone, so each gets
+ * `responseScale: "agreement"`: a fact about what was shown, not a reconstruction. In-progress
+ * self-reports resume on the agreement scale. Other records are unchanged.
+ * @param {Bundle} b
+ * @returns {Bundle}
+ */
+function v7to8(b) {
+  const r = b.records || {};
+  const records = { ...r };
+  if (r.selfReport) {
+    records.selfReport = r.selfReport.map((x) => (x && x.responseScale === undefined ? { ...x, responseScale: 'agreement' } : x));
+  }
+  return { ...b, schemaVersion: 8, records };
+}
+
+/**
  * The real migration chain.
  * @type {Migration[]}
  */
@@ -157,6 +174,7 @@ export const MIGRATIONS = [
   { from: 4, to: 5, describe: 'optional activeMs on task attempts and self-reports; no change to existing records', migrate: v4to5 },
   { from: 5, to: 6, describe: 'programme.end on programme sittings, true at an even window as before', migrate: v5to6 },
   { from: 6, to: 7, describe: 'practiceExposure on programme sittings, null (not recorded) for existing ones', migrate: v6to7 },
+  { from: 7, to: 8, describe: 'responseScale on self-reports, "agreement" for existing ones', migrate: v7to8 },
 ];
 
 /**
