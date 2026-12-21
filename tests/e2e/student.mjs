@@ -345,9 +345,17 @@ export async function playStep(page, { io, checker, label, reload }) {
         await page.locator('.step-complete').waitFor();
         continue;
       }
-      // Share every fact only you hold, ask each teammate about each option, then propose.
-      for (let k = 0; k < 10; k++) {
-        const share = page.locator('.team-fact button', { hasText: /^Share$/ });
+      // S21: ask the first teammate for new facts, share two facts, then ask teammate-option pairs
+      // in order until the turns are used up (every pair no longer fits), then propose.
+      const steerWho = page.locator('#team-steer-who');
+      if (await steerWho.count() && !(await page.locator('.team-line[data-kind="steered"]').count())) {
+        await io.select(page, steerWho, 0);
+        const lines = await page.locator('.team-line').count();
+        await io.press(page, page.getByRole('button', { name: 'Ask for new facts' }));
+        await until(page, (l) => document.querySelectorAll('.team-line').length > l, lines);
+      }
+      for (let k = 0; k < 2; k++) {
+        const share = page.locator('.team-fact button:not([disabled])', { hasText: /^Share$/ });
         if (!(await share.count())) break;
         await io.press(page, share.first());
         await page.waitForTimeout(80);
@@ -355,16 +363,25 @@ export async function playStep(page, { io, checker, label, reload }) {
       if (!reloaded) { await reloadAndCompare(page, io, label); reloaded = true; }
       const who = page.locator('#team-ask-who');
       const about = page.locator('#team-ask-about');
+      const askBtn = page.getByRole('button', { name: 'Ask', exact: true });
       const nWho = await who.locator('option').count();
       const nAbout = await about.locator('option').count();
+      let asked = 0;
       for (let w = 0; w < nWho; w++) {
         for (let a = 0; a < nAbout; a++) {
+          if (await askBtn.isDisabled()) break;
           await io.select(page, who, w);
           await io.select(page, about, a);
           const lines = await page.locator('.team-line').count();
-          await io.press(page, page.getByRole('button', { name: 'Ask', exact: true }));
+          await io.press(page, askBtn);
           await until(page, (l) => document.querySelectorAll('.team-line').length > l, lines);
+          asked += 1;
         }
+      }
+      // With a turn limit (cases started since S21), not every pair can be asked.
+      if (await page.locator('.team-turns').count()) {
+        assert.ok(asked < nWho * nAbout, `${label}: ${asked} questions for ${nWho * nAbout} pairs`);
+        await page.locator('.team-turns', { hasText: 'You have used all your turns' }).waitFor();
       }
       await checker.check(`${label} (discussion)`);
       const propose = page.locator('#team-propose');

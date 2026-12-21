@@ -22,7 +22,8 @@ const manifest = skillManifest('collaboration', {
   loadResults: () => import('../../../content/collaboration/results.js'),
   report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
-  // Neither task is timed. CO-T2 has two cases since S20 (modelled 13.0 minutes, docs/TIMING.md).
+  // Neither task is timed. CO-T2 has two cases since S20 (modelled 13.0 minutes); since S21 a turn
+  // limit per case (modelled 11.1 minutes, docs/TIMING.md).
   tasks: [
     {
       id: 'co-t1', label: 'Team situations', type: 'situational-judgement', estMinutes: 10, facets: ['CO1', 'CO2', 'CO3'],
@@ -32,7 +33,7 @@ const manifest = skillManifest('collaboration', {
       unscoredNote: DISABLED_MESSAGE,
     },
     {
-      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 13, facets: ['CO1'],
+      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 12, facets: ['CO1'],
       multiStimulus: true,
       loadContent: () => import('../../../content/collaboration/co-t2.js'),
       mount: team.mount, score: teamScore,
@@ -43,7 +44,7 @@ const manifest = skillManifest('collaboration', {
 /** Shown on the results page of this skill (src/app/views/results.js). */
 manifest.resultsNote = {
   title: 'What these results can and cannot show',
-  text: 'These tasks show how you judge team situations and how you share and ask for information with scripted teammates. They cannot show how you actually work in a real group. Real collaborative skill is best shown through feedback from the people you work with, such as structured peer evaluation of real group work. Peer evaluation is planned for a later version, linked to Hult\'s own systems.',
+  text: 'These tasks show what you know about effective responses in team situations, and how you share and ask for information with scripted teammates. They cannot show how you actually work in a real group. Real collaborative skill is best shown through feedback from the people you work with, such as structured peer evaluation of real group work. Peer evaluation is planned for a later version, linked to Hult\'s own systems.',
 };
 
 export default manifest;

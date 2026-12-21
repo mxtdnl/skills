@@ -1,4 +1,4 @@
-// What the collaboration results show (S11). CO-T1 shows nothing while its keys are placeholders
+// What the collaboration results show (S11; S21 for CO-T1's wording and the CO-T2 rule note). CO-T1 shows nothing while its keys are placeholders
 // (its unscoredNote is shown instead). CO-T2 shows its scores separately, never combined; pooling
 // is the headline and the summary indicator, listed first (D-36, D-41, decided 2026-12-17). docs/SCORING.md, Collaboration tasks.
 
@@ -6,15 +6,20 @@ import { pct, dec1 } from '../../report/format.js';
 
 export const report = {
   'co-t1': {
+    // S21: CO-T1 is described as knowledge of effective team responses, not as how the student
+    // behaves (audit/PSYCHOMETRIC-REVIEW.md 3.1). The headline is the standardised agreement
+    // (D-38, decided by the owner 2026-12-21); the distance agreement is shown beside it.
     indicators: [
-      { key: 'agreement', kind: 'proportion', summary: true, label: 'Agreement with experienced staff',
-        describe: (v) => `Your ratings agreed with the ratings of experienced staff ${pct(v)} of the way, where 100% is exact agreement.` },
-      { key: 'CO1', facet: 'CO1', kind: 'proportion', label: 'Sharing information situations',
-        describe: (v) => `Agreement on situations about sharing information: ${pct(v)}.` },
-      { key: 'CO2', facet: 'CO2', kind: 'proportion', label: 'Coordination situations',
-        describe: (v) => `Agreement on situations about coordinating work: ${pct(v)}.` },
-      { key: 'CO3', facet: 'CO3', kind: 'proportion', label: 'Disagreement and feedback situations',
-        describe: (v) => `Agreement on situations about disagreement and feedback: ${pct(v)}.` },
+      { key: 'zAgreement', kind: 'mean', min: -1, max: 1, summary: true, label: 'Knowledge of effective team responses',
+        describe: (v) => `How closely the order of your effectiveness ratings matched the order given by experienced staff, from -1 (the opposite order) to 1 (the same order): ${dec1(v)} on average. 0 is what rating at random would give. This shows what you know about effective responses in team situations, not how you act in a team.` },
+      { key: 'zCO1', facet: 'CO1', kind: 'mean', min: -1, max: 1, label: 'Knowledge: sharing information situations',
+        describe: (v) => `Match with experienced staff on situations about sharing information: ${dec1(v)}, from -1 to 1.` },
+      { key: 'zCO2', facet: 'CO2', kind: 'mean', min: -1, max: 1, label: 'Knowledge: coordination situations',
+        describe: (v) => `Match with experienced staff on situations about coordinating work: ${dec1(v)}, from -1 to 1.` },
+      { key: 'zCO3', facet: 'CO3', kind: 'mean', min: -1, max: 1, label: 'Knowledge: disagreement and feedback situations',
+        describe: (v) => `Match with experienced staff on situations about disagreement and feedback: ${dec1(v)}, from -1 to 1.` },
+      { key: 'agreement', kind: 'proportion', label: 'Closeness of your ratings to those of experienced staff',
+        describe: (v) => `Your effectiveness ratings were ${pct(v)} of the way to exact agreement with the ratings of experienced staff. This also depends on how high or low you rate in general, so the match above is the main result.` },
     ],
   },
   'co-t2': {
@@ -39,6 +44,10 @@ export const report = {
     ],
     // Explained only here, after an assessment, never in practice or in the task (D-37); and, in an
     // evaluation cohort, only after the end sitting (S16, D-69).
-    ruleNotes: () => ['How the scripted teammates worked: each teammate told a fact that only they knew when you asked them about the option it concerned, and not otherwise. Their first views were based on the facts everyone already knew.'],
+    ruleNotes: () => [
+      'How the scripted teammates worked: each teammate told a fact that only they knew when you asked them about the option it concerned, and not otherwise. Their first views were based on the facts everyone already knew.',
+      // S21: the repeats and steering (team-model.js, rules 2).
+      'When you asked about an option, a teammate sometimes repeated a fact that everyone already knew, instead of telling something new. After you asked a teammate for new facts, that teammate stopped repeating facts.',
+    ],
   },
 };

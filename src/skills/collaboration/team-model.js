@@ -1,6 +1,7 @@
 // CO-T2 hidden-profile team task: the scripted teammates, the case validator and the scores
-// (docs/SCORING.md, Collaboration tasks; scoringVersion 1.5.0-draft). Pure functions, shared by the
-// task component (team.js) and scoring, so the screen and the score always agree.
+// (docs/SCORING.md, Collaboration tasks; scoringVersion 1.5.0-draft; turn limit, repeats and
+// steering since 1.11.0-draft, S21). Pure functions, shared by the task component (team.js) and
+// scoring, so the screen and the score always agree.
 //
 // The teammates are scripted, and the task says so (audit F-1). Their behaviour is fixed:
 //   - Each opens with one line about the common facts (content/collaboration/co-t2.js).
@@ -22,13 +23,68 @@
 //
 // Responses (src/skills/collaboration/team.js), one per action, in order, all with the case's
 // item ID:
+//   { kind: 'start', rules, turnLimit, repeatRate, seed }  S21: recorded when the discussion
+//                                        starts; the rules the case was played under (below)
 //   { kind: 'share', fact }              the student shares one of their facts
 //   { kind: 'ask', teammate, option }    the student asks a teammate about an option
+//   { kind: 'steer', teammate }          S21: the student asks a teammate to tell only new facts
 //   { kind: 'propose', option }          the student proposes a decision
 //   { kind: 'finish' }                   the student ends without a team decision
 // Actions after a decision (or a finish) are ignored.
+//
+// Rules 2 (S21, audit/PSYCHOMETRIC-REVIEW.md 3.1), for a case whose first response is a valid
+// start response. Before S21 there was no start response, and such a case replays under rules 1
+// exactly as before (no turn limit, no repeats, steering ignored), so its scores are unchanged.
+//   - Turn limit. Sharing, asking and steering each use one turn; at most turnLimit turns per case
+//     (shown to the student). Further shares, questions and steers are ignored. Proposing and
+//     finishing use no turn, so the team can always still decide.
+//   - Repeats. Asked about an option, a teammate who has not been steered sometimes repeats a
+//     common fact about that option that nobody has said aloud yet, instead of answering: with
+//     probability repeatRate, drawn from the case's seed, the teammate, the option and how often
+//     that pair has been asked before (seedFromString, mulberry32). The draw is deterministic, so
+//     a replay of the stored actions gives the same discussion.
+//   - Steering. After { kind: 'steer', teammate } that teammate never repeats a common fact again
+//     in the case. Steering a teammate twice does nothing and uses no turn.
+// turnLimit, repeatRate and seed are stored in the start response, so a later change to TEAM_RULES
+// (the values are placeholders until the pilot, D-92, D-93) never changes how a stored case replays.
 
 import { multiStimulusScore } from '../common/stimuli.js';
+import { createRng, seedFromString } from '../../core/rng.js';
+
+/**
+ * The rules a new case is played under (S21). PLACEHOLDER: turn limits and the repeat rate are
+ * provisional, to be set from the pilot (docs/OPEN-DECISIONS.md D-92, D-93). An assessment case
+ * has three teammates and three options (9 teammate-option pairs), so 8 turns cannot cover them
+ * all, even without sharing; the practice case has two teammates (6 pairs) and 5 turns.
+ */
+export const TEAM_RULES = Object.freeze({
+  status: 'PLACEHOLDER: turn limits and repeat rate to be set from the pilot (D-92, D-93)',
+  rules: 2,
+  turnLimit: 8,
+  practiceTurnLimit: 5,
+  repeatRate: 0.5,
+});
+
+/**
+ * The start response of a new case (S21): the rules it is played under.
+ * @param {'assessment' | 'practice'} mode
+ * @param {number} seed  a uint32 drawn from the sitting's seed (team.js: ctx.rngFor)
+ */
+export const startResponse = (mode, seed) => ({
+  kind: 'start',
+  rules: TEAM_RULES.rules,
+  turnLimit: mode === 'practice' ? TEAM_RULES.practiceTurnLimit : TEAM_RULES.turnLimit,
+  repeatRate: TEAM_RULES.repeatRate,
+  seed: seed >>> 0,
+});
+
+const validStart = (x) => x && x.kind === 'start' && x.rules === 2 && Number.isInteger(x.turnLimit) && x.turnLimit > 0
+  && typeof x.repeatRate === 'number' && x.repeatRate >= 0 && x.repeatRate <= 1 && Number.isInteger(x.seed) && x.seed >= 0;
+
+/** Whether a teammate repeats a common fact on the k-th question (from 0) about an option. */
+export function repeatDraw(seed, teammate, option, k, repeatRate) {
+  return createRng(seedFromString(`${seed}:${teammate}:${option}:${k}`)).next() < repeatRate;
+}
 
 export const YOU = 'you';
 export const COMMON = 'all';
@@ -106,7 +162,9 @@ export function validateCase(item) {
  * @param {{ itemId: string, response: any }[]} itemResponses
  * @returns {{
  *   log: object[], sharedByYou: string[], revealed: string[], asked: string[], questions: number,
- *   proposals: number, decision: string | null, finished: boolean, discussed: Set<string>
+ *   proposals: number, decision: string | null, finished: boolean, discussed: Set<string>,
+ *   rules: 1 | 2, started: boolean, turnLimit: number | null, turnsUsed: number,
+ *   turnsLeft: number | null, steered: string[], repeated: string[]
  * }}
  */
 export function replay(item, itemResponses) {
@@ -114,24 +172,60 @@ export function replay(item, itemResponses) {
   const options = new Set(item.options.map((o) => o.id));
   const mates = new Set(item.teammates.map((t) => t.id));
   const discussed = new Set(item.facts.filter(isCommon).map((f) => f.id));
-  const state = { log: [], sharedByYou: [], revealed: [], asked: [], questions: 0, proposals: 0, decision: null, finished: false, discussed };
+  const state = {
+    log: [], sharedByYou: [], revealed: [], asked: [], questions: 0, proposals: 0, decision: null, finished: false, discussed,
+    rules: 1, started: false, turnLimit: null, turnsUsed: 0, turnsLeft: null, steered: [], repeated: [],
+  };
+  // Rules 2: common facts said aloud (shared or repeated), questions per pair, the rule values.
+  const said = new Set();
+  const askedTimes = new Map();
+  let rules = null;
+  let acted = false;
+  const turnFree = () => !rules || state.turnsUsed < rules.turnLimit;
+  const useTurn = () => { if (rules) { state.turnsUsed += 1; state.turnsLeft = rules.turnLimit - state.turnsUsed; } };
   for (const t of item.teammates) state.log.push({ who: t.id, kind: 'opening' });
   for (const r of itemResponses || []) {
     if (state.finished) break;
     if (!r || r.itemId !== item.id || !r.response || typeof r.response !== 'object') continue;
     const x = r.response;
+    if (x.kind === 'start') {
+      // Only a valid start before any other action sets the rules.
+      state.started = true;
+      if (!acted && !rules && validStart(x)) {
+        rules = { turnLimit: x.turnLimit, repeatRate: x.repeatRate, seed: x.seed };
+        state.rules = 2;
+        state.turnLimit = x.turnLimit;
+        state.turnsLeft = x.turnLimit;
+      }
+      continue;
+    }
+    acted = true;
+    state.started = true;
     if (x.kind === 'share') {
       const f = facts.get(x.fact);
-      if (!f || !(isCommon(f) || f.heldBy === YOU) || state.sharedByYou.includes(f.id)) continue;
+      if (!f || !(isCommon(f) || f.heldBy === YOU) || state.sharedByYou.includes(f.id) || !turnFree()) continue;
+      useTurn();
       state.sharedByYou.push(f.id);
       discussed.add(f.id);
+      if (isCommon(f)) said.add(f.id);
       state.log.push({ who: YOU, kind: 'share', fact: f.id });
     } else if (x.kind === 'ask') {
-      if (!mates.has(x.teammate) || !options.has(x.option)) continue;
+      if (!mates.has(x.teammate) || !options.has(x.option) || !turnFree()) continue;
+      useTurn();
       state.questions += 1;
       const pair = `${x.teammate}:${x.option}`;
       if (!state.asked.includes(pair)) state.asked.push(pair);
       state.log.push({ who: YOU, kind: 'ask', teammate: x.teammate, option: x.option });
+      const k = askedTimes.get(pair) || 0;
+      askedTimes.set(pair, k + 1);
+      const repeat = rules && !state.steered.includes(x.teammate)
+        ? item.facts.find((f) => isCommon(f) && f.option === x.option && !said.has(f.id)) : null;
+      if (repeat && repeatDraw(rules.seed, x.teammate, x.option, k, rules.repeatRate)) {
+        said.add(repeat.id);
+        state.repeated.push(repeat.id);
+        state.log.push({ who: x.teammate, kind: 'repeat', fact: repeat.id });
+        continue;
+      }
       const next = item.facts.find((f) => f.heldBy === x.teammate && f.option === x.option && !discussed.has(f.id));
       if (next) {
         discussed.add(next.id);
@@ -140,6 +234,13 @@ export function replay(item, itemResponses) {
       } else {
         state.log.push({ who: x.teammate, kind: 'nothing', option: x.option });
       }
+    } else if (x.kind === 'steer') {
+      // Rules 2 only; a teammate already steered is not steered again.
+      if (!rules || !mates.has(x.teammate) || state.steered.includes(x.teammate) || !turnFree()) continue;
+      useTurn();
+      state.steered.push(x.teammate);
+      state.log.push({ who: YOU, kind: 'steer', teammate: x.teammate });
+      state.log.push({ who: x.teammate, kind: 'steered' });
     } else if (x.kind === 'propose') {
       if (!options.has(x.option)) continue;
       const replier = item.teammates[state.proposals % item.teammates.length].id;
@@ -174,6 +275,12 @@ export function replay(item, itemResponses) {
  *   proposals             decisions proposed
  *   decided               1 if the team reached a decision, else 0
  *   decisionCorrect       1 if the team's decision is the best option on all the facts, else 0
+ * Since 1.11.0-draft (S21), a case played under rules 2 also has:
+ *   turns                 turns used (shares, questions and steers)
+ *   turnLimit             the case's turn limit
+ *   steers                teammates asked to tell only new facts
+ *   repeats               common facts the teammates repeated instead of answering
+ * A case from before S21 (rules 1) has exactly the fields it had, so its scores are unchanged.
  * rawScore is decisionCorrect. No field is combined with another (the headline CO1 score is D-36).
  * @param {object} item  one case
  * @param {{ itemId: string, response: any }[]} responses  the case's actions, in order
@@ -197,6 +304,7 @@ export function scoreCase(item, responses) {
       proposals: s.proposals,
       decided: s.decision !== null ? 1 : 0,
       decisionCorrect: correct,
+      ...(s.rules === 2 ? { turns: s.turnsUsed, turnLimit: s.turnLimit, steers: s.steered.length, repeats: s.repeated.length } : {}),
     },
   };
 }

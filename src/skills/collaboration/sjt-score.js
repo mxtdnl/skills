@@ -1,11 +1,24 @@
 // Scoring for CO-T1, the collaboration situational judgement test (docs/SCORING.md, Collaboration
-// tasks; scoringVersion 1.5.0-draft). Pure functions of the attempt's raw responses and the form.
+// tasks; scoringVersion 1.5.0-draft, standardised scoring since 1.11.0-draft). Pure functions of the
+// attempt's raw responses and the form.
 //
 // The student rates each of four responses to a situation from 1 (not effective) to 4 (very
 // effective). The key of each response is an expert panel's effectiveness rating on the same scale
 // (docs/OPEN-DECISIONS.md D-4). Agreement with the key for one situation is
 //   1 - (mean over the four responses of |rating - key|) / 3
 // so 1 is exact agreement and 0 the largest possible distance. Scores are means over situations.
+//
+// Standardised agreement (S21, D-38, decided by the owner 2026-12-21: standardised ratings). The
+// distance above depends on how high (elevation) and how spread out (scatter) a student's ratings
+// are, not only on their order (McDaniel, Psotka, Legree, Yost & Weekley, 2011). For one situation,
+// the student's four ratings and the four keys are each turned into z-scores within the situation
+// (population standard deviation), and the situation's value is the mean product of the two
+// z-scores, which is the Pearson correlation of ratings and keys, from -1 to 1. It does not change
+// when every rating is shifted up or down (elevation) or spread out or pulled in (scatter). A
+// situation rated all the same has no order to compare and scores 0 (PROVISIONAL, D-91); a
+// situation whose keys are all the same cannot be standardised and is left out. Random rating
+// scores 0 on average (exactly: for any non-constant key, the mean over every rating pattern is 0).
+// zAgreement is the headline; the distance agreement is kept beside it.
 //
 // Until every key on a form is a number from 1 to 4, scoring is disabled: the agreement fields are
 // null and rawScore is null. Only the counts are filled in. The raw ratings are stored, so the
@@ -57,6 +70,30 @@ export function itemAgreement(ratings, item) {
   return 1 - d / (SCALE.max - SCALE.min);
 }
 
+/** Population z-scores of a list of numbers, or null when they are all the same. */
+function zScores(xs) {
+  const m = mean(xs);
+  const sd = Math.sqrt(mean(xs.map((x) => (x - m) ** 2)));
+  return sd > 0 ? xs.map((x) => (x - m) / sd) : null;
+}
+
+/** Value of a situation rated all the same (no order to compare). PROVISIONAL (D-91). */
+export const FLAT_STANDARDISED = 0;
+
+/**
+ * Standardised agreement of one item's ratings with its keys (S21, D-38): the correlation of the
+ * ratings with the keys within the situation, -1 to 1. FLAT_STANDARDISED if every rating is the
+ * same; null if a rating or key is missing or every key is the same.
+ */
+export function itemStandardised(ratings, item) {
+  if (!ratings || !itemKeyed(item) || !ratings.every(isRating)) return null;
+  const zk = zScores(item.options.map((o) => o.key));
+  if (!zk) return null;
+  const zr = zScores(ratings);
+  if (!zr) return FLAT_STANDARDISED;
+  return mean(zr.map((z, i) => z * zk[i]));
+}
+
 /**
  * Pure: depends only on the attempt's responses and the form's items.
  * @param {{ itemResponses: { itemId: string, response: any }[] }} attempt
@@ -71,12 +108,24 @@ export function score(attempt, form) {
   const flatItems = answered.filter((it) => new Set(ratings.get(it.id)).size === 1).length;
   const counts = { answered: answered.length, flatItems, keysReady: formKeyed(form) ? 1 : 0 };
   if (!counts.keysReady) {
-    return { rawScore: null, score: { agreement: null, CO1: null, CO2: null, CO3: null, ...counts } };
+    return {
+      rawScore: null,
+      score: { zAgreement: null, zCO1: null, zCO2: null, zCO3: null, agreement: null, CO1: null, CO2: null, CO3: null, ...counts },
+    };
   }
-  const per = answered.map((it) => ({ facet: it.facet, a: itemAgreement(ratings.get(it.id), it) }));
-  const facet = (code) => mean(per.filter((p) => p.facet === code).map((p) => p.a));
+  const per = answered.map((it) => ({ facet: it.facet, a: itemAgreement(ratings.get(it.id), it), z: itemStandardised(ratings.get(it.id), it) }));
+  const of = (field, code) => {
+    const xs = per.filter((p) => (code ? p.facet === code : true) && p[field] !== null).map((p) => p[field]);
+    return mean(xs);
+  };
+  const zs = per.filter((p) => p.z !== null);
   return {
-    rawScore: per.reduce((s, p) => s + p.a, 0),
-    score: { agreement: mean(per.map((p) => p.a)), CO1: facet('CO1'), CO2: facet('CO2'), CO3: facet('CO3'), ...counts },
+    // Since 1.11.0-draft rawScore is the sum of the standardised situation values (D-38).
+    rawScore: zs.length ? zs.reduce((s, p) => s + p.z, 0) : null,
+    score: {
+      zAgreement: of('z'), zCO1: of('z', 'CO1'), zCO2: of('z', 'CO2'), zCO3: of('z', 'CO3'),
+      agreement: of('a'), CO1: of('a', 'CO1'), CO2: of('a', 'CO2'), CO3: of('a', 'CO3'),
+      ...counts,
+    },
   };
 }

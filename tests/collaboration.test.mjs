@@ -144,7 +144,9 @@ test('CO-T1: scoring is disabled while keys are placeholders; ratings and counts
   const responses = t1.formA.map((it) => rate(it.id, [4, 3, 1, 4]));
   const s = sjt.score({ itemResponses: responses }, t1.formA);
   assert.equal(s.rawScore, null);
-  assert.deepEqual(s.score, { agreement: null, CO1: null, CO2: null, CO3: null, answered: 10, flatItems: 0, keysReady: 0 });
+  assert.deepEqual(s.score, {
+    zAgreement: null, zCO1: null, zCO2: null, zCO3: null, agreement: null, CO1: null, CO2: null, CO3: null, answered: 10, flatItems: 0, keysReady: 0,
+  });
   assert.match(sjt.DISABLED_MESSAGE, /not scored yet/i);
   assert.equal(collaboration.tasks[0].unscoredNote, sjt.DISABLED_MESSAGE);
 });
@@ -199,6 +201,80 @@ test('adversarial: straight-lining and random rating do not reach the agreement 
   for (let n = 0; n < N; n++) total += sjt.score({ itemResponses: form.map((it) => rate(it.id, [0, 1, 2, 3].map(() => 1 + rng.int(4)))) }, form).score.agreement;
   // Expected |random - key| for keys 1..4 averages 1.25, so agreement 1 - 1.25/3
   close(total / N, 1 - 1.25 / 3, 0.01, 'random rating');
+});
+
+// ------------------------------------------------------------------ CO-T1 standardised scoring (S21, D-38)
+
+test('CO-T1 (S21): standardised agreement is the correlation of ratings and keys within each situation', () => {
+  const form = keyed(t1.formA, (i, j) => [4, 2, 1, 3][j]);
+  const it = form[0];
+  // Ratings in the key's order: 1. Reversed: -1.
+  assert.ok(Math.abs(sjt.itemStandardised([4, 2, 1, 3], it) - 1) < 1e-12);
+  assert.ok(Math.abs(sjt.itemStandardised([1, 3, 4, 2], it) + 1) < 1e-12);
+  // By hand: ratings 3, 3, 1, 2 (mean 2.25, SD sqrt(0.6875)); keys 4, 2, 1, 3 (mean 2.5, SD sqrt(1.25)).
+  // Cross-products of deviations: 0.75*1.5 + 0.75*-0.5 + -1.25*-1.5 + -0.25*0.5 = 2.5; mean 0.625;
+  // r = 0.625 / sqrt(0.6875 * 1.25) = 0.6742...
+  assert.ok(Math.abs(sjt.itemStandardised([3, 3, 1, 2], it) - 0.625 / Math.sqrt(0.6875 * 1.25)) < 1e-12);
+  // All the same: no order, FLAT_STANDARDISED (0). Keys all the same: left out (null).
+  assert.equal(sjt.itemStandardised([2, 2, 2, 2], it), sjt.FLAT_STANDARDISED);
+  assert.equal(sjt.FLAT_STANDARDISED, 0);
+  assert.equal(sjt.itemStandardised([1, 2, 3, 4], keyed(t1.formA, () => 3)[0]), null);
+  assert.equal(sjt.itemStandardised([1, 2, null, 4], it), null);
+  // Whole form: zAgreement the mean, facets the means of their situations, rawScore the sum.
+  const s = sjt.score({ itemResponses: form.map((x) => rate(x.id, x.facet === 'CO2' ? [1, 3, 4, 2] : [4, 2, 1, 3])) }, form);
+  assert.ok(Math.abs(s.score.zCO1 - 1) < 1e-12 && Math.abs(s.score.zCO3 - 1) < 1e-12 && Math.abs(s.score.zCO2 + 1) < 1e-12);
+  assert.ok(Math.abs(s.score.zAgreement - (6 - 4) / 10) < 1e-12);
+  assert.ok(Math.abs(s.rawScore - 2) < 1e-12);
+  assert.equal(typeof s.score.agreement, 'number', 'the distance agreement is kept beside it');
+});
+
+test('CO-T1 (S21): elevation and scatter change the distance agreement but not the standardised agreement', () => {
+  // Elevation: the same order given one point higher. Keys 3, 2, 1, 2; ratings 3, 2, 1, 2 and 4, 3, 2, 3.
+  const three = keyed(t1.formA, (i, j) => [3, 2, 1, 2][j]);
+  const exact = sjt.score({ itemResponses: three.map((x) => rate(x.id, [3, 2, 1, 2])) }, three).score;
+  const higher = sjt.score({ itemResponses: three.map((x) => rate(x.id, [4, 3, 2, 3])) }, three).score;
+  assert.ok(higher.agreement < exact.agreement, 'elevation lowers the distance agreement');
+  assert.ok(Math.abs(higher.zAgreement - exact.zAgreement) < 1e-12, 'elevation leaves the standardised agreement unchanged');
+  assert.ok(Math.abs(exact.zAgreement - 1) < 1e-12);
+  // Scatter: the same order given over a narrower range. Keys 4, 1, 4, 1; ratings 4, 1, 4, 1 and 3, 2, 3, 2.
+  const wide = keyed(t1.formA, (i, j) => (j % 2 ? 1 : 4));
+  const full = sjt.score({ itemResponses: wide.map((x) => rate(x.id, [4, 1, 4, 1])) }, wide).score;
+  const narrow = sjt.score({ itemResponses: wide.map((x) => rate(x.id, [3, 2, 3, 2])) }, wide).score;
+  assert.ok(narrow.agreement < full.agreement, 'narrower ratings lower the distance agreement');
+  assert.ok(Math.abs(narrow.zAgreement - full.zAgreement) < 1e-12, 'scatter leaves the standardised agreement unchanged');
+  // On every situation of a keyed form: 1, 2, 1, 2 and its shifted and spread versions (each a
+  // positive linear change of it) have the same standardised value.
+  const form = keyed(t1.formA, (i, j) => [[4, 2, 1, 3], [1, 3, 4, 2], [3, 4, 2, 1]][i % 3][j]);
+  for (const it of form) {
+    const base = sjt.itemStandardised([1, 2, 1, 2], it);
+    for (const variant of [[2, 3, 2, 3], [3, 4, 3, 4], [1, 4, 1, 4], [2, 4, 2, 4]]) {
+      assert.ok(Math.abs(sjt.itemStandardised(variant, it) - base) < 1e-12, `${it.id}: ${variant}`);
+    }
+  }
+});
+
+test('CO-T1 (S21): random rating centres on 0 for the standardised agreement (exactly, over every rating pattern)', () => {
+  const keySets = [[4, 2, 1, 3], [1, 1, 4, 2], [3, 3, 3, 1], [2, 3, 2, 3]];
+  for (const k of keySets) {
+    const item = { id: 'X', options: k.map((key) => ({ key })) };
+    let total = 0;
+    let n = 0;
+    for (let p = 0; p < 256; p++) {
+      const ratings = [0, 1, 2, 3].map((j) => 1 + ((p >> (2 * j)) & 3));
+      total += sjt.itemStandardised(ratings, item);
+      n += 1;
+    }
+    assert.ok(Math.abs(total / n) < 1e-12, `keys ${k}: mean over all 256 patterns ${total / n}`);
+  }
+  // Simulated random raters on a keyed form: the mean is near 0, and straight-lining scores 0.
+  const keys = (i, j) => [[4, 2, 1, 3], [1, 3, 4, 2], [3, 4, 2, 1]][i % 3][j];
+  const form = keyed(t1.formA, keys);
+  const rng = createRng(23);
+  let sum = 0;
+  const N = 4000;
+  for (let n = 0; n < N; n++) sum += sjt.score({ itemResponses: form.map((it) => rate(it.id, [0, 1, 2, 3].map(() => 1 + rng.int(4)))) }, form).score.zAgreement;
+  close(sum / N, 0, 0.01, 'random rating');
+  for (const v of [1, 2, 3, 4]) assert.equal(sjt.score({ itemResponses: form.map((it) => rate(it.id, [v, v, v, v])) }, form).score.zAgreement, 0);
 });
 
 // ------------------------------------------------------------------ CO-T2 content
@@ -376,6 +452,149 @@ test('CO-T2: asking every teammate without sharing can still find the best optio
     assert.equal(s.decisionCorrect, 1, item.id);
     assert.equal(s.sharedOwnProportion, 0, item.id);
     assert.ok(s.pooling < 1, item.id);
+  }
+});
+
+// ------------------------------------------------------------------ CO-T2 turn limit, repeats, steering (S21)
+
+const start = (item, seed, over = {}) => act(item, { ...team.startResponse(item.id.includes('-P') ? 'practice' : 'assessment', seed), ...over });
+const steer = (item, teammate) => act(item, { kind: 'steer', teammate });
+/** Every teammate-option pair once, in content order. */
+const everyPair = (item) => item.teammates.flatMap((t) => item.options.map((o) => ask(item, t.id, o.id)));
+
+test('CO-T2 (S21): the rules are stored in the start response; TEAM_RULES values are placeholders', () => {
+  assert.match(team.TEAM_RULES.status, /^PLACEHOLDER: /);
+  assert.deepEqual(team.startResponse('assessment', 7), { kind: 'start', rules: 2, turnLimit: 8, repeatRate: 0.5, seed: 7 });
+  assert.equal(team.startResponse('practice', 7).turnLimit, 5);
+  const item = t2.formA[0];
+  const s = team.replay(item, [start(item, 1)]);
+  assert.equal(s.rules, 2);
+  assert.equal(s.turnLimit, 8);
+  assert.equal(s.turnsLeft, 8);
+  assert.equal(s.started, true);
+  // A start after another action, an invalid start, or no start: the rules before S21.
+  assert.equal(team.replay(item, [share(item, 'u1'), start(item, 1)]).rules, 1);
+  assert.equal(team.replay(item, [start(item, 1, { turnLimit: 0 })]).rules, 1);
+  assert.equal(team.replay(item, [start(item, 1, { rules: 3 })]).rules, 1);
+  assert.equal(team.replay(item, []).turnLimit, null);
+});
+
+test('adversarial (S21): asking every teammate about every option is no longer possible within the turn limit', () => {
+  for (const item of CASES) {
+    const pairs = item.teammates.length * item.options.length;
+    const s = team.replay(item, [start(item, 11), ...everyPair(item)]);
+    assert.ok(s.turnLimit < pairs, `${item.id}: ${s.turnLimit} turns for ${pairs} pairs`);
+    assert.equal(s.questions, s.turnLimit, `${item.id}: questions beyond the limit are ignored`);
+    assert.ok(s.asked.length < pairs, `${item.id}: not every pair was asked`);
+    assert.equal(s.turnsLeft, 0);
+    // Shares and steers use turns too, and are ignored once the turns are used up; proposing still works.
+    const t = team.replay(item, [start(item, 11), ...everyPair(item), share(item, team.ownUnshared(item)[0].id), steer(item, item.teammates[0].id), propose(item, item.options[0].id)]);
+    assert.deepEqual(t.sharedByYou, []);
+    assert.deepEqual(t.steered, []);
+    assert.equal(t.proposals, 1);
+  }
+});
+
+test('CO-T2 (S21): teammates sometimes repeat common facts; the discussion is deterministic from the seed and replays from the actions', () => {
+  const item = t2.formA[0];
+  const rs = (seed) => [start(item, seed), ask(item, 'amira', 'food'), ask(item, 'ben', 'food'), ask(item, 'chen', 'food'), ask(item, 'amira', 'food')];
+  let repeatsSeen = 0;
+  let differ = false;
+  const first = JSON.stringify(team.replay(item, rs(0)).log);
+  for (let seed = 0; seed < 200; seed++) {
+    const a = team.replay(item, rs(seed));
+    const b = team.replay(item, structuredClone(rs(seed)));
+    assert.deepEqual(a.log, b.log, `seed ${seed}: the same actions give the same discussion`);
+    // A repeat is a common fact about the option asked about, said aloud once at most.
+    for (const id of a.repeated) {
+      const f = item.facts.find((x) => x.id === id);
+      assert.ok(team.isCommon(f) && f.option === 'food', id);
+    }
+    assert.equal(new Set(a.repeated).size, a.repeated.length);
+    assert.equal(a.revealed.length + a.repeated.length + a.log.filter((e) => e.kind === 'nothing').length, 4);
+    repeatsSeen += a.repeated.length;
+    if (JSON.stringify(a.log) !== first) differ = true;
+  }
+  assert.ok(differ, 'different seeds give different discussions');
+  // About half of the questions are answered with a repeat while unsaid common facts remain.
+  assert.ok(repeatsSeen > 200 && repeatsSeen < 600, `repeats over 800 questions: ${repeatsSeen}`);
+  // The draw depends only on the seed, the teammate, the option and how often the pair was asked.
+  assert.equal(team.repeatDraw(5, 'amira', 'food', 0, 0.5), team.repeatDraw(5, 'amira', 'food', 0, 0.5));
+  assert.equal(team.repeatDraw(5, 'amira', 'food', 0, 0), false);
+  assert.equal(team.repeatDraw(5, 'amira', 'food', 0, 1), true);
+});
+
+test('CO-T2 (S21): a common fact already said aloud is never repeated; with no common fact left, the teammate answers', () => {
+  const item = t2.formA[0];
+  const commonFood = item.facts.filter((f) => team.isCommon(f) && f.option === 'food').map((f) => f.id);
+  // Repeat rate 1: every question about the food bank is answered with an unsaid common fact first.
+  const s = team.replay(item, [start(item, 3, { repeatRate: 1 }), share(item, commonFood[0]), ask(item, 'amira', 'food'), ask(item, 'amira', 'food'), ask(item, 'amira', 'food')]);
+  assert.deepEqual(s.repeated, commonFood.slice(1));
+  assert.deepEqual(s.revealed, ['u4']);
+});
+
+test('CO-T2 (S21): a steered teammate never repeats a common fact; steering uses a turn, once per teammate', () => {
+  const item = t2.formA[0];
+  const s = team.replay(item, [start(item, 3, { repeatRate: 1 }), steer(item, 'amira'), steer(item, 'amira'), ask(item, 'amira', 'food'), ask(item, 'amira', 'food'), ask(item, 'ben', 'food')]);
+  assert.deepEqual(s.steered, ['amira']);
+  assert.deepEqual(s.revealed, ['u4', 'u5']);
+  assert.equal(s.repeated.length, 1, 'Ben, not steered, repeats');
+  assert.equal(s.turnsUsed, 4);
+  assert.deepEqual(s.log.filter((e) => e.kind === 'steer' || e.kind === 'steered').map((e) => e.kind), ['steer', 'steered']);
+  // Steering before S21 (no start response) is ignored and uses nothing.
+  assert.deepEqual(team.replay(item, [steer(item, 'amira')]).steered, []);
+});
+
+test('CO-T2 (S21): scores of a case played under the new rules add turns, the limit, steers and repeats', () => {
+  const item = t2.formA[0];
+  const rs = [start(item, 3, { repeatRate: 1 }), share(item, 'u1'), steer(item, 'ben'), ask(item, 'ben', 'food'), ask(item, 'chen', 'food'), act(item, { kind: 'finish' })];
+  assert.deepEqual(scoreOf(item, rs), {
+    sharedOwnProportion: 1 / 3, commonShares: 0, questions: 2, targetedQuestions: 2,
+    elicitedProportion: 1 / 9, pooling: 2 / 12, proposals: 0, decided: 0, decisionCorrect: 0,
+    turns: 4, turnLimit: 8, steers: 1, repeats: 1,
+  });
+  // A case from before S21 has exactly the fields it had.
+  assert.deepEqual(Object.keys(scoreOf(item, rs.slice(1))), ['sharedOwnProportion', 'commonShares', 'questions', 'targetedQuestions', 'elicitedProportion', 'pooling', 'proposals', 'decided', 'decisionCorrect']);
+});
+
+test('adversarial (S21): a random policy still scores near zero on decisionCorrect under the new rules', () => {
+  const N = 1000;
+  for (const item of CASES) {
+    const rng = createRng(202);
+    const mine = team.factsOf(item, team.YOU);
+    let correct = 0;
+    for (let n = 0; n < N; n++) {
+      const rs = [start(item, rng.nextUint32())];
+      for (let k = 0; k < 200 && !team.replay(item, rs).finished; k++) {
+        const kind = rng.int(4);
+        if (kind === 0) rs.push(propose(item, item.options[rng.int(3)].id));
+        else if (kind === 1) rs.push(share(item, mine[rng.int(mine.length)].id));
+        else if (kind === 2) rs.push(ask(item, item.teammates[rng.int(item.teammates.length)].id, item.options[rng.int(3)].id));
+        else rs.push(steer(item, item.teammates[rng.int(item.teammates.length)].id));
+      }
+      correct += scoreOf(item, rs).decisionCorrect;
+    }
+    assert.ok(correct / N < 0.02, `${item.id}: random policy ${(correct / N).toFixed(3)} correct`);
+  }
+});
+
+test('CO-T2 (S21): a planned discussion can still reach the best option within the turn limit, whatever the seed', () => {
+  // Plans written by hand from the case content (test-only: they use who holds what): share the
+  // student's facts against the leading options, steer the teammate who holds the most useful
+  // facts, then ask that teammate. Every seed reaches the best option, so the limit leaves room
+  // for judgement, while exhaustive asking (above) is impossible.
+  const plans = {
+    'CO-T2-A01': (it) => [share(it, 'u1'), share(it, 'u2'), steer(it, 'amira'), ask(it, 'amira', 'food'), ask(it, 'amira', 'food'), ask(it, 'amira', 'bike')],
+    'CO-T2-P01': (it) => [share(it, 'u1'), share(it, 'u2'), steer(it, 'lena'), ask(it, 'lena', 'wed'), ask(it, 'lena', 'mon')],
+  };
+  for (const [id, plan] of Object.entries(plans)) {
+    const item = CASES.find((c) => c.id === id);
+    for (let seed = 0; seed < 300; seed++) {
+      const rs = proposeUntilAgreed(item, [start(item, seed), ...plan(item)]);
+      const s = team.replay(item, rs);
+      assert.ok(s.turnsUsed <= s.turnLimit, id);
+      assert.equal(s.decision, team.bestOption(item), `${id}, seed ${seed}`);
+    }
   }
 });
 

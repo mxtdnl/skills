@@ -17,6 +17,13 @@
 // attempt's stored order (ctx.items), each with its own teammates and facts: "Case 1 of 2", then
 // "Case 2 of 2". The outcome of case 1 is followed by "Go on to case 2". Practice has one case.
 //
+// Turn limit, repeats and steering (S21, audit/PSYCHOMETRIC-REVIEW.md 3.1; rules in team-model.js).
+// "Start the discussion" records a start response with the case's rules (turn limit, repeat rate
+// and a seed drawn from the sitting's seed, ctx.rngFor), so the discussion replays exactly. The
+// turn limit is stated before the discussion and the turns left are shown throughout; when they
+// are used up, only proposing and finishing remain. "Ask for new facts" (steering) is an action of
+// its own. A case started before S21 has no start response and is shown as before.
+//
 // Every action is recorded at once (ctx.record) and the screen is rebuilt by replaying the actions
 // (team-model.js replay), so a reload resumes exactly. The student's facts are shown in an order
 // shuffled per sitting (ctx.rngFor('facts')), with nothing to say which of them the teammates also
@@ -24,9 +31,9 @@
 
 import { WITHHELD, shown } from '../../../content/common/withheld.js';
 import { maker } from '../common/ui.js';
-import { YOU, replay, factsOf, ownUnshared, bestOption } from './team-model.js';
+import { YOU, replay, factsOf, ownUnshared, bestOption, startResponse, TEAM_RULES } from './team-model.js';
 
-const DISCLOSURE = 'Your teammates in this task are not real people. They are scripted by this tool: what they say follows fixed rules, and the same actions always get the same replies. Nothing you do here is seen by anyone else.';
+const DISCLOSURE = 'Your teammates in this task are not real people. They are scripted by this tool: what they say follows fixed rules, decided by the tool and not by a person. Nothing you do here is seen by anyone else.';
 
 /** "The food bank" inside a sentence reads "the food bank". */
 const inSentence = (label) => label.replace(/^The /, 'the ');
@@ -64,6 +71,8 @@ export function mount(el, ctx) {
     mine = ctx.rngFor(i === 0 ? 'facts' : `facts:${item.id}`).shuffle(factsOf(item, YOU));
     started = responses.some((r) => r.itemId === item.id);
   }
+  /** The turn limit a new case gets (shown before the discussion starts). */
+  const newLimit = () => (ctx.mode === 'practice' ? TEAM_RULES.practiceTurnLimit : TEAM_RULES.turnLimit);
   /** "Case 1 of 2", or null for a single case. */
   const part = () => (multi ? `Case ${index + 1} of ${cases.length}` : null);
   const firstOpen = cases.findIndex((c) => !replay(c, responses).finished);
@@ -79,7 +88,8 @@ export function mount(el, ctx) {
     ctx.record({ itemId: item.id, response, shownAt });
     const state = replay(item, responses);
     const replies = state.log.slice(before).filter((e) => e.who !== YOU);
-    if (replies.length) say(replies.map((e) => `${mate(e.who).name}: ${lineFor(e)}`).join(' '));
+    const turns = state.turnLimit !== null && !state.finished && response.kind !== 'propose' ? ` Turns left: ${state.turnsLeft}.` : '';
+    if (replies.length) say(`${replies.map((e) => `${mate(e.who).name}: ${lineFor(e)}`).join(' ')}${turns}`);
     render(focusKey);
   }
 
@@ -88,7 +98,9 @@ export function mount(el, ctx) {
   function lineFor(e) {
     switch (e.kind) {
       case 'opening': return mate(e.who).opening;
-      case 'share': case 'tell': return facts.get(e.fact).text;
+      case 'share': case 'tell': case 'repeat': return facts.get(e.fact).text;
+      case 'steer': return `${mate(e.teammate).name}, please tell us only what you know that the rest of us may not know yet.`;
+      case 'steered': return 'All right. From now on I will only tell you things that the rest of you may not know.';
       case 'ask': return `${mate(e.teammate).name}, what do you know about ${inSentence(option(e.option).label)}?`;
       case 'nothing': return `I do not know anything else about ${inSentence(option(e.option).label)}.`;
       case 'propose': return `I propose that we choose ${inSentence(option(e.option).label)}.`;
@@ -135,7 +147,8 @@ export function mount(el, ctx) {
     const how = make('div', 'card card-top task-ideas-intro');
     how.append(make('h2', 'task-ideas-subhead', 'What to do'),
       make('p', null, 'Your team must agree on one of the three options. Each person in the team, including you, knows some facts about the options. Some facts are known by everyone; some are known by one person only.'),
-      make('p', null, 'In the discussion you can share one of your facts, ask a teammate what they know about an option, or propose a decision. The team decides when it agrees with a proposal. There is no time limit.'));
+      make('p', null, 'In the discussion you can share one of your facts, ask a teammate what they know about an option, ask a teammate for new facts, or propose a decision. The team decides when it agrees with a proposal. There is no time limit.'),
+      make('p', 'team-turn-rule', `You have ${newLimit()} turns in this discussion. Sharing a fact, asking a question and asking for new facts each use one turn. Proposing a decision does not use a turn.`));
     if (multi) {
       how.append(make('p', null, index === 0
         ? `This task has ${cases.length} cases. Each case has its own situation, teammates and facts.`
@@ -143,7 +156,14 @@ export function mount(el, ctx) {
     }
     const start = make('button', 'btn', 'Start the discussion');
     start.type = 'button';
-    start.addEventListener('click', () => { started = true; render('log'); });
+    start.addEventListener('click', () => {
+      // S21: the rules of this case, stored with the actions so that it replays exactly.
+      const response = startResponse(ctx.mode, ctx.rngFor(`team:${item.id}`).nextUint32());
+      responses.push({ itemId: item.id, response });
+      ctx.record({ itemId: item.id, response, shownAt });
+      started = true;
+      render('log');
+    });
     root.replaceChildren(notice, situationCard(), teamCard(), how, start, live);
     start.focus();
   }
@@ -189,6 +209,17 @@ export function mount(el, ctx) {
 
   function actions(state) {
     const wrap = make('div', 'team-actions');
+    // S21: turns left (rules 2 only); with none left, only proposing and finishing remain.
+    const limited = state.turnLimit !== null;
+    const out = limited && state.turnsLeft <= 0;
+    if (limited) {
+      const turns = make('div', `notice team-turns${out ? ' notice-warning' : ''}`);
+      turns.append(make('p', 'notice-title', `Turns left: ${state.turnsLeft} of ${state.turnLimit}`),
+        make('p', 'small', out
+          ? 'You have used all your turns. You can still propose a decision, or finish without one.'
+          : 'Sharing a fact, asking a question and asking for new facts each use one turn. Proposing a decision does not.'));
+      wrap.append(turns);
+    }
 
     const share = make('div', 'card card-top team-action');
     share.append(make('h2', 'task-ideas-subhead', 'Your facts'),
@@ -203,7 +234,7 @@ export function mount(el, ctx) {
       b.type = 'button';
       b.dataset.focus = `share-${f.id}`;
       b.setAttribute('aria-describedby', text.id);
-      if (done) b.disabled = true;
+      if (done || out) b.disabled = true;
       else b.addEventListener('click', () => act({ kind: 'share', fact: f.id }, `share-${f.id}`));
       li.append(text, b);
       ul.append(li);
@@ -218,9 +249,28 @@ export function mount(el, ctx) {
     askBtn.type = 'button';
     askBtn.dataset.focus = 'ask';
     askBtn.addEventListener('click', () => act({ kind: 'ask', teammate: who.s.value, option: about.s.value }, 'ask'));
+    if (out) { askBtn.disabled = true; who.s.disabled = true; about.s.disabled = true; }
     const askRow = make('div', 'team-action-row');
     askRow.append(who.field, about.field, askBtn);
     ask.append(askRow);
+
+    // S21: steering, for teammates not yet asked for new facts.
+    let steer = null;
+    const unsteered = limited ? item.teammates.filter((t) => !state.steered.includes(t.id)) : [];
+    if (unsteered.length) {
+      steer = make('div', 'card card-top team-action');
+      steer.append(make('h2', 'task-ideas-subhead', 'Ask for new facts'),
+        make('p', 'small quiet', 'Ask a teammate to tell the team only what the rest of you may not know yet.'));
+      const whom = select('team-steer-who', 'Teammate to ask for new facts', unsteered.map((t) => [t.id, t.name]));
+      const steerBtn = make('button', 'btn', 'Ask for new facts');
+      steerBtn.type = 'button';
+      steerBtn.dataset.focus = 'steer';
+      steerBtn.addEventListener('click', () => act({ kind: 'steer', teammate: whom.s.value }, 'steer'));
+      if (out) { steerBtn.disabled = true; whom.s.disabled = true; }
+      const steerRow = make('div', 'team-action-row');
+      steerRow.append(whom.field, steerBtn);
+      steer.append(steerRow);
+    }
 
     const propose = make('div', 'card card-top team-action');
     propose.append(make('h2', 'task-ideas-subhead', 'Propose a decision'));
@@ -254,7 +304,7 @@ export function mount(el, ctx) {
     });
     stop.append(stopBtn, confirm);
 
-    wrap.append(share, ask, propose, stop);
+    wrap.append(share, ask, ...(steer ? [steer] : []), propose, stop);
     return wrap;
   }
 
@@ -336,7 +386,10 @@ export function mount(el, ctx) {
     if (target) target.focus();
     else if (focusKey && focusKey.startsWith('share-')) {
       const next = root.querySelector('.team-fact button:not(:disabled)');
-      (next || root.querySelector('[data-focus="ask"]')).focus();
+      (next || root.querySelector('[data-focus="ask"]:not(:disabled)') || root.querySelector('[data-focus="propose"]')).focus();
+    } else if (focusKey) {
+      // The button pressed is now disabled (no turns left, or every teammate steered).
+      (root.querySelector('[data-focus="ask"]:not(:disabled)') || root.querySelector('[data-focus="propose"]')).focus();
     }
   }
 

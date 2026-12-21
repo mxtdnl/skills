@@ -1190,39 +1190,56 @@ test('collaboration: the SJT rates every response on a labelled scale and resume
   await page.locator('.step-complete a.btn').first().click();
   await page.locator('.team-disclosure', { hasText: 'not real people' }).waitFor();
   await page.locator('.team-members .tag', { hasText: 'Scripted' }).waitFor();
+  // S21: the turn limit is stated before the discussion starts
+  await page.locator('.team-turn-rule', { hasText: 'You have 5 turns' }).waitFor();
   await page.getByRole('button', { name: 'Start the discussion' }).click();
   const lines = page.locator('.team-log .team-line');
   assert.equal(await lines.count(), 2, 'each teammate opens');
+  const turns = page.locator('.team-turns .notice-title');
+  assert.equal(await turns.textContent(), 'Turns left: 5 of 5');
 
-  // Proposing the best option too early is not accepted; nothing hidden is revealed
+  // Proposing the best option too early is not accepted; nothing hidden is revealed; no turn used
   await page.locator('#team-propose').selectOption('wed');
   await page.getByRole('button', { name: 'Propose', exact: true }).click();
   await page.locator('.team-line[data-kind="prefer"]', { hasText: 'looks stronger' }).waitFor();
+  assert.equal(await turns.textContent(), 'Turns left: 5 of 5');
+
+  // Ask Lena for new facts (S21): she will not repeat what everyone knows; one turn used
+  await page.locator('#team-steer-who').selectOption('lena');
+  await page.getByRole('button', { name: 'Ask for new facts' }).click();
+  await page.locator('.team-line[data-kind="steered"]').waitFor();
+  assert.equal(await turns.textContent(), 'Turns left: 4 of 5');
+  assert.deepEqual(await page.locator('#team-steer-who option').allTextContents(), ['Tomas'], 'Lena is not offered again');
 
   // Share both facts only you hold, by their text
   for (const text of ['Everyone\'s last class on Wednesday', 'Library rooms must be booked']) {
     await page.locator('.team-fact', { hasText: text }).getByRole('button', { name: 'Share' }).click();
     await page.locator('.team-fact', { hasText: text }).getByRole('button', { name: 'Shared' }).waitFor();
   }
-  // Ask Lena about Wednesday: she tells one fact; asked again, she has nothing more
+  // Ask Lena about Wednesday: she tells a fact only she knows
   await page.locator('#team-ask-who').selectOption('lena');
   await page.locator('#team-ask-about').selectOption('wed');
   await page.getByRole('button', { name: 'Ask', exact: true }).click();
   await page.locator('.team-line[data-kind="tell"]', { hasText: 'Nobody in the team has a class' }).waitFor();
-  await page.getByRole('button', { name: 'Ask', exact: true }).click();
-  await page.locator('.team-line[data-kind="nothing"]').waitFor();
+  assert.equal(await turns.textContent(), 'Turns left: 1 of 5');
   const count = await lines.count();
 
-  // Reload: the discussion is replayed exactly
+  // Reload: the discussion is replayed exactly, turns included
   await page.reload();
   await page.locator('.team-log').waitFor();
   assert.equal(await lines.count(), count);
+  assert.equal(await turns.textContent(), 'Turns left: 1 of 5');
   await page.locator('.team-fact', { hasText: 'Library rooms must be booked' }).getByRole('button', { name: 'Shared' }).waitFor();
 
-  // Ask Tomas about Wednesday, then propose it: now the team agrees
-  await page.locator('#team-ask-who').selectOption('tomas');
-  await page.locator('#team-ask-about').selectOption('wed');
+  // Ask Lena about Monday with the last turn: then only proposing and finishing remain
+  await page.locator('#team-ask-who').selectOption('lena');
+  await page.locator('#team-ask-about').selectOption('mon');
   await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.locator('.team-line[data-kind="tell"]', { hasText: 'other side of the city' }).waitFor();
+  await page.locator('.team-turns', { hasText: 'You have used all your turns' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Ask', exact: true }).isDisabled(), true);
+  assert.equal(await page.getByRole('button', { name: 'Ask for new facts' }).isDisabled(), true);
+  assert.equal(await page.locator('.team-fact button:not([disabled])').count(), 0);
   await page.locator('#team-propose').selectOption('wed');
   await page.getByRole('button', { name: 'Propose', exact: true }).click();
   await page.locator('.team-outcome', { hasText: 'The team chose' }).waitFor();
@@ -1236,9 +1253,15 @@ test('collaboration: the SJT rates every response on a labelled scale and resume
   r = await records(page);
   const teamA = r.taskAttempt.find((a) => a.taskId === 'co-t2');
   assert.equal(teamA.status, 'complete');
+  assert.equal(teamA.itemResponses[0].response.kind, 'start', 'the rules are stored first');
+  assert.equal(teamA.itemResponses[0].response.turnLimit, 5);
   assert.equal(teamA.score.decisionCorrect, 1);
   assert.equal(teamA.score.sharedOwnProportion, 1);
   assert.equal(teamA.score.targetedQuestions, 2);
-  assert.equal(teamA.score.questions, 3);
+  assert.equal(teamA.score.questions, 2);
   assert.equal(teamA.score.proposals, 2);
+  assert.equal(teamA.score.steers, 1);
+  assert.equal(teamA.score.turns, 5);
+  assert.equal(teamA.score.turnLimit, 5);
+  assert.equal(teamA.score.repeats, 0);
 });

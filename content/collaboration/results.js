@@ -7,8 +7,8 @@ export const measures = {
   'self-report': SELF_REPORT_MEASURE,
   'co-t1': {
     status: 'draft',
-    captures: 'How you judge possible responses to team situations, compared with the judgement of experienced staff. Not scored yet, because those ratings have not been set.',
-    misses: 'What you actually do in a team. Knowing what would be effective is not the same as doing it under time pressure or with people you know.',
+    captures: 'What you know about effective responses in team situations. The task compares your judgement of possible responses with the judgement of experienced staff. Not scored yet, because those ratings have not been set.',
+    misses: 'How you behave in a team. This task asks how effective each response would be, not what you would do, so it shows knowledge, not behaviour. Knowing what would be effective is not the same as doing it under time pressure or with people you know.',
   },
   'co-t2': {
     status: 'draft',

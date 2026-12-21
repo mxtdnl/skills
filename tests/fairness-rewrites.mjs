@@ -46,7 +46,7 @@ export const REWRITES = Object.freeze({
   "CO-T2-P01|facts[8].text|0": "Students must book library rooms two weeks ahead, and other people have booked all the rooms for this month.",
   "CO-T2-P01|facts[10].text|0": "KEEP: 20 words or fewer once \"9 a.m.\" is read as one word; the scan counts \"a.m.\" separately.",
   "measures|self-report.misses|2": "A few statements cannot cover every situation. Your answers can also change with your mood or with what you have recently learnt.",
-  "measures|co-t1.captures|1": "Not scored yet, because experienced staff have not yet set those ratings.",
+  "measures|co-t1.captures|2": "Not scored yet, because experienced staff have not yet set those ratings.",
   "CO-DEV-01|text|0": "At the start of a group task, ask each person what they know that others may not. Do this before anyone proposes an answer.",
   "CO-DEV-04|text|0": "At the first meeting of a project, agree who does what by when. Write it where everyone can see it.",
   "CO-DEV-05|text|0": "When you will miss a deadline, tell the team as early as you can. Say what you will do about it.",

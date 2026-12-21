@@ -1524,6 +1524,7 @@ fieldset.consent-choices {
 }
 .team-fact-text { line-height: 1.45; }
 .team-action-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+.team-turns { margin: 0; }
 .team-action-row .field { flex: 1 1 12rem; margin: 0; }
 .team-select { max-width: none; }
 .team-stop .notice { margin-top: var(--space-3); }

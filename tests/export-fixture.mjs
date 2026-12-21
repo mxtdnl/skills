@@ -8,7 +8,7 @@ import { loadSkills, SKILL_MODULES, EXAMPLE_MODULES, SKILL_CATALOGUE, stepsFor }
 import { runStep, assignForm } from '../src/skills/runner.js';
 import { newProgrammeSittings, newSitting } from '../src/app/progress.js';
 import { loadDictionary } from '../src/skills/creativity/text.js';
-import { factsOf, bestOption, YOU } from '../src/skills/collaboration/team-model.js';
+import { factsOf, bestOption, YOU, startResponse } from '../src/skills/collaboration/team-model.js';
 import { SCHEMA_VERSION } from '../src/core/version.js';
 
 export const PID = 'P-0000-00000';
@@ -56,6 +56,8 @@ function script(taskId, item, i, ctx) {
     ];
     case 'co-t1': return [r({ ratings: [1 + (i % 4), 2, 3, 4], order: [0, 1, 2, 3] })];
     case 'co-t2': return [
+      // S21: the start response with the case's rules (turn limit, repeats, seed).
+      r(startResponse(ctx.mode, 1000 + i)),
       ...factsOf(item, YOU).filter((f) => f.heldBy === YOU).map((f) => r({ kind: 'share', fact: f.id })),
       ...item.teammates.map((t) => r({ kind: 'ask', teammate: t.id, option: item.options[0].id })),
       r({ kind: 'propose', option: bestOption(item) }),

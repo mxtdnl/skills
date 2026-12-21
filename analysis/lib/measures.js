@@ -20,7 +20,7 @@ export const SCORE_UNITS = Object.freeze([
   ...['collaboration', 'curiosity', 'critical', 'creativity', 'communication'].map((skillId) => ({
     id: `${skillId}:self-report`, skillId, method: 'self-report', step: 'self-report', measure: 'self-report.skill', label: 'self-report (whole skill)',
   })),
-  { id: 'collaboration:co-t1', skillId: 'collaboration', method: 'task', step: 'co-t1', measure: 'co-t1.agreement', label: 'CO-T1 agreement with experienced staff' },
+  { id: 'collaboration:co-t1', skillId: 'collaboration', method: 'task', step: 'co-t1', measure: 'co-t1.zAgreement', label: 'CO-T1 standardised agreement with experienced staff (D-38)' },
   { id: 'collaboration:co-t2', skillId: 'collaboration', method: 'task', step: 'co-t2', measure: 'co-t2.pooling', label: 'CO-T2 hidden facts pooled' },
   { id: 'curiosity:cu-t1', skillId: 'curiosity', method: 'task', step: 'cu-t1', measure: 'cu-t1.gapAdvantage', label: 'CU-T1 gap advantage' },
   { id: 'curiosity:cu-t2', skillId: 'curiosity', method: 'task', step: 'cu-t2', measure: 'cu-t2.questions', label: 'CU-T2 questions counted' },
