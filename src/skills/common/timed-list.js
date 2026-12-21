@@ -7,7 +7,7 @@
 // the attempt's stored order (ctx.items, src/skills/runner.js), each with its own prompt, its own
 // 2-minute timer (ctx.createTimer with the item's ID as key) and its own text box: "Part 1 of 2",
 // then "Part 2 of 2". A practice sitting shows one practice item, chosen by the sitting's seed, with
-// the same 2 minutes. The time per stimulus is D-89 (owner to confirm; it was 3 minutes for one
+// the same 2 minutes. The time per stimulus is D-89 (confirmed by the owner on 2026-12-21; it was 3 minutes for one
 // stimulus from S8 to S19).
 //
 // Timer (src/core/timing.js, through ctx.createTimer): the participant's accommodation multiplier
@@ -24,7 +24,7 @@ import { formatMs, startTicker } from '../../core/timing.js';
 
 /**
  * Per stimulus, before the accommodation multiplier: 2 minutes from S20 (two stimuli per form;
- * D-89, owner to confirm). It was 3 minutes for the single stimulus of S8 to S19.
+ * D-89, confirmed by the owner 2026-12-21). It was 3 minutes for the single stimulus of S8 to S19.
  */
 export const LIMIT_MS = 2 * 60 * 1000;
 /** "Add 1 minute" appears when this much time is left (WCAG 2.2.1 asks for at least 20 seconds). */

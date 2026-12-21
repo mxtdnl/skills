@@ -39,7 +39,7 @@ S20 (audit/PSYCHOMETRIC-REVIEW.md P-3). CR-T1 Alternate uses, CR-T2 Problem find
 | CO-T2 | `CO-T2-A01` choosing a client; `-A02` choosing a fundraising event | `CO-T2-B01` choosing a venue; `-B02` choosing a way to share the work | untimed |
 
 - **Order.** When an assessment attempt starts, the runner draws the order of the form's two stimuli from the sitting's seed (a stream of its own, `drawStimulusOrder`) and stores it as `stimulusOrder` (schema 9). The component shows them in that order: "Part 1 of 2" then "Part 2 of 2" (timed lists), "Case 1 of 2" then "Case 2 of 2" (CO-T2). Over a cohort about half see each stimulus first (tested over 2,000 seeds). A resumed attempt keeps its order.
-- **Time (D-89, owner to confirm).** Each timed stimulus has its own timer: 2 minutes (`LIMIT_MS`, `src/skills/common/timed-list.js`) times the accommodation multiplier, with "Add 1 minute" in its last 30 seconds (D-21). It was 3 minutes for the single stimulus before S20. The timing log of each stimulus is stored in `timings`; `timing` totals them (base limit per stimulus, extensions and pauses summed, `expired` if any stimulus expired), so the coach view's extended and expired counts work as before.
+- **Time (D-89, confirmed by the owner on 2026-12-21).** Each timed stimulus has its own timer: 2 minutes (`LIMIT_MS`, `src/skills/common/timed-list.js`) times the accommodation multiplier, with "Add 1 minute" in its last 30 seconds (D-21). It was 3 minutes for the single stimulus before S20. The timing log of each stimulus is stored in `timings`; `timing` totals them (base limit per stimulus, extensions and pauses summed, `expired` if any stimulus expired), so the coach view's extended and expired counts work as before.
 
 ### Scores
 
