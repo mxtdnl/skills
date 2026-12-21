@@ -243,15 +243,15 @@ test('CU-T1: practice has a budget of 2; reading time is recorded, summed per an
 
 // ------------------------------------------------------------------ CU-T2
 
-test('CU-T2: one situation per form, at most 80 words, two in practice', () => {
-  assert.equal(t2.formA.length, 1);
-  assert.equal(t2.formB.length, 1);
+test('CU-T2: two situations per form (S20), at most 80 words, two in practice', () => {
+  assert.equal(t2.formA.length, 2);
+  assert.equal(t2.formB.length, 2);
   assert.equal(t2.practice.length, 2);
   for (const it of [...t2.formA, ...t2.formB, ...t2.practice]) {
     assert.ok(['scenario', 'picture'].includes(it.kind), it.id);
     assert.ok(words(it.stimulus) <= 80, `${it.id}: ${words(it.stimulus)} words`);
   }
-  assert.ok(Math.abs(words(t2.formA[0].stimulus) - words(t2.formB[0].stimulus)) <= 10, 'forms of similar length');
+  for (const i of [0, 1]) assert.ok(Math.abs(words(t2.formA[i].stimulus) - words(t2.formB[i].stimulus)) <= 10, `pair ${i + 1}: forms of similar length`);
 });
 
 const item = t2.formA[0];

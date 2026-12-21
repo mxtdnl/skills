@@ -21,6 +21,7 @@ Practice items and assessment items are separate pools and never mix.
 
 - **Form A and form B** are parallel: the same facets, with the same number of items per facet, and no shared item. A participant takes one form at the start of the programme and the other at the end, counterbalanced (`docs/DATA-SCHEMA.md`, form assignment).
 - **Self-reports are the exception (D-1, 2026-12-17).** Their items were written as two parallel sets, exported as `setA` and `setB`. Both forms show every item of both sets, set A then set B (`sameForms: true`; `formA` and `formB` are the same list), so a self-report's change between the start and the end is not mixed with a difference between forms. The pool letter in a self-report ID names the set.
+- **Two stimuli per form (S20, P-3).** CR-T1, CR-T2, CU-T2 and CO-T2 each have two items (stimuli) per form, numbered 01 and 02 and paired across forms (A01 with B01, A02 with B02). They are shown one after the other in an order drawn from the sitting's seed (`docs/SCORING.md`, Multi-stimulus tasks). Practice still shows one.
 - **Practice** pools are written with each task (S7 to S10). A self-report has no practice pool.
 - **Retrospective** (self-reports only, S6): one item per facet, asked only in an end-of-programme sitting (a code ending in E), after the form's items. Reworded on 2026-12-17 under new IDs (D-57); the S6 items R01 to R03 or R04 are retired and kept in the table below. The same retrospective items are used whichever form the participant takes at the end.
 
@@ -112,7 +113,7 @@ Writing rules applied (checked where possible in `tests/critical.test.mjs`): pla
 
 ## Creativity task item fields
 
-Defined in S8 (`content/creativity/cr-t1.js`, `cr-t2.js`; frequency tables in `aut-norms.js`, `problem-norms.js`; scoring in `docs/SCORING.md`, Creativity tasks). One item per form; the practice pools hold other objects and situations.
+Defined in S8 (`content/creativity/cr-t1.js`, `cr-t2.js`; frequency tables in `aut-norms.js`, `problem-norms.js`; scoring in `docs/SCORING.md`, Creativity tasks). One item per form until S20, two since (P-3); the practice pools hold other objects and situations.
 
 | Field | Meaning |
 |---|---|
@@ -124,7 +125,7 @@ Defined in S8 (`content/creativity/cr-t1.js`, `cr-t2.js`; frequency tables in `a
 
 Frequency-table entry fields: `id` (stable), `category`, `freq` (`common`, `occasional` or `rare`: **provisional, author-estimated, to be replaced with pilot norms**), `match` (word groups; the idea must contain one alternative of every group, as whole normalised words), `example` (an idea that matches the entry; `tests/creativity.test.mjs` checks that every example is read as valid and matched to its own entry and category).
 
-Construction rules (checked in `tests/creativity.test.mjs`): forms A and B have the same number of categories (12) and tables whose sizes and band counts differ by at most 3; no alternative repeats across the groups of one entry; every category has at least 5 keywords. Forms A and B were chosen to be similar in familiarity (two everyday household containers; two common situations of student life). This is the author's judgement, to be checked in the pilot (R-10).
+Construction rules (checked in `tests/creativity.test.mjs`): paired items (A01 and B01, A02 and B02) have the same number of categories (12) and tables whose sizes and band counts differ by at most 3; the four stimuli of a task are all different; no alternative repeats across the groups of one entry; every category has at least 5 keywords. Paired items were chosen to be similar in familiarity: for CR-T1, two everyday household containers (A01, B01) and two thin household materials usually thrown away after one use (A02 a plastic shopping bag, B02 an old newspaper; S20); for CR-T2, two common situations of student life outside class (A01, B01) and two of study itself (A02 preparing for the first exams, B02 a term of classes online; S20). This is the author's judgement, to be checked in the pilot (R-10, R-32, R-33).
 
 ## Communication task item fields
 
@@ -163,7 +164,7 @@ Defined in S10a (`content/curiosity/cu-t1.js`, `cu-t2.js`; scoring in `docs/SCOR
 | CU-T2 | `kind` | `scenario`, or `picture` (a picture described in words; no image is shown) |
 | CU-T2 | `title`, `stimulus` | A short name (eyebrow) and the situation, at most 80 words, invented for the task |
 
-Writing rules applied (checked where possible in `tests/curiosity.test.mjs`): plain UK English for readers of English as a second language; straight quotes; forms A and B parallel in domain (3 business, 3 psychology, 3 economics, 3 politics, 1 each of science, history, language, health) and in contested questions (5 per form, in the same domains); political questions factual and non-partisan, none depending on one country's institutions; no legacy Information Gap topic (octopus arms, Cantor, the Library of Alexandria, the planning fallacy, time dilation, tree networks, the Piraha language, the winner's curse, sleep and memory, the Ship of Theseus, the Tacoma Narrows bridge, cooking, Ioannidis, anaesthesia, cave paintings) is reused. CU-T2 situations contain no claim about the world that needs a source, and invite both factual and explanatory questions without hinting at either.
+Writing rules applied (checked where possible in `tests/curiosity.test.mjs`): plain UK English for readers of English as a second language; straight quotes; forms A and B parallel in domain (3 business, 3 psychology, 3 economics, 3 politics, 1 each of science, history, language, health) and in contested questions (5 per form, in the same domains); political questions factual and non-partisan, none depending on one country's institutions; no legacy Information Gap topic (octopus arms, Cantor, the Library of Alexandria, the planning fallacy, time dilation, tree networks, the Piraha language, the winner's curse, sleep and memory, the Ship of Theseus, the Tacoma Narrows bridge, cooking, Ioannidis, anaesthesia, cave paintings) is reused. CU-T2 situations contain no claim about the world that needs a source, and invite both factual and explanatory questions without hinting at either; since S20 there are two per form, paired across forms within 10 words of each other in length (A01 with B01, A02 with B02).
 
 ## Collaboration task item fields
 
@@ -181,7 +182,7 @@ Defined in S10b (`content/collaboration/co-t1.js`, `co-t2.js`; scoring in `docs/
 | CO-T2 | `teammates` | `{ id, name, role, opening }`: `role` says what the teammate looked into (a hint for whom to ask); `opening` is their first line, about common facts only |
 | CO-T2 | `facts` | `{ id, option, valence, heldBy, text }`: `valence` +1 or -1 (never shown); `heldBy` is `all` (common) or one member, `you` or a teammate ID |
 
-Writing rules applied (checked where possible in `tests/collaboration.test.mjs`): plain UK English for readers of English as a second language; straight quotes; CO-T1 people described by role, never by name, so that no name signals a culture; forms A and B parallel item by item in facet and setting, with situations of the same kind; responses range from constructive to unhelpful without one being obviously silly. CO-T2 cases are hidden profiles (`validateCase`), forms A and B have the same structure (9 common facts, 3 unshared per member, the same totals), the best option sits in a different position in each case, teammates' opening lines repeat no unshared fact, and facts are written to be of similar importance, because they are counted with equal weights (D-39, R-17). Teammate names are fictional and drawn from several languages; the task says they are scripted.
+Writing rules applied (checked where possible in `tests/collaboration.test.mjs`): plain UK English for readers of English as a second language; straight quotes; CO-T1 people described by role, never by name, so that no name signals a culture; forms A and B parallel item by item in facet and setting, with situations of the same kind; responses range from constructive to unhelpful without one being obviously silly. CO-T2 cases are hidden profiles (`validateCase`), every assessment case has the same structure (9 common facts, 3 unshared per member, the same totals; two cases per form since S20), the best option sits in a different position in each pair of parallel cases and in the two cases of one form, and every position is used, teammates' opening lines repeat no unshared fact, and facts are written to be of similar importance, because they are counted with equal weights (D-39, R-17). Teammate names are fictional and drawn from several languages; the task says they are scripted.
 
 ## Results content (S11)
 
@@ -504,10 +505,14 @@ All `status: "draft"`. Categories and frequency tables written for this tool; ba
 |---|---|---|---|---|---|
 | CR-T1-A01 | CR-T1 | Form A | a cardboard box | 12: Storing and organising; Carrying, sending and giving; Play and toys; Animals and plants; Furniture and building; Art, craft and display; Wearing and dressing up; Covering and protecting; Signs and messages; Cardboard as a material; Sport and movement; Music and sound | 37 (8 / 16 / 13) |
 | CR-T1-B01 | CR-T1 | Form B | an empty glass jar | 12: Storing and organising; Food and drink; Light and candles; Plants and animals; Money and saving; Decoration and craft; Using it as a tool; Science and measuring; Music and sound; Memories and messages; Cleaning and the bathroom; Games and play | 36 (7 / 19 / 10) |
+| CR-T1-A02 | CR-T1 | Form A (S20) | a plastic shopping bag | 12: Carrying and shopping; Rubbish and recycling; Storing and packing; Keeping things dry; Food and the kitchen; Plants and the garden; Wearing and costumes; Play and games; Craft and new material; Filling and padding; Signs and signals; Using it as a tool | 35 (8 / 14 / 13) |
+| CR-T1-B02 | CR-T1 | Form B (S20) | an old newspaper | 12: Reading and information; Cleaning and polishing; Covering and protecting; Wrapping and packing; Fire and warmth; Plants and the garden; Pets and animals; Art and craft; Hats and costumes; Drying and absorbing; Games and play; Food and the kitchen | 37 (8 / 15 / 14) |
 | CR-T1-P01 | CR-T1 | Practice | a pencil | 9: Writing and drawing; A small tool; Hair, food and the body; Music and sound; Measuring and lines; Plants and the garden; Games and play; Building and models; What it is made of | 14 (3 / 7 / 4) |
 | CR-T1-P02 | CR-T1 | Practice | an old towel | 8: Cleaning and drying; Wearing and dressing up; Comfort and sleep; Protecting and insulating; Sport and exercise; Signals and first aid; Craft and new material; Play and games | 14 (2 / 7 / 5) |
 | CR-T2-A01 | CR-T2 | Form A | they share a flat (an apartment) with other students for the first time | 12: Money and bills; Cleaning and chores; Noise and sleep; Privacy, space and guests; Food and the kitchen; Getting on with each other; Rules, contracts and the landlord; Safety and security; Studying and concentration; Health and wellbeing; Different habits and cultures; Internet, heating and shared equipment | 37 (7 / 17 / 13) |
 | CR-T2-B01 | CR-T2 | Form B | they start a part-time job while studying full time | 12: Time and balance; Studies and grades; Health, sleep and stress; Pay and money; Contracts, rights and rules; Managers and colleagues; Customers and the work itself; Travel and getting there; Friends, family and social life; Shifts and rotas; Safety at work; Career and the future | 34 (5 / 15 / 14) |
+| CR-T2-A02 | CR-T2 | Form A (S20) | they prepare for their first exams at university | 12: Time and planning; Understanding the material; How to revise; Not knowing what to expect; Sleep, stress and health; A place to study; Distractions; Language; Getting help; Money and work; On the day; Expectations and results | 35 (6 / 15 / 14) |
+| CR-T2-B02 | CR-T2 | Form B (S20) | they take all their classes online for a term | 12: Internet and equipment; Concentration and distraction; Motivation and routine; Loneliness and friends; Space at home; Teaching and learning; Health and screens; Time zones and schedules; Group work; Exams and cheating; Costs; Experience and the future | 35 (6 / 16 / 13) |
 | CR-T2-P01 | CR-T2 | Practice | they organise a weekend trip with friends on a small budget | 10: Money and costs; Getting there; Somewhere to stay; Dates and plans; Group decisions; Food; Weather and the unexpected; Safety and belongings; Health and insurance; Documents and borders | 14 (5 / 4 / 5) |
 
 ### Communication task items (S9)
@@ -630,6 +635,8 @@ All `status: "draft"`, written for this tool. CU-T1 answers checked on 2026-11-2
 |---|---|---|---|---|---|
 | CU-T2-A01 | Form A | scenario | Two cafes | 62 | draft |
 | CU-T2-B01 | Form B | scenario | The late library | 61 | draft |
+| CU-T2-A02 | Form A (S20) | scenario | The new bike racks | 67 | draft |
+| CU-T2-B02 | Form B (S20) | scenario | The bread table | 67 | draft |
 | CU-T2-P01 | Practice | picture | A market at sunrise | 56 | draft |
 | CU-T2-P02 | Practice | scenario | Fridays at the office | 45 | draft |
 
@@ -671,4 +678,6 @@ All `status: "draft"`, written for this tool. CO-T1 keys are all `PLACEHOLDER: e
 |---|---|---|---|---|---|---|---|
 | CO-T2-A01 | Form A | Choosing a client | 3 | 9 | 12 | The food bank | draft |
 | CO-T2-B01 | Form B | Choosing a venue | 3 | 9 | 12 | The community centre | draft |
+| CO-T2-A02 | Form A (S20) | Choosing a fundraising event | 3 | 9 | 12 | The bake sale | draft |
+| CO-T2-B02 | Form B (S20) | Choosing a way to share the work | 3 | 9 | 12 | A shared online document | draft |
 | CO-T2-P01 | Practice | Choosing a meeting time | 2 | 7 | 6 | Wednesday, 4 p.m., in the student cafe | draft |

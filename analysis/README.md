@@ -57,6 +57,7 @@ npm run analysis:synthetic
 | `practice.csv` | S16 (D-69): per practice task, at windows 1 and 2, participants with a practice record and without one, mean and median attempts, share with any practice, median active minutes; and attempts between the windows, with the number of participants whose count fell (browser data lost) |
 | `validity.csv` | One row per pair of scores, and per score and external measure: skills and methods, block of the multitrait-multimethod matrix (`same skill, different method`, `different skill, same method` and so on), predicted relation (`convergent`, `criterion`, `discriminant`, `covariate`), n, r with its Fisher interval, the covariates controlled, n and r of the partial correlation with its interval, status (`consistent`, `inconsistent`, `descriptive`, or `not applied` with the reason) |
 | `calibration.csv` | S19 (D-73): CT-T3 per form, pooled over the group: respondents, responses, accuracy, Brier score and its Murphy decomposition (`calibration`, `resolution`, `uncertainty`), and for each kind of evidence (diagnostic, non-diagnostic, misleading) the number of revised answers and the mean change in the probability given to the correct answer |
+| `gstudy.csv` | S20 (P-3): for CR-T1, CR-T2, CU-T2 and CO-T2, per form and headline indicator, the persons x stimuli analysis of variance on complete cases: respondents, complete cases, grand mean, mean squares, the person, stimulus and person-by-stimulus (with error) variance estimates and their shares, which estimates were truncated at 0, E rho^2 (`g1` to `g4`) and Phi (`phi1` to `phi4`) for 1 to 4 stimuli, and the order difference (second shown minus first) with its interval. Read from the per-stimulus rows of scores.csv (scale `stimulus`) |
 | `rci-candidates.json` | Candidate RCI parameters in the shape of `RCI_CONFIG.parameters`, marked "not applied" (D-44) |
 
 No output describes an individual student. The RCI check counts retest pairs beyond the criterion and names no one.
@@ -78,6 +79,7 @@ No output describes an individual student. The RCI check counts retest pairs bey
 | `lib/sem.js` | SEM, change at the RCI criterion, RCI check |
 | `lib/practice.js` | Practice exposure by task, ordinary least squares, and the change with practice as a covariate (S16) |
 | `lib/calibration.js` | S19: the Murphy decomposition of the Brier score and the CT-T3 revision by evidence kind, as group statistics |
+| `lib/gstudy.js` | S20: `personByStimulus` (crossed p x s variance components, truncation, decision study), `gStudyAnalysis` (per multi-stimulus task, form and indicator, with the order difference) |
 | `lib/distributions.js` | Incomplete gamma, normal and chi-square distributions |
 | `lib/rules.js` | Item decision rules IR-1 to IR-7 |
 | `lib/external.js` | Reading and filtering of `external.csv` (S17) |

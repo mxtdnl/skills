@@ -30,11 +30,13 @@ export function displayValue(ind, v, score = {}) {
   switch (ind.kind) {
     case 'proportion': return pct(v);
     case 'signed': return `${v > 0 ? '+' : v < 0 ? '−' : ''}${points(v)}`;
-    case 'ratio': return `${v} of ${score[ind.of]}`;
+    case 'ratio': return `${dec1(v)} of ${dec1(score[ind.of])}`;
     case 'mean': return `${dec1(v)} of ${ind.max}`;
     case 'binary': return v === 1 ? 'Yes' : 'No';
+    // Counts are whole numbers on one stimulus; from S20 a multi-stimulus task stores the mean
+    // across its stimuli, so a count can be 4.5.
     case 'count':
-    default: return String(v);
+    default: return dec1(v);
   }
 }
 

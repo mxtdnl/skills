@@ -203,9 +203,9 @@ test('adversarial: straight-lining and random rating do not reach the agreement 
 
 // ------------------------------------------------------------------ CO-T2 content
 
-test('CO-T2: one case per form and one in practice; every case is a hidden profile', () => {
-  assert.equal(t2.formA.length, 1);
-  assert.equal(t2.formB.length, 1);
+test('CO-T2: two cases per form (S20) and one in practice; every case is a hidden profile', () => {
+  assert.equal(t2.formA.length, 2);
+  assert.equal(t2.formB.length, 2);
   assert.equal(t2.practice.length, 1);
   for (const item of CASES) assert.deepEqual(team.validateCase(item), [], item.id);
 });
@@ -231,9 +231,14 @@ test('CO-T2: forms A and B have the same structure; the best option is in a diff
       bestCommon: team.netScores(item, item.facts.filter(team.isCommon))[best],
     };
   };
-  assert.deepEqual(shape(t2.formA[0]), shape(t2.formB[0]));
-  const pos = CASES.map((it) => it.options.findIndex((o) => o.id === team.bestOption(it)));
-  assert.equal(new Set(pos).size, 3, `positions ${pos}`);
+  // S20: all four assessment cases share one structure.
+  for (const it of [...t2.formA, ...t2.formB]) assert.deepEqual(shape(it), shape(t2.formA[0]), it.id);
+  const pos = (it) => it.options.findIndex((o) => o.id === team.bestOption(it));
+  // Parallel cases (A01 and B01, A02 and B02) put the best option in different positions, and so
+  // do the two cases of one form.
+  for (const i of [0, 1]) assert.notEqual(pos(t2.formA[i]), pos(t2.formB[i]), `pair ${i + 1}`);
+  for (const f of [t2.formA, t2.formB]) assert.notEqual(pos(f[0]), pos(f[1]), f[0].id);
+  assert.equal(new Set(CASES.map(pos)).size, 3, 'every position is used');
 });
 
 test('CO-T2: the teammates\' opening lines repeat no unshared fact', () => {
@@ -383,9 +388,10 @@ test('the runner stores valid records: CO-T1 with a null score, CO-T2 scored fro
     const mount = (el, ctx) => {
       if (step.id === 'co-t1') for (const it of ctx.items) ctx.record({ itemId: it.id, response: { ratings: [4, 3, 2, 1], order: [0, 1, 2, 3] }, shownAt: ctx.now() });
       else {
-        const item = ctx.items[0];
-        for (const r of [...shareAll(item), ...askAll(item)]) ctx.record({ ...r, shownAt: ctx.now() });
-        ctx.record({ ...propose(item, team.bestOption(item)), shownAt: ctx.now() });
+        for (const item of ctx.items) {
+          for (const r of [...shareAll(item), ...askAll(item)]) ctx.record({ ...r, shownAt: ctx.now() });
+          ctx.record({ ...propose(item, team.bestOption(item)), shownAt: ctx.now() });
+        }
       }
       ctx.complete();
     };
@@ -402,6 +408,9 @@ test('the runner stores valid records: CO-T1 with a null score, CO-T2 scored fro
       assert.equal(record.rawScore, 1);
       assert.equal(record.score.decisionCorrect, 1);
       assert.equal(record.score.pooling, 1);
+      // S20: both cases, in the stored order, each scored.
+      assert.deepEqual([...record.stimulusOrder].sort(), ['CO-T2-B01', 'CO-T2-B02']);
+      assert.deepEqual(record.stimulusScores.map((x) => [x.itemId, x.position, x.rawScore]), record.stimulusOrder.map((id, i) => [id, i + 1, 1]));
     }
   }
 });

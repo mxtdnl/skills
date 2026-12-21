@@ -25,6 +25,8 @@ import { analyseValidity, unitValues } from '../analysis/lib/validity.js';
 import { SCORE_UNITS, EXTERNAL_MEASURES, predictedType, externalById } from '../analysis/lib/measures.js';
 import { markdown, rciCandidates, validityCsv, VALIDITY_COLUMNS, SYNTHETIC_BANNER, calibrationCsv, CALIBRATION_COLUMNS } from '../analysis/lib/report.js';
 import { murphy } from '../analysis/lib/calibration.js';
+import { personByStimulus, GSTUDY_INDICATORS } from '../analysis/lib/gstudy.js';
+import { gstudyCsv, GSTUDY_COLUMNS } from '../analysis/lib/report.js';
 import { PILOT_CONFIG, mergeConfig, isSet } from '../analysis/config.js';
 import { runPilotAnalysis, parseArgs } from '../analysis/run.js';
 import { sd } from '../src/stats/descriptive.js';
@@ -363,6 +365,80 @@ test('pipeline (S19): CT-T1 matching split and CT-T3 calibration on the syntheti
   assert.ok(md.includes('## CT-T3: Brier decomposition and revision by kind of evidence (D-73)'));
 });
 
+test('person x stimulus variance split (S20, P-3), worked by hand', () => {
+  // Persons x stimuli:   s1  s2   person mean
+  //                p1     2   4   3
+  //                p2     3   5   4
+  //                p3     5   5   5
+  //                p4     6  10   8
+  // stimulus means 4 and 6; grand mean M = 40 / 8 = 5.
+  // SS_p = 2 [(3-5)^2 + (4-5)^2 + 0 + (8-5)^2] = 2 x 14 = 28, df 3, MS_p = 28/3
+  // SS_s = 4 [(4-5)^2 + (6-5)^2] = 8, df 1, MS_s = 8
+  // SS_total = 9+1+4+0+0+0+1+25 = 40; SS_res = 40 - 28 - 8 = 4, df 3, MS_res = 4/3
+  // var(ps,e) = 4/3; var(p) = (28/3 - 4/3) / 2 = 4; var(s) = (8 - 4/3) / 4 = 5/3; total 7
+  // E rho^2(2) = 4 / (4 + (4/3)/2) = 6/7; Phi(2) = 4 / (4 + (5/3 + 4/3)/2) = 8/11
+  // E rho^2(1) = 4 / (4 + 4/3) = 3/4;    Phi(1) = 4 / (4 + 3) = 4/7
+  const near = (a, b, msg) => close(a, b, 1e-12, msg);
+  const g = personByStimulus([[2, 4], [3, 5], [5, 5], [6, 10]]);
+  near(g.grandMean, 5, 'M');
+  near(g.ss.person, 28, 'SS_p');
+  near(g.ss.stimulus, 8, 'SS_s');
+  near(g.ss.residual, 4, 'SS_res');
+  assert.deepEqual(g.df, { person: 3, stimulus: 1, residual: 3 });
+  near(g.variance.person, 4, 'var p');
+  near(g.variance.stimulus, 5 / 3, 'var s');
+  near(g.variance.residual, 4 / 3, 'var ps,e');
+  near(g.share.person, 4 / 7, 'share p');
+  assert.deepEqual(g.truncated, []);
+  const d = (n) => g.dStudy.find((x) => x.stimuli === n);
+  near(d(2).g, 6 / 7, 'G(2)');
+  near(d(2).phi, 8 / 11, 'Phi(2)');
+  near(d(1).g, 3 / 4, 'G(1)');
+  near(d(1).phi, 4 / 7, 'Phi(1)');
+  near(d(4).g, 4 / (4 + 1 / 3), 'G(4)');
+  // A negative estimate is set to 0 and reported. [[1,2],[2,1]]: M 1.5, SS_p = SS_s = 0,
+  // SS_res = 1, MS_res = 1; var(p) = (0 - 1)/2 = -0.5 and var(s) = -0.5, both truncated.
+  const neg = personByStimulus([[1, 2], [2, 1]]);
+  assert.deepEqual(neg.truncated, ['person', 'stimulus']);
+  near(neg.estimate.person, -0.5, 'raw estimate kept');
+  assert.equal(neg.variance.person, 0);
+  assert.equal(neg.dStudy[0].g, 0);
+  // No spread at all: no variance, no coefficient, and no floating-point dust.
+  const flat = personByStimulus([[2 / 3, 2 / 3], [2 / 3, 2 / 3], [2 / 3, 2 / 3]]);
+  assert.deepEqual(flat.variance, { person: 0, stimulus: 0, residual: 0 });
+  assert.equal(flat.share.person, null);
+  assert.equal(flat.dStudy[1].g, null);
+  // Too small, or missing values: null.
+  assert.equal(personByStimulus([[1, 2]]), null);
+  assert.equal(personByStimulus([[1, null], [2, 3]]), null);
+});
+
+test('synthetic fixture: the planted CR-T1 stimulus effect is found, and every multi-stimulus task is analysed', () => {
+  const rows = results.gstudy;
+  for (const [task, inds] of Object.entries(GSTUDY_INDICATORS)) {
+    for (const formId of ['A', 'B']) for (const ind of inds) assert.ok(rows.some((r) => r.taskId === task && r.formId === formId && r.indicator === ind), `${task} ${formId} ${ind}`);
+  }
+  for (const formId of ['A', 'B']) {
+    const r = rows.find((x) => x.taskId === PLANTED.stimulusTask && x.formId === formId && x.indicator === 'fluency');
+    assert.equal(r.complete, r.respondents);
+    assert.ok(r.complete >= 30, `${formId}: ${r.complete} complete`);
+    // Planted: means 2 ideas apart, so var(s) near 2 (the variance of the two means, divisor 1),
+    // and a person variance from the creativity level (1.5^2 x var(level), before clamping).
+    assert.ok(r.components.variance.stimulus > 1 && r.components.variance.stimulus < 3, `${formId}: var(s) ${r.components.variance.stimulus}`);
+    assert.ok(r.components.variance.person > 0.5, `${formId}: var(p) ${r.components.variance.person}`);
+    // The order is seeded, so the planted stimulus effect does not show as an order effect.
+    assert.ok(r.order.lo < 0 && r.order.hi > 0, `${formId}: order interval ${r.order.lo} to ${r.order.hi}`);
+  }
+  // A scripted task has no person variance to find.
+  const flat = rows.find((x) => x.taskId === 'cr-t2' && x.formId === 'A' && x.indicator === 'fluency');
+  assert.equal(flat.components.variance.person, 0);
+  const head = gstudyCsv(results).replace(/^\uFEFF/, '').split('\r\n')[0].split(',');
+  assert.deepEqual(head, GSTUDY_COLUMNS);
+  const md = markdown(results, TEST_CONFIG, { generatedAt: 'x' });
+  assert.match(md, /## Multi-stimulus tasks: person, stimulus and person-by-stimulus variance \(S20\)/);
+  assert.match(md, /\| CR-T1 \| A \| fluency \|/);
+});
+
 test('pipeline on the synthetic fixture: labelled synthetic, design recovered', () => {
   assert.equal(results.synthetic, true);
   const s = results.sample;
@@ -415,7 +491,7 @@ test('run.js writes every output file and refuses missing inputs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'pilot-'));
   const f = (k) => join(SYNTHETIC_DIR, `synthetic-${k}.csv`);
   const { files } = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), out: dir });
-  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json', 'validity.csv', 'calibration.csv']);
+  assert.deepEqual(files.map((x) => x.slice(dir.length + 1)), ['report.md', 'scales.csv', 'items.csv', 'measures.csv', 'durations.csv', 'practice.csv', 'rci-candidates.json', 'validity.csv', 'calibration.csv', 'gstudy.csv']);
   const noExternal = (await readFile(join(dir, 'validity.csv'), 'utf8')).split('\n').filter(Boolean);
   assert.ok(noExternal.length > 1 && noExternal.every((l, i) => i === 0 || !l.includes(',unit-ext,')), 'without external.csv only the pairs within the tool');
   const withExternal = await runPilotAnalysis({ responses: f('responses'), scores: f('scores'), sittings: f('sittings'), external: f('external'), out: dir });

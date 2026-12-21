@@ -6,8 +6,8 @@
 // A rescore runs exactly what the runner runs on completion (src/skills/runner.js): it loads the
 // step's content, takes the items of the sitting's mode and form (plus the retrospective items
 // of an end-of-programme self-report), and calls the step's own pure score(record, items). Only
-// the scoring fields change (rawScore, score, retrospective, quality, coachScorable, unchangedRewrites and
-// scoringVersion); raw responses, timings and timestamps are never touched. In-progress records
+// the scoring fields change (rawScore, score, retrospective, quality, coachScorable, unchangedRewrites,
+// stimulusScores and scoringVersion); raw responses, timings and timestamps are never touched. In-progress records
 // are left as they are: they have no score yet.
 
 import { SCORING_VERSION } from '../core/version.js';
@@ -16,7 +16,7 @@ import { itemsAnsweredOn } from '../skills/common/self-report-score.js';
 import { validateContent } from '../skills/registry.js';
 
 /** The fields a rescore may change. */
-export const SCORING_FIELDS = Object.freeze(['rawScore', 'score', 'retrospective', 'quality', 'coachScorable', 'unchangedRewrites', 'scoringVersion']);
+export const SCORING_FIELDS = Object.freeze(['rawScore', 'score', 'retrospective', 'quality', 'coachScorable', 'unchangedRewrites', 'stimulusScores', 'scoringVersion']);
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -78,6 +78,8 @@ export async function rescoreRecord(record, { sitting, skill, cache = new Map(),
     else delete next.coachScorable;
     if (Number.isInteger(result.unchangedRewrites)) next.unchangedRewrites = result.unchangedRewrites;
     else delete next.unchangedRewrites;
+    if (Array.isArray(result.stimulusScores)) next.stimulusScores = result.stimulusScores;
+    else delete next.stimulusScores;
   }
   next.scoringVersion = scoringVersion;
   const changed = SCORING_FIELDS.filter((k) => k !== 'scoringVersion').some((k) => !same(record[k], next[k]));

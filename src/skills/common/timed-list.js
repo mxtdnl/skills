@@ -1,7 +1,14 @@
-// A timed list task: one prompt, a 3-minute timer and a text box, one entry per line, with a live
-// count. Shared by the creativity idea lists (CR-T1, CR-T2; src/skills/creativity/ideas.js) and
+// A timed list task: a prompt, a timer and a text box, one entry per line, with a live count.
+// Shared by the creativity idea lists (CR-T1, CR-T2; src/skills/creativity/ideas.js) and
 // curiosity question generation (CU-T2; src/skills/curiosity/questions.js). Moved here from
-// src/skills/creativity/ideas.js in S10a; the screens and timing are unchanged.
+// src/skills/creativity/ideas.js in S10a.
+//
+// Two stimuli (S20, P-3). An assessment form has two items (stimuli), shown one after the other in
+// the attempt's stored order (ctx.items, src/skills/runner.js), each with its own prompt, its own
+// 2-minute timer (ctx.createTimer with the item's ID as key) and its own text box: "Part 1 of 2",
+// then "Part 2 of 2". A practice sitting shows one practice item, chosen by the sitting's seed, with
+// the same 2 minutes. The time per stimulus is D-89 (confirmed by the owner on 2026-12-21; it was 3 minutes for one
+// stimulus from S8 to S19).
 //
 // Timer (src/core/timing.js, through ctx.createTimer): the participant's accommodation multiplier
 // is applied by the runner; the student can pause (the text box is locked while paused), and in the
@@ -15,8 +22,11 @@
 
 import { formatMs, startTicker } from '../../core/timing.js';
 
-/** 3 minutes (audit/BUILD-PLAN.md S8), before the accommodation multiplier. */
-export const LIMIT_MS = 3 * 60 * 1000;
+/**
+ * Per stimulus, before the accommodation multiplier: 2 minutes from S20 (two stimuli per form;
+ * D-89, confirmed by the owner 2026-12-21). It was 3 minutes for the single stimulus of S8 to S19.
+ */
+export const LIMIT_MS = 2 * 60 * 1000;
 /** "Add 1 minute" appears when this much time is left (WCAG 2.2.1 asks for at least 20 seconds). */
 export const EXTEND_OFFER_MS = 30 * 1000;
 export const EXTEND_MS = 60 * 1000;
@@ -69,22 +79,42 @@ function mountList(el, ctx, spec) {
   root.dataset.task = ctx.taskId;
   el.replaceChildren(root);
 
-  // The item: the one already answered, else one practice item chosen by the sitting's seed, or
-  // the form's only item.
+  // The stimuli. Assessment: every item of the form, in the stored order; the current one is the
+  // first without a final response. Practice: one practice item, the one already answered or one
+  // chosen by the sitting's seed.
+  const finalFor = (id) => ctx.resume.some((r) => r.itemId === id && r.response && r.response.final === true);
   const answered = [...ctx.resume].reverse().find((r) => ctx.items.some((it) => it.id === r.itemId));
-  const item = answered
-    ? ctx.items.find((it) => it.id === answered.itemId)
-    : ctx.items[ctx.mode === 'practice' ? ctx.rng.int(ctx.items.length) : 0];
-  const words = spec.text(item);
-  const last = answered ? answered.response : null;
-  let text = last && Array.isArray(last.lines) ? last.lines.join('\n') : '';
-  let savedLines = linesFrom(text);
-  let shownAt = ctx.now();
-  let finished = Boolean(last && last.final);
+  const stimuli = ctx.mode === 'practice'
+    ? [answered ? ctx.items.find((it) => it.id === answered.itemId) : ctx.items[ctx.rng.int(ctx.items.length)]]
+    : ctx.items.slice();
+  const multi = stimuli.length > 1;
+  let index = stimuli.findIndex((it) => !finalFor(it.id));
+  let finished = index === -1;
+  if (finished) index = stimuli.length - 1;
+
+  let item;
+  let words;
+  let text;
+  let savedLines;
+  let shownAt;
+  let timer;
   const stops = [];
 
-  const timer = ctx.createTimer(LIMIT_MS, { onExpire: () => render() });
+  /** Set up stimulus i: its words, its latest text and its own timer (restored when resuming). */
+  function load(i) {
+    index = i;
+    item = stimuli[i];
+    words = spec.text(item);
+    const latest = [...ctx.resume].reverse().find((r) => r.itemId === item.id && r.response && Array.isArray(r.response.lines));
+    text = latest ? latest.response.lines.join('\n') : '';
+    savedLines = linesFrom(text);
+    shownAt = ctx.now();
+    timer = ctx.createTimer(LIMIT_MS, { onExpire: () => render(), ...(multi ? { key: item.id } : {}) });
+  }
+  load(index);
   const elapsed = () => Math.max(0, Math.round(timer.allowedMs() - timer.remainingMs()));
+  /** "Part 1 of 2", or null for a single stimulus. */
+  const part = () => (multi ? `Part ${index + 1} of ${stimuli.length}` : null);
 
   // ------------------------------------------------------------ saving
 
@@ -107,7 +137,7 @@ function mountList(el, ctx, spec) {
 
   function header() {
     const card = make('div', 'card card-rail task-scenario task-ideas-prompt');
-    card.append(make('p', 'eyebrow', words.task), make('h2', 'task-ideas-question', words.prompt));
+    card.append(make('p', 'eyebrow', part() ? `${words.task} · ${part()}` : words.task), make('h2', 'task-ideas-question', words.prompt));
     if (words.material) card.append(make('p', 'task-ideas-material', words.material));
     return card;
   }
@@ -115,12 +145,13 @@ function mountList(el, ctx, spec) {
   function intro() {
     const box = make('div', 'task-ideas-intro');
     const minutes = Math.round(timer.allowedMs() / 60000 * 10) / 10;
-    box.append(
-      make('p', 'lede', words.lede),
-      make('p', null, words.rule),
-      make('p', 'small quiet', words.example),
-      make('p', null, `You will have ${minutes} minutes. You can pause the timer at any time.`),
-    );
+    if (multi && index > 0) {
+      box.append(make('p', 'notice task-ideas-next', `Part ${index} is finished and saved. This is part ${index + 1}: a new question, with its own ${minutes} minutes.`));
+    } else {
+      box.append(make('p', 'lede', words.lede), make('p', null, words.rule), make('p', 'small quiet', words.example));
+      if (multi) box.append(make('p', null, `This task has ${stimuli.length} parts, each with its own question. You will have ${minutes} minutes for each part.`));
+    }
+    box.append(make('p', null, `You will have ${minutes} minutes${multi ? ' for this part' : ''}. You can pause the timer at any time.`));
     const go = make('button', 'btn', 'Start the timer');
     go.type = 'button';
     go.addEventListener('click', () => {
@@ -278,8 +309,16 @@ function mountList(el, ctx, spec) {
     if (timer.state === 'running') timer.pause();
     clearTimeout(draftTimer);
     const lines = linesFrom(text);
+    const ms = elapsed();
+    if (multi) ctx.endTimer();
+    ctx.record({ itemId: item.id, response: { lines, final: true, elapsedMs: ms }, shownAt });
+    if (multi && index < stimuli.length - 1) {
+      load(index + 1);
+      say(`Part ${index} finished. Part ${index + 1} of ${stimuli.length}.`);
+      render();
+      return;
+    }
     finished = true;
-    ctx.record({ itemId: item.id, response: { lines, final: true, elapsedMs: elapsed() }, shownAt });
     if (ctx.mode === 'practice') feedback(lines);
     else ctx.complete();
   }

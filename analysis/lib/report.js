@@ -139,6 +139,26 @@ export function practiceCsv(results) {
   })));
 }
 
+/** gstudy.csv (S20, P-3): the p x s variance split per multi-stimulus task, form and indicator. */
+export const GSTUDY_COLUMNS = ['taskId', 'formId', 'indicator', 'stimuli', 'respondents', 'complete', 'grandMean',
+  'msPerson', 'msStimulus', 'msResidual', 'varPerson', 'varStimulus', 'varResidual', 'sharePerson', 'shareStimulus', 'shareResidual', 'truncated',
+  'g1', 'phi1', 'g2', 'phi2', 'g3', 'phi3', 'g4', 'phi4', 'orderN', 'orderMeanDiff', 'orderLo', 'orderHi'];
+export function gstudyCsv(results) {
+  return toCsv(GSTUDY_COLUMNS, (results.gstudy || []).map((x) => {
+    const c = x.components;
+    const d = (n, k) => (c ? c.dStudy.find((y) => y.stimuli === n)[k] : null);
+    return {
+      taskId: x.taskId, formId: x.formId, indicator: x.indicator, stimuli: x.stimuli.join(' '), respondents: x.respondents, complete: x.complete,
+      grandMean: c && c.grandMean, msPerson: c && c.ms.person, msStimulus: c && c.ms.stimulus, msResidual: c && c.ms.residual,
+      varPerson: c && c.variance.person, varStimulus: c && c.variance.stimulus, varResidual: c && c.variance.residual,
+      sharePerson: c && c.share.person, shareStimulus: c && c.share.stimulus, shareResidual: c && c.share.residual,
+      truncated: c ? c.truncated.join(' ') : null,
+      g1: d(1, 'g'), phi1: d(1, 'phi'), g2: d(2, 'g'), phi2: d(2, 'phi'), g3: d(3, 'g'), phi3: d(3, 'phi'), g4: d(4, 'g'), phi4: d(4, 'phi'),
+      orderN: x.order.n, orderMeanDiff: x.order.meanChange, orderLo: x.order.lo, orderHi: x.order.hi,
+    };
+  }));
+}
+
 /** calibration.csv (S19, D-73): CT-T3 per form, the Brier decomposition and the revision by evidence kind. */
 export const CALIBRATION_COLUMNS = ['formId', 'respondents', 'responses', 'accuracy', 'brier', 'calibration', 'resolution', 'uncertainty',
   'diagnosticN', 'diagnosticMeanChange', 'nonDiagnosticN', 'nonDiagnosticMeanChange', 'misleadingN', 'misleadingMeanChange'];
@@ -271,6 +291,17 @@ export function markdown(results, config, { generatedAt } = {}) {
     cal.filter((c) => c.murphy).map((c) => [c.formId, c.respondents, c.murphy.n, f3(c.murphy.accuracy), f3(c.murphy.brier), f3(c.murphy.calibration), f3(c.murphy.resolution), f3(c.murphy.uncertainty)])));
   L.push(mdTable(['Form', 'Diagnostic: n, mean change', 'Non-diagnostic: n, mean change', 'Misleading: n, mean change'],
     cal.map((c) => [c.formId, ...['diagnostic', 'nonDiagnostic', 'misleading'].map((k) => `${c.revision[k].n}, ${f3(c.revision[k].meanChange)}`)])));
+
+  L.push('## Multi-stimulus tasks: person, stimulus and person-by-stimulus variance (S20)', '');
+  L.push(`CR-T1, CR-T2, CU-T2 and CO-T2 have two stimuli per form (audit/PSYCHOMETRIC-REVIEW.md P-3). Per form and indicator, a crossed persons x stimuli analysis of variance on the complete cases (one record per participant: their earliest sitting on that form in the first or second window), with random-effects variance estimates; a negative estimate is set to 0 and listed as truncated. With two stimuli the stimulus variance rests on one degree of freedom. E rho^2 (relative) and Phi (absolute) are given for 2 stimuli, the form as given; gstudy.csv also has 1, 3 and 4. Order: mean of (second shown - first shown). Minimum n: ${isSet(config.minN.gstudy) ? config.minN.gstudy : 'not set (placeholder); every estimate is shown but none is used for a decision'}.`, '');
+  const gs = (results.gstudy || []);
+  const vshare = (c, k) => (c && c.share[k] !== null ? `${f3(c.variance[k])} (${Math.round(c.share[k] * 100)}%)` : '');
+  const two = (c, k) => (c ? f3(c.dStudy.find((y) => y.stimuli === 2)[k]) : '');
+  L.push(mdTable(['Task', 'Form', 'Indicator', 'Complete', 'Person', 'Stimulus', 'Person x stimulus, error', 'E rho^2 (2)', 'Phi (2)', 'Order: n, mean difference [interval]'],
+    gs.map((x) => [x.taskId.toUpperCase(), x.formId, x.indicator, `${x.complete} of ${x.respondents}`,
+      vshare(x.components, 'person'), vshare(x.components, 'stimulus'), vshare(x.components, 'residual'), two(x.components, 'g'), two(x.components, 'phi'),
+      x.order.n ? `${x.order.n}, ${f3(x.order.meanChange)} [${f3(x.order.lo)}, ${f3(x.order.hi)}]` : '0'])));
+  if (gs.some((x) => x.components && x.components.truncated.length)) L.push('Truncated at 0: ' + gs.filter((x) => x.components && x.components.truncated.length).map((x) => `${x.taskId.toUpperCase()} ${x.formId} ${x.indicator} (${x.components.truncated.join(', ')})`).join('; ') + '.', '');
 
   L.push('## DIF by language background (matched on the scale total)', '');
   const difScales = results.scales.filter((x) => x.dif.reported);

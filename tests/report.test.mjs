@@ -203,8 +203,14 @@ test('indicator values: formatting, scales, chance markers and plain sentences',
   assert.match(indicatorValue(t('critical', 'ct-t3', 'overconfidence'), { overconfidence: -0.1 }).sentence, /less sure/);
   assert.match(indicatorValue(t('critical', 'ct-t3', 'overconfidence'), { overconfidence: 0.001 }).sentence, /matched/);
   const dec = indicatorValue(t('collaboration', 'co-t2', 'decisionCorrect'), { decisionCorrect: 0, decided: 0 });
-  assert.equal(dec.display, 'No');
+  assert.equal(dec.display, '0%', 'S20: the proportion of cases decided correctly');
   assert.match(dec.sentence, /did not reach a decision/);
+  assert.match(indicatorValue(t('collaboration', 'co-t2', 'decisionCorrect'), { decisionCorrect: 0.5, decided: 1 }).sentence, /in 50% of the cases/);
+  // S20: means across two stimuli are shown to one decimal place.
+  const flu = indicatorValue(t('creativity', 'cr-t1', 'fluency'), { fluency: 4.5 });
+  assert.equal(flu.display, '4.5');
+  assert.match(flu.sentence, /4\.5 different uses per object/);
+  assert.equal(indicatorValue(t('creativity', 'cr-t1', 'flexibility'), { flexibility: 5.5, categoriesAvailable: 12 }).display, '5.5 of 12');
   assert.equal(scaleOf({ kind: 'count' }), null);
   assert.equal(scaleOf({ kind: 'binary' }), null);
   assert.equal(displayValue({ kind: 'signed' }, -0.05), '−5 points');

@@ -1,5 +1,12 @@
 // Hidden-profile team task for Collaboration (CO-T2, facet CO1; docs/CONSTRUCTS.md section 1). DRAFT.
 //
+// Two cases per assessment form (S20, audit/PSYCHOMETRIC-REVIEW.md P-3; before S20 one each),
+// played one after the other in an order drawn from the sitting's seed. Every case has the same
+// structure (the same numbers of common and unshared facts, with the same valences per option, as
+// CO-T2-A01), so cases differ in their content and in the position of the best option only:
+//   A01 / B01  choosing a client / a venue: best option second / third
+//   A02 / B02  choosing a fundraising event / a way to share the work (S20): best third / first
+//
 // The student works with three scripted teammates (two in practice). The task says plainly that
 // the teammates are not real people (audit F-1). The team must choose one of three options. Every
 // member holds the common facts, and each member also holds facts that only they know. The
@@ -17,7 +24,7 @@
 //   - most decision-critical facts (advantages of the best option, disadvantages of the others)
 //     are unshared.
 // Equal weights are an assumption of the design (docs/OPEN-DECISIONS.md D-39): facts are written to
-// be of similar importance, which reviewers should check (R-17).
+// be of similar importance, which reviewers should check (R-17; R-35 for the cases added in S20).
 //
 // Item fields (docs/ITEM-BANK.md, Collaboration task item fields):
 //   title, situation, goal       the task material
@@ -72,6 +79,46 @@ export const formA = [
       fact('u12', 'bike', -1, 'chen', 'The person who manages the bike-hire scheme\'s data is on leave until after the project ends.'),
     ],
   },
+  // S20: the second case of form A.
+  {
+    id: 'CO-T2-A02', status: 'draft',
+    title: 'Choosing a fundraising event',
+    situation: 'Your team of four runs the fundraising for a student society this term, as a course project. The team must choose one event to hold. A good event raises as much money as possible and is easy for four people to run. It also does not clash with exams.',
+    goal: 'Agree as a team on the best event.',
+    options: [
+      { id: 'quiz', label: 'The quiz night' },
+      { id: 'run', label: 'The charity run' },
+      { id: 'bake', label: 'The bake sale' },
+    ],
+    teammates: [
+      { id: 'kofi', name: 'Kofi', role: 'asked the students\' union about rooms and rules', opening: 'I think the quiz night is our best choice. Many students say they enjoy quiz nights.' },
+      { id: 'nina', name: 'Nina', role: 'talked to societies that held events last year', opening: 'I agree. The union lets us use a room for it free of charge.' },
+      { id: 'ravi', name: 'Ravi', role: 'looked at the costs and the calendar', opening: 'And a quiz night needs only a few volunteers. The charity run needs permission from the city first.' },
+    ],
+    facts: [
+      fact('c1', 'quiz', 1, 'all', 'The students\' union lets societies use a room for a quiz night free of charge.'),
+      fact('c2', 'quiz', 1, 'all', 'A quiz night needs only a few volunteers to run.'),
+      fact('c3', 'quiz', 1, 'all', 'Many students say they enjoy quiz nights.'),
+      fact('c4', 'bake', 1, 'all', 'A bake sale needs no booking: any society can use a table in the main hall for free.'),
+      fact('c5', 'bake', -1, 'all', 'The team would need to bake or buy everything it sells.'),
+      fact('c6', 'bake', -1, 'all', 'Nobody in the team has run a bake sale before.'),
+      fact('c7', 'run', 1, 'all', 'A local sports shop has offered free T-shirts for the runners.'),
+      fact('c8', 'run', 1, 'all', 'Runners usually ask friends and family to sponsor them, so a run can raise money from people outside the university.'),
+      fact('c9', 'run', -1, 'all', 'The charity run needs permission from the city, which takes six weeks.'),
+      fact('u1', 'bake', 1, 'you', 'A cafe near the campus has offered to give the team its unsold cakes every day, for free.'),
+      fact('u2', 'quiz', -1, 'you', 'The only free date for the quiz room is in the last week before exams.'),
+      fact('u3', 'run', -1, 'you', 'The route the team wanted for the run is closed for building work this term.'),
+      fact('u4', 'bake', 1, 'kofi', 'The union\'s rules say that the money from a bake sale goes to the society\'s charity with no fee.'),
+      fact('u5', 'bake', 1, 'kofi', 'The union will lend the team a card reader, so people can pay by card at the bake sale.'),
+      fact('u6', 'quiz', -1, 'kofi', 'The union keeps a third of the ticket money from any event held in its rooms.'),
+      fact('u7', 'bake', 1, 'nina', 'A society that held a bake sale last year raised more than any other society event that term.'),
+      fact('u8', 'bake', 1, 'nina', 'Last year\'s bake sale needed only two people at the table at any time.'),
+      fact('u9', 'quiz', -1, 'nina', 'Two other societies have already booked quiz nights in the same month.'),
+      fact('u10', 'bake', 1, 'ravi', 'The team can hold a bake sale on any day, so it can choose a day well away from exams.'),
+      fact('u11', 'quiz', -1, 'ravi', 'A quiz night needs prizes, and the prizes would cost more than half of what the tickets bring in.'),
+      fact('u12', 'quiz', -1, 'ravi', 'The quiz room holds only 40 people.'),
+    ],
+  },
 ];
 
 export const formB = [
@@ -112,6 +159,46 @@ export const formB = [
       fact('u10', 'centre', 1, 'sami', 'The community centre\'s main room is twice the size of the main hall.'),
       fact('u11', 'hall', -1, 'sami', 'Part of the main hall\'s ceiling is being repaired, and the work may not be finished by the day of the fair.'),
       fact('u12', 'hall', -1, 'sami', 'The main hall has no step-free entrance on the side where employers unload their stands.'),
+    ],
+  },
+  // S20: the second case of form B, parallel to CO-T2-A02.
+  {
+    id: 'CO-T2-B02', status: 'draft',
+    title: 'Choosing a way to share the work',
+    situation: 'Your team of four is writing a long report for a course, over eight weeks. The team must choose one way to share and organise its work. A good choice lets everyone work on the report at the same time and keeps track of who does what. It also works for every member of the team.',
+    goal: 'Agree as a team on the best way to share the work.',
+    options: [
+      { id: 'doc', label: 'A shared online document' },
+      { id: 'app', label: 'A project-planning app' },
+      { id: 'email', label: 'Email with attached files' },
+    ],
+    teammates: [
+      { id: 'hana', name: 'Hana', role: 'read the course guidelines', opening: 'I think we should use the project-planning app. It shows every task, who is doing it and when it is due.' },
+      { id: 'marco', name: 'Marco', role: 'talked to students who took this course last year', opening: 'Yes, and it sends a reminder before each deadline.' },
+      { id: 'tariq', name: 'Tariq', role: 'tried each option on a phone and on a laptop', opening: 'It is free for student teams, too. A shared document has no list of tasks or deadlines.' },
+    ],
+    facts: [
+      fact('c1', 'app', 1, 'all', 'The project-planning app shows every task, who is doing it and when it is due.'),
+      fact('c2', 'app', 1, 'all', 'The project-planning app sends a reminder before each deadline.'),
+      fact('c3', 'app', 1, 'all', 'The project-planning app is free for student teams.'),
+      fact('c4', 'doc', 1, 'all', 'Everyone in the team can already open a shared online document with their university account.'),
+      fact('c5', 'doc', -1, 'all', 'A shared online document has no list of tasks or deadlines.'),
+      fact('c6', 'doc', -1, 'all', 'In a shared online document, one person can delete another person\'s work by mistake.'),
+      fact('c7', 'email', 1, 'all', 'Everyone in the team already checks their email every day.'),
+      fact('c8', 'email', 1, 'all', 'Email works on any phone or computer, with no new account.'),
+      fact('c9', 'email', -1, 'all', 'With email, it is easy to lose track of which file is the latest version.'),
+      fact('u1', 'doc', 1, 'you', 'A shared online document keeps every earlier version, so the team can bring back deleted work.'),
+      fact('u2', 'app', -1, 'you', 'The free version of the app allows only three members in a team.'),
+      fact('u3', 'email', -1, 'you', 'The university\'s email does not accept attached files larger than 10 MB, and the report will have many images.'),
+      fact('u4', 'doc', 1, 'hana', 'The course guidelines say that the team must submit the final report as one online document. It must show each member\'s changes.'),
+      fact('u5', 'doc', 1, 'hana', 'The course tutor will write comments directly in a shared online document.'),
+      fact('u6', 'app', -1, 'hana', 'The course guidelines say that students must not keep their work in apps outside the university\'s own systems.'),
+      fact('u7', 'doc', 1, 'marco', 'Last year\'s best team kept its list of tasks in a table at the top of its shared document.'),
+      fact('u8', 'doc', 1, 'marco', 'Students from last year said that writing in one document at the same time saved them many hours.'),
+      fact('u9', 'app', -1, 'marco', 'Students from last year said that half of the teams stopped using the app after two weeks.'),
+      fact('u10', 'doc', 1, 'tariq', 'A team member can edit a shared online document on a phone with no connection. The document updates when the phone is online again.'),
+      fact('u11', 'app', -1, 'tariq', 'The app does not work on the older phone that one member of the team uses.'),
+      fact('u12', 'app', -1, 'tariq', 'The app cannot open or edit the report itself, so the team would still need another way to write it.'),
     ],
   },
 ];

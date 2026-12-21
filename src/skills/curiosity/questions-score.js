@@ -25,6 +25,7 @@
 // Reported: the number of scorable questions and the proportion that are explanatory. Nothing is
 // weighted or combined.
 
+import { multiStimulusScore } from '../common/stimuli.js';
 import { tokenise, knownWords, canonical, WORD_LISTS } from '../creativity/text.js';
 
 export const MAX_LINES = 100;
@@ -201,14 +202,23 @@ export function latestFor(responses, form) {
   return { item, lines: last ? linesOf(last.response) : [] };
 }
 
-/**
- * Pure: depends only on the attempt's responses, the form's items and the word list.
- * @param {{ itemResponses: { itemId: string, response: any }[] }} attempt
- * @param {object[]} form
- * @returns {{ rawScore: number, score: Object<string, number | null> }}
- */
-export function score(attempt, form) {
-  const { item, lines } = latestFor(attempt.itemResponses, form);
-  const s = indicators(analyse(lines, item));
+/** A response that holds lines (a draft or the final list). */
+const hasLines = (response) => Boolean(response && Array.isArray(response.lines));
+
+/** One stimulus: its latest lines, analysed and turned into indicators. Pure. */
+export function scoreStimulus(item, responses) {
+  const last = [...responses].reverse().find((r) => hasLines(r.response));
+  const s = indicators(analyse(last ? linesOf(last.response) : [], item));
   return { rawScore: s.questions, score: s };
 }
+
+/**
+ * Pure: depends only on the attempt's responses, the form's items and the word list. From
+ * scoringVersion 1.10.0-draft (S20) each situation is scored on its own and the score is the mean
+ * of every field across the situations (src/skills/common/stimuli.js); an attempt from before S20
+ * scores exactly as it did.
+ * @param {{ itemResponses: { itemId: string, response: any }[], stimulusOrder?: string[] }} attempt
+ * @param {object[]} form
+ * @returns {{ rawScore: number, score: Object<string, number | null>, stimulusScores?: object[] }}
+ */
+export const score = multiStimulusScore(scoreStimulus, { counts: hasLines });

@@ -7,10 +7,15 @@
 //   2. The discussion: a log of what has been said (the teammates open with their views), the
 //      student's own facts with a Share button each, "Ask a teammate" (a teammate and an option),
 //      "Propose a decision" (an option) and "Finish without a team decision" (confirmed).
-//   3. The outcome. Assessment mode then ends with no feedback; practice shows what was shared,
+//   3. The outcome. Assessment mode then goes on to the next case, or ends, with no feedback;
+//      practice shows what was shared,
 //      what came out and what never came out, and the best option on all the facts. Practice does
 //      not say that teammates tell their own facts only when asked: that is the scored behaviour,
 //      so it is explained on the results page after an assessment instead (D-37, decided 2026-12-17).
+//
+// Two cases (S20, P-3): an assessment form has two cases, played one after the other in the
+// attempt's stored order (ctx.items), each with its own teammates and facts: "Case 1 of 2", then
+// "Case 2 of 2". The outcome of case 1 is followed by "Go on to case 2". Practice has one case.
 //
 // Every action is recorded at once (ctx.record) and the screen is rebuilt by replaying the actions
 // (team-model.js replay), so a reload resumes exactly. The student's facts are shown in an order
@@ -38,14 +43,31 @@ export function mount(el, ctx) {
   root.dataset.task = ctx.taskId;
   el.replaceChildren(root);
 
-  const item = ctx.items[0];
-  if (!item) { ctx.complete(); return () => root.remove(); }
+  // The cases: every case of an assessment form, in the stored order; practice has one.
+  const cases = ctx.mode === 'assessment' ? ctx.items.slice() : ctx.items.slice(0, 1);
+  if (!cases.length) { ctx.complete(); return () => root.remove(); }
+  const multi = cases.length > 1;
   const responses = structuredClone(ctx.resume);
   const shownAt = ctx.now();
-  const facts = new Map(item.facts.map((f) => [f.id, f]));
+  let index;
+  let item;
+  let facts;
+  let mine;
+  let started;
   const option = (id) => item.options.find((o) => o.id === id);
   const mate = (id) => item.teammates.find((t) => t.id === id);
-  const mine = ctx.rngFor('facts').shuffle(factsOf(item, YOU));
+  /** Set up case i. The facts' order is seeded per case (the first keeps the S10b stream). */
+  function load(i) {
+    index = i;
+    item = cases[i];
+    facts = new Map(item.facts.map((f) => [f.id, f]));
+    mine = ctx.rngFor(i === 0 ? 'facts' : `facts:${item.id}`).shuffle(factsOf(item, YOU));
+    started = responses.some((r) => r.itemId === item.id);
+  }
+  /** "Case 1 of 2", or null for a single case. */
+  const part = () => (multi ? `Case ${index + 1} of ${cases.length}` : null);
+  const firstOpen = cases.findIndex((c) => !replay(c, responses).finished);
+  load(firstOpen === -1 ? cases.length - 1 : firstOpen);
 
   const live = make('p', 'visually-hidden');
   live.setAttribute('aria-live', 'polite');
@@ -82,7 +104,7 @@ export function mount(el, ctx) {
 
   function situationCard() {
     const card = make('div', 'card card-rail task-context team-situation');
-    card.append(make('p', 'eyebrow', `An invented situation: ${item.title}`), make('p', null, item.situation), make('p', 'task-goal', item.goal));
+    card.append(make('p', 'eyebrow', `${part() ? `${part()}. ` : ''}An invented situation: ${item.title}`), make('p', null, item.situation), make('p', 'task-goal', item.goal));
     card.append(make('h2', 'task-ideas-subhead', 'The options'));
     const ul = make('ul', 'team-options');
     for (const o of item.options) ul.append(make('li', null, o.label));
@@ -114,6 +136,11 @@ export function mount(el, ctx) {
     how.append(make('h2', 'task-ideas-subhead', 'What to do'),
       make('p', null, 'Your team must agree on one of the three options. Each person in the team, including you, knows some facts about the options. Some facts are known by everyone; some are known by one person only.'),
       make('p', null, 'In the discussion you can share one of your facts, ask a teammate what they know about an option, or propose a decision. The team decides when it agrees with a proposal. There is no time limit.'));
+    if (multi) {
+      how.append(make('p', null, index === 0
+        ? `This task has ${cases.length} cases. Each case has its own situation, teammates and facts.`
+        : `Case ${index} is finished and saved. This is a new case, with new teammates and new facts.`));
+    }
     const start = make('button', 'btn', 'Start the discussion');
     start.type = 'button';
     start.addEventListener('click', () => { started = true; render('log'); });
@@ -282,8 +309,6 @@ export function mount(el, ctx) {
 
   // ------------------------------------------------------------ render
 
-  let started = responses.length > 0;
-
   function render(focusKey = null) {
     if (!started) { intro(); return; }
     const state = replay(item, responses);
@@ -291,9 +316,14 @@ export function mount(el, ctx) {
     if (state.finished) {
       const nodes = [situationCard(), wrap, outcome(state)];
       if (ctx.mode === 'practice') nodes.push(feedback(state));
-      const done = make('button', 'btn', 'Finish');
+      const more = multi && index < cases.length - 1;
+      const done = make('button', 'btn', more ? `Go on to case ${index + 2}` : 'Finish');
       done.type = 'button';
-      done.addEventListener('click', () => ctx.complete());
+      done.addEventListener('click', () => {
+        if (!more) { ctx.complete(); return; }
+        load(index + 1);
+        render();
+      });
       root.replaceChildren(...nodes, done, live);
       log.scrollTop = log.scrollHeight;
       done.focus();

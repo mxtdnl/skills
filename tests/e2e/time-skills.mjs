@@ -144,7 +144,7 @@ async function main() {
   p(`| Pressing Next, Check, Finish and similar | ${PACE.buttonMs / 1000} s |`);
   p(`| Choosing from a drop-down list | ${PACE.selectMs / 1000} s |`);
   p(`| Typing | ${PACE.typingCharsPerMinute} characters per minute |`);
-  p(`| Timed tasks | ${PACE.timedUseFullTime ? 'the whole 3-minute limit is used (standard time)' : 'finished as soon as the ideas are typed'} |`, '');
+  p(`| Timed tasks | ${PACE.timedUseFullTime ? 'the whole limit is used: 2 minutes per stimulus, two stimuli per assessment form (standard time; S20)' : 'finished as soon as the ideas are typed'} |`, '');
   p('The scripted student gives a fixed set of answers (for example, three ideas in each timed task and two answers unlocked in Finding out); a real student may do more or less. Reading time is counted once for each line of text: a line seen earlier in the run (scale labels, instructions, the reason options repeated on every pair) is not counted again, and rereading is not modelled. In the rewrite (CM-T3) the scripted student copies the original into the box; the model adds the time to type a text as long as the original.', '');
   for (const mode of ['assessment', 'practice']) {
     p(`## ${mode === 'assessment' ? 'Assessment' : 'Practice'}`, '');

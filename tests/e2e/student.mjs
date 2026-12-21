@@ -338,6 +338,9 @@ export async function playStep(page, { io, checker, label, reload }) {
       const startBtn = page.getByRole('button', { name: 'Start the discussion' });
       if (await startBtn.count()) { await io.press(page, startBtn); await changed(page, before); continue; }
       if (await page.locator('.team-outcome').count() || await page.locator('.team-feedback').count()) {
+        // S20: an assessment form has two cases; "Go on to case 2" after the first.
+        const next = page.getByRole('button', { name: /^Go on to case \d$/ });
+        if (await next.count()) { await io.press(page, next); await changed(page, before); continue; }
         await io.press(page, page.getByRole('button', { name: 'Finish', exact: true }));
         await page.locator('.step-complete').waitFor();
         continue;

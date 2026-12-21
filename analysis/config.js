@@ -31,6 +31,7 @@ export const PILOT_CONFIG = Object.freeze({
     equating: PLACEHOLDER('minimum n per form order for equating'),
     retest: PLACEHOLDER('minimum n of retest pairs'),
     validity: PLACEHOLDER('minimum n of complete cases for a validity correlation'),
+    gstudy: PLACEHOLDER('minimum n of complete cases for a person-by-stimulus variance split'),
   }),
   /** Cut-offs of the item decision rules (docs/VALIDATION-PLAN.md, Item decision rules; D-62). */
   rules: Object.freeze({

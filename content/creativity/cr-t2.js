@@ -2,10 +2,15 @@
 // section 4). DRAFT.
 //
 // One everyday student situation per item: "What problems might a student face when ...?" Forms A
-// and B each have one fixed situation, chosen to be similar in familiarity for undergraduates:
-// both are common in the first years of study and neither needs specialist knowledge. This is the
-// author's judgement, to be checked in the pilot (docs/OPEN-DECISIONS.md). The practice pool uses
-// another situation.
+// and B each have two fixed situations (S20, audit/PSYCHOMETRIC-REVIEW.md P-3; before S20 one
+// each), shown one after the other in an order drawn from the sitting's seed, with 2 minutes each
+// (D-89). They were chosen in pairs, one per form, to be similar in familiarity for
+// undergraduates: common in the first years of study, and needing no specialist knowledge.
+//   A01 / B01  sharing a flat for the first time / a part-time job while studying: life
+//              outside class
+//   A02 / B02  preparing for the first exams / a term of classes online (S20): study itself
+// This is the author's judgement, to be checked in the pilot (docs/OPEN-DECISIONS.md R-9, R-10, R-32, R-33).
+// The practice pool uses another situation.
 //
 // Item fields (src/skills/creativity/ideas.js, ideas-score.js; docs/ITEM-BANK.md):
 //   kind         "problems"
@@ -16,8 +21,8 @@
 //                (no "Other" category; practice items have hints)
 //   norms        the provisional frequency table, from content/creativity/problem-norms.js
 //
-// Forms A and B are parallel: 12 categories each; tables of similar size and band mix
-// (checked by tests/creativity.test.mjs).
+// Forms A and B are parallel, pair by pair: 12 categories each; tables of similar size and band
+// mix (checked by tests/creativity.test.mjs).
 
 import { PROBLEM_NORMS } from './problem-norms.js';
 
@@ -41,6 +46,21 @@ export const formA = [
     cat('culture', 'Different habits and cultures', 'culture|cultural|language|religion|religious|habits|habit|background|customs|lifestyle|smoking|routine'),
     cat('utilities', 'Internet, heating and shared equipment', 'wifi|internet|heating|heat|hot water|shower|electricity|energy|washing machine|laundry|appliances'),
   ]),
+  // S20: the second situation of form A.
+  item('CR-T2-A02', 'they prepare for their first exams at university', ['student', 'students', 'exam', 'exams', 'prepare', 'preparing', 'first', 'university', 'problem', 'problems'], [
+    cat('time', 'Time and planning', 'time|plan|planning|timetable|schedule|deadline|procrastinate|last minute|prioritise|clash'),
+    cat('content', 'Understanding the material', 'understand|difficult|hard|topics|material|lectures|notes|confused|syllabus|content'),
+    cat('methods', 'How to revise', 'revise|revision|method|methods|memorise|memory|cram|flashcards|past papers|techniques'),
+    cat('format', 'Not knowing what to expect', 'format|questions|marking|criteria|expect|style|rules|essay|multiple choice|cheating'),
+    cat('health', 'Sleep, stress and health', 'sleep|tired|stress|anxiety|anxious|panic|ill|sick|health|eat|nervous|homesick'),
+    cat('place', 'A place to study', 'library|quiet|noise|noisy|desk|space|crowded|temperature|heating|home'),
+    cat('distraction', 'Distractions', 'phone|social media|distracted|distraction|games|friends|party|parties|television|focus'),
+    cat('language', 'Language', 'language|english|vocabulary|translate|writing|spelling|grammar|words|second language'),
+    cat('help', 'Getting help', 'help|tutor|teacher|lecturer|ask|support|office hours|advice|study group|classmates'),
+    cat('money', 'Money and work', 'money|job|work|shift|shifts|pay|afford|books|textbook|printing'),
+    cat('day', 'On the day', 'day|room|venue|late|travel|calculator|pen|alarm|oversleep|handwriting'),
+    cat('pressure', 'Expectations and results', 'fail|failing|results|marks|parents|family|expectations|scholarship|compare|visa'),
+  ]),
 ];
 
 export const formB = [
@@ -57,6 +77,21 @@ export const formB = [
     cat('shifts', 'Shifts and rotas', 'shift|shifts|rota|roster|weekend|weekends|night|evening|cancelled|notice|swap|unpredictable|schedule'),
     cat('safety', 'Safety at work', 'safety|safe|injury|injured|accident|dangerous|hazard|hurt|unsafe|heavy|standing'),
     cat('future', 'Career and the future', 'career|cv|resume|future|degree|graduate|motivation|quit|priorities|internship|placement'),
+  ]),
+  // S20: the second situation of form B, parallel to CR-T2-A02.
+  item('CR-T2-B02', 'they take all their classes online for a term', ['student', 'students', 'class', 'classes', 'online', 'term', 'take', 'problem', 'problems'], [
+    cat('tech', 'Internet and equipment', 'internet|wifi|connection|laptop|computer|camera|microphone|software|battery|platform'),
+    cat('focus', 'Concentration and distraction', 'focus|concentrate|concentration|distract|distracted|distraction|phone|social media|bored|attention'),
+    cat('motivation', 'Motivation and routine', 'motivation|motivated|lazy|routine|bed|procrastinate|skip|discipline|structure|habit'),
+    cat('lonely', 'Loneliness and friends', 'lonely|loneliness|isolated|alone|friends|social|meet|people|classmates|belonging'),
+    cat('home', 'Space at home', 'home|room|space|desk|noise|noisy|family|flatmates|privacy|quiet|bedroom'),
+    cat('teaching', 'Teaching and learning', 'understand|questions|ask|teacher|lecturer|tutor|feedback|explain|interaction|learn'),
+    cat('health', 'Health and screens', 'eyes|screen|headache|back|posture|sitting|exercise|sleep|tired|health|stress'),
+    cat('time', 'Time zones and schedules', 'time zone|timezone|schedule|night|early|late|recorded|deadline|calendar|dates'),
+    cat('group', 'Group work', 'group|team|project|teammates|cooperate|presentation|members|together'),
+    cat('exams', 'Exams and cheating', 'exam|exams|test|tests|cheat|cheating|assessment|proctoring|marks|grades'),
+    cat('money', 'Costs', 'money|cost|costs|electricity|data|bill|bills|afford|buy|expensive'),
+    cat('future', 'Experience and the future', 'experience|network|networking|career|internship|campus|clubs|societies|future|visa'),
   ]),
 ];
 

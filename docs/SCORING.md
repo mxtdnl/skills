@@ -20,9 +20,43 @@
 
 | 1.8.0-draft | [Self-report revision](#self-report-revision-scoringversion-180-draft) | Revised self-report items with retired items kept for rescoring (R-24); a frequency scale for behaviour items on one arm of a piloted comparison (D-72). Formulas unchanged. Draft, as before |
 | 1.9.0-draft | [Critical thinking task revision](#critical-thinking-task-revision-scoringversion-190-draft) | CT-T3 evidence of three kinds (D-73): `revisionGain` and `revisionAccuracy` on diagnostic evidence only, the change after non-diagnostic and misleading evidence reported separately, and `appropriateNonRevision`; CT-T1 items flagged `matching` (D-74), not scored. Draft, as before |
+| 1.10.0-draft | [Multi-stimulus tasks](#multi-stimulus-tasks-scoringversion-1100-draft) | CR-T1, CR-T2, CU-T2 and CO-T2 have two stimuli per form (P-3): each stimulus scored by its task's own rules, the task score the mean across stimuli, per-stimulus scores stored; 2 minutes per stimulus in the timed tasks (D-89). Records from before S20 rescore unchanged. Draft, as before |
 The rebuilt measures add their own sections from Session 6 onwards, newest first.
 
 ---
+
+## Multi-stimulus tasks, scoringVersion 1.10.0-draft
+
+S20 (audit/PSYCHOMETRIC-REVIEW.md P-3). CR-T1 Alternate uses, CR-T2 Problem finding, CU-T2 Asking questions and CO-T2 Team decision rested on one stimulus per form, so stimulus variance could not be separated from person variance, form difference or change. Each now has two stimuli per assessment form; practice still shows one. Code: `src/skills/common/stimuli.js` (shared), the scorers named below, `src/skills/runner.js`.
+
+### Stimuli and order
+
+| Task | Form A | Form B | Time |
+|---|---|---|---|
+| CR-T1 | `CR-T1-A01` a cardboard box; `-A02` a plastic shopping bag | `CR-T1-B01` an empty glass jar; `-B02` an old newspaper | 2 minutes each |
+| CR-T2 | `CR-T2-A01` sharing a flat; `-A02` preparing for the first exams | `CR-T2-B01` a part-time job; `-B02` a term of classes online | 2 minutes each |
+| CU-T2 | `CU-T2-A01` two cafes; `-A02` new bike racks | `CU-T2-B01` the late library; `-B02` the bread table | 2 minutes each |
+| CO-T2 | `CO-T2-A01` choosing a client; `-A02` choosing a fundraising event | `CO-T2-B01` choosing a venue; `-B02` choosing a way to share the work | untimed |
+
+- **Order.** When an assessment attempt starts, the runner draws the order of the form's two stimuli from the sitting's seed (a stream of its own, `drawStimulusOrder`) and stores it as `stimulusOrder` (schema 9). The component shows them in that order: "Part 1 of 2" then "Part 2 of 2" (timed lists), "Case 1 of 2" then "Case 2 of 2" (CO-T2). Over a cohort about half see each stimulus first (tested over 2,000 seeds). A resumed attempt keeps its order.
+- **Time (D-89, confirmed by the owner on 2026-12-21).** Each timed stimulus has its own timer: 2 minutes (`LIMIT_MS`, `src/skills/common/timed-list.js`) times the accommodation multiplier, with "Add 1 minute" in its last 30 seconds (D-21). It was 3 minutes for the single stimulus before S20. The timing log of each stimulus is stored in `timings`; `timing` totals them (base limit per stimulus, extensions and pauses summed, `expired` if any stimulus expired), so the coach view's extended and expired counts work as before.
+
+### Scores
+
+Each stimulus is scored on its own responses by the task's one-stimulus rules, unchanged from earlier versions: CR-T1 and CR-T2 by `scoreStimulus` in `src/skills/creativity/ideas-score.js` (Creativity tasks, 1.2.0-draft and 1.7.0-draft), CU-T2 by `scoreStimulus` in `src/skills/curiosity/questions-score.js` (Curiosity tasks, 1.4.0-draft), CO-T2 by `scoreCase` in `src/skills/collaboration/team-model.js` (Collaboration tasks, 1.5.0-draft).
+
+- **Per stimulus.** `stimulusScores` on the attempt: for each stimulus, in the order shown, `{ itemId, position, rawScore, score }`. A stimulus with no response is scored on nothing (for example fluency 0), as an empty list was before.
+- **Task score.** Every field of `score` is the mean of that field across the stimuli, leaving out nulls (null if every value is null); `rawScore` likewise. So CR fluency is ideas per object (or situation) on average, and can be 4.5; originality is the mean of the per-stimulus originality, each needing 3 valid ideas (a stimulus with fewer is left out of the mean); CU-T2 `explanatoryProportion` is the mean of the per-situation proportions, not a pooled proportion; CO-T2 `decisionCorrect` is the proportion of the two cases decided correctly (0, 0.5 or 1) and `decided` the proportion decided. No other combination is made, across stimuli or fields (D-90).
+- **Results.** Counts and ratios are shown to one decimal place (`src/report/format.js`); the sentences say "on average" and "per object", "per situation" or "per case"; `decisionCorrect` is shown as a proportion of cases, no longer Yes or No.
+- **Export.** `scores.csv` has, besides the task's own rows, one row per stimulus and field, `<task>.stimulus.<itemId>.<field>`, and `<task>.stimulus.<itemId>.position`, with scale `stimulus` (`docs/DATA-SCHEMA.md`). These rows are not measures of their own: the coach view draws no distribution of them and the pilot analysis uses them only for the person-by-stimulus analysis.
+
+### Pilot analysis only
+
+The person, stimulus and person-by-stimulus variance of each indicator per form, with decision-study coefficients for 1 to 4 stimuli and the order difference (`analysis/lib/gstudy.js`, `docs/VALIDATION-PLAN.md` analysis 14). Group statistics only.
+
+### Records from earlier versions
+
+An attempt with no `stimulusOrder` was answered before S20 on a one-stimulus form (or is practice, which shows one stimulus). It is scored on the stimuli it answered (`stimuliScored`): the one it answered, as the S8 to S19 scorers did (the latest response with lines, or the case's own actions). The mean of one value is that value, and no `stimulusScores` is returned, so a rescore under 1.10.0-draft reproduces its stored scores exactly; `tests/stimuli.test.mjs` checks this for both forms of all four tasks. Such a record is still a 3-minute, one-stimulus score: it is not comparable with a two-stimulus score (D-89, D-90). An attempt started before S20 and resumed afterwards gets an order with the stimulus it answered first and continues to the second; its saved timer (with no key) is restored for that first stimulus only, with its own 3-minute limit.
 
 ## Critical thinking task revision, scoringVersion 1.9.0-draft
 
@@ -261,7 +295,7 @@ This replaces the legacy Public Goods Game (scoringVersion 0.1.0, below). **Noth
 
 ### CO-T2 Team decision (hidden profile, facet CO1)
 
-- **Task.** One case per form (one in practice). The student and three scripted teammates (two in practice) must choose one of three options. The task first says plainly that the teammates are not real people and follow fixed rules; a "Scripted, not real people" tag stays beside them. Each member holds the common facts and three facts of their own (two in practice). The student sees their own facts, in an order shuffled per sitting, without being told which ones the teammates also hold. Untimed.
+- **Task.** One case per form (one in practice); **since 1.10.0-draft** two cases per form, each scored as below and averaged: see [Multi-stimulus tasks](#multi-stimulus-tasks-scoringversion-1100-draft). The student and three scripted teammates (two in practice) must choose one of three options. The task first says plainly that the teammates are not real people and follow fixed rules; a "Scripted, not real people" tag stays beside them. Each member holds the common facts and three facts of their own (two in practice). The student sees their own facts, in an order shuffled per sitting, without being told which ones the teammates also hold. Untimed.
 - **Actions** (responses, one per action, in order): `{ kind: "share", fact }`, `{ kind: "ask", teammate, option }`, `{ kind: "propose", option }`, `{ kind: "finish" }` (end without a team decision, after confirmation). The screen and the scores are computed by replaying the actions (`replay` in `team-model.js`), so a reload resumes exactly.
 - **Scripted teammates.** Each opens with one line about the common facts and a view in favour of the option the common facts favour. Asked about an option, a teammate tells the next fact only they hold about it (in content order), or says they know nothing more about it. They never volunteer such a fact. When the student proposes an option, the team accepts it only if it is the single best option on the facts discussed so far (the common facts, the facts the student has shared and the facts the teammates have told); otherwise a teammate (in turn) names the option that looks stronger on those facts, or says that two or three look equally strong. These replies reveal nothing unshared. Actions after a decision are ignored.
 - **Best option.** Each fact counts +1 (an advantage) or -1 (a disadvantage), with equal weights (D-39); the best option is the one with the highest total over all the facts. Every case is checked by `validateCase` to be a hidden profile: a single best option on all the facts; on the common facts, and on any one member's facts, another option scores strictly higher; the common facts plus the student's own facts point to a single wrong option; every member holds the same number of facts; at least 60% of the decision-critical facts (advantages of the best option, disadvantages of the others) are unshared.
@@ -321,7 +355,7 @@ This replaces the legacy Information Gap score (scoringVersion 0.1.0, below). **
 
 ### CU-T2 Asking questions (question generation, facet CU2)
 
-- **Task.** One short invented situation per form (a picture described in words is also possible; one practice item is). 3 minutes (times the accommodation multiplier) to write as many questions about it as possible, one per line, in the shared timed list (`src/skills/common/timed-list.js`): pause, "Add 1 minute" in the last 30 seconds, live count, drafts autosaved and resumed, exactly as the creativity idea lists.
+- **Task.** One short invented situation per form (a picture described in words is also possible; one practice item is). 3 minutes (times the accommodation multiplier) to write as many questions about it as possible, one per line, in the shared timed list (`src/skills/common/timed-list.js`): pause, "Add 1 minute" in the last 30 seconds, live count, drafts autosaved and resumed, exactly as the creativity idea lists. **Since 1.10.0-draft** two situations per form, 2 minutes each: see [Multi-stimulus tasks](#multi-stimulus-tasks-scoringversion-1100-draft).
 - **Response**: `{ lines, final, elapsedMs }`; the latest response counts. At most 100 lines of 200 characters are scored.
 - **Rule set.** Every line is normalised as in the creativity tasks (`tokenise` in `src/skills/creativity/text.js`: lower case, accents and apostrophes removed, so "what's" becomes "whats", which is read as "what"). The words of the situation count as English words. Then the first rule that applies decides:
 
@@ -405,7 +439,7 @@ This replaces the legacy AUT scoring (scoringVersion 0.1.0) and fixes audit A-6 
 ### Task and response
 
 - One item per form, fixed: CR-T1 form A is a cardboard box, form B an empty glass jar; CR-T2 form A is sharing a flat with other students for the first time, form B starting a part-time job while studying full time. A practice sitting shows one practice item, chosen with the sitting's seed (`ctx.rng`), so repeated practice can show another object.
-- **Time.** 3 minutes (`LIMIT_MS`, `src/skills/creativity/ideas.js`) times the participant's accommodation multiplier (1, 1.5 or 2; Settings). The timer starts when the student selects "Start the timer". The student can pause (the text box is locked while paused). In the last 30 seconds "Add 1 minute" is offered, any number of times (WCAG 2.2.1, Extend). Leaving the page pauses the timer; a reload resumes it paused at the last save, so time away is not counted (runner, `createTimer`). The timing log records `limitMs`, `multiplier`, `extendedMs`, `pausedMs` and `expired`; nothing in the score depends on it. At expiry the text box is locked; the text written so far is scored.
+- **Time.** 3 minutes (`LIMIT_MS`, `src/skills/creativity/ideas.js`) times the participant's accommodation multiplier (1, 1.5 or 2; Settings). The timer starts when the student selects "Start the timer". The student can pause (the text box is locked while paused). In the last 30 seconds "Add 1 minute" is offered, any number of times (WCAG 2.2.1, Extend). Leaving the page pauses the timer; a reload resumes it paused at the last save, so time away is not counted (runner, `createTimer`). The timing log records `limitMs`, `multiplier`, `extendedMs`, `pausedMs` and `expired`; nothing in the score depends on it. At expiry the text box is locked; the text written so far is scored. **Since 1.10.0-draft** two stimuli per form, 2 minutes each, and the task score is their mean: see [Multi-stimulus tasks](#multi-stimulus-tasks-scoringversion-1100-draft).
 - **Response**: `{ lines, final, elapsedMs }`, the non-empty lines of the text box as written, whether this is the final response, and the active time used. Drafts (`final: false`) are recorded as the student writes (2 seconds after the last change, and on pause); the **latest** response to a form item is scored. Responses to other items, and responses without a `lines` array, are ignored. Lines are trimmed; empty lines are dropped; at most 100 lines (`MAX_LINES`) of at most 200 characters (`MAX_LINE_LENGTH`) are scored.
 - No feedback in assessment mode. Practice shows how each line was read (see Practice feedback).
 

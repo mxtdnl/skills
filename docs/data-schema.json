@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "skills5c-data-schema-v8",
+  "$id": "skills5c-data-schema-v9",
   "title": "5C Skills Assessment data model",
-  "description": "Records stored under skills5c:v8:* and in JSON exports. Generated from src/core/schema.js; do not edit by hand. Cross-field rules are listed in docs/DATA-SCHEMA.md.",
+  "description": "Records stored under skills5c:v9:* and in JSON exports. Generated from src/core/schema.js; do not edit by hand. Cross-field rules are listed in docs/DATA-SCHEMA.md.",
   "$defs": {
     "participant": {
       "description": "One student, identified only by a random pseudonymous code.",
@@ -442,6 +442,10 @@
                 "number",
                 "null"
               ]
+            },
+            "key": {
+              "description": "Multi-stimulus tasks (S20, schema 9): the item ID of the stimulus the timer belongs to.",
+              "type": "string"
             }
           },
           "required": [
@@ -472,6 +476,7 @@
           "minimum": 0
         },
         "timing": {
+          "description": "Set on completion of a timed task. With a timer per stimulus (S20) it totals the logs in timings: limitMs is the base limit per stimulus, extendedMs and pausedMs are sums, expired is true if any stimulus expired.",
           "type": "object",
           "properties": {
             "limitMs": {
@@ -505,6 +510,101 @@
             "expired"
           ],
           "additionalProperties": false
+        },
+        "stimulusOrder": {
+          "description": "Multi-stimulus tasks (CR-T1, CR-T2, CU-T2, CO-T2) in an assessment sitting: the form's items in the order shown, drawn from the sitting's seed when the attempt starts. Added in schema version 9 (S20); absent on earlier records, which were answered on a one-stimulus form.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "timings": {
+          "description": "Multi-stimulus timed tasks: the timing log of each stimulus, in the order finished. Added in schema version 9 (S20).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              "limitMs": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "multiplier": {
+                "type": "number",
+                "minimum": 1
+              },
+              "extendedMs": {
+                "type": "number",
+                "minimum": 0
+              },
+              "pausedMs": {
+                "type": "number",
+                "minimum": 0
+              },
+              "expired": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "itemId",
+              "limitMs",
+              "multiplier",
+              "extendedMs",
+              "pausedMs",
+              "expired"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stimulusScores": {
+          "description": "Multi-stimulus tasks, set on completion: the score of each stimulus scored, in the order shown (position 1 first). The task's score is the mean of these. Added in schema version 9 (S20).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rawScore": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "itemId",
+              "position",
+              "rawScore",
+              "score"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -721,7 +821,7 @@
         },
         "schemaVersion": {
           "type": "integer",
-          "const": 8
+          "const": 9
         },
         "appVersion": {
           "type": "string",

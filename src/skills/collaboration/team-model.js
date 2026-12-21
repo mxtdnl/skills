@@ -28,6 +28,8 @@
 //   { kind: 'finish' }                   the student ends without a team decision
 // Actions after a decision (or a finish) are ignored.
 
+import { multiStimulusScore } from '../common/stimuli.js';
+
 export const YOU = 'you';
 export const COMMON = 'all';
 
@@ -162,7 +164,7 @@ export function replay(item, itemResponses) {
 }
 
 /**
- * Scores for one attempt. Pure. The attempt holds one case (the form has one item).
+ * Scores for one case. Pure.
  *   sharedOwnProportion   the student's unshared facts they shared / their unshared facts
  *   commonShares          common facts the student repeated (everyone already knew them)
  *   questions             questions asked
@@ -173,13 +175,11 @@ export function replay(item, itemResponses) {
  *   decided               1 if the team reached a decision, else 0
  *   decisionCorrect       1 if the team's decision is the best option on all the facts, else 0
  * rawScore is decisionCorrect. No field is combined with another (the headline CO1 score is D-36).
- * @param {{ itemResponses: { itemId: string, response: any }[] }} attempt
- * @param {object[]} form
+ * @param {object} item  one case
+ * @param {{ itemId: string, response: any }[]} responses  the case's actions, in order
  */
-export function score(attempt, form) {
-  const item = form[0];
-  if (!item) return { rawScore: null, score: null };
-  const s = replay(item, attempt.itemResponses);
+export function scoreCase(item, responses) {
+  const s = replay(item, responses);
   const own = ownUnshared(item);
   const theirs = teammateUnshared(item);
   const sharedOwn = s.sharedByYou.filter((id) => own.some((f) => f.id === id)).length;
@@ -200,3 +200,13 @@ export function score(attempt, form) {
     },
   };
 }
+
+/**
+ * Scores for one attempt. Pure. From scoringVersion 1.10.0-draft (S20) an assessment form has
+ * two cases: each is scored by scoreCase and every field is the mean across the cases, so
+ * decisionCorrect is the proportion of cases decided correctly (src/skills/common/stimuli.js). An
+ * attempt from before S20 (one case) scores exactly as it did.
+ * @param {{ itemResponses: { itemId: string, response: any }[], stimulusOrder?: string[] }} attempt
+ * @param {object[]} form
+ */
+export const score = multiStimulusScore(scoreCase);

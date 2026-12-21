@@ -8,8 +8,12 @@ import { itemsFor } from '../../src/skills/runner.js';
 import { RESPONSE_SCALES } from '../../src/skills/common/self-report-score.js';
 import { exposureOf } from './practice.js';
 
-/** Scales that are not skill measures: never equated, paired or given a reliability. */
-export const NOT_MEASURES = new Set(['indicator', 'flag', 'ms']);
+/**
+ * Scales that are not skill measures: never equated, paired or given a reliability. The values
+ * of each stimulus of a multi-stimulus task (scale 'stimulus', S20) go to the generalisability
+ * analysis instead (analysis/lib/gstudy.js).
+ */
+export const NOT_MEASURES = new Set(['indicator', 'flag', 'ms', 'stimulus']);
 export const isMeasure = (row) => !NOT_MEASURES.has(row.scale) && !row.measure.includes('.retrospective.');
 
 const byStart = (a, b) => a.startedAt.localeCompare(b.startedAt) || a.sittingId.localeCompare(b.sittingId);
