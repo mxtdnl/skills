@@ -25,6 +25,11 @@ const BOX = t1.formA[0];
 const JAR = t1.formB[0];
 const FLAT = t2.formA[0];
 const JOB = t2.formB[0];
+// S20: the second stimulus of each form.
+const BAG = t1.formA[1];
+const NEWS = t1.formB[1];
+const EXAMS = t2.formA[1];
+const ONLINE = t2.formB[1];
 const run = (lines, item) => indicators(analyse(lines, item), item);
 const attempt = (itemId, lines, extra = {}) => ({ itemResponses: [{ itemId, response: { lines, final: true, elapsedMs: 1000, ...extra } }] });
 
@@ -39,13 +44,13 @@ test('the creativity manifest has the self-report and two timed idea-list tasks'
   assert.deepEqual(stepsFor(creativity, 'practice').map((s) => s.id), ['cr-t1', 'cr-t2']);
 });
 
-test('content is valid, all draft, one fixed item per form, practice uses other objects, IDs unique', async () => {
+test('content is valid, all draft, two fixed items per form (S20), practice uses other objects, IDs unique', async () => {
   const seen = new Set();
   for (const [task, mod] of [['T1', t1], ['T2', t2]]) {
     const loaded = await creativity.tasks[task === 'T1' ? 0 : 1].loadContent();
     assert.deepEqual(validateContent(loaded), []);
-    assert.equal(mod.formA.length, 1, `${task}: one fixed object per form`);
-    assert.equal(mod.formB.length, 1);
+    assert.equal(mod.formA.length, 2, `${task}: two fixed objects or situations per form`);
+    assert.equal(mod.formB.length, 2);
     assert.ok(mod.practice.length >= 1);
     for (const pool of POOLS) {
       for (const it of mod[pool]) {
@@ -58,7 +63,7 @@ test('content is valid, all draft, one fixed item per form, practice uses other 
     const subject = (it) => it.object || it.situation;
     const assessed = new Set([...mod.formA, ...mod.formB].map(subject));
     for (const it of mod.practice) assert.ok(!assessed.has(subject(it)), `${it.id}: practice uses another object or situation`);
-    assert.notEqual(subject(mod.formA[0]), subject(mod.formB[0]));
+    assert.equal(new Set([...mod.formA, ...mod.formB].map(subject)).size, 4, `${task}: four different stimuli`);
   }
   assert.ok(t1.practice.length >= 2, 'the practice pool has more than one object');
   for (const it of [...sr.formA, ...sr.formB, ...sr.retrospective]) assert.ok(!seen.has(it.id));
@@ -107,7 +112,7 @@ test('every table example is read as a valid idea, matched to its own entry and 
 });
 
 test('forms A and B are parallel: same number of categories, tables of similar size and band mix', () => {
-  for (const [a, b] of [[BOX, JAR], [FLAT, JOB]]) {
+  for (const [a, b] of [[BOX, JAR], [FLAT, JOB], [BAG, NEWS], [EXAMS, ONLINE]]) {
     assert.equal(a.categories.length, b.categories.length, `${a.id} / ${b.id}`);
     assert.ok(Math.abs(a.norms.length - b.norms.length) <= 3, 'table size');
     for (const band of ['common', 'occasional', 'rare']) {

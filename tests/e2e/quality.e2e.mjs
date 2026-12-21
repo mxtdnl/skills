@@ -234,17 +234,17 @@ test('extended time: "twice as long" doubles every timed task\'s limit, which is
   await kbRadio(page, page.locator('#time-2'));
   await page.locator('.save-status', { hasText: 'twice as long' }).waitFor();
 
-  /** On the intro screen of a timed task: 6 minutes, not expired at 3, expired at 6; then finish. */
+  /** On the intro screen of a timed practice task: 4 minutes (2 per stimulus, S20), not expired at 2, expired at 4; then finish. */
   async function timedTwice(taskId, label) {
-    await page.locator('.task-ideas-intro', { hasText: 'You will have 6 minutes' }).waitFor();
+    await page.locator('.task-ideas-intro', { hasText: 'You will have 4 minutes' }).waitFor();
     await kbPress(page, page.getByRole('button', { name: 'Start the timer' }));
     await page.locator('[role="timer"]').waitFor();
-    await page.clock.runFor(181_000); // past the standard 3 minutes
-    assert.equal(await page.locator('.timer-state', { hasText: 'Time is up' }).count(), 0, `${label}: not expired after 3 minutes`);
-    assert.equal(await page.locator('.task textarea').evaluate((el) => el.readOnly), false, `${label}: still open after 3 minutes`);
-    await page.clock.runFor(180_000); // 6 minutes and a second in all
+    await page.clock.runFor(121_000); // past the standard 2 minutes
+    assert.equal(await page.locator('.timer-state', { hasText: 'Time is up' }).count(), 0, `${label}: not expired after 2 minutes`);
+    assert.equal(await page.locator('.task textarea').evaluate((el) => el.readOnly), false, `${label}: still open after 2 minutes`);
+    await page.clock.runFor(120_000); // 4 minutes and a second in all
     await page.locator('.timer-state', { hasText: 'Time is up' }).waitFor();
-    assert.equal(await page.locator('.task textarea').evaluate((el) => el.readOnly), true, `${label}: locked at 6 minutes`);
+    assert.equal(await page.locator('.task textarea').evaluate((el) => el.readOnly), true, `${label}: locked at 4 minutes`);
     await kbPress(page, page.getByRole('button', { name: 'Finish', exact: true }));
     await page.locator('.task-ideas-feedback').waitFor();
     await kbPress(page, page.getByRole('button', { name: 'Finish', exact: true }));
@@ -252,7 +252,7 @@ test('extended time: "twice as long" doubles every timed task\'s limit, which is
     const r = await records(page);
     const a = r.taskAttempt.find((x) => x.taskId === taskId && x.status === 'complete');
     assert.equal(a.timing.multiplier, 2, `${label}: multiplier recorded`);
-    assert.equal(a.timing.limitMs, 180_000, `${label}: the standard limit is kept with the multiplier`);
+    assert.equal(a.timing.limitMs, 120_000, `${label}: the standard limit is kept with the multiplier`);
     assert.equal(a.timing.expired, true);
   }
   const next = async () => {

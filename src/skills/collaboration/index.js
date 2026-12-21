@@ -22,7 +22,7 @@ const manifest = skillManifest('collaboration', {
   loadResults: () => import('../../../content/collaboration/results.js'),
   report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
-  // Neither task is timed.
+  // Neither task is timed. CO-T2 has two cases since S20 (modelled 13.0 minutes, docs/TIMING.md).
   tasks: [
     {
       id: 'co-t1', label: 'Team situations', type: 'situational-judgement', estMinutes: 10, facets: ['CO1', 'CO2', 'CO3'],
@@ -32,7 +32,8 @@ const manifest = skillManifest('collaboration', {
       unscoredNote: DISABLED_MESSAGE,
     },
     {
-      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 7, facets: ['CO1'],
+      id: 'co-t2', label: 'Team decision', type: 'hidden-profile', estMinutes: 13, facets: ['CO1'],
+      multiStimulus: true,
       loadContent: () => import('../../../content/collaboration/co-t2.js'),
       mount: team.mount, score: teamScore,
     },

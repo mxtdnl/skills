@@ -264,6 +264,17 @@ export function scoreRows(bundle, registry) {
       const ind = inds.get(k);
       row(`${r.taskId}.${k}`, facets.has(k) ? k : ind && ind.facet, v, scaleOf(ind));
     }
+    // Multi-stimulus tasks (S20): each stimulus's score and its position in the order shown, for the
+    // generalisability analysis (analysis/lib/gstudy.js). Scale "stimulus": not a measure of its own.
+    for (const st of Array.isArray(r.stimulusScores) ? r.stimulusScores : []) {
+      const base = `${r.taskId}.stimulus.${st.itemId}`;
+      row(`${base}.position`, null, st.position, 'stimulus');
+      const per = st.score && typeof st.score === 'object' ? Object.entries(st.score) : [['score', st.score]];
+      for (const [k, v] of per) {
+        const ind = inds.get(k);
+        row(`${base}.${k}`, facets.has(k) ? k : ind && ind.facet, v, 'stimulus');
+      }
+    }
     if (typeof r.coachScorable === 'boolean') row(`${r.taskId}.coachScorable`, null, r.coachScorable, 'flag');
     if (Number.isInteger(r.unchangedRewrites)) row(`${r.taskId}.unchangedRewrites`, null, r.unchangedRewrites, 'indicator');
     if (typeof r.activeMs === 'number') row(`${r.taskId}.activeMs`, null, r.activeMs, 'ms');

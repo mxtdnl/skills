@@ -17,6 +17,7 @@ import { analyseValidity } from './validity.js';
 import { buildScales, scaleMeasure, measureTable, equatingPeople, retestPairs, firstValues, activeTimes, extendedAttempts, practicePeople } from './data.js';
 import { practiceAdjustedChange, practiceByTask } from './practice.js';
 import { ctT3Analysis } from './calibration.js';
+import { gStudyAnalysis } from './gstudy.js';
 
 const ok = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -184,5 +185,7 @@ export async function analysePilot(data, registry, config, external = null) {
     practice: practiceByTask(data, config),
     // S19 (D-73): CT-T3 Brier decomposition and revision by evidence kind, group statistics only.
     calibration: await ctT3Analysis(data, registry, config),
+    // S20 (P-3): person, stimulus and person-by-stimulus variance for the multi-stimulus tasks.
+    gstudy: await gStudyAnalysis(data, registry, config),
   };
 }

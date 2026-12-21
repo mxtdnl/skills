@@ -19,6 +19,14 @@
 //
 // Response scale (S18, schema 8, D-72). A new self-report records the participant's arm
 // (`responseScale`, assignResponseScale); the component reads it from ctx.responseScale.
+//
+// Two stimuli per form (S20, schema 9). A task whose manifest sets `multiStimulus: true` (CR-T1,
+// CR-T2, CU-T2, CO-T2) shows every item of an assessment form, in an order drawn from the
+// sitting's seed when the attempt starts and stored as `stimulusOrder` (common/stimuli.js);
+// ctx.items is in that order. A timed task asks for a timer per stimulus with
+// ctx.createTimer(limitMs, { key: itemId }) and ends it with ctx.endTimer(): each stimulus's
+// timing log is kept in `timings`, and `timing` totals them. On completion the scorer's
+// `stimulusScores` are stored with the record.
 
 import { createRng, seedFromString } from '../core/rng.js';
 import { createTimer } from '../core/timing.js';
@@ -26,6 +34,22 @@ import { newAttemptId, newSelfReportId } from '../core/ids.js';
 import { SCHEMA_VERSION, SCORING_VERSION } from '../core/version.js';
 import { validateContent } from './registry.js';
 import { assignResponseScale } from './common/self-report-score.js';
+import { drawStimulusOrder, resumeOrder, orderItems } from './common/stimuli.js';
+
+/**
+ * The timing log of a task with a timer per stimulus: limitMs is the base limit per stimulus,
+ * extendedMs and pausedMs are summed, expired is true if any stimulus expired.
+ * @param {{ limitMs: number | null, multiplier: number, extendedMs: number, pausedMs: number, expired: boolean }[]} logs
+ */
+export function totalTiming(logs) {
+  return {
+    limitMs: logs[0].limitMs,
+    multiplier: logs[0].multiplier,
+    extendedMs: logs.reduce((n, l) => n + l.extendedMs, 0),
+    pausedMs: logs.reduce((n, l) => n + l.pausedMs, 0),
+    expired: logs.some((l) => l.expired),
+  };
+}
 
 /**
  * Items for a sitting. Practice sittings get the practice pool; assessment sittings get form A
@@ -156,6 +180,8 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
   let mounted = false;
   let cancelled = false;
   let timer = null;
+  /** The stimulus the current timer belongs to (S20), or null for a task with one timer. */
+  let timerKey = null;
   let finish = () => {};
   let queue = Promise.resolve();
 
@@ -168,17 +194,33 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
   const touch = () => {
     record.updatedAt = iso();
     if (tracking) record.activeMs = activeNow();
-    if (timer && record.status === 'in-progress') record.timerSnapshot = timer.snapshot();
+    if (timer && record.status === 'in-progress') record.timerSnapshot = timerKey === null ? timer.snapshot() : { ...timer.snapshot(), key: timerKey };
+  };
+  /** Stop the current per-stimulus timer and keep its log (S20). */
+  const endKeyedTimer = () => {
+    if (!timer || timerKey === null) return;
+    if (!Array.isArray(record.timings)) record.timings = [];
+    if (!record.timings.some((t) => t.itemId === timerKey)) record.timings.push({ itemId: timerKey, ...timer.stop() });
+    timer = null;
+    timerKey = null;
+    delete record.timerSnapshot;
   };
 
   const done = (async () => {
     const content = await def.loadContent();
     const problems = validateContent(content);
     if (problems.length) throw new TypeError(`Content for ${skill.id}/${step.id} is invalid:\n${problems.join('\n')}`);
-    const items = itemsFor(content, sitting.mode, sitting.formId);
+    let items = itemsFor(content, sitting.mode, sitting.formId);
     // End-of-programme retrospective items follow the form's own items (self-reports only).
     if (!isTask && isProgrammeEnd(sitting) && Array.isArray(content.retrospective)) items.push(...content.retrospective);
     const taskSeed = seedFromString(`${sitting.seed}:${skill.id}:${step.id}`);
+    // S20: a multi-stimulus task shows the form's stimuli in a stored, seeded order.
+    if (isTask && def.multiStimulus && sitting.mode === 'assessment') {
+      if (!Array.isArray(record.stimulusOrder)) {
+        record.stimulusOrder = existing ? resumeOrder(items, record.itemResponses, taskSeed) : drawStimulusOrder(items, taskSeed);
+      }
+      items = orderItems(items, record.stimulusOrder);
+    }
     const rng = createRng(taskSeed);
     if (cancelled) return null; // cancelled while content was loading: nothing to save
     if (!existing) save();
@@ -216,9 +258,21 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
         /** Responses already recorded (when resuming). Continue from the next item. */
         resume: structuredClone(record[listKey]),
         now,
-        /** Create the step's timer, with the participant's accommodation applied; restored when resuming. */
+        /**
+         * Create the step's timer, with the participant's accommodation applied; restored when
+         * resuming. With opts.key (S20), one timer per stimulus: the key is the item ID, a saved
+         * timer is restored only for its own stimulus (a snapshot saved before S20 has no key and
+         * belongs to the first stimulus), and creating a timer for another stimulus ends the
+         * current one.
+         */
         createTimer(limitMs, opts = {}) {
+          const { key = null, ...timerOpts } = opts;
+          if (key !== null && timer && timerKey !== null && timerKey !== key) endKeyedTimer();
           let restore = record.timerSnapshot;
+          if (restore && key !== null && restore.key !== undefined && restore.key !== key) restore = null;
+          if (restore && key !== null && restore.key === undefined && items[0] && items[0].id !== key) restore = null;
+          if (restore && key !== null && Array.isArray(record.timings) && record.timings.some((t) => t.itemId === key)) restore = null;
+          if (restore) { const { key: _k, ...rest } = restore; restore = rest; }
           // A timer saved while running (the page was closed or reloaded) resumes paused, as at
           // the moment it was last saved: time away from the page is not counted.
           if (restore && restore.state === 'running') {
@@ -232,10 +286,16 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
             };
           }
           timer = restore
-            ? createTimer({ now, ...opts, limitMs: restore.limitMs, multiplier: restore.multiplier, restore })
-            : createTimer({ limitMs, multiplier, now, ...opts });
+            ? createTimer({ now, ...timerOpts, limitMs: restore.limitMs, multiplier: restore.multiplier, restore })
+            : createTimer({ limitMs, multiplier, now, ...timerOpts });
+          timerKey = key;
           return timer;
         },
+        /**
+         * S20: the current stimulus is finished. Stops its timer and keeps its timing log in
+         * `timings`; saved with the next response or checkpoint.
+         */
+        endTimer() { endKeyedTimer(); },
         /**
          * Record one item response and autosave. shownAt is epoch ms from ctx.now().
          * @param {{ itemId: string, response: *, shownAt: number, answeredAt?: number | null }} r
@@ -265,7 +325,9 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
     stopClock();
     if (tracking) record.activeMs = activeNow();
 
-    if (timer) record.timing = timer.stop();
+    if (timerKey !== null) endKeyedTimer();
+    if (Array.isArray(record.timings) && record.timings.length) record.timing = totalTiming(record.timings);
+    else if (timer) record.timing = timer.stop();
     delete record.timerSnapshot;
     const result = def.score(record, items);
     if (isTask) record.rawScore = result.rawScore === undefined ? null : result.rawScore;
@@ -279,6 +341,8 @@ export function runStep({ skill, step, sitting, store, el, existing = null, mult
     if (isTask && typeof result.coachScorable === 'boolean') record.coachScorable = result.coachScorable;
     // CM-T3 (scoringVersion 1.7.0-draft, D-29): how many rewrites are the original unchanged.
     if (isTask && Number.isInteger(result.unchangedRewrites)) record.unchangedRewrites = result.unchangedRewrites;
+    // Multi-stimulus tasks (scoringVersion 1.10.0-draft, S20): the score of each stimulus.
+    if (isTask && Array.isArray(result.stimulusScores)) record.stimulusScores = result.stimulusScores;
     record.scoringVersion = SCORING_VERSION;
     record.status = 'complete';
     record.updatedAt = iso();

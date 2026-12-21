@@ -21,6 +21,7 @@
 // that are not in the table never earn points by being unknown unless the idea is a real,
 // categorised idea (see unlisted below).
 
+import { multiStimulusScore } from '../common/stimuli.js';
 import { prepareLine, canonicalPhrase, knownWords, tokenise } from './text.js';
 
 /** Points per frequency band (docs/SCORING.md). Bands are author-estimated and PROVISIONAL. */
@@ -216,8 +217,8 @@ export function indicators(results, item) {
 }
 
 /**
- * The item a response belongs to, and its latest lines. An assessment form has one item; a
- * practice sitting shows one item of the practice pool, whichever was answered.
+ * The item a response belongs to, and its latest lines. A practice sitting shows one item of the
+ * practice pool, whichever was answered; the S8 to S19 scorer used this for the whole attempt.
  * @param {{ itemId: string, response: any }[]} responses
  * @param {object[]} form
  */
@@ -229,14 +230,27 @@ export function latestFor(responses, form) {
   return { item, lines: last ? linesOf(last.response) : [] };
 }
 
+/** A response that holds lines (a draft or the final list). */
+const hasLines = (response) => Boolean(response && Array.isArray(response.lines));
+
 /**
- * Pure: depends only on the attempt's responses, the form's items and the word list.
- * @param {{ itemResponses: { itemId: string, response: any }[] }} attempt
- * @param {object[]} form
- * @returns {{ rawScore: number, score: object }}
+ * One stimulus: its latest lines, analysed and turned into indicators. Pure.
+ * @param {object} item
+ * @param {{ response: any }[]} responses  this stimulus's responses, in the order recorded
  */
-export function score(attempt, form) {
-  const { item, lines } = latestFor(attempt.itemResponses || [], form);
-  const s = indicators(analyse(lines, item), item);
+export function scoreStimulus(item, responses) {
+  const last = [...responses].reverse().find((r) => hasLines(r.response));
+  const s = indicators(analyse(last ? linesOf(last.response) : [], item), item);
   return { rawScore: s.fluency, score: s };
 }
+
+/**
+ * Pure: depends only on the attempt's responses, the form's items and the word list. From
+ * scoringVersion 1.10.0-draft (S20) each stimulus is scored on its own and the score is the mean
+ * of every field across the stimuli (src/skills/common/stimuli.js); an attempt from before S20
+ * (one stimulus answered) scores exactly as it did.
+ * @param {{ itemResponses: { itemId: string, response: any }[], stimulusOrder?: string[] }} attempt
+ * @param {object[]} form
+ * @returns {{ rawScore: number, score: object, stimulusScores?: object[] }}
+ */
+export const score = multiStimulusScore(scoreStimulus, { counts: hasLines });

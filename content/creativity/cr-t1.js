@@ -1,11 +1,16 @@
 // Alternate uses items for Creativity (CR-T1, facets CR1 to CR3; docs/CONSTRUCTS.md section 4). DRAFT.
 //
-// One object per item. Forms A and B each have one fixed object (audit A-6: the prototype drew one
-// of seven objects at random, so its forms were not equivalent). The two objects were chosen to
-// be similar in familiarity: both are everyday household containers that most students will have
-// handled, with a similar range of ordinary and unusual uses. This is the author's judgement, to
-// be checked in the pilot (docs/OPEN-DECISIONS.md). The practice pool uses other objects; a
-// practice sitting shows one of them, chosen by the sitting's seed.
+// One object per item. Forms A and B each have two fixed objects (S20, audit/PSYCHOMETRIC-REVIEW.md
+// P-3; before S20 one each), shown one after the other in an order drawn from the sitting's seed,
+// with 2 minutes each (D-89). The objects were chosen in pairs, one per form, to be similar in
+// familiarity (audit A-6: the prototype drew one of seven objects at random, so its forms were not
+// equivalent):
+//   A01 / B01  a cardboard box / an empty glass jar: everyday household containers
+//   A02 / B02  a plastic shopping bag / an old newspaper (S20): thin, flexible household
+//              materials, usually thrown away after one use
+// This is the author's judgement, to be checked in the pilot (docs/OPEN-DECISIONS.md R-9, R-10, R-32, R-33).
+// The practice pool uses other objects; a practice sitting shows one of them, chosen by the
+// sitting's seed.
 //
 // Item fields (src/skills/creativity/ideas.js, ideas-score.js; docs/ITEM-BANK.md):
 //   kind         "uses"
@@ -19,8 +24,8 @@
 //                no "Other" category: an idea in no category earns no flexibility credit
 //   norms        the provisional frequency table for this object, from content/creativity/aut-norms.js
 //
-// Forms A and B are parallel: 12 categories each; tables of similar size and band mix
-// (checked by tests/creativity.test.mjs).
+// Forms A and B are parallel, pair by pair: 12 categories each; tables of similar size and band
+// mix (checked by tests/creativity.test.mjs).
 
 import { AUT_NORMS } from './aut-norms.js';
 
@@ -44,6 +49,21 @@ export const formA = [
     cat('sport', 'Sport and movement', 'sled|sledge|slide|ramp|target|goal|skate|dance|exercise|throw|throwing|sport'),
     cat('sound', 'Music and sound', 'drum|instrument|guitar|music|speaker|amplifier|sound|noise|echo'),
   ]),
+  // S20: the second object of form A.
+  item('CR-T1-A02', 'a plastic shopping bag', ['plastic', 'bag', 'bags', 'carrier'], [
+    cat('carry', 'Carrying and shopping', 'carry|shopping|groceries|lunch|books|transport|move|picnic|beach|gym'),
+    cat('rubbish', 'Rubbish and recycling', 'bin|rubbish|trash|garbage|litter|waste|dog|poo|recycle|nappy'),
+    cat('store', 'Storing and packing', 'store|storage|keep|organise|pack|packing|suitcase|cables|sort|vacuum'),
+    cat('protect', 'Keeping things dry', 'rain|wet|dry|waterproof|cover|protect|seat|saddle|cast|mat|snow'),
+    cat('kitchen', 'Food and the kitchen', 'food|fridge|freeze|freezer|bread|vegetables|icing|ripen|fruit|cake'),
+    cat('garden', 'Plants and the garden', 'plant|plants|pot|garden|seeds|seedlings|soil|frost|weeds|leaves'),
+    cat('wear', 'Wearing and costumes', 'wear|hat|poncho|raincoat|apron|costume|skirt|cape|hood'),
+    cat('play', 'Play and games', 'kite|parachute|ball|toy|game|games|play|race|football|juggle'),
+    cat('craft', 'Craft and new material', 'craft|art|weave|knit|yarn|rope|plait|rug|basket|bunting|strips'),
+    cat('padding', 'Filling and padding', 'stuff|stuffing|padding|fill|cushion|pillow|beanbag|insulate|insulation|fragile'),
+    cat('signal', 'Signs and signals', 'flag|signal|wave|marker|windsock|wind|warning|sign|path'),
+    cat('tool', 'Using it as a tool', 'glove|gloves|grip|scoop|funnel|ice|squeeze|tie|bundle|sling'),
+  ]),
 ];
 
 export const formB = [
@@ -60,6 +80,21 @@ export const formB = [
     cat('memories', 'Memories and messages', 'memory|memories|capsule|message|note|notes|letter|wish|gratitude|keepsake|souvenir|shells|tickets'),
     cat('clean', 'Cleaning and the bathroom', 'soap|dispenser|toothbrush|cotton|bathroom|clean|cleaning|soak|makeup|cosmetics'),
     cat('games', 'Games and play', 'game|games|toy|toys|marbles|dice|play|puzzle|bowling|skittles|target'),
+  ]),
+  // S20: the second object of form B, parallel to CR-T1-A02.
+  item('CR-T1-B02', 'an old newspaper', ['newspaper', 'newspapers', 'old'], [
+    cat('read', 'Reading and information', 'read|reading|crossword|puzzle|sudoku|history|language|learn|jobs|adverts'),
+    cat('clean', 'Cleaning and polishing', 'clean|cleaning|window|windows|glass|mirror|polish|shine|wipe|taps'),
+    cat('protect', 'Covering and protecting', 'cover|protect|floor|table|paint|painting|mess|drawer|shelf|liner|kneel'),
+    cat('wrap', 'Wrapping and packing', 'wrap|wrapping|gift|present|pack|packing|fragile|plates|glasses|moving'),
+    cat('fire', 'Fire and warmth', 'fire|kindling|burn|bonfire|log|logs|fuel|barbecue|warm|insulate'),
+    cat('garden', 'Plants and the garden', 'garden|compost|mulch|weeds|seedlings|seed|pots|worms|plants|soil'),
+    cat('animals', 'Pets and animals', 'pet|pets|hamster|rabbit|bird|cage|bedding|puppy|dog|training'),
+    cat('craft', 'Art and craft', 'mache|collage|craft|art|origami|model|mask|beads|decorate|fan'),
+    cat('wear', 'Hats and costumes', 'hat|hats|costume|dress|skirt|crown|wear|fashion|outfit'),
+    cat('shoes', 'Drying and absorbing', 'shoes|boots|dry|drying|wet|stuff|absorb|damp|smell|fridge'),
+    cat('play', 'Games and play', 'game|games|ball|kite|sword|plane|boat|toy|toys|play|throw'),
+    cat('kitchen', 'Food and the kitchen', 'food|fish|chips|fruit|ripen|tomatoes|oil|grease|cook|bread'),
   ]),
 ];
 

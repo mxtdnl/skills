@@ -132,13 +132,23 @@ export function measureLabel(skill, measure) {
   if (field === 'activeMs') return `${name}: active time (ms)`;
   if (field === 'extendedMs') return `${name}: time added by the student (ms)`;
   if (field === 'unchangedRewrites') return `${name}: rewrites left as the original`;
+  // S20: one stimulus of a multi-stimulus task (`<task>.stimulus.<itemId>.<field>`).
+  if (field.startsWith('stimulus.')) {
+    const [, itemId, ...k] = field.split('.');
+    const key = k.join('.');
+    if (key === 'position') return `${name}, ${itemId}: position in the order shown`;
+    const one = task && task.report ? task.report.indicators.find((i) => i.key === key) : null;
+    return `${name}, ${itemId}: ${one ? one.label : key}`;
+  }
   const ind = task && task.report ? task.report.indicators.find((i) => i.key === field) : null;
   return `${name}: ${ind ? ind.label : facet(field) || field}`;
 }
 
 // Active time (scale 'ms', S14) is listed in the drill-down and the CSV files only: it is a
 // pilot measure of duration, not a skill measure, so it gets no distribution or change table.
-const NOT_DISTRIBUTED = new Set(['indicator', 'flag', 'ms']);
+// Nor do the per-stimulus values of multi-stimulus tasks (scale 'stimulus', S20): the task's
+// measure is their mean.
+const NOT_DISTRIBUTED = new Set(['indicator', 'flag', 'ms', 'stimulus']);
 
 /** The histogram bins for a measure, from its scale and values. */
 export function binsFor(scale, values) {

@@ -362,16 +362,18 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
       await page.locator('.task').first().waitFor();
       continue;
     }
-    // Collaboration team decision (S10b): start, propose options in order until the team agrees.
+    // Collaboration team decision (S10b): start, propose options in order until the team agrees;
+    // two cases since S20 ("Go on to case 2" after the first).
     if (await page.locator('.task-team').count()) {
-      const startBtn = page.getByRole('button', { name: 'Start the discussion' });
-      if (await startBtn.count()) await startBtn.click();
-      for (let k = 0; k < 3 && !(await page.locator('.team-outcome').count()); k++) {
-        await page.locator('#team-propose').selectOption({ index: k });
-        await page.getByRole('button', { name: 'Propose', exact: true }).click();
+      for (let c = 1; c <= 2; c++) {
+        await page.getByRole('button', { name: 'Start the discussion' }).click();
+        for (let k = 0; k < 3 && !(await page.locator('.team-outcome').count()); k++) {
+          await page.locator('#team-propose').selectOption({ index: k });
+          await page.getByRole('button', { name: 'Propose', exact: true }).click();
+        }
+        await page.locator('.team-outcome').waitFor();
+        await page.getByRole('button', { name: c === 1 ? 'Go on to case 2' : 'Finish', exact: true }).click();
       }
-      await page.locator('.team-outcome').waitFor();
-      await page.getByRole('button', { name: 'Finish', exact: true }).click();
       await page.locator('.step-complete').waitFor();
       continue;
     }
@@ -381,12 +383,16 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
       await page.locator('.step-complete').waitFor();
       continue;
     }
-    // Creativity (S8): start the timer, write a few ideas, finish early and confirm.
+    // Creativity (S8) and CU-T2: start the timer, write a few ideas, finish early and confirm;
+    // two parts since S20.
     if (await page.locator('.task-ideas').count()) {
-      await page.getByRole('button', { name: 'Start the timer' }).click();
-      await page.locator('.task-ideas textarea').fill('store old clothes\nsend a parcel by post\nmake a bed for a cat');
-      await page.getByRole('button', { name: 'Finish', exact: true }).click();
-      await page.getByRole('button', { name: 'Finish now' }).click();
+      for (let part = 1; part <= 2; part++) {
+        await page.locator('.task-ideas-prompt .eyebrow', { hasText: `Part ${part} of 2` }).waitFor();
+        await page.getByRole('button', { name: 'Start the timer' }).click();
+        await page.locator('.task-ideas textarea').fill('store old clothes\nsend a parcel by post\nmake a bed for a cat');
+        await page.getByRole('button', { name: 'Finish', exact: true }).click();
+        await page.getByRole('button', { name: 'Finish now' }).click();
+      }
       await page.locator('.step-complete').waitFor();
       continue;
     }
@@ -442,8 +448,13 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   assert.deepEqual(cr.map((a) => a.taskId).sort(), ['cr-t1', 'cr-t2']);
   for (const a of cr) {
     assert.equal(a.status, 'complete', a.taskId);
-    assert.match(a.itemResponses.at(-1).itemId, /^CR-T\d-[AB]01$/);
-    assert.equal(a.timing.limitMs, 180_000);
+    // S20: both stimuli of the form, in the stored order, each with its own timer.
+    assert.deepEqual([...new Set(a.itemResponses.map((x) => x.itemId))], a.stimulusOrder);
+    assert.equal(a.stimulusOrder.length, 2);
+    assert.ok(a.stimulusOrder.every((id) => /^CR-T\d-[AB]0\d$/.test(id) && id[6] === a.stimulusOrder[0][6]), 'one form');
+    assert.equal(a.timing.limitMs, 120_000);
+    assert.deepEqual(a.timings.map((x) => x.itemId), a.stimulusOrder);
+    assert.equal(a.stimulusScores.length, 2);
   }
   const cu = r.taskAttempt.filter((a) => a.skillId === 'curiosity');
   assert.deepEqual(cu.map((a) => a.taskId).sort(), ['cu-t1', 'cu-t2']);
@@ -455,7 +466,8 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   assert.equal(seekAttempt.score.rated, 16);
   assert.equal(seekAttempt.score.unlocks, 2);
   assert.equal(seekAttempt.score.tokensUnused, 4);
-  assert.equal(cu.find((a) => a.taskId === 'cu-t2').timing.limitMs, 180_000);
+  assert.equal(cu.find((a) => a.taskId === 'cu-t2').timing.limitMs, 120_000);
+  assert.equal(cu.find((a) => a.taskId === 'cu-t2').stimulusScores.length, 2);
   const co = r.taskAttempt.filter((a) => a.skillId === 'collaboration');
   assert.deepEqual(co.map((a) => a.taskId).sort(), ['co-t1', 'co-t2']);
   for (const a of co) {
@@ -469,6 +481,7 @@ test('a programme sitting code switches the hub to the full battery in a fixed, 
   const teamAttempt = co.find((a) => a.taskId === 'co-t2');
   assert.equal(teamAttempt.score.decided, 1);
   assert.equal(teamAttempt.score.decisionCorrect, 0, 'proposing without pooling facts ends in the wrong decision');
+  assert.equal(teamAttempt.stimulusScores.length, 2, 'two cases (S20)');
   const cm = r.taskAttempt.filter((a) => a.skillId === 'communication');
   assert.deepEqual(cm.map((a) => a.taskId).sort(), ['cm-t1', 'cm-t2', 'cm-t3']);
   for (const a of cm) {
@@ -726,7 +739,7 @@ test('creativity practice: timed idea list with a live count, pause, reload resu
   await page.getByRole('button', { name: 'Start practice' }).click();
 
   // Intro: nothing runs until the student starts the timer
-  await page.locator('.task-ideas-intro', { hasText: 'You will have 3 minutes' }).waitFor();
+  await page.locator('.task-ideas-intro', { hasText: 'You will have 2 minutes' }).waitFor();
   let r = await records(page);
   assert.equal(r.taskAttempt[0].itemResponses.length, 0);
   assert.notEqual(r.taskAttempt[0].timerSnapshot?.state, 'running');
@@ -810,18 +823,32 @@ test('creativity assessment: extended time applies, time can be added near the e
   }
   await page.locator('.step-complete a.btn').first().click();
 
-  // Form A or B by participant code: a fixed object
-  await page.locator('.task-ideas-intro', { hasText: 'You will have 4.5 minutes' }).waitFor();
+  // Form A or B by participant code: two fixed objects (S20), in the attempt's stored order, 2 minutes
+  // each before the multiplier.
+  await page.locator('.task-ideas-intro', { hasText: 'You will have 3 minutes for this part' }).waitFor();
+  await page.locator('.task-ideas-intro', { hasText: 'This task has 2 parts' }).waitFor();
   let r = await records(page);
   const form = firstForm(r.participant[0].id);
-  const object = form === 'A' ? 'a cardboard box' : 'an empty glass jar';
-  await page.locator('.task-ideas-question', { hasText: object }).waitFor();
+  const IDEAS = {
+    'a cardboard box': 'store old clothes\nsit on it as a stool\ngrow seedlings in it',
+    'an empty glass jar': 'store dry pasta\nhold a candle\nbury a time capsule',
+    'a plastic shopping bag': 'line a small rubbish bin\nmake a kite\nfreeze leftover soup',
+    'an old newspaper': 'do the crossword\nhelp to start a fire\nfold a paper boat',
+  };
+  const objects = form === 'A' ? ['a cardboard box', 'a plastic shopping bag'] : ['an empty glass jar', 'an old newspaper'];
+  const objectNow = async () => {
+    const q = await page.locator('.task-ideas-question').textContent();
+    const o = objects.find((x) => q.includes(x));
+    assert.ok(o, `the question names one of form ${form}'s objects: ${q}`);
+    return o;
+  };
+  const first = await objectNow();
   await page.getByRole('button', { name: 'Start the timer' }).click();
   const area = page.locator('.task-ideas textarea');
-  await area.fill(form === 'A' ? 'store old clothes\nsit on it as a stool\ngrow seedlings in it' : 'store dry pasta\nhold a candle\nbury a time capsule');
+  await area.fill(IDEAS[first]);
 
-  // 4:30 allowed; 4:05 later, 25 s are left and an extension is offered
-  await page.clock.runFor(245_000);
+  // 3:00 allowed; 2:35 later, 25 s are left and an extension is offered
+  await page.clock.runFor(155_000);
   const extend = page.getByRole('button', { name: 'Add 1 minute' });
   await extend.waitFor();
   await extend.click();
@@ -830,15 +857,31 @@ test('creativity assessment: extended time applies, time can be added near the e
   await page.locator('.timer-state', { hasText: 'Time is up' }).waitFor();
   assert.equal(await area.evaluate((el) => el.readOnly), true);
   await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  assert.equal(await page.locator('.task-ideas-feedback').count(), 0, 'no feedback in assessment mode');
+
+  // Part 2: the other object, its own timer, finished early.
+  await page.locator('.task-ideas-intro', { hasText: 'Part 1 is finished and saved' }).waitFor();
+  const second = await objectNow();
+  assert.notEqual(second, first);
+  await page.getByRole('button', { name: 'Start the timer' }).click();
+  await area.fill(IDEAS[second].split('\n').slice(0, 2).join('\n'));
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.getByRole('button', { name: 'Finish now' }).click();
   await page.locator('.step-complete').waitFor();
   assert.equal(await page.locator('.task-ideas-feedback').count(), 0, 'no feedback in assessment mode');
 
   r = await records(page);
   const a = r.taskAttempt.find((x) => x.taskId === 'cr-t1');
-  assert.equal(a.itemResponses.at(-1).itemId, `CR-T1-${form}01`);
-  assert.deepEqual(a.timing, { limitMs: 180_000, multiplier: 1.5, extendedMs: 60_000, pausedMs: 0, expired: true });
-  assert.equal(a.score.fluency, 3);
-  assert.equal(a.rawScore, 3);
+  const ids = a.stimulusOrder;
+  assert.deepEqual(ids.map((id) => id.slice(0, 7)), [`CR-T1-${form}`, `CR-T1-${form}`]);
+  assert.deepEqual(a.timings, [
+    { itemId: ids[0], limitMs: 120_000, multiplier: 1.5, extendedMs: 60_000, pausedMs: 0, expired: true },
+    { itemId: ids[1], limitMs: 120_000, multiplier: 1.5, extendedMs: 0, pausedMs: 0, expired: false },
+  ]);
+  assert.deepEqual(a.timing, { limitMs: 120_000, multiplier: 1.5, extendedMs: 60_000, pausedMs: 0, expired: true });
+  assert.deepEqual(a.stimulusScores.map((x) => [x.itemId, x.position, x.score.fluency]), [[ids[0], 1, 3], [ids[1], 2, 2]]);
+  assert.equal(a.score.fluency, 2.5, 'the mean across the two objects');
+  assert.equal(a.rawScore, 2.5);
   assert.equal(typeof a.score.originality, 'number');
   assert.equal(a.scoringVersion, SCORING_VERSION);
 });

@@ -44,7 +44,13 @@
 // PLANTED.methodSkill before rounding, so the method-factor model (analysis/lib/method.js) can be
 // checked to find it there and not elsewhere. Response-scale arms (D-72) come from the participant
 // codes through the real runner; no difference between arms is planted.
-// Tasks other than CT-T2 and CT-T4 keep scripted answers, so their scores have no spread and the
+// Two stimuli (S20): CR-T1 answers are drawn from the model too, from their own stream: on each
+// object a participant lists round(4 + 1.5 x creativity level + stimulus effect + N(0, 1)) ideas,
+// clamped to 0..12 and taken from that object's table examples, where the stimulus effect is
+// PLANTED.stimulusShift on the second object of each form (CR-T1-A02, CR-T1-B02) and 0 on the
+// first, so the person-by-stimulus analysis (analysis/lib/gstudy.js) can be checked to find a
+// stimulus variance on CR-T1 fluency.
+// Tasks other than CT-T2, CT-T4 and CR-T1 keep scripted answers, so their scores have no spread and the
 // analysis must report them as not computable, not as zero.
 // Language: every fifth participant did not answer; the others alternate "no" and "yes". Three
 // participants have not agreed to programme evaluation and are left out by the coach view's export.
@@ -65,7 +71,7 @@ import { runScripted, registry as loadRegistry } from './export-fixture.mjs';
 
 export const SYNTHETIC_DIR = 'analysis/fixtures/synthetic';
 export const PLANTED = Object.freeze({ formBShift: 0.5, difTask: 'ct-t2', difShift: 1.5, practiceTask: 'ct-t4', practiceShift: 1.0, readingTask: 'ct-t4', readingWeight: 0.95, skillWeight: 0.3,
-  methodSkill: 'communication', methodWeight: 1.0 });
+  methodSkill: 'communication', methodWeight: 1.0, stimulusTask: 'cr-t1', stimulusShift: 2 });
 const DAY = 86400000;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -111,6 +117,10 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
   const methodRng = createRng(seed + 6);
   const methodUniform = () => (methodRng.int(2 ** 30) + 0.5) / 2 ** 30;
   const methodNormal = () => Math.sqrt(-2 * Math.log(methodUniform())) * Math.cos(2 * Math.PI * methodUniform());
+  // CR-T1 answers have their own stream too (S20).
+  const ideasRng = createRng(seed + 7);
+  const ideasUniform = () => (ideasRng.int(2 ** 30) + 0.5) / 2 ** 30;
+  const ideasNormal = () => Math.sqrt(-2 * Math.log(ideasUniform())) * Math.cos(2 * Math.PI * ideasUniform());
   const external = [];
   const order = SKILL_CATALOGUE.map((s) => s.id);
   const itemB = (id) => ((seedFromString(id) % 1000) / 1000) * 2 - 1;
@@ -195,6 +205,17 @@ export async function syntheticPilot({ equating = 40, retest = 20, seed = 2027 }
         if (rec.taskId === PLANTED.practiceTask && windowOf.get(rec.sittingId) === 2) b -= PLANTED.practiceShift * practiceBetween[rec.taskId];
         const right = uni() < 1 / (1 + Math.exp(-(1.2 * ability - b)));
         x.response = { ...x.response, choice: right ? it.key : (it.key + 1 + rn.int(3)) % 4 };
+      }
+    }
+    // CR-T1 (S20): the number of ideas on each object from the creativity level and a planted
+    // stimulus effect on the second object of each form.
+    for (const rec of all.taskAttempt.filter((a) => a.taskId === PLANTED.stimulusTask)) {
+      for (const itemId of rec.stimulusOrder || []) {
+        const it = items.get(itemId);
+        const shift = /02$/.test(itemId) ? PLANTED.stimulusShift : 0;
+        const n = clamp(Math.round(4 + 1.5 * level(rec) + shift + ideasNormal()), 0, 12);
+        const lines = it.norms.slice(0, n).map((e) => e.example);
+        for (const x of rec.itemResponses) if (x.itemId === itemId && x.response && Array.isArray(x.response.lines)) x.response = { ...x.response, lines };
       }
     }
     // External measures, given outside the tool, a day or two after the first sitting.

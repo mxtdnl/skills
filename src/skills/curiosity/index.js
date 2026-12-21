@@ -25,7 +25,8 @@ export default skillManifest('curiosity', {
   loadResults: () => import('../../../content/curiosity/results.js'),
   report,
   // PROVISIONAL: estimated minutes, to be replaced by pilot timings (docs/VALIDATION-PLAN.md).
-  // CU-T1 is untimed; CU-T2 has 3 minutes of writing plus instructions.
+  // CU-T1 is untimed; CU-T2 has two situations of 2 minutes each plus instructions since S20 (D-89;
+  // modelled 5.5 minutes, docs/TIMING.md).
   tasks: [
     {
       id: 'cu-t1', label: 'Finding out', type: 'information-seeking', estMinutes: 6, facets: ['CU1'],
@@ -33,7 +34,8 @@ export default skillManifest('curiosity', {
       mount: seek.mount, score: seekScore,
     },
     {
-      id: 'cu-t2', label: 'Asking questions', type: 'question-generation', estMinutes: 4, facets: ['CU2'],
+      id: 'cu-t2', label: 'Asking questions', type: 'question-generation', estMinutes: 6, facets: ['CU2'],
+      multiStimulus: true,
       loadContent: withDictionary(() => import('../../../content/curiosity/cu-t2.js')),
       mount: questions.mount, score: questionsScore,
     },

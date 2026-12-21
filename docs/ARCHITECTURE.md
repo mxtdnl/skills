@@ -141,11 +141,13 @@ S6 allows `tasks: []` for a skill that has a self-report, so the five skills can
 
 S12 adds an optional task field, `itemCorrect(item, response)`, returning `true`, `false` or `null` for one recorded response: the per-item rule the task's `score()` applies, written to the `correct` column of responses.csv (`docs/SCORING.md`, Item-level correctness). `validateManifest()` checks that it is a function when present. Export and rescoring (`src/report/export.js`, `rescore.js`) read only the manifest: `loadContent`, `score`, `itemCorrect` and `report`.
 
+S20 adds an optional task field, `multiStimulus` (boolean; `validateManifest()` checks the type). When true (CR-T1, CR-T2, CU-T2, CO-T2), an assessment form holds two stimuli: the runner draws their order from the sitting's seed when the attempt starts, stores it as `stimulusOrder` (schema 9) and passes `ctx.items` in that order; the task shows every stimulus in turn; its `score` scores each one and returns their mean with `stimulusScores` (`src/skills/common/stimuli.js`, `multiStimulusScore`), which the runner and the rescore utility store. Practice is unchanged: one stimulus.
+
 **Steps.** `stepsFor(skill, mode)` gives a skill's ordered steps: the self-report first, then the tasks in manifest order. Practice has no self-report (a self-report has no practice pool), so a practice sitting is the tasks only.
 
 **Critical thinking (S7).** The first skill with tasks: `ct-t1` (type `selection`), `ct-t2` and `ct-t4` (type `choice`, both built by `choiceTask({ facet })`), `ct-t3` (type `calibration`). Each task resumes at the first item without a response; CT-T3 records two responses on a revision item (`phase` `initial`, then `revised`) and resumes at the evidence screen when only the first exists. Response shapes and scoring: `docs/SCORING.md`, Critical thinking tasks.
 
-**Creativity (S8).** `cr-t1` and `cr-t2` (type `idea-list`) share `ideas.js` and `ideas-score.js`; one item per form, so the step records drafts of one response (`{ lines, final, elapsedMs }`) and the latest is scored. The scorer needs the English word list, which is loaded with the task content (`loadDictionary()` in `text.js`, called by `loadContent`) so the hub never loads it. The timer comes from `ctx.createTimer`. Response shapes and scoring: `docs/SCORING.md`, Creativity tasks.
+**Creativity (S8).** `cr-t1` and `cr-t2` (type `idea-list`) share `ideas.js` and `ideas-score.js`; one item per form until S20 and two since, each recording drafts of its own response (`{ lines, final, elapsedMs }`), of which the latest per item is scored. The scorer needs the English word list, which is loaded with the task content (`loadDictionary()` in `text.js`, called by `loadContent`) so the hub never loads it. The timer comes from `ctx.createTimer`. Response shapes and scoring: `docs/SCORING.md`, Creativity tasks.
 
 **Collaboration (S10b).** `co-t1` (type `situational-judgement`) records the ratings of one situation at every change (`{ ratings, order }`); its `score` returns null agreement fields while any key is a placeholder, and the task carries an `unscoredNote` that the results page shows under the task when the attempt's `rawScore` is null. `co-t2` (type `hidden-profile`) records one response per action; `team-model.js` replays the actions against the scripted teammates, so `mount` and `score` share one model and a reload rebuilds the discussion exactly. The manifest also carries `resultsNote` (`{ title, text }`), shown on the skill's results page. Both fields are optional and not checked by `validateManifest()`.
 
@@ -160,13 +162,14 @@ Renders the task into `el` and returns an optional cleanup function. It builds D
 | `skillId`, `taskId` | |
 | `mode` | `"practice"` or `"assessment"`. In assessment mode a task gives no feedback |
 | `formId` | `"A"`, `"B"` or `"practice"` |
-| `items` | The item array for this mode and form, chosen by the runner |
+| `items` | The item array for this mode and form, chosen by the runner; for a multi-stimulus task in assessment (S20), in the attempt's stored `stimulusOrder` |
 | `rng` | Seeded generator for this task in this sitting (`src/core/rng.js`). Use it for every random choice |
 | `withholdRules` | True in practice while the student is in an evaluation cohort (S16, D-69; `evaluationCohort` in `src/app/progress.js`). Practice feedback that discloses a scoring rule then gives way to the neutral wording of `content/common/withheld.js` (`docs/SCORING.md`, Feedback withheld in an evaluation cohort). Always false in assessment mode |
 | `responseScale` | Self-reports only (S18, D-72): the participant's arm, `"agreement"` or `"frequency"`, as recorded on the self-report record (`assignResponseScale` in `src/skills/common/self-report-score.js`). The component shows each statement on `itemScale(item, responseScale)` |
 | `programmeEnd` | True in an end-of-programme sitting (S6; `isProgrammeEnd` in `src/skills/runner.js`): a programme sitting whose code ends in E (`programme.end`, schema 6). The self-report's retrospective items are then at the end of `items` |
 | `now()` | Clock in epoch milliseconds. Use it for `shownAt` |
-| `createTimer(limitMs, options)` | A timer with the participant's accommodation multiplier already applied (`src/core/timing.js`). Pass `null` for untimed |
+| `createTimer(limitMs, options)` | A timer with the participant's accommodation multiplier already applied (`src/core/timing.js`). Pass `null` for untimed. With `options.key` (S20, the item ID), one timer per stimulus: a saved timer is restored only for its own stimulus, and a timer for another stimulus ends the current one |
+| `endTimer()` | S20: the current stimulus is finished. Stops its keyed timer and keeps its timing log in the record's `timings`; on completion `timing` totals them |
 | `record({ itemId, response, shownAt, answeredAt? })` | Record one raw response and autosave. `shownAt` and `answeredAt` are epoch ms; the runner stores `shownAt` as ISO and computes `rtMs`. Returns a Promise that resolves when saved |
 | `complete()` | The task is finished |
 | `kind` | `"task"` or `"selfReport"` (S5) |
@@ -176,7 +179,7 @@ Renders the task into `el` and returns an optional cleanup function. It builds D
 
 ### `score(attempt, form)`
 
-A pure function: given the attempt (with its `itemResponses`) and the items of the form it was taken on, returns `{ rawScore, score }`. It uses nothing else, so any stored attempt can be re-scored. `score` is a number, null, or one value per facet code. A task with no automated score (CM-T3 Rewrite, S9) returns null `rawScore` and `score` and a boolean `coachScorable`, which the runner stores on the attempt. Each task's scoring is specified in `docs/SCORING.md`.
+A pure function: given the attempt (with its `itemResponses`, and `stimulusOrder` for a multi-stimulus task since S20) and the items of the form it was taken on, returns `{ rawScore, score }`, and `stimulusScores` for a multi-stimulus attempt that has an order. It uses nothing else, so any stored attempt can be re-scored. `score` is a number, null, or one value per facet code. A task with no automated score (CM-T3 Rewrite, S9) returns null `rawScore` and `score` and a boolean `coachScorable`, which the runner stores on the attempt. Each task's scoring is specified in `docs/SCORING.md`.
 
 ## Content convention
 

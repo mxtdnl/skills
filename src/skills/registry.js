@@ -134,6 +134,8 @@ export function validateManifest(m) {
       if (!Array.isArray(t.facets) || t.facets.length === 0) at(p, 'facets must list the facet codes the task measures');
       else t.facets.forEach((c) => { if (!facetCodes.has(c)) at(p, `facet ${c} is not declared by the skill`); });
       if (t.itemCorrect !== undefined && typeof t.itemCorrect !== 'function') at(p, 'itemCorrect must be a function (item, response) => true, false or null');
+      // S20: a task that shows every stimulus of a form, in a seeded order (src/skills/runner.js).
+      if (t.multiStimulus !== undefined && typeof t.multiStimulus !== 'boolean') at(p, 'multiStimulus must be true or false');
       if (t.report !== undefined) validateReport(t, p, at);
     });
   }

@@ -164,6 +164,17 @@ function v7to8(b) {
 }
 
 /**
+ * Version 8 to 9 (S20): optional stimulusOrder, timings and stimulusScores on task attempts, and
+ * an optional key on a timer snapshot. Existing records were answered on one-stimulus forms and
+ * keep no such fields: nothing changes but the version.
+ * @param {Bundle} b
+ * @returns {Bundle}
+ */
+function v8to9(b) {
+  return { ...b, schemaVersion: 9, records: { ...(b.records || {}) } };
+}
+
+/**
  * The real migration chain.
  * @type {Migration[]}
  */
@@ -175,6 +186,7 @@ export const MIGRATIONS = [
   { from: 5, to: 6, describe: 'programme.end on programme sittings, true at an even window as before', migrate: v5to6 },
   { from: 6, to: 7, describe: 'practiceExposure on programme sittings, null (not recorded) for existing ones', migrate: v6to7 },
   { from: 7, to: 8, describe: 'responseScale on self-reports, "agreement" for existing ones', migrate: v7to8 },
+  { from: 8, to: 9, describe: 'optional stimulusOrder, timings and stimulusScores on task attempts; no change to existing records', migrate: v8to9 },
 ];
 
 /**

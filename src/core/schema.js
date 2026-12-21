@@ -120,6 +120,9 @@ import { SCHEMA_VERSION } from './version.js';
  * @property {boolean} [coachScorable]        set on completion of a task with no automated score (CM-T3): true when the attempt holds work for a coach to score (schema 4)
  * @property {number} [unchangedRewrites]      CM-T3 only, on completion: finished rewrites identical to their original apart from spaces (schema 6, D-29)
  * @property {number} [activeMs]               active time on the task, page visible, summed over visits (schema 5)
+ * @property {string[]} [stimulusOrder]        multi-stimulus tasks (S20, schema 9): the form's items in the order shown
+ * @property {object[]} [timings]              multi-stimulus timed tasks (S20, schema 9): one TimingLog per stimulus, with its itemId
+ * @property {object[]} [stimulusScores]       multi-stimulus tasks (S20, schema 9), on completion: { itemId, position, rawScore, score } per stimulus
  */
 
 /**
@@ -201,8 +204,17 @@ const TIMER_SNAPSHOT = {
     pausedMs: { type: 'number', minimum: 0 },
     pausedAt: MS_OR_NULL,
     startedAt: MS_OR_NULL,
+    key: { type: 'string', optional: true, description: 'Multi-stimulus tasks (S20, schema 9): the item ID of the stimulus the timer belongs to.' },
   },
 };
+const TIMING_LOG = {
+  limitMs: { type: ['number', 'null'], minimum: 0 },
+  multiplier: { type: 'number', minimum: 1 },
+  extendedMs: { type: 'number', minimum: 0 },
+  pausedMs: { type: 'number', minimum: 0 },
+  expired: { type: 'boolean' },
+};
+const ITEM_ID = { type: 'string', pattern: '^[A-Za-z0-9_.-]+$' };
 const ITEM_RESPONSE = {
   type: 'object',
   properties: {
@@ -326,12 +338,33 @@ export const RECORDS = {
       timing: {
         type: 'object',
         optional: true,
-        properties: {
-          limitMs: { type: ['number', 'null'], minimum: 0 },
-          multiplier: { type: 'number', minimum: 1 },
-          extendedMs: { type: 'number', minimum: 0 },
-          pausedMs: { type: 'number', minimum: 0 },
-          expired: { type: 'boolean' },
+        description: 'Set on completion of a timed task. With a timer per stimulus (S20) it totals the logs in timings: limitMs is the base limit per stimulus, extendedMs and pausedMs are sums, expired is true if any stimulus expired.',
+        properties: TIMING_LOG,
+      },
+      stimulusOrder: {
+        type: 'array',
+        optional: true,
+        items: ITEM_ID,
+        description: 'Multi-stimulus tasks (CR-T1, CR-T2, CU-T2, CO-T2) in an assessment sitting: the form\'s items in the order shown, drawn from the sitting\'s seed when the attempt starts. Added in schema version 9 (S20); absent on earlier records, which were answered on a one-stimulus form.',
+      },
+      timings: {
+        type: 'array',
+        optional: true,
+        description: 'Multi-stimulus timed tasks: the timing log of each stimulus, in the order finished. Added in schema version 9 (S20).',
+        items: { type: 'object', properties: { itemId: ITEM_ID, ...TIMING_LOG } },
+      },
+      stimulusScores: {
+        type: 'array',
+        optional: true,
+        description: 'Multi-stimulus tasks, set on completion: the score of each stimulus scored, in the order shown (position 1 first). The task\'s score is the mean of these. Added in schema version 9 (S20).',
+        items: {
+          type: 'object',
+          properties: {
+            itemId: ITEM_ID,
+            position: { type: 'integer', minimum: 1 },
+            rawScore: { type: ['number', 'null'] },
+            score: SCORE,
+          },
         },
       },
     },
@@ -447,7 +480,7 @@ function progressRules(r, errors) {
     if (r.completedAt !== null) errors.push({ path: '$.completedAt', message: 'must be null while in progress' });
     if (r.score !== null) errors.push({ path: '$.score', message: 'must be null while in progress' });
     if ('rawScore' in r && r.rawScore !== null) errors.push({ path: '$.rawScore', message: 'must be null while in progress' });
-    for (const k of ['quality', 'retrospective', 'coachScorable', 'unchangedRewrites']) if (r[k] !== undefined) errors.push({ path: `$.${k}`, message: 'is set only on completion' });
+    for (const k of ['quality', 'retrospective', 'coachScorable', 'unchangedRewrites', 'stimulusScores']) if (r[k] !== undefined) errors.push({ path: `$.${k}`, message: 'is set only on completion' });
   }
   if (r.status === 'complete' && r.timerSnapshot !== undefined) errors.push({ path: '$.timerSnapshot', message: 'is kept only while in progress' });
   if (typeof r.completedAt === 'string' && Date.parse(r.completedAt) < Date.parse(r.startedAt)) errors.push({ path: '$.completedAt', message: 'is before startedAt' });

@@ -34,14 +34,14 @@ export const report = {
   'cu-t2': {
     indicators: [
       { key: 'questions', facet: 'CU2', kind: 'count', summary: true, label: 'Questions counted',
-        describe: (v) => `You wrote ${plural(v, 'question')} that could be counted.` },
+        describe: (v) => `On average, you wrote ${dec1(v)} ${v === 1 ? 'question' : 'questions'} per situation that could be counted.` },
       { key: 'explanatoryProportion', facet: 'CU2', kind: 'proportion', summary: true, label: 'Questions asking why, how or what if',
         missing: 'Shown only when at least 3 questions are counted.',
-        describe: (v) => `${pct(v)} of your questions asked for a cause, a reason or a consequence rather than a fact.` },
+        describe: (v) => `On average, ${pct(v)} of your questions about each situation asked for a cause, a reason or a consequence rather than a fact.` },
     ],
     notes: (s) => {
       const off = (s.nonWords || 0) + (s.repetitive || 0) + (s.notQuestion || 0) + (s.tooShort || 0) + (s.duplicates || 0);
-      return off ? [`${plural(off, 'line')} not counted (not a question, too short, repeated or not read as words).`] : [];
+      return off ? [`${dec1(off)} ${off === 1 ? 'line' : 'lines'} per situation, on average, not counted (not a question, too short, repeated or not read as words).`] : [];
     },
   },
 };
